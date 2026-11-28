@@ -39,19 +39,26 @@ The [handbook reader exercise](<../../docs/maintainers/handbook.md#try-the-guida
 
 A structurally complete draft can still leave the reader guessing about the performer’s circumstances. Authors need guidance while they are writing.
 
-## Specification sources
+## Requirements
 
-<a id="specification.offline-guidance"></a>
+### Linked
 
-### [Offline guidance](<../../internal/integration/testdata/docs.txtar>)
+- [Help, redirected output, completions and manual](<../../internal/integration/testdata/help.txtar>)
+- [Offline guidance](<../../internal/integration/testdata/docs.txtar>)
 
-Defines requirements.
+## Verification
 
-<a id="specification.help-redirected-output-completions-and-manual"></a>
+### Help, redirected output, completions and manual
 
-### [Help, redirected output, completions and manual](<../../internal/integration/testdata/help.txtar>)
+[Governing source](<../../internal/integration/testdata/help.txtar>)
 
-Defines requirements.
+No verification procedure declared.
+
+### Offline guidance
+
+[Governing source](<../../internal/integration/testdata/docs.txtar>)
+
+No verification procedure declared.
 
 ## Related specifications
 

@@ -29,7 +29,7 @@ stdout 'Check timing.*acceptance/run.py#L1'
 stdout 'Matching observation · pass'
 exec cat specification/project.system.spec-report.md
 stdout '## Requirements'
-stdout 'Follow-up timing.*waiting.feature.spec-report.md#specification.follow-up-timing'
+stdout 'Follow-up timing.*waiting.feature.spec-report.md#follow-up-timing'
 stdout 'Review'
 exec cat specification/specifications.md
 stdout 'Follow-up timing'

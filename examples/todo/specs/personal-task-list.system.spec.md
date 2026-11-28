@@ -1,5 +1,15 @@
 ---
 type: system-spec
+specifications:
+  - name: Returning to errands between visits
+    defines: use-cases
+    source: return-to-errands.feature
+    verification:
+      - name: Exercise the library and parcel scenario
+        source: ../tests/acceptance.py#verify_errands
+  - name: Return destinations after a task update
+    defines: contracts
+    source: return-views.csv
 ---
 # Personal task list
 
@@ -15,7 +25,9 @@ Give one person a place to put a task down now and find out what is left when th
 
 At breakfast I remember to return the library books and mail a parcel. I write both down. That afternoon I return the books and cross them off. The next morning the parcel is still in Open. If I find another library book in my bag, I can reopen the same task. [Take care of an errand I have to leave for later](jobs/errands.job.spec.md).
 
-Sometimes the next action belongs to someone else. The [follow-up example](features/follow-up.feature.spec.md) shows how I keep track of a reply.
+The [library and parcel scenario](return-to-errands.feature) gives the expected list at each visit, including after a restart. When I reopen the books from Completed, the books move to Open while my browser stays in Completed. The [return destinations](return-views.csv) give the address for each view.
+
+Sometimes the next action belongs to someone else. The [follow-up example](features/follow-up.feature.spec.md) shows how I keep track of a reply. The [follow-up decision table](business-rules/follow-up.csv) says when that reply is due for a chase.
 
 ## Goals
 

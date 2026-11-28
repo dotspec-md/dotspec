@@ -37,6 +37,13 @@ func (p *planner) planOverview(s *subject) []overviewSection {
 		sections = componentOutline(architecture)
 	}
 	sections = append(sections, overviewReferences...)
+	// Some component collections normally have a separate index. A native
+	// declaration gives the collection a home in the overview itself.
+	for _, category := range slices.Sorted(maps.Keys(s.indexes)) {
+		if s.indexes[category].hasDeclarations && !slices.ContainsFunc(sections, func(section overviewSection) bool { return section.collection == category }) {
+			sections = append(sections, overviewSection{title: category, collection: category, level: 2})
+		}
+	}
 	omitEmpty := map[string]bool{}
 	for _, section := range sections {
 		if section.omitEmptyPassages {
@@ -68,7 +75,7 @@ func (p *planner) planOverview(s *subject) []overviewSection {
 		section := &sections[i]
 		section.directory = s.indexes[section.collection]
 		hasMembers := section.directory != nil && len(section.directory.members) > 0
-		section.hasBody = len(section.passages) > 0 || section.diagram != "" || hasMembers
+		section.hasBody = len(section.passages) > 0 || section.diagram != "" || hasMembers || len(s.declarations[section.collection]) > 0
 		if section.level == 2 {
 			parent = section
 		} else if section.level == 3 && section.hasBody {
@@ -129,6 +136,9 @@ func (p *planner) indexOverviewHeadings(s *subject) {
 				}
 			}
 		}
+		if section.directory != nil && section.directory.hasDeclarations {
+			ids.Next("Linked")
+		}
 	}
 }
 
@@ -173,8 +183,12 @@ func (p *planner) renderOverview(w *writer, s *subject) {
 			title := section.title
 			w.text(strings.Repeat("#", section.level) + " " + title)
 		}
-		if section.directory != nil {
-			renderIndexMembers(w, section.collection, section.directory.members)
+		if idx := section.directory; idx != nil {
+			members := idx.members
+			if idx.hasDeclarations {
+				members, _ = p.catalogMembers(s, section.collection, idx.members)
+			}
+			renderIndexMembers(w, section.collection, members)
 		}
 		for j, group := range section.passages {
 			merged := section.merges(j)
@@ -189,6 +203,9 @@ func (p *planner) renderOverview(w *writer, s *subject) {
 			continue
 		}
 		w.out.WriteString(section.diagram)
+		if idx := section.directory; idx != nil && idx.hasDeclarations {
+			p.renderLinked(w, s, section.collection, idx.members, section.level+1)
+		}
 	}
 }
 
@@ -220,6 +237,9 @@ func overviewNavigation(w *writer, s *subject) {
 			sections[len(sections)-1] += " · " + link
 		}
 		previousGroup = section.group
+	}
+	if anchor := s.catalogFragments["verification"]; anchor != "" {
+		sections = append(sections, w.link("Verification", s.file+"#"+anchor))
 	}
 	if s.kind() == "System" {
 		w.disclosureBody("On this page", strings.Join(sections, "\n\n"))

@@ -85,6 +85,7 @@ func sourceLabelAllowances(markdown string, generated []sourceRoute) map[sourceR
 type parsedPage struct {
 	footerSource   string
 	sectionDocs    map[string][]Document
+	anchorParents  map[string][]string
 	sectionLists   map[string]int
 	firstList      map[string][]directoryRow
 	header         pageHeader
@@ -101,15 +102,13 @@ type parsedPage struct {
 func parseGenerated(data []byte) parsedPage {
 	header, body := splitHeader(data)
 	doc := markdownParser.Parse(text.NewReader(body))
-	p := parsedPage{sectionDocs: map[string][]Document{}, sectionLists: map[string]int{}, firstList: map[string][]directoryRow{}, sectionContent: map[string][]string{}, sectionLinks: map[string]map[string]bool{}, header: header, links: make(map[string]int), labels: make(map[string][]string), resources: make(map[string]bool), anchors: make(map[string]bool), visible: visibleText(doc, body)}
+	p := parsedPage{anchorParents: map[string][]string{}, sectionDocs: map[string][]Document{}, sectionLists: map[string]int{}, firstList: map[string][]directoryRow{}, sectionContent: map[string][]string{}, sectionLinks: map[string]map[string]bool{}, header: header, links: make(map[string]int), labels: make(map[string][]string), resources: make(map[string]bool), anchors: make(map[string]bool), visible: visibleText(doc, body)}
 	type section struct {
 		level int
 		ids   []string
 	}
-	var overviewIDs specfile.RenderedHeadingIDs
-	if header.Type == "system-spec-report" || header.Type == "component-spec-report" {
-		overviewIDs = specfile.RenderedHeadingIDs{}
-	}
+	renderedIDs := specfile.RenderedHeadingIDs{}
+	overview := header.Type == "system-spec-report" || header.Type == "component-spec-report"
 	var ancestors []section
 	var aliases []string
 	addAnchor := func(id string) { p.anchors[id] = true; aliases = append(aliases, id) }
@@ -146,13 +145,26 @@ func parseGenerated(data []byte) parsedPage {
 		case *ast.Heading:
 			if attr, ok := n.AttributeString("id"); ok {
 				name := string(attr.([]byte))
-				if overviewIDs != nil {
-					name = overviewIDs.Next(specfile.RenderedText(n, body))
+				visibleID := renderedIDs.Next(specfile.RenderedText(n, body))
+				if overview {
+					name = visibleID
+				}
+				if n.Parent() == doc && visibleID != name {
+					aliases = append(aliases, visibleID)
+					p.anchors[visibleID] = true
 				}
 				p.anchors[name] = true
 				if n.Parent() == doc {
 					for len(ancestors) > 0 && ancestors[len(ancestors)-1].level >= n.Level {
 						ancestors = ancestors[:len(ancestors)-1]
+					}
+					if len(ancestors) > 0 {
+						for _, ancestor := range ancestors {
+							p.anchorParents[name] = append(p.anchorParents[name], ancestor.ids...)
+						}
+						for _, alias := range aliases {
+							p.anchorParents[alias] = ancestors[len(ancestors)-1].ids
+						}
 					}
 					ids := append(aliases, name)
 					if n.Level == 1 {
@@ -234,7 +246,7 @@ func appendDirectoryRows(rows []directoryRow, list *ast.List, body []byte, depth
 		if nested != nil {
 			row.text = visibleText(block, body)
 		}
-		if block != nil && (block.NextSibling() == nil || nested != nil) {
+		if block != nil && (block.Kind() == ast.KindTextBlock || block.Kind() == ast.KindParagraph) && (block.NextSibling() == nil || nested != nil) {
 			if link, ok := block.FirstChild().(*ast.Link); ok {
 				row.destination = string(util.URLEscape(link.Destination, true))
 				row.title = visibleText(link, body)
@@ -367,6 +379,12 @@ func checkPage(file string, expected *Page, p parsedPage, report func(string, st
 			if !p.sectionLinks[anchor][string(util.URLEscape([]byte(dest), true))] {
 				report("spec.navigation", fmt.Sprintf("section %q is missing link to %q", anchor, dest))
 			}
+		}
+	}
+	for _, anchor := range slices.Sorted(maps.Keys(expected.declarationSections)) {
+		section := expected.declarationSections[anchor]
+		if !slices.Contains(p.anchorParents[anchor], section) {
+			report("spec.structure", fmt.Sprintf("expected declaration #%s under section #%s", anchor, section))
 		}
 	}
 	for _, anchor := range expected.RequiredAnchors {

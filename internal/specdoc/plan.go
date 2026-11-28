@@ -32,6 +32,7 @@ type Page struct {
 	Document
 	Title, Markdown                                 string
 	SectionDocs                                     map[string]Document
+	declarationSections                             map[string]string // declaration anchor to its expected parent section
 	DirectoryMembers                                map[string]directoryContract
 	RequiredLinks, RequiredContent, RequiredAnchors []string
 	RequiredLabels, RequiredSectionLinks            map[string][]string
@@ -65,6 +66,8 @@ type subject struct {
 	name                *heading
 	system              *subject
 	navigationParent    *subject
+	catalogFragments    map[string]string         // authored declaration and generated section keys to visible Markdown heading IDs
+	declarations        map[string][]model.Record // keyed by the collection each native source defines
 	indexes             map[string]*collectionIndex
 	glossary            []glossaryPassage
 	passages            [][]*heading
@@ -93,6 +96,8 @@ type planner struct {
 }
 
 type entry struct {
+	linked                 bool         // entry comes from specifications frontmatter
+	declaration            model.Record // native row on its declaring report; target is already page-relative
 	title, target, preview string
 	note                   string  // italic aside after the preview
 	children               []entry // nested under this entry in a directory list

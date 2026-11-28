@@ -19,7 +19,7 @@ var (
 
 var overviewReferences = []overviewSection{
 	{title: "Adopts", level: 2, sources: []string{"adopts"}},
-	{title: "Contracts", level: 2, sources: []string{"contracts"}},
+	{title: "Contracts", collection: "Contracts", level: 2, sources: []string{"contracts"}},
 	{title: "Implementation", level: 2, sources: []string{"implementation"}},
 	{title: "Open questions", level: 2, sources: []string{"open_questions"}},
 	{title: "Glossary", level: 2, sources: []string{"glossary"}},

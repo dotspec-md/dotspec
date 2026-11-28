@@ -83,13 +83,19 @@ The [`init`](<../../docs/reference/cli.md#dotspec-init>) and [`new`](<../../docs
 
 [Use-case template selection, non-overwrite and inspection](<../../internal/integration/testdata/use-cases.txtar>).
 
-## Specification sources
+## Requirements
 
-<a id="specification.create-and-inspect"></a>
+### Linked
 
-### [Create and inspect](<../../internal/integration/testdata/workflow.txtar>)
+- [Create and inspect](<../../internal/integration/testdata/workflow.txtar>)
 
-Defines requirements.
+## Verification
+
+### Create and inspect
+
+[Governing source](<../../internal/integration/testdata/workflow.txtar>)
+
+No verification procedure declared.
 
 ---
 

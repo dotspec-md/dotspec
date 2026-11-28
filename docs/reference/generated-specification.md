@@ -137,7 +137,7 @@ On subject reports, collections that only provide navigation appear with the pag
 
 ### Find a governing source
 
-Open **Browse specifications → Specifications** on the outermost system report, or open the collection for the category a source defines. Follow the named declaration to its owning subject and then its native source. The Verification section beside a promise lists its procedures. [Restart verification](../../examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification)
+Open a category such as **Use cases** or **Contracts**. Its **Linked** list contains the named specifications declared for that category. On the declaring report, a title opens the governing file or definition directly. From an enclosing report or the system’s **Specifications** index, the title opens the declaration on its owning report. Under **Verification**, find the declaration by name to see its governing source, procedures and recorded results. [Restart verification](../../examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification)
 
 ## Check a workspace
 

@@ -9,7 +9,7 @@ source: "../../specs/business-rules/follow-up.business-rule.spec.md#when-a-reply
 
 ## Statement
 
-For a reply the person is still waiting for, the [follow-up decision table](<#specification.follow-up-decision-table>) determines whether to chase it by comparing today with the chosen day.
+For a reply the person is still waiting for, the [follow-up decision table](<#follow-up-decision-table>) determines whether to chase it by comparing today with the chosen day.
 
 ## Applies to
 
@@ -33,13 +33,19 @@ Suppose my guest arrives on Friday. I choose Wednesday to chase the plumber so I
 
 - [Show which replies need follow-up](<../requirements/show-which-replies-need-follow-up.requirement.spec-report.md>)
 
-## Specification sources
+## Business rules
 
-<a id="specification.follow-up-decision-table"></a>
+### Linked
 
-### [Follow-up decision table](<../../specs/business-rules/follow-up.csv>)
+- [Follow-up decision table](<../../specs/business-rules/follow-up.csv>)
 
-Defines business rules.
+## Verification
+
+### Follow-up decision table
+
+[Governing source](<../../specs/business-rules/follow-up.csv>)
+
+No verification procedure declared.
 
 ---
 

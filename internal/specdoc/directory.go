@@ -13,11 +13,12 @@ import (
 
 // Each target is a canonical subject page. Equal titles may name distinct subjects.
 type collectionIndex struct {
-	file     string
-	overview *overviewSection
-	members  []entry
-	sources  []*heading
-	passages [][]*heading
+	hasDeclarations bool
+	file            string
+	overview        *overviewSection
+	members         []entry
+	sources         []*heading
+	passages        [][]*heading
 }
 
 func (s *subject) index(title string) *collectionIndex {

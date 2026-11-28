@@ -11,7 +11,7 @@ source: "../../specs/features/follow-up.feature.spec.md#follow-up-when-someone-o
 
 Find an errand after a break, see whether a reply needs chasing and take up the work again when an answer arrives.
 
-The [calendar date suite](<#specification.calendar-dates-accepted-for-follow-up>) defines which dates a person can enter.
+The [calendar date suite](<#calendar-dates-accepted-for-follow-up>) defines which dates a person can enter.
 
 ## Purpose
 
@@ -24,13 +24,19 @@ Someone can finish making calls for the day while still owing several results. W
 - [Keep recorded work available](<../requirements/keep-recorded-work-available.requirement.spec-report.md>) lets the owner find each errand in the view for its recorded state when they come back.
 - [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>) covers returning after the service itself has stopped.
 
-## Specification sources
+## Requirements
 
-<a id="specification.calendar-dates-accepted-for-follow-up"></a>
+### Linked
 
-### [Calendar dates accepted for follow-up](<../../app/follow_up_date_test.go>)
+- [Calendar dates accepted for follow-up](<../../app/follow_up_date_test.go>)
 
-Defines requirements.
+## Verification
+
+### Calendar dates accepted for follow-up
+
+[Governing source](<../../app/follow_up_date_test.go>)
+
+No verification procedure declared.
 
 ---
 

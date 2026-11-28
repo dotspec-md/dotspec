@@ -102,13 +102,19 @@ isolation requirement defines what it declares.
 The [init command](<../../docs/reference/cli.md#dotspec-init>) and the linked
 requirements define command behavior.
 
-## Specification sources
+## Requirements
 
-<a id="specification.starting-a-project-refusing-to-overwrite-and-starting-one-inside-another"></a>
+### Linked
 
-### [Starting a project, refusing to overwrite, and starting one inside another](<../../internal/integration/testdata/init.txtar>)
+- [Starting a project, refusing to overwrite, and starting one inside another](<../../internal/integration/testdata/init.txtar>)
 
-Defines requirements.
+## Verification
+
+### Starting a project, refusing to overwrite, and starting one inside another
+
+[Governing source](<../../internal/integration/testdata/init.txtar>)
+
+No verification procedure declared.
 
 ---
 

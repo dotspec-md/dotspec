@@ -201,6 +201,8 @@ def spec_journey(cli, tmp):
         ("", ["Quality Attributes"]),
         ("", ["Requirements"]),
         ("Design", ["Concepts", "Architecture"]),
+        ("", ["Contracts"]),
+        ("", ["Verification"]),
     ]
     sections = [title for _, titles in navigation_groups for title in titles]
     assert re.findall(r"^## (.+)$", overview, re.M) == sections
@@ -211,7 +213,7 @@ def spec_journey(cli, tmp):
     panels = re.findall(r"<details>\n<summary>([^<]+)</summary>\n\n(.+?)\n\n</details>", navigation, re.S)
     assert [label for label, _ in panels] == ["On this page", "Browse specifications"]
     local = panels[0][1]
-    assert panels[1][1].splitlines() == ["- [Contracts](<contracts.md>)", "- [Specifications](<specifications.md>)"]
+    assert panels[1][1].splitlines() == ["- [Specifications](<specifications.md>)"]
     catalog = (root.parent / "specifications.md").read_text(encoding="utf-8")
     assert "Preserve tasks across restart" in catalog
     for label, source in [
@@ -221,6 +223,26 @@ def spec_journey(cli, tmp):
     ]:
         declaring_page = follow(root.parent / "specifications.md", label)
         assert follow(declaring_page, label) == project / source
+
+    root_source = project / "specs/personal-task-list.system.spec.md"
+    for category, title, label, filename in [
+        ("Use cases", "Returning to errands between visits", "library and parcel scenario", "return-to-errands.feature"),
+        ("Contracts", "Return destinations after a task update", "return destinations", "return-views.csv"),
+    ]:
+        section = overview.split(f"\n## {category}\n", 1)[1].split("\n## ", 1)[0]
+        ordinary, linked = section.split("\n### Linked\n")
+        assert title not in ordinary and f"- [{title}](<../specs/{filename}>)" in linked.splitlines()
+        assert all(line.startswith("- [") for line in linked.strip().splitlines())
+        assert follow(root_source, label) == follow(root, title) == project / "specs" / filename
+
+    contracts = overview.split("\n## Contracts\n", 1)[1].split("\n## ", 1)[0]
+    label = "Task form actions and fields"
+    assert f"- [{label}](<components/task-service/task-service.component.spec-report.md#task-form-actions-and-fields>)" in contracts
+    service_contract = follow(root, label)
+    assert service_contract == follow(root, "Task service")
+    section = service_contract.read_text(encoding="utf-8").split("\n## Contracts\n", 1)[1].split("\n## ", 1)[0]
+    assert section.index("The browser submits") < section.index("### Linked") < section.index("- [Task form actions and fields]")
+    assert follow(service_contract, label) == project / "app/list.html"
 
     blocks = []
     for group, titles in navigation_groups:
@@ -397,7 +419,7 @@ def spec_journey(cli, tmp):
     assert follow(follow_up, "Calendar dates accepted for follow-up") == project / "app/follow_up_date_test.go"
     assert follow(root, "Saved follow-up dates across time zones") == qualities
     assert follow(qualities, "Saved follow-up dates across time zones") == project / ACCEPTANCE
-    assert [re.fullmatch(r"- \[([^]]+)\]\(<[^>]+>\) — .+", row)[1] for row in requirements if "#specification." not in row] == [
+    assert [re.fullmatch(r"- \[([^]]+)\]\(<[^>]+>\) — .+", row)[1] for row in requirements if " — " in row] == [
         "Acknowledge after commit", "Keep recorded work available", "Preserve tasks across restart",
         "Show which replies need follow-up"]
     assert follow(root, "Acknowledge after commit") == acknowledgement
@@ -596,6 +618,36 @@ def acceptance(project):
     return run([sys.executable, "-I", project / ACCEPTANCE])
 
 
+def linked_specification_kinds(cli, tmp):
+    project = project_copy(tmp, "linked-kinds")
+    native = project / "specs/return-views.csv"
+    kinds = (set(TYPES) | {"component", "quality-attribute"}) - {"quality-model"}
+    for kind in sorted(kinds):
+        source = next(project.rglob(f"*.{kind}.spec.md"))
+        front, body = source.read_text(encoding="utf-8").split("\n---\n", 1)
+        path = Path(os.path.relpath(native, source.parent)).as_posix()
+        entry = f"  - name: Source for {kind}\n    defines: contracts\n    source: {path}"
+        if "\nspecifications:\n" in front:
+            front = front.replace("\nspecifications:\n", f"\nspecifications:\n{entry}\n", 1)
+        else:
+            front += f"\nspecifications:\n{entry}"
+        source.write_text(f"{front}\n---\n{body}", encoding="utf-8")
+    cli("build", cwd=project)
+    cli("check", cwd=project)
+    for kind in kinds:
+        title = f"Source for {kind}"
+        matches = []
+        for page in (project / "specification").rglob(f"*.{kind}.spec-report.md"):
+            text = page.read_text(encoding="utf-8")
+            section = re.search(r"^## Contracts\n(.*?)(?:^## |\Z)", text, re.M | re.S)
+            if section and "\n### Linked\n" in section[1]:
+                rows = section[1].split("\n### Linked\n")[1].strip().splitlines()
+                dest = Path(os.path.relpath(native, page.parent)).as_posix()
+                if f"- [{title}](<{dest}>)" in rows:
+                    matches.append(page)
+        assert len(matches) == 1, (kind, matches)
+
+
 def regressions(cli, tmp):
     for name, path, old, new, reason in [
         ("relationship", REQUIREMENT, "## Refines", "## Related specifications", "missing restart refinement"),
@@ -635,6 +687,7 @@ def main():
         check_project(cli, TODO, tmp)
         inspect(cli)
         spec_journey(cli, tmp)
+        linked_specification_kinds(cli, tmp)
         start_project(cli, tmp)
         author(cli, tmp)
         quality_convention(cli, tmp)

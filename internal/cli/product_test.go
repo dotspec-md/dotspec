@@ -171,7 +171,7 @@ func TestLocallyAuthoredRequirementForExternalSystem(t *testing.T) {
 		t.Fatal(v)
 	}
 	index, err := os.ReadFile("specification/requirements-for-other-systems.md")
-	if err != nil || !strings.Contains(string(index), "remote.requirement.spec-report.md") || !strings.Contains(string(index), "#specification.alert-rules") {
+	if err != nil || !strings.Contains(string(index), "remote.requirement.spec-report.md") || !strings.Contains(string(index), "#alert-rules") {
 		t.Fatal(err, string(index))
 	}
 }

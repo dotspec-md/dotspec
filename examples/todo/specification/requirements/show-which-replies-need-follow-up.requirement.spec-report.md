@@ -37,7 +37,7 @@ Someone who has already called three shops needs to know which call to make agai
 
 ## Evidence
 
-The [form acceptance test](<../../tests/acceptance.py>) checks the reply, date and cue for entries dated before, on and after today. The [time-zone cases](<../quality/durability/durability.quality-attribute.spec-report.md#specification.saved-follow-up-dates-across-time-zones>) cover returning to a saved list on a different local day.
+The [form acceptance test](<../../tests/acceptance.py>) checks the reply, date and cue for entries dated before, on and after today. The [time-zone cases](<../quality/durability/durability.quality-attribute.spec-report.md#saved-follow-up-dates-across-time-zones>) cover returning to a saved list on a different local day.
 
 ## Related specifications
 

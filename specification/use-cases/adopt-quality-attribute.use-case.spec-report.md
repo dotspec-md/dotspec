@@ -125,19 +125,26 @@ The [`new quality-attribute` command](<../../docs/reference/cli.md#dotspec-new-q
 the [adoption reference](<../../docs/reference/inspection.md#adopt-quality-attributes>)
 and the linked requirements define command behavior.
 
-## Specification sources
+## Requirements
 
-<a id="specification.adoption-into-the-nearest-system-refusal-of-a-declared-attribute-and-parent-reuse"></a>
+### Linked
 
-### [Adoption into the nearest system, refusal of a declared attribute and parent reuse](<../../internal/integration/testdata/quality-convention.txtar>)
+- [Adoption into the nearest system, refusal of a declared attribute and parent reuse](<../../internal/integration/testdata/quality-convention.txtar>)
+- [Preview, bundled and local models, and a term with two parents](<../../internal/integration/testdata/quality-models.txtar>)
 
-Defines requirements.
+## Verification
 
-<a id="specification.preview-bundled-and-local-models-and-a-term-with-two-parents"></a>
+### Adoption into the nearest system, refusal of a declared attribute and parent reuse
 
-### [Preview, bundled and local models, and a term with two parents](<../../internal/integration/testdata/quality-models.txtar>)
+[Governing source](<../../internal/integration/testdata/quality-convention.txtar>)
 
-Defines requirements.
+No verification procedure declared.
+
+### Preview, bundled and local models, and a term with two parents
+
+[Governing source](<../../internal/integration/testdata/quality-models.txtar>)
+
+No verification procedure declared.
 
 ---
 

@@ -19,6 +19,7 @@ import (
 )
 
 type writer struct {
+	catalogHeadings                              map[int]string // generated heading keys by line offset in out
 	page                                         *Page
 	file, titleMarkdown, titleAnchor, breadcrumb string
 	out                                          strings.Builder
@@ -123,6 +124,7 @@ func relativeURL(from, file, frag string) string {
 func (p *planner) render() *Plan {
 	p.indexRelationships()
 	p.indexDetailReferences()
+	p.indexCatalogFragments()
 	p.plan.EntryPoint = p.governing.file
 	if p.governing.file == projectIndex {
 		entry := p.newPage(projectIndex, Document{}, p.governing.name.title)
@@ -160,7 +162,7 @@ func (w *writer) setBreadcrumb(owner, member *subject) {
 	w.breadcrumb = strings.Join(steps, " › ")
 }
 
-func (p *planner) renderSubject(s *subject) {
+func (p *planner) renderSubject(s *subject) *writer {
 	w := p.newPage(s.file, subjectDocument(s.file, s.source, s.name), s.name.title)
 	w.titleMarkdown = p.headingMarkdown(w, s.source, s.name)
 	w.titleAnchor = s.name.explicitAnchor
@@ -170,8 +172,7 @@ func (p *planner) renderSubject(s *subject) {
 	} else {
 		p.renderSubjectBody(w, s)
 	}
-	p.renderSpecifications(w, s)
-	p.renderAssessment(w, s, s.r, "## Verification")
+	p.renderVerification(w, s)
 	if s.section("Related specifications") == nil {
 		p.relationships(w, s.name, true)
 	}
@@ -186,6 +187,7 @@ func (p *planner) renderSubject(s *subject) {
 	}
 	w.text(footer)
 	w.finish()
+	return w
 }
 
 func (p *planner) renderSubjectBody(w *writer, s *subject) {
@@ -217,12 +219,13 @@ func (p *planner) renderSubjectBody(w *writer, s *subject) {
 		if end < 0 {
 			end = len(headings)
 		}
-		p.renderPassage(w, s, headings[:end], 0, false)
+		p.renderDetailCategories(w, s, headings[:end])
 		w.heading("Steps")
 		w.text("No steps recorded.")
-		headings = headings[end:]
+		p.renderPassage(w, s, headings[end:], 0, false)
+		return
 	}
-	p.renderPassage(w, s, headings, 0, false)
+	p.renderDetailCategories(w, s, headings)
 }
 
 // recordsSteps reports whether a job declares a step or explains its Steps

@@ -27,12 +27,15 @@ A personal checklist for errands I want to remember and work I have already fini
 **Design**\
 [Concepts](<#concepts>) · [Architecture](<#architecture>)
 
+[Contracts](<#contracts>)
+
+[Verification](<#verification>)
+
 </details>
 
 <details>
 <summary>Browse specifications</summary>
 
-- [Contracts](<contracts.md>)
 - [Specifications](<specifications.md>)
 
 </details>
@@ -45,7 +48,9 @@ Give one person a place to put a task down now and find out what is left when th
 
 At breakfast I remember to return the library books and mail a parcel. I write both down. That afternoon I return the books and cross them off. The next morning the parcel is still in Open. If I find another library book in my bag, I can reopen the same task. [Take care of an errand I have to leave for later](<jobs/take-care-of-an-errand-i-have-to-leave-for-later.job.spec-report.md>).
 
-Sometimes the next action belongs to someone else. The [follow-up example](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>) shows how I keep track of a reply.
+The [library and parcel scenario](<../specs/return-to-errands.feature>) gives the expected list at each visit, including after a restart. When I reopen the books from Completed, the books move to Open while my browser stays in Completed. The [return destinations](<../specs/return-views.csv>) give the address for each view.
+
+Sometimes the next action belongs to someone else. The [follow-up example](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>) shows how I keep track of a reply. The [follow-up decision table](<../specs/business-rules/follow-up.csv>) says when that reply is due for a chase.
 
 ## Goals
 
@@ -82,9 +87,12 @@ The browser and service run on the same computer. The owner can close either bet
 
 ## Business rules
 
-- [Follow-up decision table](<business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md#specification.follow-up-decision-table>) *(When a reply needs chasing)*
 - [Keep completed tasks until I remove them](<business-rules/keep-completed-tasks-until-i-remove-them.business-rule.spec-report.md>) — A completed task must stay on the person's list until they delete it.
 - [When a reply needs chasing](<business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md>) — For a reply the person is still waiting for, the follow-up decision table determines whether to chase it by comparing today with the chosen day.
+
+### Linked
+
+- [Follow-up decision table](<business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md#follow-up-decision-table>)
 
 ## Features
 
@@ -102,6 +110,10 @@ The browser and service run on the same computer. The owner can close either bet
 - [Save an errand for later](<use-cases/save-an-errand-for-later.use-case.spec-report.md>) — Put an errand down so I can get back to what I was doing.
 - [See what is left to do](<use-cases/see-what-is-left-to-do.use-case.spec-report.md>) — Work out which of my saved errands I still need to do.
 
+### Linked
+
+- [Returning to errands between visits](<../specs/return-to-errands.feature>)
+
 ## Quality Attributes
 
 - [Durability](<quality/durability/durability.quality-attribute.spec-report.md>) — Preservation of the owner’s acknowledged decisions between local sessions, including the reply they expect for a waiting errand and the day they chose to follow up. …
@@ -109,17 +121,23 @@ The browser and service run on the same computer. The owner can close either bet
 ## Requirements
 
 - [Acknowledge after commit](<components/task-service/requirements/acknowledge-after-commit.requirement.spec-report.md>) — The task service must record each change in a single commit to the local database and acknowledge it to the browser only after that commit succeeds.
-- [Calendar dates accepted for follow-up](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md#specification.calendar-dates-accepted-for-follow-up>) *(Follow up when someone owes me a reply)*
 - [Keep recorded work available](<requirements/keep-recorded-work-available.requirement.spec-report.md>) — When the person returns to the same local database, each saved entry must appear once in the view for its recorded state (Open, Waiting or Completed). …
 - [Preserve tasks across restart](<requirements/preserve-tasks-across-restart.requirement.spec-report.md>) — After the service acknowledges a change, stopping and restarting it on the same database must preserve each surviving entry’s identity, title and state. …
-- [Saved follow-up dates across time zones](<quality/durability/durability.quality-attribute.spec-report.md#specification.saved-follow-up-dates-across-time-zones>) *(Durability)*
 - [Show which replies need follow-up](<requirements/show-which-replies-need-follow-up.requirement.spec-report.md>) — Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded follow-up date and whether follow-up is due under the follow-up policy.
+
+### Linked
+
+- [Calendar dates accepted for follow-up](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md#calendar-dates-accepted-for-follow-up>)
+- [Saved follow-up dates across time zones](<quality/durability/durability.quality-attribute.spec-report.md#saved-follow-up-dates-across-time-zones>)
 
 ## Concepts
 
 - [Checklist](<concepts/checklist.concept.spec-report.md>) — Keep track of what I still need to do and what I have already done. *Uses:*
   - [My checklist](<concept-uses/my-checklist.concept-use.spec-report.md>) — I can cross off one errand, leave another open and put a task back if there is more to do. …
-- [Renaming an entry by identity](<concepts/checklist.concept.spec-report.md#specification.renaming-an-entry-by-identity>) *(Checklist)*
+
+### Linked
+
+- [Renaming an entry by identity](<concepts/checklist.concept.spec-report.md#renaming-an-entry-by-identity>)
 
 ## Architecture
 
@@ -138,6 +156,29 @@ flowchart LR
 ### Interfaces
 
 - [Task list forms](<interfaces/task-list-forms.interface.spec-report.md>) — The forms the list owner uses to review and update commitments.
+
+## Contracts
+
+### Linked
+
+- [Return destinations after a task update](<../specs/return-views.csv>)
+- [Task form actions and fields](<components/task-service/task-service.component.spec-report.md#task-form-actions-and-fields>)
+
+## Verification
+
+### Return destinations after a task update
+
+[Governing source](<../specs/return-views.csv>)
+
+No verification procedure declared.
+
+### Returning to errands between visits
+
+[Governing source](<../specs/return-to-errands.feature>)
+
+- [Exercise the library and parcel scenario](<../tests/acceptance.py#L148>)
+
+No matching result recorded.
 
 ---
 

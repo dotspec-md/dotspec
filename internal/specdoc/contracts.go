@@ -17,6 +17,7 @@ import (
 func addSourceContracts(p *planner) error {
 	for _, page := range p.plan.Pages {
 		page.SectionDocs = map[string]Document{}
+		page.declarationSections = map[string]string{}
 		page.RequiredSectionContent = map[string][]string{}
 	}
 	for _, s := range p.subjects {
@@ -28,6 +29,7 @@ func addSourceContracts(p *planner) error {
 		page.Title = s.name.title
 		requireRoute(page, page.Documents, "View source")
 		page.RequiredContent = nil
+		p.requireDeclarations(page, s)
 		for _, section := range s.overview {
 			if section.level == 2 {
 				requireRoute(page, relativeURL(s.file, s.file, section.anchor), section.title)
@@ -106,7 +108,15 @@ func addSourceContracts(p *planner) error {
 			} else {
 				anchor = idx.overview.anchor
 			}
-			requireDirectory(indexPage, home, anchor, title, idx.members, len(idx.passages) == 0 && (idx.overview == nil || len(idx.overview.passages) == 0))
+			members := idx.members
+			if idx.overview != nil && idx.hasDeclarations {
+				var linked []entry
+				members, linked = p.catalogMembers(s, title, members)
+				linkedHeading := s.catalogFragments["linked."+title]
+				indexPage.declarationSections[linkedHeading] = anchor
+				requireDirectory(indexPage, home, linkedHeading, title, linked, true)
+			}
+			requireDirectory(indexPage, home, anchor, title, members, len(idx.passages) == 0 && (idx.overview == nil || (!idx.hasDeclarations && len(idx.overview.passages) == 0)))
 			// Full passages on an index introduce their file at its first
 			// contribution. Linked directory previews lead to subject reports.
 			files := map[string]bool{}
@@ -233,7 +243,10 @@ func requireDirectory(page *Page, file, anchor, title string, members []entry, w
 	var add func([]entry, int)
 	add = func(entries []entry, depth int) {
 		for _, member := range entries {
-			dest := relative(file, member.target)
+			dest := member.target
+			if member.declaration == nil {
+				dest = relative(file, member.target)
+			}
 			row := directoryRow{member.title, dest, member.title, depth}
 			if preview := directoryPreview(title, member.preview); preview != "" {
 				row.text += " — " + preview
@@ -306,4 +319,34 @@ func (p *planner) documentLink(pagePath, sourcePath, raw string) string {
 		}
 	}
 	return dest
+}
+
+// Derive native routes from the source records independently of the rendered
+// headings. A working link on another page or in another category cannot
+// satisfy the declaring subject's contract.
+func (p *planner) requireDeclarations(page *Page, s *subject) {
+	for category, records := range s.declarations {
+		linked := s.catalogFragments["linked."+category]
+		if !s.isOverview() {
+			section := s.catalogFragments["category."+specfile.NameSlug(category)]
+			for _, h := range readingOrder(s) {
+				if h.owner == s && h.level == s.name.level+1 && strings.EqualFold(h.title, category) {
+					_, section, _ = strings.Cut(p.targets[h.node], "#")
+					break
+				}
+			}
+			page.declarationSections[linked] = section
+			_, entries := p.catalogMembers(s, category, nil)
+			requireDirectory(page, s.file, linked, category, entries, true)
+		}
+		for _, r := range records {
+			anchor := s.catalogFragments[attr(r, "anchor")]
+			page.declarationSections[anchor] = s.catalogFragments["verification"]
+			dest := p.catalogDestination(s, r)
+			requireSectionRoute(page, anchor, dest)
+			for _, proc := range model.Strings(r["verification"]) {
+				requireSectionRoute(page, anchor, p.catalogDestination(s, p.elements[proc]))
+			}
+		}
+	}
 }

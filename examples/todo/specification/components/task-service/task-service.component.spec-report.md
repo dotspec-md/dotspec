@@ -16,13 +16,13 @@ Checks whether a submitted action still applies to the selected entry and record
 - [Architecture](<#architecture>)
 - [Contracts](<#contracts>)
 - [Implementation](<#implementation>)
+- [Verification](<#verification>)
 
 </details>
 
 <details>
 <summary>Browse specifications</summary>
 
-- [Contracts](<contracts.md>)
 - [Requirements](<requirements.md>)
 
 </details>
@@ -46,19 +46,23 @@ The service supplies the current local day when it prepares the Waiting view. [A
 
 ## Contracts
 
-- The browser submits changes through [Task list forms](<../../interfaces/task-list-forms.interface.spec-report.md>), whose [form template](<#specification.task-form-actions-and-fields>) supplies the actions and fields.
+- The browser submits changes through [Task list forms](<../../interfaces/task-list-forms.interface.spec-report.md>), whose [form template](<#task-form-actions-and-fields>) supplies the actions and fields.
+
+### Linked
+
+- [Task form actions and fields](<../../../app/list.html>)
 
 ## Implementation
 
 The [Go server](<../../../app/main.go>) owns form handling and storage.
 
-## Specification sources
+## Verification
 
-<a id="specification.task-form-actions-and-fields"></a>
+### Task form actions and fields
 
-### [Task form actions and fields](<../../../app/list.html>)
+[Governing source](<../../../app/list.html>)
 
-Defines contracts.
+No verification procedure declared.
 
 ---
 

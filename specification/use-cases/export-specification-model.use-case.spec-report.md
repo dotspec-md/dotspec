@@ -166,13 +166,19 @@ defines named mappings.
 provides the existing inspection context. The source, document-content and domain
 layers are explained in [Specification model](<../../docs/reference/specification-model.md>).
 
-## Specification sources
+## Requirements
 
-<a id="specification.export-and-offline-validation"></a>
+### Linked
 
-### [Export and offline validation](<../../internal/integration/testdata/snapshot.txtar>)
+- [Export and offline validation](<../../internal/integration/testdata/snapshot.txtar>)
 
-Defines requirements.
+## Verification
+
+### Export and offline validation
+
+[Governing source](<../../internal/integration/testdata/snapshot.txtar>)
+
+No verification procedure declared.
 
 ---
 

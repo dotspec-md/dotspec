@@ -97,19 +97,23 @@ whether it adequately specifies the system. The
 [contributor guide](<../../CONTRIBUTING.md#specification-tests-and-implementation-tests>) explains how
 this project assigns roles to those sources.
 
-## Specification sources
+## Requirements
 
-<a id="specification.source-inventory-and-incoming-declarations"></a>
+### Linked
 
-### [Source inventory and incoming declarations](<../../internal/integration/testdata/sources.txtar>)
-
-Defines requirements.
+- [Source inventory and incoming declarations](<../../internal/integration/testdata/sources.txtar>)
 
 ## Verification
 
 - [Lists of every specification kind, grouped by system](<../../internal/cli/kinds_test.go>)
 
 No matching result recorded.
+
+### Source inventory and incoming declarations
+
+[Governing source](<../../internal/integration/testdata/sources.txtar>)
+
+No verification procedure declared.
 
 ---
 
