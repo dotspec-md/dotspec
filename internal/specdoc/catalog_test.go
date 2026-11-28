@@ -83,11 +83,13 @@ func TestNativeSpecificationCategories(t *testing.T) {
 			}
 			dest := "https://example.org/" + owner.kind + "/" + category
 			anchor := strings.ToLower(owner.name) + "-" + category
-			if !parsed.sectionLinks[section][dest] || !parsed.sectionLinks[anchor][dest] || parsed.links[dest] != 2 {
+			indexFile := strings.Replace(owner.report, ".spec-report.md", ".sources.md", 1)
+			index := parseGenerated([]byte(plan.Pages[indexFile].Markdown))
+			if strings.Contains(page.Markdown, "## Verification") || !parsed.sectionLinks[section][dest] || !index.sectionLinks[anchor][dest] || parsed.links[dest] != 1 {
 				t.Errorf("%s: expected one native link under %s at #%s", owner.report, section, anchor)
 			}
 			for _, child := range owners[i+1:] {
-				target := relative(owner.report, child.report+"#"+strings.ToLower(child.name)+"-"+category)
+				target := relative(owner.report, strings.Replace(child.report, ".spec-report.md", ".sources.md", 1)+"#"+strings.ToLower(child.name)+"-"+category)
 				if !parsed.sectionLinks[section][target] || parsed.links[target] != 1 {
 					t.Errorf("%s: expected one directory entry in %s leading to %s", owner.report, section, target)
 				}
@@ -98,9 +100,8 @@ func TestNativeSpecificationCategories(t *testing.T) {
 	// still exist, but neither category lists its declared member.
 	feature := owners[2].report
 	page := plan.Pages[feature]
-	if !parseGenerated([]byte(page.Markdown)).sectionLinks["contracts-1"]["https://example.org/forms"] ||
-		!strings.Contains(plan.Pages[owners[0].report].Markdown, relative(owners[0].report, feature+"#contracts-1")) {
-		t.Fatal("declaration link must reach the uniquely numbered Markdown heading")
+	if !parseGenerated([]byte(plan.Pages[strings.Replace(feature, ".spec-report.md", ".sources.md", 1)].Markdown)).sectionLinks["contracts"]["https://example.org/forms"] {
+		t.Fatal("declaration index must identify the governing source")
 	}
 	jobs := "- [Orders jobs](<https://example.org/feature/jobs>)"
 	contracts := "- [Orders contracts](<https://example.org/feature/contracts>)"

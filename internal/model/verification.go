@@ -33,10 +33,11 @@ type VerificationResult struct {
 }
 
 type ProcedureAssessment struct {
-	UsedAsProcedure bool                 `json:"used_as_procedure,omitempty"`
-	Subject         string               `json:"subject"`
-	Procedures      []string             `json:"procedures"`
-	Observations    []VerificationResult `json:"observations,omitempty"`
+	ProcedureSources map[string]string    `json:"-"` // declaration record ID to project-relative URI
+	UsedAsProcedure  bool                 `json:"used_as_procedure,omitempty"`
+	Subject          string               `json:"subject"`
+	Procedures       []string             `json:"procedures"`
+	Observations     []VerificationResult `json:"observations,omitempty"`
 }
 
 const VerificationFile = "verification-results.json"
@@ -111,7 +112,7 @@ func procedureURI(document, raw string) (string, error) {
 // Assessments joins observations to Markdown subjects and named native declarations.
 func (s *Snapshot) Assessments(root string, evidence VerificationEvidence) (map[string]*ProcedureAssessment, error) {
 	index := map[string]Record{}
-	for _, collection := range [][]Record{s.Sources, s.References, s.Elements} {
+	for _, collection := range [][]Record{s.Sources, s.References, s.Elements, s.ContentNodes} {
 		for _, r := range collection {
 			index[String(r, "id")] = r
 		}
@@ -122,7 +123,9 @@ func (s *Snapshot) Assessments(root string, evidence VerificationEvidence) (map[
 	for _, r := range s.Elements {
 		source := index[String(r, "source_document")]
 		native := r["kind"] == "SpecificationReference"
-		if source["selected"] != true || (!native && r["kind"] != "Requirement" && r["verification"] == nil) {
+		name := Strings(Object(r["name"])["content_nodes"])
+		authored := len(name) > 0 && Number(index[name[0]]["heading_level"]) == 1 && r["kind"] != "QualityModel"
+		if source["selected"] != true || (!native && !authored) {
 			continue
 		}
 		rel, err := filepath.Rel(root, filepath.FromSlash(String(source, "locator")))
@@ -135,7 +138,7 @@ func (s *Snapshot) Assessments(root string, evidence VerificationEvidence) (map[
 			locator.Fragment = String(r, "anchor")
 		}
 		subject := locator.String()
-		assessment := &ProcedureAssessment{Subject: subject}
+		assessment := &ProcedureAssessment{Subject: subject, ProcedureSources: map[string]string{}}
 		target := func(record Record) (string, error) {
 			return procedureURI(document, String(index[String(record, "source")], "authored_target"))
 		}
@@ -145,12 +148,14 @@ func (s *Snapshot) Assessments(root string, evidence VerificationEvidence) (map[
 				return nil, err
 			}
 			selfProcedures[subject] = self
+			assessment.ProcedureSources[String(r, "id")] = self
 		}
 		for _, key := range Strings(r["verification"]) {
 			proc, err := target(index[key])
 			if err != nil {
 				return nil, err
 			}
+			assessment.ProcedureSources[key] = proc
 			assessment.Procedures = appendUnique(assessment.Procedures, proc)
 		}
 		bySubject[subject] = assessment

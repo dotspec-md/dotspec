@@ -89,14 +89,6 @@ The [`init`](<../../docs/reference/cli.md#dotspec-init>) and [`new`](<../../docs
 
 - [Create and inspect](<../../internal/integration/testdata/workflow.txtar>)
 
-## Verification
-
-### Create and inspect
-
-[Governing source](<../../internal/integration/testdata/workflow.txtar>)
-
-No verification procedure declared.
-
 ---
 
 [View source](<../../specs/use-cases/create-specification.use-case.spec.md#create-a-specification-draft>)

@@ -46,20 +46,6 @@ A structurally complete draft can still leave the reader guessing about the perf
 - [Help, redirected output, completions and manual](<../../internal/integration/testdata/help.txtar>)
 - [Offline guidance](<../../internal/integration/testdata/docs.txtar>)
 
-## Verification
-
-### Help, redirected output, completions and manual
-
-[Governing source](<../../internal/integration/testdata/help.txtar>)
-
-No verification procedure declared.
-
-### Offline guidance
-
-[Governing source](<../../internal/integration/testdata/docs.txtar>)
-
-No verification procedure declared.
-
 ## Related specifications
 
 **Quality attribute**

@@ -340,12 +340,12 @@ func (p *planner) requireDeclarations(page *Page, s *subject) {
 			requireDirectory(page, s.file, linked, category, entries, true)
 		}
 		for _, r := range records {
-			anchor := s.catalogFragments[attr(r, "anchor")]
-			page.declarationSections[anchor] = s.catalogFragments["verification"]
+			destPage, anchor, _ := strings.Cut(p.targets[id(r)], "#")
+			target := p.plan.Pages[destPage]
 			dest := p.catalogDestination(s, r)
-			requireSectionRoute(page, anchor, dest)
+			requireSectionRoute(target, anchor, dest)
 			for _, proc := range model.Strings(r["verification"]) {
-				requireSectionRoute(page, anchor, p.catalogDestination(s, p.elements[proc]))
+				requireSectionRoute(page, s.catalogFragments["verification"], p.catalogDestination(s, p.elements[proc]))
 			}
 		}
 	}

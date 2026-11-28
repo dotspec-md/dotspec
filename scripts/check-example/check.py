@@ -237,10 +237,10 @@ def spec_journey(cli, tmp):
 
     contracts = overview.split("\n## Contracts\n", 1)[1].split("\n## ", 1)[0]
     label = "Task form actions and fields"
-    assert f"- [{label}](<components/task-service/task-service.component.spec-report.md#task-form-actions-and-fields>)" in contracts
+    assert f"- [{label}](<components/task-service/task-service.component.sources.md#task-form-actions-and-fields>)" in contracts
     service_contract = follow(root, label)
-    assert service_contract == follow(root, "Task service")
-    section = service_contract.read_text(encoding="utf-8").split("\n## Contracts\n", 1)[1].split("\n## ", 1)[0]
+    assert follow(service_contract, "Task service") == follow(root, "Task service")
+    section = follow(root, "Task service").read_text(encoding="utf-8").split("\n## Contracts\n", 1)[1].split("\n## ", 1)[0]
     assert section.index("The browser submits") < section.index("### Linked") < section.index("- [Task form actions and fields]")
     assert follow(service_contract, label) == project / "app/list.html"
 
@@ -415,9 +415,9 @@ def spec_journey(cli, tmp):
     assert follow(cue, "When a reply needs chasing") == follow(root, "When a reply needs chasing")
     assert follow(cue, "form acceptance test") == project / ACCEPTANCE
     requirements = overview.split("\n## Requirements\n", 1)[1].split("\n## ", 1)[0].strip().splitlines()
-    assert follow(root, "Calendar dates accepted for follow-up") == follow_up
+    assert follow(follow(root, "Calendar dates accepted for follow-up"), "Calendar dates accepted for follow-up") == project / "app/follow_up_date_test.go"
     assert follow(follow_up, "Calendar dates accepted for follow-up") == project / "app/follow_up_date_test.go"
-    assert follow(root, "Saved follow-up dates across time zones") == qualities
+    assert follow(follow(root, "Saved follow-up dates across time zones"), "Saved follow-up dates across time zones") == project / ACCEPTANCE
     assert follow(qualities, "Saved follow-up dates across time zones") == project / ACCEPTANCE
     assert [re.fullmatch(r"- \[([^]]+)\]\(<[^>]+>\) — .+", row)[1] for row in requirements if " — " in row] == [
         "Acknowledge after commit", "Keep recorded work available", "Preserve tasks across restart",
@@ -622,8 +622,11 @@ def linked_specification_kinds(cli, tmp):
     project = project_copy(tmp, "linked-kinds")
     native = project / "specs/return-views.csv"
     kinds = (set(TYPES) | {"component", "quality-attribute"}) - {"quality-model"}
+    sources = {}
+    reports = {}
     for kind in sorted(kinds):
         source = next(project.rglob(f"*.{kind}.spec.md"))
+        sources[kind] = source
         front, body = source.read_text(encoding="utf-8").split("\n---\n", 1)
         path = Path(os.path.relpath(native, source.parent)).as_posix()
         entry = f"  - name: Source for {kind}\n    defines: contracts\n    source: {path}"
@@ -646,6 +649,25 @@ def linked_specification_kinds(cli, tmp):
                 if f"- [{title}](<{dest}>)" in rows:
                     matches.append(page)
         assert len(matches) == 1, (kind, matches)
+        reports[kind] = matches[0]
+
+    def indexes():
+        return {p: p.read_bytes() for p in project.rglob("*.sources.md")}
+
+    unverified_indexes = indexes()
+    for kind, source in sources.items():
+        path = Path(os.path.relpath(native, source.parent)).as_posix()
+        entry = f"  - name: Source for {kind}\n    defines: contracts\n    source: {path}"
+        procedure = Path(os.path.relpath(project / ACCEPTANCE, source.parent)).as_posix()
+        verification = f"\n    verification:\n      - name: Check {kind}\n        source: {procedure}#verify"
+        source.write_text(source.read_text(encoding="utf-8").replace(entry, entry + verification), encoding="utf-8")
+    cli("build", cwd=project)
+    cli("check", cwd=project)
+    assert indexes() == unverified_indexes
+    for kind, page in reports.items():
+        verification = page.read_text(encoding="utf-8").split("\n## Verification\n", 1)[1]
+        assert re.search(rf"^- \[Source for {kind}\].* — \[Check {kind}\]", verification, re.M)
+        assert "No matching result" not in verification
 
 
 def regressions(cli, tmp):

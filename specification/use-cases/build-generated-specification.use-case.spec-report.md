@@ -135,8 +135,6 @@ generated specification requirement define command behavior.
 
 - [Rebuilding the To-do generated specification and following its links](<../../scripts/check-example/check.py>)
 
-No matching result recorded.
-
 ---
 
 [View source](<../../specs/use-cases/build-generated-specification.use-case.spec.md#build-the-generated-specification>)

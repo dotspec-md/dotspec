@@ -92,7 +92,7 @@ The browser and service run on the same computer. The owner can close either bet
 
 ### Linked
 
-- [Follow-up decision table](<business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md#follow-up-decision-table>)
+- [Follow-up decision table](<business-rules/when-a-reply-needs-chasing.business-rule.sources.md#follow-up-decision-table>)
 
 ## Features
 
@@ -127,8 +127,8 @@ The browser and service run on the same computer. The owner can close either bet
 
 ### Linked
 
-- [Calendar dates accepted for follow-up](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md#calendar-dates-accepted-for-follow-up>)
-- [Saved follow-up dates across time zones](<quality/durability/durability.quality-attribute.spec-report.md#saved-follow-up-dates-across-time-zones>)
+- [Calendar dates accepted for follow-up](<features/follow-up-when-someone-owes-me-a-reply.feature.sources.md#calendar-dates-accepted-for-follow-up>)
+- [Saved follow-up dates across time zones](<quality/durability/durability.quality-attribute.sources.md#saved-follow-up-dates-across-time-zones>)
 
 ## Concepts
 
@@ -137,7 +137,7 @@ The browser and service run on the same computer. The owner can close either bet
 
 ### Linked
 
-- [Renaming an entry by identity](<concepts/checklist.concept.spec-report.md#renaming-an-entry-by-identity>)
+- [Renaming an entry by identity](<concepts/checklist.concept.sources.md#renaming-an-entry-by-identity>)
 
 ## Architecture
 
@@ -162,23 +162,11 @@ flowchart LR
 ### Linked
 
 - [Return destinations after a task update](<../specs/return-views.csv>)
-- [Task form actions and fields](<components/task-service/task-service.component.spec-report.md#task-form-actions-and-fields>)
+- [Task form actions and fields](<components/task-service/task-service.component.sources.md#task-form-actions-and-fields>)
 
 ## Verification
 
-### Return destinations after a task update
-
-[Governing source](<../specs/return-views.csv>)
-
-No verification procedure declared.
-
-### Returning to errands between visits
-
-[Governing source](<../specs/return-to-errands.feature>)
-
-- [Exercise the library and parcel scenario](<../tests/acceptance.py#L148>)
-
-No matching result recorded.
+- [Returning to errands between visits](<../specs/return-to-errands.feature>) — [Exercise the library and parcel scenario](<../tests/acceptance.py#L148>)
 
 ---
 

@@ -45,7 +45,7 @@ Record a commitment under a title. Ignore surrounding whitespace. Reject an empt
 
 <!-- dotspec-doc {"type":"concept-action-spec-report","documents":"../../specs/concepts/checklist.concept.spec.md#rename"} -->
 
-Change how the person will recognize the entry on their next visit. The [rename model](<#renaming-an-entry-by-identity>) defines the effect on titles when several entries have the same name.
+Change how the person will recognize the entry on their next visit. The [rename model](<checklist.concept.sources.md#renaming-an-entry-by-identity>) defines the effect on titles when several entries have the same name.
 
 #### Inputs
 
@@ -127,13 +127,7 @@ Each row describes one accepted action. For an existing entry, the view where th
 
 ## Verification
 
-### Renaming an entry by identity
-
-[Governing source](<../../specs/concepts/rename.als#L1>)
-
-- [Check preservation of other titles](<../../specs/concepts/rename.als#L14>)
-
-No matching result recorded.
+- [Renaming an entry by identity](<../../specs/concepts/rename.als#L1>) — [Check preservation of other titles](<../../specs/concepts/rename.als#L14>)
 
 ## Related specifications
 

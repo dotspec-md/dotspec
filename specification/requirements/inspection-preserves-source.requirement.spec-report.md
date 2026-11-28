@@ -45,8 +45,6 @@ describes the read-and-report operation. File creation belongs to the separate
 
 - [CLI quality-contract tests for inspection](<../../internal/cli/quality_contracts_test.go#L38>)
 
-No matching result recorded.
-
 ---
 
 [View source](<../../specs/quality/reliability/source-preservation/inspection-preserves-source.requirement.spec.md#inspection-preserves-source-material>)

@@ -11,7 +11,7 @@ source: "../../../specs/quality/durability/durability.quality-attribute.spec.md#
 
 Preservation of the owner’s acknowledged decisions between local sessions, including the reply they expect for a waiting errand and the day they chose to follow up. The follow-up cue can change overnight even though those decisions survive intact.
 
-The [time-zone cases](<#saved-follow-up-dates-across-time-zones>) govern what the owner sees when the same saved list is opened on different local days. The suite exercises those cases on Unix.
+The [time-zone cases](<durability.quality-attribute.sources.md#saved-follow-up-dates-across-time-zones>) govern what the owner sees when the same saved list is opened on different local days. The suite exercises those cases on Unix.
 
 [Source definition](<../../quality-models/personal-data-quality.quality-model-report.md#durability>).
 
@@ -26,16 +26,7 @@ The [time-zone cases](<#saved-follow-up-dates-across-time-zones>) govern what th
 ## Verification
 
 - [Recover acknowledged changes after restart](<../../../tests/acceptance.py#L177>)
-
-No matching result recorded.
-
-### Saved follow-up dates across time zones
-
-[Governing source](<../../../tests/acceptance.py#L278>)
-
-- [Run the acceptance suite on Unix](<../../../tests/acceptance.py#L324>)
-
-No matching result recorded.
+- [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L278>) — [Run the acceptance suite on Unix](<../../../tests/acceptance.py#L324>)
 
 ## Related specifications
 

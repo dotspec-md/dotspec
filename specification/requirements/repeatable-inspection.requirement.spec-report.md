@@ -46,8 +46,6 @@ defines report fields and their ordering rules.
 
 - [CLI quality-contract tests for inspection](<../../internal/cli/quality_contracts_test.go#L38>)
 
-No matching result recorded.
-
 ---
 
 [View source](<../../specs/quality/reliability/repeatability/repeatable-inspection.requirement.spec.md#repeated-inspections-produce-equivalent-reports>)

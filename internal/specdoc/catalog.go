@@ -47,11 +47,13 @@ func (p *planner) indexSpecifications() {
 			system = system.navigationParent
 		}
 		system.index("Specifications").add(entry{title: s.name.title, target: s.file, note: s.collectionType()})
+		ids := specfile.RenderedHeadingIDs{}
+		ids.Next("Linked specifications")
 		for _, key := range model.Strings(s.r["specifications"]) {
 			r := p.elements[key]
 			title := attr(p.nodes[nameNode(r)], "decoded_text")
 			anchor := attr(r, "anchor")
-			dest := s.file + "#" + anchor
+			dest := s.declarationFile() + "#" + ids.Next(title)
 			p.targets[key] = dest
 			p.targets[sourceKey(s.source.path, anchor)] = dest
 			category := sentenceCase(strings.ReplaceAll(attr(r, "defines"), "-", " "))
@@ -105,7 +107,6 @@ func (w *writer) catalogHeading(key, heading string) {
 }
 
 func (p *planner) indexCatalogFragments() {
-	remap := map[string]string{}
 	for _, s := range p.subjects {
 		if !p.showsAssessment(s.r) && len(s.declarations) == 0 && !slices.ContainsFunc(s.overview, func(section overviewSection) bool {
 			return section.directory != nil && section.directory.hasDeclarations
@@ -127,27 +128,11 @@ func (p *planner) indexCatalogFragments() {
 				line := bytes.LastIndexByte(body[:h.Lines().At(0).Start], '\n') + 1
 				if key, ok := w.catalogHeadings[line]; ok {
 					s.catalogFragments[key] = slug
-					if strings.HasPrefix(key, "specification.") {
-						remap[s.file+"#"+key] = s.file + "#" + slug
-					}
+
 				}
 			}
 			return ast.WalkContinue, nil
 		})
-	}
-	for key, target := range p.targets {
-		if dest, ok := remap[target]; ok {
-			p.targets[key] = dest
-		}
-	}
-	for _, owner := range append(slices.Clone(p.subjects), p.governing) {
-		for _, idx := range owner.indexes {
-			for i, e := range idx.members {
-				if dest, ok := remap[e.target]; ok {
-					idx.members[i].target = dest
-				}
-			}
-		}
 	}
 }
 
@@ -211,4 +196,26 @@ func (p *planner) catalogMembers(s *subject, category string, members []entry) (
 		linked = append(linked, entry{title: attr(p.nodes[nameNode(r)], "decoded_text"), target: p.catalogDestination(s, r), declaration: r})
 	}
 	return ordinary, linked
+}
+
+// The declaration index lives beside its owner's report so both pages can
+// use the same relative source links. Its headings never depend on evidence.
+func (s *subject) declarationFile() string {
+	return strings.TrimSuffix(s.file, ".spec-report.md") + ".sources.md"
+}
+
+func (p *planner) renderDeclarationIndex(s *subject) {
+	keys := model.Strings(s.r["specifications"])
+	if len(keys) == 0 {
+		return
+	}
+	w := p.newPage(s.declarationFile(), Document{}, "Linked specifications")
+	w.setBreadcrumb(s, nil)
+	for _, key := range keys {
+		r := p.elements[key]
+		w.heading(p.catalogLink(s, r))
+		category := sentenceCase(strings.ReplaceAll(attr(r, "defines"), "-", " "))
+		w.text(w.link(s.name.title+" · "+category, s.file+"#"+s.catalogFragments["linked."+category]))
+	}
+	w.finish()
 }

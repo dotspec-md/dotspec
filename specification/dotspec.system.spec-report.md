@@ -137,18 +137,18 @@ arguments, standard streams, and exit statuses.
 
 ### Linked
 
-- [Adoption into the nearest system, refusal of a declared attribute and parent reuse](<use-cases/adopt-quality-attribute.use-case.spec-report.md#adoption-into-the-nearest-system-refusal-of-a-declared-attribute-and-parent-reuse>)
-- [Advice on assumptions without Basis or Applicability and interfaces without a contract link](<use-cases/check-specifications.use-case.spec-report.md#advice-on-assumptions-without-basis-or-applicability-and-interfaces-without-a-contract-link>)
-- [Create and inspect](<use-cases/create-specification.use-case.spec-report.md#create-and-inspect>)
-- [Diagnostics and exit statuses](<use-cases/check-specifications.use-case.spec-report.md#diagnostics-and-exit-statuses>)
-- [Export and offline validation](<use-cases/export-specification-model.use-case.spec-report.md#export-and-offline-validation>)
-- [Focused and project-wide checks of draft and malformed use cases](<use-cases/check-specifications.use-case.spec-report.md#focused-and-project-wide-checks-of-draft-and-malformed-use-cases>)
-- [Help, redirected output, completions and manual](<requirements/find-authoring-guidance-in-the-installed-cli.requirement.spec-report.md#help-redirected-output-completions-and-manual>)
-- [Offline guidance](<requirements/find-authoring-guidance-in-the-installed-cli.requirement.spec-report.md#offline-guidance>)
-- [Preview, bundled and local models, and a term with two parents](<use-cases/adopt-quality-attribute.use-case.spec-report.md#preview-bundled-and-local-models-and-a-term-with-two-parents>)
-- [Repository discovery](<use-cases/check-specifications.use-case.spec-report.md#repository-discovery>)
-- [Source inventory and incoming declarations](<use-cases/discover-specification-sources.use-case.spec-report.md#source-inventory-and-incoming-declarations>)
-- [Starting a project, refusing to overwrite, and starting one inside another](<use-cases/start-specification-project.use-case.spec-report.md#starting-a-project-refusing-to-overwrite-and-starting-one-inside-another>)
+- [Adoption into the nearest system, refusal of a declared attribute and parent reuse](<use-cases/adopt-quality-attribute.use-case.sources.md#adoption-into-the-nearest-system-refusal-of-a-declared-attribute-and-parent-reuse>)
+- [Advice on assumptions without Basis or Applicability and interfaces without a contract link](<use-cases/check-specifications.use-case.sources.md#advice-on-assumptions-without-basis-or-applicability-and-interfaces-without-a-contract-link>)
+- [Create and inspect](<use-cases/create-specification.use-case.sources.md#create-and-inspect>)
+- [Diagnostics and exit statuses](<use-cases/check-specifications.use-case.sources.md#diagnostics-and-exit-statuses>)
+- [Export and offline validation](<use-cases/export-specification-model.use-case.sources.md#export-and-offline-validation>)
+- [Focused and project-wide checks of draft and malformed use cases](<use-cases/check-specifications.use-case.sources.md#focused-and-project-wide-checks-of-draft-and-malformed-use-cases>)
+- [Help, redirected output, completions and manual](<requirements/find-authoring-guidance-in-the-installed-cli.requirement.sources.md#help-redirected-output-completions-and-manual>)
+- [Offline guidance](<requirements/find-authoring-guidance-in-the-installed-cli.requirement.sources.md#offline-guidance>)
+- [Preview, bundled and local models, and a term with two parents](<use-cases/adopt-quality-attribute.use-case.sources.md#preview-bundled-and-local-models-and-a-term-with-two-parents>)
+- [Repository discovery](<use-cases/check-specifications.use-case.sources.md#repository-discovery>)
+- [Source inventory and incoming declarations](<use-cases/discover-specification-sources.use-case.sources.md#source-inventory-and-incoming-declarations>)
+- [Starting a project, refusing to overwrite, and starting one inside another](<use-cases/start-specification-project.use-case.sources.md#starting-a-project-refusing-to-overwrite-and-starting-one-inside-another>)
 
 ## Concepts
 

@@ -132,20 +132,6 @@ and the linked requirements define command behavior.
 - [Adoption into the nearest system, refusal of a declared attribute and parent reuse](<../../internal/integration/testdata/quality-convention.txtar>)
 - [Preview, bundled and local models, and a term with two parents](<../../internal/integration/testdata/quality-models.txtar>)
 
-## Verification
-
-### Adoption into the nearest system, refusal of a declared attribute and parent reuse
-
-[Governing source](<../../internal/integration/testdata/quality-convention.txtar>)
-
-No verification procedure declared.
-
-### Preview, bundled and local models, and a term with two parents
-
-[Governing source](<../../internal/integration/testdata/quality-models.txtar>)
-
-No verification procedure declared.
-
 ---
 
 [View source](<../../specs/use-cases/adopt-quality-attribute.use-case.spec.md#adopt-a-quality-attribute-for-a-system>)

@@ -55,8 +55,6 @@ A list that loses track of earlier decisions forces the person to reconstruct th
 
 - [Restart acceptance test](<../../tests/acceptance.py#L177>)
 
-No matching result recorded.
-
 ## Related specifications
 
 **Basis for**

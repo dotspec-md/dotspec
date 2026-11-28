@@ -138,6 +138,7 @@ func (p *planner) render() *Plan {
 	}
 	for _, s := range p.subjects {
 		p.renderSubject(s)
+		p.renderDeclarationIndex(s)
 	}
 	return p.plan
 }

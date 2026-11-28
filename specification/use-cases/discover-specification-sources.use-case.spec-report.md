@@ -107,14 +107,6 @@ this project assigns roles to those sources.
 
 - [Lists of every specification kind, grouped by system](<../../internal/cli/kinds_test.go>)
 
-No matching result recorded.
-
-### Source inventory and incoming declarations
-
-[Governing source](<../../internal/integration/testdata/sources.txtar>)
-
-No verification procedure declared.
-
 ---
 
 [View source](<../../specs/use-cases/discover-specification-sources.use-case.spec.md#discover-specification-sources>)

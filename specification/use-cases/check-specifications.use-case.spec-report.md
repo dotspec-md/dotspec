@@ -157,32 +157,6 @@ cover diagnostic severity, report repeatability, and source preservation.
 - [Focused and project-wide checks of draft and malformed use cases](<../../internal/integration/testdata/use-cases.txtar>)
 - [Repository discovery](<../../internal/integration/testdata/discovery.txtar>)
 
-## Verification
-
-### Advice on assumptions without Basis or Applicability and interfaces without a contract link
-
-[Governing source](<../../internal/integration/testdata/boundary-advice.txtar>)
-
-No verification procedure declared.
-
-### Diagnostics and exit statuses
-
-[Governing source](<../../internal/integration/testdata/diagnostics.txtar>)
-
-No verification procedure declared.
-
-### Focused and project-wide checks of draft and malformed use cases
-
-[Governing source](<../../internal/integration/testdata/use-cases.txtar>)
-
-No verification procedure declared.
-
-### Repository discovery
-
-[Governing source](<../../internal/integration/testdata/discovery.txtar>)
-
-No verification procedure declared.
-
 ---
 
 [View source](<../../specs/use-cases/check-specifications.use-case.spec.md#check-specifications-before-committing>)

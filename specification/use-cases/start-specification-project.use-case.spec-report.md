@@ -108,14 +108,6 @@ requirements define command behavior.
 
 - [Starting a project, refusing to overwrite, and starting one inside another](<../../internal/integration/testdata/init.txtar>)
 
-## Verification
-
-### Starting a project, refusing to overwrite, and starting one inside another
-
-[Governing source](<../../internal/integration/testdata/init.txtar>)
-
-No verification procedure declared.
-
 ---
 
 [View source](<../../specs/use-cases/start-specification-project.use-case.spec.md#start-a-specification-project>)

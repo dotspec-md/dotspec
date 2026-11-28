@@ -11,7 +11,7 @@ source: "../../specs/features/follow-up.feature.spec.md#follow-up-when-someone-o
 
 Find an errand after a break, see whether a reply needs chasing and take up the work again when an answer arrives.
 
-The [calendar date suite](<#calendar-dates-accepted-for-follow-up>) defines which dates a person can enter.
+The [calendar date suite](<follow-up-when-someone-owes-me-a-reply.feature.sources.md#calendar-dates-accepted-for-follow-up>) defines which dates a person can enter.
 
 ## Purpose
 
@@ -29,14 +29,6 @@ Someone can finish making calls for the day while still owing several results. W
 ### Linked
 
 - [Calendar dates accepted for follow-up](<../../app/follow_up_date_test.go>)
-
-## Verification
-
-### Calendar dates accepted for follow-up
-
-[Governing source](<../../app/follow_up_date_test.go>)
-
-No verification procedure declared.
 
 ---
 

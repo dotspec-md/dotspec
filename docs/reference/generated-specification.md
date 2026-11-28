@@ -137,7 +137,7 @@ On subject reports, collections that only provide navigation appear with the pag
 
 ### Find a governing source
 
-Open a category such as **Use cases** or **Contracts**. Its **Linked** list contains the named specifications declared for that category. On the declaring report, a title opens the governing file or definition directly. From an enclosing report or the system’s **Specifications** index, the title opens the declaration on its owning report. Under **Verification**, find the declaration by name to see its governing source, procedures and recorded results. [Restart verification](../../examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification)
+Open a category such as **Use cases** or **Contracts**. Its **Linked** list contains the named specifications declared for that category. On the declaring report, a title opens the governing file or definition directly. From an enclosing report or the system’s **Specifications** index, the title opens the named entry in the owner’s declaration index. Follow its links to the native definition or the owning category. **Verification** appears on the owner report when there are procedures or observations. Recorded results sit beside the procedure they assess. [Restart verification](../../examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification)
 
 ## Check a workspace
 

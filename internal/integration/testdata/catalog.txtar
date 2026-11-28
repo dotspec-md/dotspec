@@ -27,9 +27,11 @@ exec cat specification/features/waiting.feature.spec-report.md
 stdout 'Follow-up timing.*acceptance/follow-up.feature'
 stdout 'Check timing.*acceptance/run.py#L1'
 stdout 'Matching observation · pass'
+stdout 'No matching result for revision abc'
+stdout 'Other recorded observation · fail'
 exec cat specification/project.system.spec-report.md
 stdout '## Requirements'
-stdout 'Follow-up timing.*waiting.feature.spec-report.md#follow-up-timing'
+stdout 'Follow-up timing.*waiting.feature.sources.md#follow-up-timing'
 stdout 'Review'
 exec cat specification/specifications.md
 stdout 'Follow-up timing'
@@ -136,7 +138,7 @@ def check():
 value,eligible
 1,true
 -- results --
-{"selection":{"product_revision":"abc","conditions":"local"},"results":[{"subject":"specs/features/waiting.feature.spec.md#specification.follow-up-timing","procedure":"acceptance/follow-up.feature","product_revision":"abc","conditions":"local","outcome":"pass","observation":"run.log"}]}
+{"selection":{"product_revision":"abc","conditions":"local"},"results":[{"subject":"specs/features/waiting.feature.spec.md#specification.follow-up-timing","procedure":"acceptance/follow-up.feature","product_revision":"abc","conditions":"local","outcome":"pass","observation":"run.log"},{"subject":"specs/features/waiting.feature.spec.md","procedure":"historic/manual.md","product_revision":"previous","conditions":"local","outcome":"fail","observation":"run.log"}]}
 -- observation --
 Follow-up cases passed on revision abc.
 -- schema --

@@ -43,8 +43,6 @@ supported severity values and report structure.
 
 - [CLI quality-contract test for severity without styling](<../../internal/cli/quality_contracts_test.go#L104>)
 
-No matching result recorded.
-
 ---
 
 [View source](<../../specs/quality/usability/diagnosability/diagnostic-severity.requirement.spec.md#diagnostic-severity-is-available-without-styling>)

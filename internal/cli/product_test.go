@@ -78,7 +78,7 @@ func TestProductChangesAndVerificationObservations(t *testing.T) {
 	}
 	run("build")
 	const report = "specification/requirements/recover.requirement.spec-report.md"
-	if text := read(report); !strings.Contains(text, "Manual restart protocol") || !strings.Contains(text, "No matching result recorded.") || !strings.Contains(text, "After acknowledged writes.") {
+	if text := read(report); !strings.Contains(text, "Manual restart protocol") || strings.Contains(text, "No matching result") || !strings.Contains(text, "After acknowledged writes.") {
 		t.Fatal(text)
 	}
 	if !strings.Contains(read("specification/quality/continuity/continuity.quality-attribute.spec-report.md"), "recover.requirement.spec-report.md") {

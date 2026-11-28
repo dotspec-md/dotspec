@@ -33,8 +33,6 @@ Maintaining the same decision in prose and in executable cases creates two place
 
 - [Catalog a suite and resolve its declarations](<../../internal/integration/testdata/catalog.txtar>)
 
-No matching result recorded.
-
 ## Related specifications
 
 **Quality attribute**

@@ -172,14 +172,6 @@ layers are explained in [Specification model](<../../docs/reference/specificatio
 
 - [Export and offline validation](<../../internal/integration/testdata/snapshot.txtar>)
 
-## Verification
-
-### Export and offline validation
-
-[Governing source](<../../internal/integration/testdata/snapshot.txtar>)
-
-No verification procedure declared.
-
 ---
 
 [View source](<../../specs/use-cases/export-specification-model.use-case.spec.md#export-a-specification-snapshot>)
