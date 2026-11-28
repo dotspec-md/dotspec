@@ -109,7 +109,7 @@ class CatalogTests(unittest.TestCase):
         projections = self.catalog["projections"]
         self.assertEqual(projections, sorted(set(projections)))
         for path in ("TraceableElement.supports", "Requirement.refines", "BusinessRule.refines", "System.goals",
-                     "Job.steps", "Capability.provided_by",
+                     "Job.steps", "Feature.groups",
                      "System.enclosing_system", "SystemContextSpecification.specification_system"):
             self.assertIn(path, projections)
         # Owner backlinks and provenance are not separate relationship claims.

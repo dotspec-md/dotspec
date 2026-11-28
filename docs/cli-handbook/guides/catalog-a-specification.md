@@ -17,7 +17,7 @@ Use a whole file when its scope matches the declaration. Use a fragment for one 
 
 The To-do project uses one Python function as the governing example for [saved follow-up dates across time zones](../../../examples/todo/specs/quality/durability/durability.quality-attribute.spec.md). Open its named declaration to find the native cases and their verification procedure.
 
-Choose `defines` from `systems`, `components`, `jobs`, `capabilities`, `features`, `business-rules`, `use-cases`, `concepts`, `requirements`, `quality-attributes`, or `contracts`. A diagram can define allowed transitions, a CSV can define business rules, and a JSON schema can define a data contract. An example that helps explain the rule belongs in a contextual link. [Where does a product decision live?](../explanations/specification-sources.md)
+Choose `defines` from `systems`, `components`, `jobs`, `features`, `business-rules`, `use-cases`, `concepts`, `requirements`, `quality-attributes`, or `contracts`. A diagram can define allowed transitions, a CSV can define business rules, and a JSON schema can define a data contract. An example that helps explain the rule belongs in a contextual link. [Where does a product decision live?](../explanations/specification-sources.md)
 
 ## Name a definition
 

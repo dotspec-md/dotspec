@@ -4,15 +4,15 @@ Generated from [the canonical model](../../../model/metamodel.yaml) and [the vie
 
 A focused reference for maintainers and authors understanding business requirements, user requirements, software requirements, and their traceability. Business rules describe business constraints independently of enforcement. Jobs describe user progress; use cases describe software interactions. Supporting and generic model machinery remains available in the complete reference.
 
-Model version: `0.37.0-draft`. See the [complete reference](index.md) for all fields and constraints.
+Model version: `0.38.0-draft`. See the [complete reference](index.md) for all fields and constraints.
 
 ## Core subsets
 
 | Subset | Responsibility | Selected types |
 | --- | --- | --- |
-| Business requirements (`core`) | Business objectives, scope, assumptions, and rules governing permissible business activity. | [DomainElement](index.md#domainelement), [Specification](index.md#specification), [TraceableElement](index.md#traceableelement), [Goal](index.md#goal), [SystemStakeholderRole](index.md#systemstakeholderrole), [Assumption](index.md#assumption), [System](index.md#system), [BusinessRule](index.md#businessrule), [Applicability](index.md#applicability), [RequirementCriterion](index.md#requirementcriterion), [Capability](index.md#capability), [OpenQuestion](index.md#openquestion) |
+| Business requirements (`core`) | Business objectives, scope, assumptions, and rules governing permissible business activity. | [DomainElement](index.md#domainelement), [Specification](index.md#specification), [TraceableElement](index.md#traceableelement), [Goal](index.md#goal), [SystemStakeholderRole](index.md#systemstakeholderrole), [Assumption](index.md#assumption), [System](index.md#system), [BusinessRule](index.md#businessrule), [Applicability](index.md#applicability), [RequirementCriterion](index.md#requirementcriterion), [OpenQuestion](index.md#openquestion) |
 | User requirements (`core`) | The progress people seek, their circumstances, work, and desired outcomes. | [DomainElement](index.md#domainelement), [Specification](index.md#specification), [TraceableElement](index.md#traceableelement), [Job](index.md#job), [JobStep](index.md#jobstep), [DesiredOutcome](index.md#desiredoutcome), [Applicability](index.md#applicability), [RequirementCriterion](index.md#requirementcriterion), [OpenQuestion](index.md#openquestion) |
-| Software requirements (`core`) | Software interactions, concept behavior, requirements, quality classifications and satisfaction criteria. | [DomainElement](index.md#domainelement), [Specification](index.md#specification), [TraceableElement](index.md#traceableelement), [Assumption](index.md#assumption), [System](index.md#system), [UseCase](index.md#usecase), [Scenario](index.md#scenario), [ScenarioStep](index.md#scenariostep), [UseCaseExtension](index.md#usecaseextension), [Concept](index.md#concept), [ConceptUse](index.md#conceptuse), [Synchronization](index.md#synchronization), [ConceptAction](index.md#conceptaction), [Requirement](index.md#requirement), [QualityModel](index.md#qualitymodel), [QualityAttribute](index.md#qualityattribute), [Applicability](index.md#applicability), [RequirementCriterion](index.md#requirementcriterion), [Component](index.md#component), [Feature](index.md#feature), [Capability](index.md#capability), [OpenQuestion](index.md#openquestion), [Interface](index.md#interface) |
+| Software requirements (`core`) | Software interactions, concept behavior, requirements, quality classifications and satisfaction criteria. | [DomainElement](index.md#domainelement), [Specification](index.md#specification), [TraceableElement](index.md#traceableelement), [Assumption](index.md#assumption), [System](index.md#system), [UseCase](index.md#usecase), [Scenario](index.md#scenario), [ScenarioStep](index.md#scenariostep), [UseCaseExtension](index.md#usecaseextension), [Concept](index.md#concept), [ConceptUse](index.md#conceptuse), [Synchronization](index.md#synchronization), [ConceptAction](index.md#conceptaction), [Requirement](index.md#requirement), [QualityModel](index.md#qualitymodel), [QualityAttribute](index.md#qualityattribute), [Applicability](index.md#applicability), [RequirementCriterion](index.md#requirementcriterion), [Component](index.md#component), [Feature](index.md#feature), [OpenQuestion](index.md#openquestion), [Interface](index.md#interface) |
 | Specification traceability (`core`) | Explicit connections between specification meaning, authored occurrences, and resolved relationships. | [SourceReference](index.md#sourcereference), [Resolution](index.md#resolution) |
 
 Subset membership organizes model definitions; it does not infer the level or importance of an authored instance. Shared types can appear in several subsets. Supporting and generic types appear as context where a diagram needs them.
@@ -38,7 +38,6 @@ classDiagram
     <<abstract>> SystemContextSpecification
     class SystemQualityAttribute
     class Feature
-    class Capability
     class System
     class Component
     class QualityModel
@@ -51,7 +50,6 @@ classDiagram
     Specification <|-- SystemContextSpecification
     Specification <|-- SystemQualityAttribute
     SystemContextSpecification <|-- Feature
-    SystemContextSpecification <|-- Capability
     Specification <|-- System
     SystemContextSpecification <|-- Component
     AuthoredDocumentRoot <|-- QualityModel
@@ -344,31 +342,6 @@ classDiagram
     Resolution --> "0..1" DomainElement : target
     Resolution --> "0..1" SourceResource : target
     Resolution --> "0..1" SourceFragment : target
-```
-
-### Enabling capabilities
-
-Capabilities connect user needs to enabling abilities and explicit system or component providers. Dependency is not structural containment; providers are optional and non-exhaustive.
-
-```mermaid
-classDiagram
-    direction LR
-    class Capability
-    class System
-    class Component
-    class Goal
-    class Job
-    class JobStep
-    class DesiredOutcome
-    class UseCase
-    Capability --> "0..*" Goal : supports
-    Capability --> "0..*" Job : supports
-    Capability --> "0..*" JobStep : supports
-    Capability --> "0..*" DesiredOutcome : supports
-    Capability --> "0..*" UseCase : supports
-    Capability --> "0..*" Capability : depends on
-    Capability --> "0..*" System : provided by
-    Capability --> "0..*" Component : provided by
 ```
 
 ## Selected type reference
@@ -769,20 +742,6 @@ Subsets: `software-requirements`. [Feature](index.md#feature) contains the compl
 | `overview` | [RichContent](index.md#richcontent) | optional | An explanation of how the grouped behavior works together for stakeholders, for a reader new to it. It explains without committing; verifiable obligations remain requirements. |
 | `specification_owner` | [System](index.md#system) or [Component](index.md#component) | optional | Nearest system or component used for source lookup within the project. |
 | `groups` | [Requirement](index.md#requirement) or [UseCase](index.md#usecase) or [Concept](index.md#concept) or [ConceptUse](index.md#conceptuse) or [Synchronization](index.md#synchronization) or [Interface](index.md#interface) | optional; list | Non-owning specification membership; the same record may participate in several features. |
-
-### Capability
-
-An ability needed to deliver value, potentially combining people, procedures and technology. Distinct from a product feature or structural component; its declaration does not establish a provider.
-
-Subsets: `business-requirements`, `software-requirements`. [Capability](index.md#capability) contains the complete definition.
-
-| Field | Range | Shape | Meaning |
-| --- | --- | --- | --- |
-| `purpose` | [RichContent](index.md#richcontent) | optional | What this ability enables and why it matters. |
-| `supports` | [Goal](index.md#goal) or [Job](index.md#job) or [JobStep](index.md#jobstep) or [DesiredOutcome](index.md#desiredoutcome) or [UseCase](index.md#usecase) | optional; list | Intended contribution to a goal, user progress or a higher-level use case; does not assert achievement. |
-| `depends_on` | [Capability](index.md#capability) | optional; list | Capabilities required by this capability; many-to-many dependencies may be cyclic. Not structural containment or an inferred execution sequence. |
-| `provided_by` | [System](index.md#system) or [Component](index.md#component) | optional; list | Explicitly identified system or component providers. Optional and non-exhaustive: human and procedural providers can be described in enablers. Does not assert verified implementation or satisfaction. |
-| `enablers` | [RichContent](index.md#richcontent) | optional | Human, procedural or other enabling context, including external references. Typed providers describe only explicitly linked systems and components. |
 
 ### OpenQuestion
 

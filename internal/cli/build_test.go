@@ -173,24 +173,21 @@ type: component-spec
 [Intake](../../intake/specs/intake.component.spec.md).
 `)
 	const journalSpecs = "worker/queues/components/journal/specs"
-	writeFixture(t, filepath.Join(root, journalSpecs, "capabilities/audit.capability.spec.md"), `---
-type: capability-spec
+	writeFixture(t, filepath.Join(root, journalSpecs, "features/audit.feature.spec.md"), `---
+type: feature-spec
 ---
 # Audit
 
 ## Description
 Inspect pending | accepted jobs.
 `)
-	writeFixture(t, filepath.Join(root, grandchild, "capabilities/retry.capability.spec.md"), `---
-type: capability-spec
+	writeFixture(t, filepath.Join(root, grandchild, "features/retry.feature.spec.md"), `---
+type: feature-spec
 ---
 # Retry
 
 ## Description
 Resume an interrupted job.
-
-## Provided by
-[Journal](../../components/journal/specs/journal.component.spec.md) and [Intake](../../components/intake/specs/intake.component.spec.md).
 `)
 	writeFixture(t, filepath.Join(root, grandchild, "requirements/retain.requirement.spec.md"), `---
 type: requirement-spec
@@ -245,12 +242,11 @@ The [Demo system](../../../../apps/demo/specs/demo.system.spec.md) supplies exam
 	intake := section + "components/intake/"
 	const journal = "components/intake/components/journal/"
 	reader(section+"queue.system.spec-report.md",
-		"- [Audit](<"+journal+"capabilities/audit.capability.spec-report.md>) — Inspect pending &#124; accepted jobs.",
-		"- [Retry](<capabilities/retry.capability.spec-report.md>) — Resume an interrupted job.")
-	reader(section+"capabilities/retry.capability.spec-report.md", "## Provided by", "[Intake]", "[Journal]")
-	reader(section+journal+"capabilities/audit.capability.spec-report.md", "[Capabilities](<../../../../../queue.system.spec-report.md#capabilities>)")
+		"- [Audit](<"+journal+"features/audit.feature.spec-report.md>) — Inspect pending &#124; accepted jobs.",
+		"- [Retry](<features/retry.feature.spec-report.md>) — Resume an interrupted job.")
+	reader(section+journal+"features/audit.feature.spec-report.md", "[Features](<../journal.component.spec-report.md#features>)")
 	reader(intake+"intake.component.spec-report.md", "## Purpose\n\nAccept work for the queue.\n\n## Overview\n\nEach submission is journaled before Intake acknowledges it.\n\n## Responsibilities")
-	reader(intake+"intake.component.spec-report.md", "[Audit](<components/journal/capabilities/audit.capability.spec-report.md>)", "[Retry](<../../capabilities/retry.capability.spec-report.md>)")
+	reader(intake+"intake.component.spec-report.md", "[Audit](<components/journal/features/audit.feature.spec-report.md>)")
 	for _, path := range []string{section + "queue.system.spec-report.md", "specification/systems/worker/worker.system.spec-report.md"} {
 		data, err := os.ReadFile(filepath.Join(root, path))
 		if err != nil {

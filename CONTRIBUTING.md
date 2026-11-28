@@ -194,8 +194,8 @@ example or governing specification uses it.
 ## Verify the runnable example
 
 Run `mise run example-check` from the repository root. The same read-only task
-runs in CI through `mise run check`. It builds the CLI, checks the public
-capability inventory, tests the app across restart and rejects deliberately
+runs in CI through `mise run check`. It builds the CLI, checks coverage of public
+commands and model fields, tests the app across restart and rejects deliberately
 broken temporary copies. See the [To-do walkthrough](examples/todo/README.md).
 
 To enable the tracked pre-push hook in this clone, run

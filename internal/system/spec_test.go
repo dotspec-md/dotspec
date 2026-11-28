@@ -112,12 +112,12 @@ func TestSystemAndDeclarationIdentities(t *testing.T) {
 	}
 }
 
-func TestFeaturesAndCapabilitiesRequireStandaloneSources(t *testing.T) {
+func TestFeaturesAndComponentsRequireStandaloneSources(t *testing.T) {
 	unknown := func(err error) bool {
 		var d *diagnostic.Diagnostic
 		return errors.As(err, &d) && d.Rule == "structure.unknown-section"
 	}
-	for _, collection := range []string{"Components", "Features", "Capabilities"} {
+	for _, collection := range []string{"Components", "Features"} {
 		section := "\n## " + collection + "\n\n### Resume work\n"
 		if _, err := Parse([]byte(validSpec + section)); !unknown(err) {
 			t.Fatalf("inline %s on a system: got %v, want structure.unknown-section", collection, err)

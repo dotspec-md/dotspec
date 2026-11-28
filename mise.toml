@@ -68,7 +68,7 @@ description = "Verify that designated specification tests are discoverable"
 run = "go run ./scripts/check-spec-sources"
 
 [tasks.example-check]
-description = "Verify the To-do reference, public capability coverage and regression probes"
+description = "Verify the To-do reference, command and model coverage and regression probes"
 run = "python -I scripts/check-example/check.py"
 
 [tasks.check]

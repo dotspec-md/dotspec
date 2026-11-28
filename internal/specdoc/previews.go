@@ -77,7 +77,7 @@ func (s *subject) section(title string) *heading {
 
 func hasDescriptionSection(kind string) bool {
 	switch kind {
-	case "System", "Component", "Feature", "Capability", "ConceptUse", "QualityModel":
+	case "System", "Component", "Feature", "ConceptUse", "QualityModel":
 		return true
 	}
 	return false

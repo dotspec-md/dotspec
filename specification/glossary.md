@@ -7,8 +7,8 @@ generated_by: dotspec
 
 **Browse by topic**
 
-- **Business requirements** · [Business rule](<#business-rule>), [Capability](<#capability>), [System](<#system>), [System stakeholder role](<#system-stakeholder-role>)
-- **Software requirements** · [Capability](<#capability>), [Component](<#component>), [Concept](<#concept>), [Feature](<#feature>), [Quality attribute](<#quality-attribute>), [Requirement](<#requirement>), [System](<#system>), [Use case](<#use-case>)
+- **Business requirements** · [Business rule](<#business-rule>), [System](<#system>), [System stakeholder role](<#system-stakeholder-role>)
+- **Software requirements** · [Component](<#component>), [Concept](<#concept>), [Feature](<#feature>), [Quality attribute](<#quality-attribute>), [Requirement](<#requirement>), [System](<#system>), [Use case](<#use-case>)
 - **User requirements** · [Job](<#job>)
 
 ## Business rule
@@ -18,14 +18,6 @@ generated_by: dotspec
 A declarative business constraint independent of the software or process that enforces it.
 
 Business requirements · [Model reference](<../docs/reference/model/index.md#businessrule>) · [Term source](<../docs/reference/model/glossary.md#business-rule>)
-
-## Capability
-
-<!-- dotspec-doc {"type":"glossary-term-spec-report","documents":"../docs/reference/model/glossary.md#capability"} -->
-
-An ability needed to deliver value, potentially combining people, procedures and technology. Distinct from a product feature or structural component; its declaration does not establish a provider.
-
-Business requirements, Software requirements · [Model reference](<../docs/reference/model/index.md#capability>)
 
 ## Component
 

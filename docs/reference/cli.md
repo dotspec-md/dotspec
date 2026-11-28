@@ -231,8 +231,6 @@ Kinds:
                       dotspec docs component
   feature             Group stakeholder-visible behavior
                       dotspec docs feature
-  capability          Describe an ability and the parts that provide it
-                      dotspec docs capability
   job                 Define jobs to be done (JTBDs)
                       dotspec docs job
   use-case            Describe actor goals and interactions with a system
@@ -271,27 +269,6 @@ dotspec list business-rule
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for business-rule |
-| `--json` | `false` | emit the result as JSON |
-
-## dotspec list capability
-
-List capabilities by system
-
-```sh
-dotspec list capability [flags]
-```
-
-List capabilities by system. Describe an ability and the parts that provide it.
-
-Learn more: dotspec docs capability
-
-```sh
-dotspec list capability
-```
-
-| Flag | Default | Description |
-| --- | --- | --- |
-| `-h, --help` | `false` | help for capability |
 | `--json` | `false` | emit the result as JSON |
 
 ## dotspec list component
@@ -500,8 +477,6 @@ Kinds:
                       dotspec docs component
   feature             Group stakeholder-visible behavior
                       dotspec docs feature
-  capability          Describe an ability and the parts that provide it
-                      dotspec docs capability
   job                 Define jobs to be done (JTBDs)
                       dotspec docs job
   use-case            Describe actor goals and interactions with a system
@@ -540,27 +515,6 @@ dotspec new business-rule purchase-approval
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for business-rule |
-| `--json` | `false` | emit the result as JSON |
-
-## dotspec new capability
-
-Create a capability specification
-
-```sh
-dotspec new capability <slug> [flags]
-```
-
-Describe an ability and the parts that provide it. Writes `specs/capabilities/<slug>.capability.spec.md` below the working directory.
-
-Learn more: dotspec docs capability
-
-```sh
-dotspec new capability local-storage
-```
-
-| Flag | Default | Description |
-| --- | --- | --- |
-| `-h, --help` | `false` | help for capability |
 | `--json` | `false` | emit the result as JSON |
 
 ## dotspec new component

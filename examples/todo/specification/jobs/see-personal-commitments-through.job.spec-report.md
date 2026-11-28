@@ -108,7 +108,6 @@ Minimize the time a commitment goes unattended after an expected reply is overdu
 
 **Supported by**
 
-- [Follow-up review](<../capabilities/follow-up-review.capability.spec-report.md>)
 - [Show which replies need follow-up](<../requirements/show-which-replies-need-follow-up.requirement.spec-report.md>)
 
 ### Revise the plan
@@ -147,7 +146,6 @@ Minimize the time it takes to identify the next outstanding action when returnin
 **Supported by**
 
 - [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>)
-- [Remember task progress between visits](<../capabilities/remember-task-progress-between-visits.capability.spec-report.md>)
 
 #### Applies to
 

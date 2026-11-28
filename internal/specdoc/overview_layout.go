@@ -11,7 +11,6 @@ var (
 	goals             = overviewSection{title: "Goals", level: 2, sources: []string{"goals"}}
 	stakeholders      = overviewSection{title: "Stakeholders", level: 2, sources: []string{"stakeholder_roles"}}
 	features          = overviewDirectory("Feature")
-	capabilities      = overviewDirectory("Capability")
 	concepts          = overviewDirectory("Concept", "concept_uses")
 	synchronizations  = overviewDirectory("Synchronization", "synchronizations")
 	qualityAttributes = overviewSection{title: "Quality Attributes", collection: collectionTitle("SystemQualityAttribute"), level: 2}
@@ -67,7 +66,7 @@ func systemOutline(architecture []overviewSection) []overviewSection {
 	}
 	context = append(context, overviewDirectory("BusinessRule"))
 	sections = append(sections, navGroup("Context", context...)...)
-	sections = append(sections, navGroup("Behavior", features, capabilities, overviewDirectory("UseCase"))...)
+	sections = append(sections, navGroup("Behavior", features, overviewDirectory("UseCase"))...)
 	sections = append(sections, qualityAttributes, overviewDirectory("Requirement"))
 	sections = append(sections, navGroup("Design", concepts, synchronizations)...)
 	return append(sections, navGroup("Design", architecture...)...)
@@ -80,7 +79,5 @@ func componentOutline(architecture []overviewSection) []overviewSection {
 		{title: "Scope", level: 2, sources: []string{"boundary_description", "out_of_scope"}},
 	}
 	sections = append(sections, architecture...)
-	provided := capabilities
-	provided.level = 3
-	return append(sections, provided, features, concepts, synchronizations, qualityAttributes)
+	return append(sections, features, concepts, synchronizations, qualityAttributes)
 }

@@ -435,157 +435,6 @@
             "title": "ByteSpan",
             "type": "object"
         },
-        "Capability": {
-            "additionalProperties": false,
-            "description": "An ability needed to deliver value, potentially combining people, procedures and technology. Distinct from a product feature or structural component; its declaration does not establish a provider.",
-            "properties": {
-                "adopts": {
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "authored_id": {
-                    "description": "An explicitly authored ID when present; no manufactured global identifier.",
-                    "type": "string"
-                },
-                "authority_and_evidence": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored authority for the specification."
-                },
-                "depends_on_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the depends on relationship."
-                },
-                "derived_from_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the derived from relationship."
-                },
-                "description": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "The ability this system or organization provides."
-                },
-                "directory_system": {
-                    "description": "Governing system supplied by directory discovery when the author did not select a system.",
-                    "type": "string"
-                },
-                "enablers": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Human, procedural or other enabling context, including external references. Typed providers describe only explicitly linked systems and components."
-                },
-                "evidence": {
-                    "$ref": "#/$defs/RichContent"
-                },
-                "id": {
-                    "description": "Required snapshot-local record identity; does not require a globally stable authored ID.",
-                    "pattern": "[\\s\\S]+",
-                    "type": "string"
-                },
-                "kind": {
-                    "const": "Capability",
-                    "description": "Concrete record type discriminator.",
-                    "type": "string"
-                },
-                "name": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored title or item name, if present."
-                },
-                "open_questions": {
-                    "description": "Explicitly distinguished questions, in authored order.",
-                    "items": {
-                        "$ref": "#/$defs/OpenQuestion"
-                    },
-                    "type": "array"
-                },
-                "preamble": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored content between the title and the first named section."
-                },
-                "provided_by_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the provided by relationship."
-                },
-                "purpose": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "What this ability enables and why it matters."
-                },
-                "related_specifications": {
-                    "$ref": "#/$defs/ContextualReferences",
-                    "description": "Contextual citations of related specifications of any type, with their explanation; no implicit support, refinement, enforcement or compliance relation."
-                },
-                "relies_on_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the relies on relationship."
-                },
-                "slug": {
-                    "description": "Path-derived current slug where applicable.",
-                    "type": "string"
-                },
-                "source_document": {
-                    "type": "string"
-                },
-                "source_fragment": {
-                    "type": "string"
-                },
-                "specification_owner": {
-                    "anyOf": [
-                        {
-                            "type": "string"
-                        }
-                    ],
-                    "description": "Nearest system or component used for source lookup within the project.",
-                    "type": "string"
-                },
-                "specification_system_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the specification system relationship."
-                },
-                "specifications": {
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "supports_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the supports relationship."
-                },
-                "verification": {
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                }
-            },
-            "required": [
-                "source_document",
-                "id",
-                "kind"
-            ],
-            "title": "Capability",
-            "type": "object"
-        },
-        "CapabilitySpecReport": {
-            "additionalProperties": false,
-            "description": "",
-            "properties": {
-                "documents": {
-                    "description": "The documented subject, serialized as a relative URI to its authored heading.",
-                    "type": "string"
-                },
-                "type": {
-                    "const": "capability-spec-report",
-                    "description": "Serialized document type fixed by the concrete class.",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "documents",
-                "type"
-            ],
-            "title": "CapabilitySpecReport",
-            "type": "object"
-        },
         "Component": {
             "additionalProperties": false,
             "description": "A named part of a system with a described responsibility and boundary. Neither its declaration nor code location establishes structural parentage.",
@@ -3209,9 +3058,6 @@
                                 "$ref": "#/$defs/Feature"
                             },
                             {
-                                "$ref": "#/$defs/Capability"
-                            },
-                            {
                                 "$ref": "#/$defs/Goal"
                             },
                             {
@@ -3256,7 +3102,7 @@
                     "type": "string"
                 },
                 "model_version": {
-                    "const": "0.37.0-draft",
+                    "const": "0.38.0-draft",
                     "type": "string"
                 },
                 "references": {
@@ -3616,7 +3462,6 @@
                 "systems",
                 "components",
                 "jobs",
-                "capabilities",
                 "features",
                 "business-rules",
                 "use-cases",
@@ -3718,7 +3563,6 @@
             "enum": [
                 "quality-attribute-spec",
                 "feature-spec",
-                "capability-spec",
                 "component-spec",
                 "system-spec",
                 "job-spec",
@@ -4857,9 +4701,6 @@
                         "$ref": "#/$defs/Feature"
                     },
                     {
-                        "$ref": "#/$defs/Capability"
-                    },
-                    {
                         "$ref": "#/$defs/Goal"
                     },
                     {
@@ -4904,7 +4745,7 @@
             "type": "string"
         },
         "model_version": {
-            "const": "0.37.0-draft",
+            "const": "0.38.0-draft",
             "type": "string"
         },
         "references": {

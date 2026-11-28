@@ -16,7 +16,7 @@ The [calendar date suite](#specification.calendar-dates-accepted-for-follow-up) 
 
 ## Purpose
 
-Someone can finish making calls for the day while still owing several results. When they return, they can see which calls need chasing and what answer they were waiting for. [Follow-up review](../capabilities/follow-up-review.capability.spec.md) helps them choose whom to contact first.
+Someone can finish making calls for the day while still owing several results. When they return, they can see which calls need chasing and what answer they were waiting for. They compare the saved reply and follow-up day with their messages to choose whom to contact first.
 
 ## Groups
 

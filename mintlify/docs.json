@@ -58,7 +58,6 @@
             "group": "list",
             "pages": [
               "cli/list-business-rule",
-              "cli/list-capability",
               "cli/list-component",
               "cli/list-concept",
               "cli/list-feature",
@@ -75,7 +74,6 @@
             "group": "new",
             "pages": [
               "cli/new-business-rule",
-              "cli/new-capability",
               "cli/new-component",
               "cli/new-concept",
               "cli/new-feature",

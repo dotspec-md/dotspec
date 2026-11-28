@@ -81,11 +81,17 @@ Minimize the time it takes to identify the next outstanding action after an inte
 [Recall outstanding work](#recall-outstanding-work) and [Check what remains](#check-what-remains).
 ```
 
-Use a heading one level below the outcome name for fields such as `Applies to`, `Supporting content`, `Supports`, or `Derived from`. A job can declare outcomes before you know its steps. [Connect needs to capabilities](map-needs-to-capabilities.md).
+Use a heading one level below the outcome name for fields such as `Applies to`, `Supporting content`, `Supports`, or `Derived from`. A job can declare outcomes before you know its steps.
 
 Use an explicit ID when you need a link that survives a change to the heading. Put `**ID:**` beneath the step or outcome heading. Job, step, and outcome IDs are case-sensitive and unique within the file. Start with an ASCII letter or digit and use letters, digits, hyphens, or underscores thereafter. Links within the file can also use heading anchors, as in the example. [Reference checking](../../reference/inspection.md#references).
 
 To read the map, run `dotspec build` from your project directory and open the job’s report in `specification/jobs/`. It presents the steps in your order, each with the outcomes it declares. Each step also lists the shared outcomes that apply to it under **Applies here**. For the partial draft above, *Recall outstanding work* declares no outcome but lists *Less reconstruction*. A job without steps says so. If a link is missing, check the heading level of `Applies to` and the target fragment in the job. [Worked applicability links](../../../examples/todo/specs/jobs/personal-commitments.job.spec.md#applies-to).
+
+## Connect a need to product behavior
+
+Choose a desired outcome and ask what the performer relies on. In To-do, the list shows that a reply is due. The owner reads their messages and decides whether to call. Describe that division of work in the use case. Put the promise about what the list displays in a requirement and link its **Supports** section to the outcome. If your team keeps a separate needs map, a Markdown link in the system overview lets readers open it. [Waiting-errand use case](../../../examples/todo/specs/use-cases/resume-list.use-case.spec.md#system-boundary) · [Follow-up requirement](../../../examples/todo/specs/requirements/follow-up.requirement.spec.md#supports).
+
+Run `dotspec build` from your project root and open the job report in `specification/jobs/`. Under **Supported by**, follow a link to the promise that contributes to the outcome. For a worked example, run `dotspec docs examples/todo/specification/jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction`. The restart requirement explains what the software retains. To assess the outcome, ask the owner what they still had to reconstruct when they returned.
 
 ## Check the draft
 

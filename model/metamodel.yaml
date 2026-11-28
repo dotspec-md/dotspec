@@ -121,14 +121,6 @@ classes:
         equals_string: feature-spec-report
       documents:
         range: Feature
-  CapabilitySpecReport:
-    is_a: SubjectReport
-    in_subset: [specification-documentation]
-    slot_usage:
-      type:
-        equals_string: capability-spec-report
-      documents:
-        range: Capability
   ConceptUseSpecReport:
     is_a: SubjectReport
     in_subset: [specification-documentation]
@@ -316,7 +308,7 @@ classes:
       model_version:
         range: string
         required: true
-        equals_string: 0.37.0-draft
+        equals_string: 0.38.0-draft
       mapping_profile:
         range: string
         description: Versioned rules for mapping declared sections, metadata and references.
@@ -2338,60 +2330,6 @@ classes:
         range: RichContent
         inlined: true
         description: Authored Markdown qualifying the groups relationship.
-  Capability:
-    in_subset:
-    - business-requirements
-    - software-requirements
-    is_a: SystemContextSpecification
-    description: An ability needed to deliver value, potentially combining people, procedures and technology.
-      Distinct from a product feature or structural component; its declaration does not establish a provider.
-    slot_usage:
-      kind:
-        equals_string: Capability
-    attributes:
-      description:
-        range: RichContent
-        inlined: true
-        description: The ability this system or organization provides.
-      purpose:
-        range: RichContent
-        inlined: true
-        description: What this ability enables and why it matters.
-      enablers:
-        range: RichContent
-        inlined: true
-        description: Human, procedural or other enabling context, including external references. Typed providers
-          describe only explicitly linked systems and components.
-      depends_on:
-        range: Capability
-        multivalued: true
-        description: Capabilities required by this capability; many-to-many dependencies may be cyclic. Not
-          structural containment or an inferred execution sequence.
-        annotations:
-          occurrence_role: link
-          relationship_category: semantic-association
-          trace_heading: Depends on
-      depends_on_content:
-        range: RichContent
-        inlined: true
-        description: Authored Markdown qualifying the depends on relationship.
-      provided_by:
-        range: DomainElement
-        multivalued: true
-        description: 'Explicitly identified system or component providers. Optional and non-exhaustive: human
-          and procedural providers can be described in enablers. Does not assert verified implementation or
-          satisfaction.'
-        annotations:
-          occurrence_role: link
-          relationship_category: semantic-association
-          trace_heading: Provided by
-        any_of:
-        - range: System
-        - range: Component
-      provided_by_content:
-        range: RichContent
-        inlined: true
-        description: Authored Markdown qualifying the provided by relationship.
   Interface:
     in_subset:
     - software-requirements
@@ -2491,7 +2429,6 @@ enums:
       systems: {}
       components: {}
       jobs: {}
-      capabilities: {}
       features: {}
       business-rules: {}
       use-cases: {}
@@ -2585,8 +2522,6 @@ enums:
         description: Named system quality attribute.
       feature-spec:
         description: Stakeholder-visible behavior grouped across specifications.
-      capability-spec:
-        description: An enabling ability and its explicit providers.
       component-spec:
         description: Named component specification.
       system-spec:

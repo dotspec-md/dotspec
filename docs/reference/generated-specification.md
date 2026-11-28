@@ -77,7 +77,6 @@ Expand **On this page** to jump to a section in reading order. On a system repor
 | Constraints | Externally imposed limits on the solutions available for this system |
 | Business rules | Linked local and applicable rules with statement excerpts |
 | Features | Product features and their authored descriptions |
-| Capabilities | Abilities declared or provided in scope. Open a capability to see who provides it. |
 | Use cases | Linked interactions with their authored goals |
 | Quality Attributes | Every attribute declared for this system, with a short definition excerpt. Follow an attribute to see its parent and child attributes and the requirements it classifies. |
 | Requirements | Requirements in scope with excerpts from their statements |
@@ -92,11 +91,11 @@ Expand **On this page** to jump to a section in reading order. On a system repor
 
 Each specification directory lists titles alphabetically within one type. Select a title to open its detail report. A short excerpt from the authored text helps you choose where to go. An ellipsis marks shortened wording. A specification without a preview appears by title alone.
 
-The system directory includes specifications declared in the system and its nested components. A component directory covers that component and its descendants. A separately specified subsystem has its own directories. Explicit applicability and capability providers can bring a specification into scope. A specification reached several ways appears once. Two specifications with the same title keep their own entries and destinations.
+The system directory includes specifications declared in the system and its nested components. A component directory covers that component and its descendants. A separately specified subsystem has its own directories. Explicit applicability can bring a specification into scope. A specification reached several ways appears once. Two specifications with the same title keep their own entries and destinations.
 
 The **Architecture** diagram shows immediate parts inside the boundary and declared external interaction partners outside it. When both are present, separate structure and context diagrams show decomposition and interactions. Select a component to read its responsibilities or an interface to see which subject provides or requires it. On a component report, an authored **Architecture** passage leads the view.
 
-A component lists its capabilities under **Architecture**. Open a capability for its declared providers. Under **Concepts**, select a definition for its state and actions, or a use nested beneath it for how this component applies it. A use awaiting a definition appears in the list by its own title, marked *(no definition)*. A use can also link to a definition in another project.
+On the component report, under **Concepts**, select a definition for its state and actions, or a use nested beneath it for how this component applies it. A use awaiting a definition appears in the list by its own title, marked *(no definition)*. A use can also link to a definition in another project.
 
 For example, the To-do system’s **Requirements** section includes **Acknowledge after commit**, declared on Task service. Following that title from either the system or the component’s requirements opens the same report. Open **Preserve tasks across restart** to read its full statement, conditions and criterion. Its **Refines** section leads to **Keep recorded work available**. [To-do system report](../../examples/todo/specification/personal-task-list.system.spec-report.md#requirements)
 
@@ -121,7 +120,7 @@ For example, [Pick up where I left off](../../examples/todo/specification/featur
 
 A job report presents its steps in authored order. Each step shows the outcomes it declares and, under **Applies here**, the shared outcomes that apply to it. A job without steps says “No steps recorded.” [To-do job steps](../../examples/todo/specification/jobs/see-personal-commitments-through.job.spec-report.md#steps)
 
-A system, component, feature, capability, or concept use can supply a short
+A system, component, feature, or concept use can supply a short
 Description. System and component reports use the description as their lead. Other subject reports open with the Description section. A feature report follows it with Purpose and then Overview when they are authored. The index entry reuses
 an excerpt from the first paragraph. An entry with no description shows
 the subject name alone. Interfaces use their introductory description and quality

@@ -21,8 +21,8 @@ import (
 var sectionSlots = setOf(
 	"description", "part_of", "purpose", "overview", "scope", "out_of_scope",
 	"project_references", "environment", "constraints", "responsibilities", "contracts",
-	"architecture", "implementation", "interacts_with", "enablers", "groups", "depends_on",
-	"provided_by", "supports", "involves", "derived_from", "relies_on", "refines", "applies_to",
+	"architecture", "implementation", "interacts_with", "groups",
+	"supports", "involves", "derived_from", "relies_on", "refines", "applies_to",
 	"adopts", "evidence", "related_specifications", "open_questions",
 	"performer", "situation", "motivation", "intended_progress",
 	"goal", "primary_actor", "goal_level", "trigger", "supporting_actors", "stakeholder_interests",
@@ -120,7 +120,6 @@ var schemaCatalog = sync.OnceValue(func() authoringCatalog {
 
 var documentRootClasses = map[string]string{
 	"business-rule":     "BusinessRule",
-	"capability":        "Capability",
 	"component":         "Component",
 	"concept":           "Concept",
 	"feature":           "Feature",

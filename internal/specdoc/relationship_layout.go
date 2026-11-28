@@ -20,7 +20,6 @@ func inDirectory(label string) relationCaption {
 type relation struct{ forward, reverse relationCaption }
 
 var relations = map[string]relation{
-	"provided_by":         {onDetail("Provided by"), inDirectory("Provides")},
 	"required_interfaces": {inDirectory("Required interfaces"), onDetail("Required by")},
 	"provided_interfaces": {inDirectory("Provided interfaces"), onDetail("Provided by")},
 	"subattribute_of":     {onDetail("Parent attribute"), onDetail("Subattributes")},

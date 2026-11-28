@@ -154,7 +154,7 @@ Help commuters respond to changing travel conditions.
 
 ## Scope
 
-Journey information and disruption notifications. Transport operations remain external.
+Journey information and disruption notifications. Transport staff interpret ambiguous reports from external information feeds before the notification service receives a disruption event.
 -- specs/features/disruption-alerts.feature.spec.md --
 ---
 type: feature-spec
@@ -174,49 +174,6 @@ Help a commuter discover that their travel plan needs attention.
 ## Groups
 
 [Notify affected commuters](../requirements/notify-commuters.requirement.spec.md)
--- specs/capabilities/disruption-communication.capability.spec.md --
----
-type: capability-spec
-id: disruption-communication
----
-
-# Disruption communication
-
-## Purpose
-
-Make relevant changes understandable and available to affected travelers.
-
-## Supports
-
-[Timely awareness](../jobs/reach-work.job.spec.md#timely-awareness)
-[Confidence in arrival](../jobs/reach-work.job.spec.md#arrival-confidence)
-
-## Depends on
-
-[Service-change detection](service-change-detection.capability.spec.md)
-
-## Provided by
-
-[Notification service](../../components/notification-service/specs/notification-service.component.spec.md)
-
-## Enablers
-
-Transport staff interpret ambiguous reports and provide explanations. The software provider link is non-exhaustive.
--- specs/capabilities/service-change-detection.capability.spec.md --
----
-type: capability-spec
-id: change-detection
----
-
-# Service-change detection
-
-## Purpose
-
-Recognize changes that could affect a planned journey.
-
-## Enablers
-
-Transport operations staff and external information feeds. No software provider is specified here.
 -- components/notification-service/specs/notification-service.component.spec.md --
 ---
 type: component-spec

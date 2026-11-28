@@ -46,9 +46,9 @@ func MapDomain(doc *ParsedDocument, kind string) Mapping {
 	var glossarySources []string
 	var labels []string
 	switch kind {
-	case "feature", "capability":
-		var v *system.ProductSpec
-		v, err = system.ParseProductSpec(kind, doc.Syntax)
+	case "feature":
+		var v *system.Feature
+		v, err = system.ParseFeature(doc.Syntax)
 		if err == nil {
 			authoredID = v.ID
 		}

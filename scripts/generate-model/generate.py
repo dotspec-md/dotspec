@@ -279,7 +279,7 @@ def reference_markdown(catalog: dict[str, Any], raw_model: dict[str, Any]) -> by
         lines += ["Subsets: " + ", ".join(f"`{s}`" for s in cls["subsets"]) + ".", ""]
         traits = ["Abstract" if cls["abstract"] else "Concrete"]
         if cls.get("mixins"):
-            traits.append("capabilities " + ", ".join(f"[{m}](#{m.lower()})" for m in cls["mixins"]))
+            traits.append("mixins " + ", ".join(f"[{m}](#{m.lower()})" for m in cls["mixins"]))
         if cls.get("is_a"):
             traits.append(f"inherits [{cls['is_a']}](#{cls['is_a'].lower()})")
         lines += ["; ".join(traits) + ".", ""]
@@ -331,7 +331,7 @@ def reference_markdown(catalog: dict[str, Any], raw_model: dict[str, Any]) -> by
 
 def glossary_markdown(catalog: dict[str, Any]) -> bytes:
     terms = {
-        "Business rule": "BusinessRule", "Capability": "Capability", "Component": "Component",
+        "Business rule": "BusinessRule", "Component": "Component",
         "Concept": "Concept", "Feature": "Feature", "Job": "Job",
         "Quality attribute": "QualityAttribute", "Requirement": "Requirement", "System": "System",
         "System stakeholder role": "SystemStakeholderRole", "Use case": "UseCase",

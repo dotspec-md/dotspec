@@ -105,7 +105,7 @@ type entry struct {
 }
 
 var families = map[string]string{
-	"SystemQualityAttribute": "quality", "System": "systems", "Component": "components", "Feature": "features", "Capability": "capabilities",
+	"SystemQualityAttribute": "quality", "System": "systems", "Component": "components", "Feature": "features",
 	"ConceptUse": "concept-uses", "Interface": "interfaces", "Synchronization": "synchronizations",
 	"QualityModel": "quality-models", "Requirement": "requirements", "BusinessRule": "business-rules",
 	"Job": "jobs", "UseCase": "use-cases", "Concept": "concepts",
@@ -498,18 +498,11 @@ func (p *planner) indexTargets() {
 		}
 	}
 	for _, s := range p.subjects {
-		switch s.kind() {
-		case "BusinessRule", "Requirement":
+		if s.kind() == "BusinessRule" || s.kind() == "Requirement" {
 			for _, target := range model.Strings(s.r["applies_to"]) {
 				if owner := p.pages[target]; owner != nil && (owner.kind() == "System" || owner.kind() == "Component") {
 					e := entry{title: s.name.title, target: s.file, preview: subjectPreview(s)}
 					owner.includeMember(s.collectionType(), e)
-				}
-			}
-		case "Capability":
-			for _, target := range model.Strings(s.r["provided_by"]) {
-				if provider := p.pages[target]; provider != nil {
-					provider.includeMember(collectionTitle("Capability"), entry{title: s.name.title, target: s.file, preview: subjectPreview(s)})
 				}
 			}
 		}

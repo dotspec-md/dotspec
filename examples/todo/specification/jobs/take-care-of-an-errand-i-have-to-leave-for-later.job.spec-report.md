@@ -66,7 +66,6 @@ Reduce the time it takes after a break to work out which errands still need atte
 **Supported by**
 
 - [Keep recorded work available](<../requirements/keep-recorded-work-available.requirement.spec-report.md>)
-- [Remember task progress between visits](<../capabilities/remember-task-progress-between-visits.capability.spec-report.md>)
 
 ## Evidence
 

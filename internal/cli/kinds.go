@@ -63,8 +63,8 @@ func kinds() []kind {
 				return system.InitComponent(dir, name, parent)
 			},
 			members: componentEntries, tree: componentTree, listShort: "List components by Part of"},
-		product(system.FeatureLayout, "Group stakeholder-visible behavior", "features"),
-		product(system.CapabilityLayout, "Describe an ability and the parts that provide it", "capabilities"),
+		collection(system.FeatureLayout, "Group stakeholder-visible behavior", "features", "", system.InitFeature,
+			heading(system.ReadFeature, func(s *system.Feature) string { return s.Name })),
 		collection(job.Layout, "Define jobs to be done (JTBDs)", "jobs",
 			"Describe what the performer wants to accomplish and how they judge success.", job.Init,
 			heading(job.Read, func(s *job.Job) string { return s.Name })),
@@ -130,18 +130,6 @@ func collection(layout specfile.Layout, short, plural, guidance string, create f
 	return kind{layout: layout, short: short, plural: plural, operand: "<slug>", examples: []string{layout.SlugExample}, guidance: guidance,
 		create:  func(_ *cobra.Command, dir, slug string) (string, error) { return create(dir, slug) },
 		members: collected(layout, plural, name)}
-}
-
-func product(layout specfile.Layout, short, plural string) kind {
-	return kind{layout: layout, short: short, plural: plural, operand: "<slug>", examples: []string{layout.SlugExample},
-		create: func(_ *cobra.Command, dir, slug string) (string, error) { return system.InitProduct(layout, dir, slug) },
-		members: collected(layout, plural, func(path string) (string, error) {
-			spec, err := system.ReadProductSpec(layout, path)
-			if err != nil {
-				return "", err
-			}
-			return spec.Name, nil
-		})}
 }
 
 func partOfFlag(usage string) func(*cobra.Command) {

@@ -388,7 +388,6 @@ dotspec sources --json
       "system",
       "component",
       "feature",
-      "capability",
       "quality-attribute",
       "job",
       "use-case",

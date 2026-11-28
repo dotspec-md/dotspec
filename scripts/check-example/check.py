@@ -17,7 +17,6 @@ ACCEPTANCE = Path("tests/acceptance.py")
 TYPES = {
     "system": ("", "Personal task list"),
     "feature": ("pick-up-where-i-left-off", "Pick up where I left off"),
-    "capability": ("local-task-storage", "Remember task progress between visits"),
     "business-rule": ("completion", "Keep completed tasks until I remove them"),
     "job": ("personal-commitments", "See personal commitments through"),
     "use-case": ("resume-list", "Decide what to do about a waiting errand"),
@@ -126,7 +125,7 @@ def check_project(cli, project, tmp):
     sources = {s["id"]: s for s in model["sources"]}
     # This project exercises each specification type and the quality model reference type.
     root_types = {"System", "Component", "Job", "UseCase", "Concept", "BusinessRule",
-                  "Requirement", "Feature", "Capability", "QualityModel", "SystemQualityAttribute"}
+                  "Requirement", "Feature", "QualityModel", "SystemQualityAttribute"}
     primary = {e["id"]: e for e in elements if e["kind"] in root_types}
     assert {e["kind"] for e in primary.values()} == root_types
     for doc in model["documents"]:
@@ -139,7 +138,7 @@ def check_project(cli, project, tmp):
         assert primary[root_id]["kind"] == expected and primary[root_id]["source_document"] == doc["source"]
         suffix = ".quality-model.md" if kind == "quality-model" else "." + kind + ".spec.md"
         assert source["locator"].endswith(suffix)
-    described = {"System", "Component", "Feature", "Capability", "ConceptUse"}
+    described = {"System", "Component", "Feature", "ConceptUse"}
     for subject in (e for e in elements if e["kind"] in described):
         kind = subject["kind"]
         spans = subject["description"]["spans"]
@@ -197,7 +196,7 @@ def spec_journey(cli, tmp):
     navigation_groups = [
         ("Intent", ["Purpose", "Overview", "Goals", "Stakeholders", "Jobs"]),
         ("Context", ["Scope", "Environment", "Assumptions", "Business rules"]),
-        ("Behavior", ["Features", "Capabilities", "Use cases"]),
+        ("Behavior", ["Features", "Use cases"]),
         ("", ["Quality Attributes"]),
         ("", ["Requirements"]),
         ("Design", ["Concepts", "Architecture"]),
@@ -273,12 +272,9 @@ def spec_journey(cli, tmp):
     diagram, components, interfaces = re.split(r"^### (?:Components|Interfaces)$", architecture, flags=re.M)
     assert diagram.count('```mermaid') == 1 and 'subgraph owner["Personal task list"]' in diagram
     assert '["Task service"]' in diagram and '(["Task list forms"])' in diagram
-    assert all(name not in architecture for name in ("Remember task progress between visits", "Follow-up review"))
     assert "[Task service]" in components and "- [Task list forms]" in interfaces
     service = follow(root, "Task service").read_text(encoding="utf-8")
-    assert "```mermaid" not in service and "### Capabilities" in service
-    capability_rows = overview.split("\n## Capabilities\n", 1)[1].split("\n## ", 1)[0].strip().splitlines()
-    assert [re.match(r"^- \[([^]]+)\]", row)[1] for row in capability_rows] == ["Follow-up review", "Remember task progress between visits"]
+    assert "```mermaid" not in service
     concepts = overview.split("\n## Concepts\n", 1)[1].split("\n## ", 1)[0]
     assert concepts.count("- [Checklist](<concepts/checklist.concept.spec-report.md>)") == 1
     assert "<a id=" not in concepts
@@ -290,8 +286,6 @@ def spec_journey(cli, tmp):
         ("Requirements", "Preserve tasks across restart", "requirements"),
         ("Use cases", "Decide what to do about a waiting errand", "use-cases"),
         ("Components", "Task service", "components"),
-        ("Capabilities", "Remember task progress between visits", "capabilities"),
-        ("Capabilities", "Follow-up review", "capabilities"),
         ("Interfaces", "Task list forms", "interfaces"),
         ("Features", "Pick up where I left off", "features"),
         ("Concepts", "My checklist", "concepts"),
@@ -308,8 +302,6 @@ def spec_journey(cli, tmp):
         "Personal task list": (None, "specs/personal-task-list.system.spec.md"),
         "Pick up where I left off": ("Features", "specs/features/pick-up-where-i-left-off.feature.spec.md"),
         "Task service": ("Components", "app/specs/task-service.component.spec.md"),
-        "Remember task progress between visits": ("Capabilities", "specs/capabilities/local-task-storage.capability.spec.md"),
-        "Follow-up review": ("Capabilities", "specs/capabilities/follow-up-review.capability.spec.md"),
         "My checklist": ("Concepts", "specs/personal-task-list.system.spec.md"),
     }.items():
         declaration = (project / source).read_text(encoding="utf-8")
@@ -354,9 +346,6 @@ def spec_journey(cli, tmp):
         anchor = re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
         assert (source.resolve(), anchor) in claims, source
     component = follow(root, "Task service")
-    assert follow(follow(root, "Remember task progress between visits"), "Task service") == component
-    assert not (component.parent / "capabilities.md").exists()
-    assert follow(component, "Remember task progress between visits") == follow(root, "Remember task progress between visits")
     assert component == project / "specification/components/task-service/task-service.component.spec-report.md"
     component_requirements = follow(component, "Requirements")
     acknowledgement = follow(component_requirements, "Acknowledge after commit")
@@ -411,6 +400,14 @@ def spec_journey(cli, tmp):
         assert phrase in text, phrase
     assert follow(promise, "restart acceptance test") == project / ACCEPTANCE
     cue = follow(use_case, "Show which replies need follow-up")
+    job = follow(root, "See personal commitments through")
+    job_text = job.read_text(encoding="utf-8")
+    for outcome, title, requirement in (("Notice a stalled errand", "Show which replies need follow-up", cue),
+                                        ("Less reconstruction", "Preserve tasks across restart", promise)):
+        section = job_text.split(f" {outcome}\n", 1)[1].split("\n#", 1)[0]
+        assert f"**Supported by**\n\n- [{title}]" in section
+        assert follow(job, title) == requirement
+    assert follow(component, "Preserve tasks across restart") == promise
     assert follow(follow_up, "Show which replies need follow-up") == cue
     assert follow(cue, "When a reply needs chasing") == follow(root, "When a reply needs chasing")
     assert follow(cue, "form acceptance test") == project / ACCEPTANCE
@@ -699,7 +696,7 @@ def regressions(cli, tmp):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inventory", action="store_true", help="print detailed capability coverage")
+    parser.add_argument("--inventory", action="store_true", help="print command and model field coverage")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as folder:
         tmp = Path(folder).resolve()

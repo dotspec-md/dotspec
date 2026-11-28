@@ -24,7 +24,6 @@ var headingHosts = []struct {
 	level               int
 }{
 	{"BusinessRule", "business-rule", "", 2},
-	{"Capability", "capability", "", 2},
 	{"Component", "component", componentPart, 2},
 	{"Concept", "concept", "", 2},
 	{"Feature", "feature", "", 2},

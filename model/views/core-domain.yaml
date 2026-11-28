@@ -182,12 +182,6 @@ types:
   - overview
   - specification_owner
   - groups
-  Capability:
-  - purpose
-  - supports
-  - depends_on
-  - provided_by
-  - enablers
   OpenQuestion:
   - question
   Interface:
@@ -209,7 +203,6 @@ diagrams:
   - SystemContextSpecification
   - SystemQualityAttribute
   - Feature
-  - Capability
   - System
   - Component
   - QualityModel
@@ -437,21 +430,4 @@ diagrams:
   paths:
   - SourceReference.resolution
   - Resolution.target
-  inheritance: false
-- title: Enabling capabilities
-  description: Capabilities connect user needs to enabling abilities and explicit system or component providers.
-    Dependency is not structural containment; providers are optional and non-exhaustive.
-  nodes:
-  - Capability
-  - System
-  - Component
-  - Goal
-  - Job
-  - JobStep
-  - DesiredOutcome
-  - UseCase
-  paths:
-  - Capability.supports
-  - Capability.depends_on
-  - Capability.provided_by
   inheritance: false

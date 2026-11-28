@@ -22,20 +22,6 @@ BusinessRule	Relies on
 BusinessRule	Specification system
 BusinessRule	Statement
 BusinessRule	Supports
-Capability	Adopts
-Capability	Authority
-Capability	Depends on
-Capability	Derived from
-Capability	Description
-Capability	Enablers
-Capability	Evidence
-Capability	Open questions
-Capability	Provided by
-Capability	Purpose
-Capability	Related specifications
-Capability	Relies on
-Capability	Specification system
-Capability	Supports
 Component	Adopts
 Component	Architecture
 Component	Authority

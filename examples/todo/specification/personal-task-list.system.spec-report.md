@@ -18,7 +18,7 @@ A personal checklist for errands I want to remember and work I have already fini
 [Scope](<#scope>) · [Environment](<#environment>) · [Assumptions](<#assumptions>) · [Business rules](<#business-rules>)
 
 **Behavior**\
-[Features](<#features>) · [Capabilities](<#capabilities>) · [Use cases](<#use-cases>)
+[Features](<#features>) · [Use cases](<#use-cases>)
 
 [Quality Attributes](<#quality-attributes>)
 
@@ -98,11 +98,6 @@ The browser and service run on the same computer. The owner can close either bet
 
 - [Follow up when someone owes me a reply](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>) — Find an errand after a break, see whether a reply needs chasing and take up the work again when an answer arrives.
 - [Pick up where I left off](<features/pick-up-where-i-left-off.feature.spec-report.md>) — Put an errand on my list while it is fresh in my mind and come back to see which tasks are still open.
-
-## Capabilities
-
-- [Follow-up review](<capabilities/follow-up-review.capability.spec-report.md>) — When the owner reviews waiting errands, they can see which replies they planned to chase by today and what to ask for.
-- [Remember task progress between visits](<capabilities/remember-task-progress-between-visits.capability.spec-report.md>) — Remember my tasks and which ones I have checked off between visits. For a waiting task, keep the expected reply and follow-up day too.
 
 ## Use cases
 

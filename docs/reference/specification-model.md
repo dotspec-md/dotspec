@@ -21,7 +21,7 @@ An export covers the enclosing project; give `snapshot export` a directory to ex
 
 ## Specification types and declared elements
 
-A specification declares its subject through its frontmatter type and title. Systems, components, jobs, use cases, concepts, requirements, business rules, system quality attributes, features and capabilities each have their own specification type. A named item such as an interface, job step or desired outcome identifies its declaring owner. Each subject report type identifies the subject it documents.
+A specification declares its subject through its frontmatter type and title. Systems, components, jobs, use cases, concepts, requirements, business rules, system quality attributes and features each have their own specification type. A named item such as an interface, job step or desired outcome identifies its declaring owner. Each subject report type identifies the subject it documents.
 
 A System, Component or Feature can explain what it is and how its parts fit together under `## Overview`, recorded in its `overview` field.
 

@@ -152,9 +152,6 @@ func (w *writer) setBreadcrumb(owner, member *subject) {
 	slices.Reverse(steps)
 	if owner != nil && member != nil {
 		title := member.collection()
-		if title == collectionTitle("Capability") && member.system != nil {
-			owner = member.system
-		}
 		if idx := owner.indexes[title]; idx != nil {
 			dest := owner.sectionIndex(title)
 			steps = append(steps, w.link(title, dest))

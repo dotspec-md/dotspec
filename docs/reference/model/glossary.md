@@ -12,17 +12,6 @@ A declarative business constraint independent of the software or process that en
 
 - Business requirements
 
-## Capability
-
-An ability needed to deliver value, potentially combining people, procedures and technology. Distinct from a product feature or structural component; its declaration does not establish a provider.
-
-[Model reference](index.md#capability)
-
-### Topics
-
-- Business requirements
-- Software requirements
-
 ## Component
 
 A named part of a system with a described responsibility and boundary. Neither its declaration nor code location establishes structural parentage.

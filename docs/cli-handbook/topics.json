@@ -35,7 +35,7 @@
   },
   {
     "topic": "job",
-    "description": "Map a functional job and its success criteria, investigate switching, and connect user needs to capabilities.",
+    "description": "Map a functional job and its success criteria, investigate switching, and connect user needs to product behavior.",
     "title": "Jobs to be done",
     "synonyms": [
       "jtbd",
@@ -62,25 +62,6 @@
       },
       {
         "page": "examples/todo/specs/jobs/personal-commitments.job.spec.md"
-      },
-      {
-        "page": "docs/cli-handbook/guides/map-needs-to-capabilities.md#connect-needs-to-capabilities-and-specifications"
-      }
-    ]
-  },
-  {
-    "topic": "capability",
-    "title": "Capabilities",
-    "description": "Connect an ability to the need it supports, the abilities it depends on and the parts that provide it.",
-    "pages": [
-      {
-        "page": "docs/cli-handbook/guides/specify-a-capability.md"
-      },
-      {
-        "page": "docs/cli-handbook/explanations/capabilities.md"
-      },
-      {
-        "page": "docs/cli-handbook/guides/map-needs-to-capabilities.md"
       }
     ]
   },

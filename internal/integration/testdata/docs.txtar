@@ -93,7 +93,7 @@ cd reader
 exec dotspec docs 'examples/todo/specs/jobs/personal-commitments.job.spec.md#job'
 stdout '^## Job$'
 ! stdout '^## Performer'
-exec dotspec docs guides/map-needs-to-capabilities
+exec dotspec docs 'guides/write-a-job#connect-a-need-to-product-behavior'
 stdout '`dotspec build` from your project root'
 stdout '`dotspec docs examples/todo/specification/jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction`'
 exec dotspec docs 'examples/todo/specification/jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction'

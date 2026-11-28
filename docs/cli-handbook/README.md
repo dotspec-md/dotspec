@@ -27,21 +27,12 @@ Identify the part responsible for a behavior, its parent and its contracts. Run 
 
 ### Jobs to be done
 
-Map a functional job and its success criteria, investigate switching, and connect user needs to capabilities. Run `dotspec docs job`.
+Map a functional job and its success criteria, investigate switching, and connect user needs to product behavior. Run `dotspec docs job`.
 
 - [Write a job from a concrete situation](guides/write-a-job.md) (How-to)
 - [What makes something a job to be done?](explanations/jobs-to-be-done.md) (Explanation)
 - [Take care of an errand I have to leave for later](../../examples/todo/specs/jobs/errands.job.spec.md) (Example)
 - [See personal commitments through](../../examples/todo/specs/jobs/personal-commitments.job.spec.md) (Example)
-- [Connect needs to capabilities and specifications](guides/map-needs-to-capabilities.md#connect-needs-to-capabilities-and-specifications) (How-to)
-
-### Capabilities
-
-Connect an ability to the need it supports, the abilities it depends on and the parts that provide it. Run `dotspec docs capability`.
-
-- [Specify a capability](guides/specify-a-capability.md) (How-to)
-- [How capabilities connect needs to providers](explanations/capabilities.md) (Explanation)
-- [Map needs to capabilities](guides/map-needs-to-capabilities.md) (How-to)
 
 ### Features
 
