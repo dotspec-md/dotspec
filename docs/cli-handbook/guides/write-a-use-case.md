@@ -1,6 +1,6 @@
 # Write a use case
 
-Ask someone who does the work to describe the last time they finished it. What did they want from the system, and what told them they were done? Sketch that interaction first. Add detail where another person could reasonably expect a different result. Cockburn calls this *sketch-and-expand* in *The Mini-Book on Use Cases*, v1.1b, Part 3, “Sketch-and-expand, the writing strategy”. [Cockburn’s books](https://alistaircockburn.com/Books).
+Ask someone who does the work to describe the last time they finished it. What did they want from the system, and what told them they were done? Sketch that interaction first. Add detail where another person could reasonably expect a different result. Cockburn calls this *sketch-and-expand* in *The Mini-Book on Use Cases*, v1.1b, Part 3, “Sketch-and-expand, the writing strategy”. [Cockburn’s books](https://alistaircockburn.com/Books). [Format reference](../explanations/use-cases.md#format-reference).
 
 ## Name the actor, boundary, and finish
 

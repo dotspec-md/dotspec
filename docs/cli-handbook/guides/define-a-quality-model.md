@@ -1,6 +1,6 @@
 # Define a quality model
 
-Use a reusable model when authors of several systems need a shared vocabulary. Have two systems or proposed uses in mind. If the term matters only to one system, give it a [system quality attribute](define-a-system-quality-attribute.md).
+Use a reusable model when authors of several systems need a shared vocabulary. Have two systems or proposed uses in mind. If the term matters only to one system, give it a [system quality attribute](define-a-system-quality-attribute.md). [Format reference](../explanations/quality-models.md#format-reference).
 
 ## Set the scope and basis
 

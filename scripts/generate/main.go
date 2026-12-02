@@ -60,7 +60,16 @@ func run(check bool) error {
 		{"docs/reference/cli.md", reference.String()},
 		{"docs/reference/command-examples.md", gallery},
 	}
-	web, err := webPages(commands, map[string]string{handbookIndex: guideMap})
+	formatPages, err := formatReferences()
+	if err != nil {
+		return err
+	}
+	overrides := map[string]string{handbookIndex: guideMap}
+	for _, page := range formatPages {
+		overrides[page.path] = page.content
+	}
+	files = append(files, formatPages...)
+	web, err := webPages(commands, overrides)
 	if err != nil {
 		return err
 	}

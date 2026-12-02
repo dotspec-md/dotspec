@@ -36,6 +36,7 @@ Each case changes one fact from the walkthrough. The answers come from the autho
 
 | Kind | Case | Answer and source |
 | --- | --- | --- |
+| `quickstart` | The booking desk starts offering another room when it declines a request. Where do you record that decision, and where can a teammate read it? | Edit the requirement’s criterion, rebuild, and open the requirement report printed by the CLI. [Build your first specification](../../docs/cli-handbook/guides/build-your-first-specification.md#change-the-promise) |
 | `job` | A neighbor agrees to collect a parcel. Have I finished the job of getting it to my guest? | Only if the guest has received it or somebody has accepted responsibility for the remaining result. I might establish that by phone even if I never open the list. [Job endpoint](specs/jobs/personal-commitments.job.spec.md#settle-the-commitment) |
 | `system` | The courier emails a delivery receipt. Does the entry move? | The owner reads the message elsewhere and decides what to record. The list has no inbox. [Scope](specs/personal-task-list.system.spec.md#scope) |
 | `feature` | I closed my laptop while waiting on three shops. Which behavior helps me pick one to chase? | I can see which replies I’m still waiting for and which are due for follow-up. [Feature scope](specs/features/follow-up.feature.spec.md#groups) |

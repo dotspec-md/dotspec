@@ -11,6 +11,8 @@ import (
 
 var Layout = specfile.Layout{Kind: "requirement", Collection: "requirements", Suffix: ".requirement.spec.md", SlugExample: "reject-existing-target"}
 
+var Form = specfile.Form[*metadata](Layout.Kind)
+
 var Template = `---
 type: requirement-spec
 ---
@@ -77,7 +79,7 @@ func Parse(data []byte) (*Requirement, error) {
 
 func ParseMarkdown(input *specfile.Markdown) (*Requirement, error) {
 	var meta metadata
-	doc, err := input.TypedOutline(Layout.Kind, &meta)
+	doc, err := Form.Outline(input, &meta)
 	if err != nil {
 		return nil, err
 	}

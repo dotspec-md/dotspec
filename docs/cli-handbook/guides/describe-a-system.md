@@ -1,6 +1,6 @@
 # Describe a system and its boundary
 
-Choose a situation the system is meant to handle and one close enough that a stakeholder might expect it too. Find out who depends on the result and which part of it the team has agreed to deliver.
+Choose a situation the system is meant to handle and one close enough that a stakeholder might expect it too. Find out who depends on the result and which part of it the team has agreed to deliver. [Format reference](../explanations/systems.md#format-reference).
 
 In the directory that will own the system, edit its existing `*.system.spec.md` file. To start a project around a new system, run `dotspec init "Personal task list"` in the project’s directory, substituting your system’s name. It also writes the project’s `dotspec.yaml`. For a system that is part of another, run `dotspec new system "Reminders" --part-of ../specs/personal-task-list.system.spec.md` in the directory that will own it, substituting its name and the path of the enclosing system's declaration relative to that directory. The name in the top-level heading determines the filename.
 

@@ -1,5 +1,6 @@
 ---
 title: "Systems and their boundaries"
+sidebarTitle: "System"
 ---
 
 {/* Generated from docs/cli-handbook/explanations/systems.md by mise run generate. */}
@@ -11,3 +12,17 @@ The To-do system exists to help one person resume unfinished work on one compute
 Bertrand Meyer distinguishes properties the project can decide from conditions the world imposes on it. dotspec lets an author record both in the system specification so a reader can see what a promise depends on. If the team undertook to restore tasks after disk loss, access to the old file would no longer suffice as an assumption for that promise. The team would have to explain where the recoverable copy comes from and what loss it can survive. Silence about disk loss would leave the question open. [Meyer, *Handbook of Requirements and Business Analysis* (2022), §§1.1.1–1.1.2, 1.7.3](https://doi.org/10.1007/978-3-031-06739-6).
 
 To record a boundary and try a case on either side of it, see [Describe a system and its boundary](</guides/describe-a-system>).
+
+## Format reference
+
+| Part | Format |
+| --- | --- |
+| Default file path | `specs/<name-slug>.system.spec.md` |
+| Required frontmatter | `type: system-spec` |
+| Optional frontmatter keys | `glossary_sources`, `id`, `specifications`, `verification` |
+| Title | One nonempty level-one heading before the sections |
+| Level-two headings from `dotspec new system` | `Description`, `Purpose`, `Scope`, `Part of` |
+| Other recognized level-two headings | `Adopts`, `Assumptions`, `Authority`, `Concept uses`, `Constraints`, `Derived from`, `Environment`, `Evidence`, `Glossary`, `Goals`, `Interacts with`, `Open questions`, `Out of scope`, `Overview`, `Project references`, `Provided interfaces`, `Related specifications`, `Relies on`, `Required interfaces`, `Stakeholders`, `Supports`, `Synchronizations` |
+| Required for parsing | `Purpose` |
+
+Run `dotspec check` for advice about missing content.

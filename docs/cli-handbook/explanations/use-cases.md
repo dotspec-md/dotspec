@@ -19,3 +19,16 @@ Approval and refusal both belong in the reviewer’s use case. In either case, t
 The use case owns the interaction and its outcomes. Finance’s rule owns the conditions under which payment needs independent approval. A requirement can carry a distinct software commitment, such as making the recorded decision retrievable after an interruption. In dotspec a branch can cite a rule or a requirement at the point where it matters. A later change to the threshold or the recovery promise then has one place to be made. [Refund rule and its software implications](business-rules.md#how-does-the-rule-reach-the-software).
 
 A delivery story might cover recording a refusal in the first release. The use case still gives the team a place to discuss what happens when a reviewer loses confirmation. Cockburn develops this distinction between the behavioral account and increments of delivery in *Unifying User Stories, Use Cases, and Story Maps*, 2nd ed., §3.5, and *Slice the Problem, Grow the Solution*, v0.95b, ch. 8. [Cockburn’s books](https://alistaircockburn.com/Books) · [Use-Case 3.0, May 2024, pp. 20–23](https://www.ivarjacobson.com/files/use-case_3.0_v1.0.pdf).
+
+## Format reference
+
+| Part | Format |
+| --- | --- |
+| Default file path | `specs/use-cases/<slug>.use-case.spec.md` |
+| Required frontmatter | `type: use-case-spec` |
+| Optional frontmatter keys | `id`, `specifications`, `verification` |
+| Title | One nonempty level-one heading before the sections |
+| Level-two headings from `dotspec new use-case` | `Goal`, `System boundary`, `Primary actor`, `Goal level`, `Main success scenario`, `Extensions` |
+| Other recognized level-two headings | `Adopts`, `Authority`, `Derived from`, `Evidence`, `Involves`, `Minimal guarantees`, `Open questions`, `Preconditions`, `Related specifications`, `Relies on`, `Sequence`, `Specification system`, `Stakeholder interests`, `Success guarantees`, `Supporting actors`, `Supports`, `Trigger` |
+
+All level-two headings are optional for parsing. Run `dotspec check` for advice about missing content.

@@ -13,189 +13,190 @@
   },
   "logo": {
     "dark": "/logo/dark.svg",
-    "href": "https://dotspec.md",
+    "href": "/",
     "light": "/logo/light.svg"
   },
   "name": "dotspec",
   "navbar": {
     "links": [
       {
-        "href": "https://github.com/dotspec-md/dotspec",
-        "label": "GitHub"
-      }
-    ],
-    "primary": {
-      "href": "/get-started/first-requirement",
-      "label": "Quickstart",
-      "type": "button"
-    }
-  },
-  "navigation": {
-    "tabs": [
-      {
-        "groups": [
-          {
-            "group": "Get started",
-            "pages": [
-              "get-started/overview",
-              "get-started/first-requirement",
-              "get-started/write-a-requirement",
-              "get-started/install"
-            ]
-          },
-          {
-            "group": "Examples",
-            "pages": [
-              "examples/restart",
-              {
-                "group": "To-do app",
-                "pages": [
-                  {
-                    "group": "Jobs",
-                    "pages": [
-                      "examples/todo/jobs/see-personal-commitments-through",
-                      "examples/todo/jobs/take-care-of-an-errand-i-have-to-leave-for-later"
-                    ]
-                  },
-                  {
-                    "group": "Use cases",
-                    "pages": [
-                      "examples/todo/use-cases/decide-what-to-do-about-a-waiting-errand",
-                      "examples/todo/use-cases/save-an-errand-for-later",
-                      "examples/todo/use-cases/see-what-is-left-to-do"
-                    ]
-                  },
-                  {
-                    "group": "Features",
-                    "pages": [
-                      "examples/todo/features/follow-up-when-someone-owes-me-a-reply",
-                      "examples/todo/features/pick-up-where-i-left-off"
-                    ]
-                  },
-                  {
-                    "group": "Requirements",
-                    "pages": [
-                      "examples/todo/requirements/keep-recorded-work-available",
-                      "examples/todo/requirements/preserve-tasks-across-restart",
-                      "examples/todo/requirements/show-which-replies-need-follow-up"
-                    ]
-                  },
-                  {
-                    "group": "Business rules",
-                    "pages": [
-                      "examples/todo/business-rules/keep-completed-tasks-until-i-remove-them",
-                      "examples/todo/business-rules/when-a-reply-needs-chasing"
-                    ]
-                  },
-                  {
-                    "group": "Concepts",
-                    "pages": [
-                      "examples/todo/concepts/checklist"
-                    ]
-                  },
-                  {
-                    "group": "Concept uses",
-                    "pages": [
-                      "examples/todo/concept-uses/my-checklist"
-                    ]
-                  },
-                  {
-                    "group": "Interfaces",
-                    "pages": [
-                      "examples/todo/interfaces/task-list-forms"
-                    ]
-                  },
-                  {
-                    "group": "Quality attributes",
-                    "pages": [
-                      "examples/todo/quality/durability/durability"
-                    ]
-                  },
-                  {
-                    "group": "Quality models",
-                    "pages": [
-                      "examples/todo/quality-models/personal-data-quality"
-                    ]
-                  },
-                  {
-                    "group": "Components",
-                    "pages": [
-                      "examples/todo/components/task-service/requirements/acknowledge-after-commit",
-                      "examples/todo/components/task-service/task-service"
-                    ]
-                  },
-                  "examples/todo/assumptions",
-                  "examples/todo/goals",
-                  "examples/todo/quality-models",
-                  "examples/todo/specifications"
-                ],
-                "root": "examples/todo/personal-task-list"
-              },
-              {
-                "group": "Booking desk",
-                "pages": [
-                  {
-                    "group": "Requirements",
-                    "pages": [
-                      "examples/booking-desk/requirements/prevent-a-second-reservation"
-                    ]
-                  },
-                  "examples/booking-desk/specifications"
-                ],
-                "root": "examples/booking-desk/booking-desk"
-              }
-            ]
-          },
-          {
-            "group": "Handbook",
-            "pages": [
-              "handbook",
-              "guides/describe-a-system",
-              "guides/specify-a-component",
-              "guides/write-a-job",
-              "guides/define-the-scope-of-a-feature",
-              "guides/write-a-business-rule",
-              "guides/write-a-use-case",
-              "guides/specify-a-concept",
-              "guides/write-an-assessable-requirement",
-              "guides/review-a-set-of-requirements",
-              "guides/define-a-quality-model",
-              "guides/define-a-system-quality-attribute",
-              "guides/catalog-a-specification",
-              {
-                "group": "Explanations",
-                "pages": [
-                  "explanations/systems",
-                  "explanations/what-belongs-in-a-specification",
-                  "explanations/components",
-                  "explanations/jobs-to-be-done",
-                  "explanations/features",
-                  "explanations/business-rules",
-                  "explanations/use-cases",
-                  "explanations/concepts",
-                  "explanations/requirements",
-                  "explanations/quality-models",
-                  "explanations/system-quality-attributes",
-                  "explanations/specification-sources"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Troubleshooting",
-            "pages": [
-              "troubleshooting/spec-stale"
-            ]
-          }
-        ],
-        "tab": "Documentation"
+        "href": "/get-started/first-requirement",
+        "label": "Quickstart"
       },
       {
-        "groups": [
+        "href": "https://github.com/dotspec-md/dotspec",
+        "icon": "github",
+        "label": "dotspec-md/dotspec"
+      }
+    ]
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Introduction",
+        "pages": [
+          "get-started/overview",
+          "get-started/first-requirement",
+          "get-started/install"
+        ]
+      },
+      {
+        "group": "Specifications",
+        "pages": [
+          "explanations/systems",
+          "explanations/components",
+          "explanations/jobs-to-be-done",
+          "explanations/features",
+          "explanations/business-rules",
+          "explanations/use-cases",
+          "explanations/concepts",
+          "explanations/requirements",
+          "explanations/system-quality-attributes"
+        ]
+      },
+      {
+        "group": "Guides",
+        "pages": [
+          "handbook",
+          "guides/describe-a-system",
+          "guides/specify-a-component",
+          "guides/write-a-job",
+          "guides/define-the-scope-of-a-feature",
+          "guides/write-a-business-rule",
+          "guides/write-a-use-case",
+          "guides/specify-a-concept",
+          "guides/write-an-assessable-requirement",
+          "guides/review-a-set-of-requirements",
+          "guides/define-a-quality-model",
+          "guides/define-a-system-quality-attribute",
+          "guides/catalog-a-specification"
+        ]
+      },
+      {
+        "group": "Examples",
+        "pages": [
           {
+            "expanded": false,
+            "group": "Personal task list",
+            "pages": [
+              {
+                "group": "Jobs",
+                "pages": [
+                  "examples/todo/jobs/see-personal-commitments-through",
+                  "examples/todo/jobs/take-care-of-an-errand-i-have-to-leave-for-later"
+                ]
+              },
+              {
+                "group": "Use cases",
+                "pages": [
+                  "examples/todo/use-cases/decide-what-to-do-about-a-waiting-errand",
+                  "examples/todo/use-cases/save-an-errand-for-later",
+                  "examples/todo/use-cases/see-what-is-left-to-do"
+                ]
+              },
+              {
+                "group": "Features",
+                "pages": [
+                  "examples/todo/features/follow-up-when-someone-owes-me-a-reply",
+                  "examples/todo/features/pick-up-where-i-left-off"
+                ]
+              },
+              {
+                "group": "Requirements",
+                "pages": [
+                  "examples/todo/requirements/keep-recorded-work-available",
+                  "examples/todo/requirements/preserve-tasks-across-restart",
+                  "examples/todo/requirements/show-which-replies-need-follow-up"
+                ]
+              },
+              {
+                "group": "Business rules",
+                "pages": [
+                  "examples/todo/business-rules/keep-completed-tasks-until-i-remove-them",
+                  "examples/todo/business-rules/when-a-reply-needs-chasing"
+                ]
+              },
+              {
+                "group": "Concepts",
+                "pages": [
+                  "examples/todo/concepts/checklist"
+                ]
+              },
+              {
+                "group": "Concept uses",
+                "pages": [
+                  "examples/todo/concept-uses/my-checklist"
+                ]
+              },
+              {
+                "group": "Interfaces",
+                "pages": [
+                  "examples/todo/interfaces/task-list-forms"
+                ]
+              },
+              {
+                "group": "Quality attributes",
+                "pages": [
+                  "examples/todo/quality/durability/durability"
+                ]
+              },
+              {
+                "group": "Quality models",
+                "pages": [
+                  "examples/todo/quality-models/personal-data-quality"
+                ]
+              },
+              {
+                "group": "Components",
+                "pages": [
+                  "examples/todo/components/task-service/requirements/acknowledge-after-commit",
+                  "examples/todo/components/task-service/task-service"
+                ]
+              },
+              "examples/todo/assumptions",
+              "examples/todo/goals",
+              "examples/todo/quality-models",
+              "examples/todo/specifications"
+            ],
+            "root": "examples/todo/personal-task-list"
+          },
+          {
+            "expanded": false,
+            "group": "Booking desk",
+            "pages": [
+              {
+                "group": "Requirements",
+                "pages": [
+                  "examples/booking-desk/requirements/prevent-a-second-reservation"
+                ]
+              },
+              "examples/booking-desk/specifications"
+            ],
+            "root": "examples/booking-desk/booking-desk"
+          }
+        ]
+      },
+      {
+        "group": "Supporting pages",
+        "hidden": true,
+        "pages": [
+          "explanations/what-belongs-in-a-specification",
+          "explanations/specification-sources",
+          "explanations/quality-models",
+          "get-started/write-a-requirement",
+          "troubleshooting/spec-stale",
+          "examples/restart",
+          "index"
+        ],
+        "searchable": true
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          {
+            "expanded": false,
             "group": "CLI reference",
             "pages": [
-              "cli/overview",
               "cli/build",
               "cli/check",
               {
@@ -253,18 +254,14 @@
                 "root": "cli/snapshot"
               },
               "cli/sources"
-            ]
+            ],
+            "root": "cli/overview"
           }
-        ],
-        "tab": "CLI reference"
+        ]
       }
     ]
   },
   "redirects": [
-    {
-      "destination": "/get-started/overview",
-      "source": "/index"
-    },
     {
       "destination": "/get-started/first-requirement",
       "source": "/quickstart"

@@ -1,6 +1,6 @@
 # Define a quality attribute for a system
 
-Start with a system declaration and a concern whose name will help people find and discuss its requirements. Aim for a local definition that lets a second author recognize when the concern applies. A reusable model can supply the starting term. [What a quality means for one system](../explanations/system-quality-attributes.md).
+Start with a system declaration and a concern whose name will help people find and discuss its requirements. Aim for a local definition that lets a second author recognize when the concern applies. A reusable model can supply the starting term. [What a quality means for one system](../explanations/system-quality-attributes.md). [Format reference](../explanations/system-quality-attributes.md#format-reference).
 
 ## Select or define the term
 

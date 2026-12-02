@@ -64,7 +64,7 @@ example before publication. The installers accept an absolute local archive
 directory through `DOTSPEC_RELEASE_DIR` for this test.
 
 After publication, update the temporary redirects for `/install.sh` and
-`/install.ps1` in `mintlify/docs.json` to the raw scripts at that tag. Check
+`/install.ps1` in `mintlify/docs.json` to the raw scripts at that tag and run `mise run generate` to refresh the quickstart version. The web docs workflow installs that release and exercises the quickstart before the redirects go live. Check
 that both public URLs return the tagged contents, then run
 `gh workflow run install-smoke.yml -f tag=vX.Y.Z`. Each runner uses the
-published quickstart commands and checks the example report in the same shell.
+public installer and runs the quickstart through editing the criterion, rebuilding, checking, and reading the revised report.

@@ -17,6 +17,7 @@ jobs:
     env:
       TAG: ${{ inputs.tag }}
     steps:
+      - uses: actions/checkout@v6
       - name: Install and open the booking desk specification
         if: runner.os != 'Windows'
         shell: bash
@@ -24,16 +25,12 @@ jobs:
           export PATH="$HOME/.dotspec/bin:$PATH"
           curl -fsSL https://dotspec.md/install.sh | sh
           dotspec --version | grep -F "dotspec ${TAG#v} ("
-          dotspec init --example booking-desk
-          grep -F 'must decline a second request' booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md
-          dotspec -C booking-desk check
+          python3 scripts/check-release/quickstart.py
       - name: Install and open the booking desk specification
         if: runner.os == 'Windows'
         shell: powershell
         run: |
           irm https://dotspec.md/install.ps1 | iex
           if (!(dotspec --version).StartsWith("dotspec $($env:TAG.Substring(1)) (")) { throw 'Unexpected version' }
-          dotspec init --example booking-desk
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          if (!(Select-String 'must decline a second request' booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md)) { throw 'Missing requirement' }
-          dotspec -C booking-desk check
+          python scripts/check-release/quickstart.py
+          exit $LASTEXITCODE

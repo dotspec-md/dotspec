@@ -1,5 +1,6 @@
 ---
 title: "Components and their responsibilities"
+sidebarTitle: "Component"
 ---
 
 {/* Generated from docs/cli-handbook/explanations/components.md by mise run generate. */}
@@ -11,3 +12,17 @@ The **Task service** accepts changes from the browser and stores them locally. I
 Meyer's *Handbook of Requirements and Business Analysis* distinguishes the parts a system contains from the responsibilities assigned to them and the interfaces through which others obtain service. In dotspec a component explicitly names one parent system or component in **Part of**. That makes the architecture readable even when a team moves code between directories. Interacting with another service also gives a team reason to describe the interface between them. Calling that service tells us who participates in the exchange. To call it a component of this system, we still need to know that it belongs inside the system boundary. [Meyer (2022), §§1.8.1–1.8.2 and 3.6, S.1–S.3](https://doi.org/10.1007/978-3-031-06739-6) · [Task service’s declared parent](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/specs/task-service.component.spec.md#part-of>).
 
 When another part relies on an answer like “the change is on disk,” record where that responsibility lies. [Specify a component](</guides/specify-a-component>).
+
+## Format reference
+
+| Part | Format |
+| --- | --- |
+| Default file path | `specs/<name-slug>.component.spec.md` |
+| Required frontmatter | `type: component-spec` |
+| Optional frontmatter keys | `id`, `specifications`, `verification` |
+| Title | One nonempty level-one heading before the sections |
+| Level-two headings from `dotspec new component` | `Description`, `Part of` |
+| Other recognized level-two headings | `Adopts`, `Architecture`, `Authority`, `Boundary`, `Concept uses`, `Contracts`, `Derived from`, `Evidence`, `Implementation`, `Interacts with`, `Open questions`, `Out of scope`, `Overview`, `Provided interfaces`, `Purpose`, `Related specifications`, `Relies on`, `Required interfaces`, `Responsibilities`, `Supports`, `Synchronizations` |
+| Required for parsing | `Part of` |
+
+Run `dotspec check` for advice about missing content.

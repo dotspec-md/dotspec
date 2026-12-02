@@ -54,13 +54,21 @@ func TestSectionSlotAcceptsThePinnedHeadings(t *testing.T) {
 			titles[title], titles[slot], titles[strings.ToLower(title)], titles[strings.ToUpper(title)] = true, true, true, true
 		}
 	}
-	var got []string
+	var got, enumerated []string
 	for class := range schemaCatalog().Classes {
+		for _, title := range SectionHeadings(class) {
+			enumerated = append(enumerated, class+"\t"+title)
+		}
+
 		for title := range titles {
 			if _, ok := SectionSlot(class, title); ok {
 				got = append(got, class+"\t"+title)
 			}
 		}
+	}
+	slices.Sort(enumerated)
+	if !slices.Equal(enumerated, want) {
+		t.Errorf("reference headings differ from accepted headings:\ngot  %q\nwant %q", enumerated, want)
 	}
 	slices.Sort(got)
 	if !slices.Equal(got, want) {

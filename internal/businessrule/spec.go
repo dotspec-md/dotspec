@@ -10,6 +10,8 @@ import (
 
 var Layout = specfile.Layout{Kind: "business-rule", Collection: "business-rules", Suffix: ".business-rule.spec.md", SlugExample: "purchase-approval"}
 
+var Form = specfile.Form[*metadata](Layout.Kind)
+
 type metadata struct {
 	specfile.Metadata `yaml:",inline"`
 	ID                string `yaml:"id"`
@@ -87,7 +89,7 @@ func Parse(data []byte) (*BusinessRule, error) {
 
 func ParseMarkdown(input *specfile.Markdown) (*BusinessRule, error) {
 	var meta metadata
-	doc, err := input.TypedOutline(Layout.Kind, &meta)
+	doc, err := Form.Outline(input, &meta)
 	if err != nil {
 		return nil, err
 	}

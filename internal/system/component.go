@@ -13,6 +13,8 @@ import (
 
 var ComponentLayout = specfile.ComponentLayout
 
+var ComponentForm = specfile.Form[*metadata](ComponentLayout.Kind)
+
 type Component struct {
 	Name       string
 	ID         string
@@ -21,18 +23,21 @@ type Component struct {
 	advice     []diagnostic.Diagnostic
 }
 
+// ComponentAllowsHeading accounts for the parent link that selects a component’s system.
+func ComponentAllowsHeading(title string) bool { return title != "Specification system" }
+
 func ParseComponent(data []byte) (*Component, error) {
 	return ParseComponentMarkdown(specfile.NewMarkdown(data))
 }
 
 func ParseComponentMarkdown(input *specfile.Markdown) (*Component, error) {
 	var meta metadata
-	doc, err := input.TypedOutline("component", &meta)
+	doc, err := ComponentForm.Outline(input, &meta)
 	if err != nil {
 		return nil, err
 	}
 	for _, section := range doc.Sections {
-		if section.Title == "Specification system" {
+		if !ComponentAllowsHeading(section.Title) {
 			return nil, diagnostic.Error("structure.part-of", "a component selects its governing system through Part of", doc.Location(section.Start, section.Title))
 		}
 	}

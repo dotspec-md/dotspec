@@ -3,8 +3,10 @@ package specfile
 import (
 	"bytes"
 	"fmt"
+	"maps"
 	"reflect"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -100,6 +102,36 @@ func (md *Markdown) MetadataLocation(key string) diagnostic.Location {
 	return diagnostic.Location{Line: 1, Column: 1, Element: key}
 }
 
+// Form binds a built-in kind to the frontmatter schema its parser decodes.
+type Form[T TypedMetadata] string
+
+func (f Form[T]) Outline(md *Markdown, into T) (*Outline, error) {
+	return md.TypedOutline(string(f), into)
+}
+
+func (f Form[T]) FrontmatterFields() []string {
+	var into T
+	fields := metadataFields(into)
+	if !allowsCatalog(string(f)) {
+		delete(fields, SpecificationsField)
+		delete(fields, VerificationField)
+	}
+	return slices.Sorted(maps.Keys(fields))
+}
+
+// metadataFields returns the keys the frontmatter decoder recognizes for its
+// destination. Kind-specific value and catalog rules apply after decoding.
+func metadataFields(into TypedMetadata) map[string]bool {
+	allowed := map[string]bool{SpecificationsField: true, VerificationField: true}
+	for _, f := range reflect.VisibleFields(reflect.TypeOf(into).Elem()) {
+		key, _, _ := strings.Cut(f.Tag.Get("yaml"), ",")
+		if key != "" {
+			allowed[key] = true
+		}
+	}
+	return allowed
+}
+
 // decode strictly decodes the frontmatter into the destination and returns its
 // validated catalog.
 func (md *Markdown) decode(kind string, into TypedMetadata) ([]CatalogEntry, error) {
@@ -115,13 +147,7 @@ func (md *Markdown) decode(kind string, into TypedMetadata) ([]CatalogEntry, err
 	// Node.Decode accepts unknown keys. Check the actual destination's declared
 	// metadata fields first, including fields promoted by an inline embedding.
 	// Catalog entries are validated separately rather than decoded.
-	allowed := map[string]bool{SpecificationsField: true, VerificationField: true}
-	for _, f := range reflect.VisibleFields(reflect.TypeOf(into).Elem()) {
-		key, _, _ := strings.Cut(f.Tag.Get("yaml"), ",")
-		if key != "" {
-			allowed[key] = true
-		}
-	}
+	allowed := metadataFields(into)
 	fields := md.Metadata.Content[0].Content
 	for i := 0; i < len(fields); i += 2 {
 		k := fields[i]

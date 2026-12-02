@@ -4,6 +4,8 @@ sidebarTitle: "Stale specification"
 description: "Rebuild a report after changing a specification and confirm CI will see the same result."
 ---
 
+{/* Generated from docs/cli-handbook/guides/repair-a-stale-specification.md by mise run generate. */}
+
 A project-wide check reports `spec.stale` when a generated page differs from what the current sources would produce. Read the path in the finding. If the intended wording belongs in the product specification, edit its source under `specs/`.
 
 From the project directory, rebuild and check again.
@@ -13,4 +15,7 @@ dotspec build
 dotspec check
 ```
 
-If the build reports a source error, fix the named file and repeat. Review the generated diff and commit the source and report together. In CI, run the check against the committed report before any rebuild so the job can detect stale output. [See an actual failure and successful recheck](/cli/check#check-an-edited-project).
+If the build reports a source error, fix the named file and repeat. Review the generated diff and commit the source and report together. In CI, run the check against the committed report before any rebuild so the job can detect stale output. To try the failure and recovery in a sample project, follow [Write a booking requirement from scratch](</get-started/write-a-requirement#fix-a-stale-report>).
+
+
+[See an actual failure and successful recheck](/cli/check#check-an-edited-project).

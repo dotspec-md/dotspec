@@ -29,7 +29,7 @@ const generatedMarker = " by mise run generate. */}"
 // Each example project's generated specification becomes a sidebar group of the same name.
 var exampleProjects = []struct{ dir, group string }{
 	{"examples/booking-desk", "Booking desk"},
-	{"examples/todo", "To-do app"},
+	{"examples/todo", "Personal task list"},
 }
 
 // Sidebar order and labels for an example's specification folders.
@@ -66,11 +66,35 @@ func webPages(commands *cobra.Command, overrides map[string]string) ([]generated
 	if err != nil {
 		return nil, err
 	}
+	tag, err := publicInstallerTag()
+	if err != nil {
+		return nil, err
+	}
 	var pages []generatedFile
 	for _, doc := range site.docs {
 		body, err := site.rewriteLinks(doc.file, []byte(doc.body))
 		if err != nil {
 			return nil, fmt.Errorf("publish %s: %w", doc.file, err)
+		}
+		switch doc.route {
+		case "handbook":
+			body = "This website follows the main branch. Run `dotspec docs` for the topics and reading commands available in your installed version.\n\n" + strings.TrimSpace(body)
+		case "get-started/first-requirement":
+			body = fmt.Sprintf(`import InstallAlpha from "/snippets/install-alpha.mdx";
+
+## Install dotspec %s
+
+Copy the block for your terminal. The installer prints the version when it is ready.
+
+<InstallAlpha />
+
+[Other install methods](/get-started/install) · [Preview the finished report](/examples/booking-desk/requirements/prevent-a-second-reservation)
+
+%s`, strings.TrimPrefix(tag, "v"), strings.TrimSpace(body))
+		case "get-started/overview":
+			body = overviewTabs(body)
+		case "troubleshooting/spec-stale":
+			body += "\n\n[See an actual failure and successful recheck](/cli/check#check-an-edited-project)."
 		}
 		if doc.report {
 			body = decorateReport(body)
@@ -120,9 +144,8 @@ func webPages(commands *cobra.Command, overrides map[string]string) ([]generated
 		return map[string]any{"group": label, "root": route, "pages": children}
 	}
 	cli := visit(commands).(map[string]any)
-	cli["pages"] = append([]any{cli["root"]}, cli["pages"].([]any)...)
-	delete(cli, "root")
-	groups := map[string]any{"CLI reference": cli, "Handbook": site.handbookGroup()}
+	cli["expanded"] = false
+	groups := map[string]any{"CLI reference": cli, "Guides": site.authoringGroup()}
 	for _, project := range exampleProjects {
 		group, err := site.exampleGroup(project.dir, project.group)
 		if err != nil {
@@ -192,7 +215,11 @@ func loadWebSite(overrides map[string]string) (*webSite, error) {
 		}
 		for _, file := range files {
 			file = filepath.ToSlash(file)
-			if err := add(file, folder+"/"+strings.TrimSuffix(path.Base(file), ".md"), false); err != nil {
+			route := strings.TrimSuffix(strings.TrimPrefix(file, handbookDir), ".md")
+			if presentation, ok := handbookWebPages[route]; ok {
+				route = presentation.route
+			}
+			if err := add(file, route, false); err != nil {
 				return nil, err
 			}
 		}
@@ -227,13 +254,40 @@ func commandRoute(cmd *cobra.Command) string {
 	return "cli/" + strings.ReplaceAll(strings.TrimPrefix(cmd.CommandPath(), cmd.Root().Name()+" "), " ", "-")
 }
 
+// These handbook pages have a dedicated place in the website navigation.
+var handbookWebPages = map[string]struct{ route, label, description string }{
+	"explanations/overview":                 {"get-started/overview", "Overview", "Read a product specification and follow a feature to the use cases and requirements that deliver it."},
+	"guides/build-your-first-specification": {"get-started/first-requirement", "Quickstart", "Generate a worked specification, read the booking guarantee, and change it."},
+	"guides/write-a-booking-requirement":    {"get-started/write-a-requirement", "Write your own", "Start an empty project, write a promise about double booking, and check the generated report."},
+	"guides/repair-a-stale-specification":   {"troubleshooting/spec-stale", "Stale specification", "Rebuild a report after changing a specification and confirm CI will see the same result."},
+	"guides/check-what-survives-a-restart":  {"examples/restart", "", "Follow two everyday errands from a durability requirement to the test that checks it."},
+}
+
 // Shorter sidebar labels for generated pages whose titles repeat their section.
-var sidebarTitles = map[string]string{"handbook": "Choose a topic", "cli/overview": "Overview"}
+var sidebarTitles = map[string]string{
+	"handbook":                               "Browse authoring guides",
+	"cli/overview":                           "Overview",
+	"explanations/systems":                   "System",
+	"explanations/components":                "Component",
+	"explanations/jobs-to-be-done":           "Job to be done",
+	"explanations/features":                  "Feature",
+	"explanations/business-rules":            "Business rule",
+	"explanations/use-cases":                 "Use case",
+	"explanations/concepts":                  "Concept",
+	"explanations/requirements":              "Requirement",
+	"explanations/system-quality-attributes": "System quality attribute",
+}
 
 func webPage(route, title, source, body string) generatedFile {
 	front := fmt.Sprintf("title: %q\n", title)
 	if label, ok := sidebarTitles[route]; ok {
 		front += fmt.Sprintf("sidebarTitle: %q\n", label)
+	}
+	if page, ok := handbookWebPages[strings.TrimSuffix(strings.TrimPrefix(source, handbookDir), ".md")]; ok {
+		if page.label != "" {
+			front += fmt.Sprintf("sidebarTitle: %q\n", page.label)
+		}
+		front += fmt.Sprintf("description: %q\n", page.description)
 	}
 	content := fmt.Sprintf("---\n%s---\n\n{/* Generated from %s%s\n\n%s\n", front, source, generatedMarker, strings.TrimSpace(body))
 	return generatedFile{"mintlify/" + route + ".mdx", content}
@@ -372,21 +426,16 @@ func decorateReport(body string) string {
 	return strings.Join(out, "\n")
 }
 
-// Guides first, in the order the handbook topics present them, then explanations.
-func (s *webSite) handbookGroup() any {
-	var guides, explanations []any
+// List authoring guides in handbook topic order.
+func (s *webSite) authoringGroup() any {
+	pages := []any{"handbook"}
 	seen := map[string]bool{}
 	place := func(doc *webDoc) {
-		if doc == nil || seen[doc.file] {
+		if doc == nil || seen[doc.file] || !strings.HasPrefix(doc.route, "guides/") {
 			return
 		}
 		seen[doc.file] = true
-		switch {
-		case strings.HasPrefix(doc.route, "guides/"):
-			guides = append(guides, doc.route)
-		case strings.HasPrefix(doc.route, "explanations/"):
-			explanations = append(explanations, doc.route)
-		}
+		pages = append(pages, doc.route)
 	}
 	for _, topic := range guide.Topics() {
 		for _, destination := range topic.Pages {
@@ -396,8 +445,7 @@ func (s *webSite) handbookGroup() any {
 	for _, doc := range s.docs {
 		place(doc)
 	}
-	pages := append(append([]any{"handbook"}, guides...), map[string]any{"group": "Explanations", "pages": explanations})
-	return map[string]any{"group": "Handbook", "pages": pages}
+	return map[string]any{"group": "Guides", "pages": pages}
 }
 
 // The system report is the group's landing page. Each specification folder becomes
@@ -448,7 +496,7 @@ func (s *webSite) exampleGroup(project, label string) (any, error) {
 	for _, doc := range indexes {
 		pages = append(pages, doc.route)
 	}
-	return map[string]any{"group": label, "root": root, "pages": pages}, nil
+	return map[string]any{"group": label, "root": root, "pages": pages, "expanded": false}, nil
 }
 
 // Replace each generated group wherever the authored navigation places it.
@@ -501,4 +549,62 @@ func navigationConfig(groups map[string]any) (generatedFile, error) {
 		return generatedFile{}, err
 	}
 	return generatedFile{config, out.String()}, nil
+}
+
+// Both install buttons on the public quickstart must install the displayed release.
+func publicInstallerTag() (string, error) {
+	data, err := os.ReadFile("mintlify/docs.json")
+	if err != nil {
+		return "", err
+	}
+	var config struct {
+		Redirects []struct{ Source, Destination string }
+	}
+	if err := json.Unmarshal(data, &config); err != nil {
+		return "", err
+	}
+	tags := map[string]string{}
+	for _, redirect := range config.Redirects {
+		if redirect.Source != "/install.sh" && redirect.Source != "/install.ps1" {
+			continue
+		}
+		const prefix = "https://raw.githubusercontent.com/dotspec-md/dotspec/"
+		target, pinned := strings.CutPrefix(redirect.Destination, prefix)
+		tag, file, ok := strings.Cut(target, "/")
+		if !pinned || !ok || !strings.HasPrefix(tag, "v") || file != "install"+redirect.Source {
+			return "", fmt.Errorf("expected a tagged installer URL for %s", redirect.Source)
+		}
+		tags[redirect.Source] = tag
+	}
+	if tags["/install.sh"] == "" || tags["/install.sh"] != tags["/install.ps1"] {
+		return "", errors.New("the public installer redirects must select the same release")
+	}
+	return tags["/install.sh"], nil
+}
+
+// The overview's third-level sections are alternative views of the same example.
+func overviewTabs(body string) string {
+	var lines []string
+	inTabs := false
+	for _, line := range strings.Split(body, "\n") {
+		if title, ok := strings.CutPrefix(line, "### "); ok {
+			if inTabs {
+				lines = append(lines, "</Tab>")
+			} else {
+				lines = append(lines, "<Tabs>")
+				inTabs = true
+			}
+			lines = append(lines, "<Tab title="+strconv.Quote(title)+">")
+			continue
+		}
+		if inTabs && strings.HasPrefix(line, "## ") {
+			lines = append(lines, "</Tab>", "</Tabs>", "")
+			inTabs = false
+		}
+		lines = append(lines, line)
+	}
+	if inTabs {
+		lines = append(lines, "</Tab>", "</Tabs>")
+	}
+	return strings.Join(lines, "\n")
 }

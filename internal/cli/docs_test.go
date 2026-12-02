@@ -9,8 +9,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// Specification sources are authored in the frontmatter of every specification type.
-var crossCuttingTopics = map[string]bool{"catalog": true}
+// These handbook topics span several specification types.
+var crossCuttingTopics = map[string]bool{"catalog": true, "quickstart": true}
 
 func TestHandbookTopicsMatchAuthoredDocumentTypes(t *testing.T) {
 	missing := map[string]bool{}

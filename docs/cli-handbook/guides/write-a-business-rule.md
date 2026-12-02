@@ -1,6 +1,6 @@
 # Write a business rule
 
-Start with a policy provision or a decision someone in the organization makes. Find out who has authority to settle its scope.
+Start with a policy provision or a decision someone in the organization makes. Find out who has authority to settle its scope. [Format reference](../explanations/business-rules.md#format-reference).
 
 “We usually get a manager for large refunds.” That interview remark is enough to start a draft. It leaves three decisions open. How large is *large*? Who may approve? What does *usually* allow? Use a recent refund to ask the person who owns the policy how they decided whether it could be paid. [What a business rule governs](../explanations/business-rules.md).
 

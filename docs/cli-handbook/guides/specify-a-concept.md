@@ -1,6 +1,6 @@
 # Specify a concept
 
-Describe something a person can do, the benefit they get from doing it, and the information the behavior depends on. Start with a case you can walk through with that person. The [Checklist explanation](../explanations/concepts.md) follows an errand that someone finishes and later needs to reopen.
+Describe something a person can do, the benefit they get from doing it, and the information the behavior depends on. Start with a case you can walk through with that person. The [Checklist explanation](../explanations/concepts.md) follows an errand that someone finishes and later needs to reopen. [Format reference](../explanations/concepts.md#format-reference).
 
 ## Connect the actions to a purpose
 

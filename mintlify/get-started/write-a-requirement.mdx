@@ -4,7 +4,9 @@ sidebarTitle: "Write your own"
 description: "Start an empty project, write a promise about double booking, and check the generated report."
 ---
 
-With [dotspec installed](/get-started/install), open a fresh directory outside the worked example. Start a project for the front desk of a small hotel.
+{/* Generated from docs/cli-handbook/guides/write-a-booking-requirement.md by mise run generate. */}
+
+With dotspec installed, open a fresh directory outside the worked example. Start a project for the front desk of a small hotel.
 
 ```sh
 dotspec init "Booking desk"
@@ -65,7 +67,7 @@ dotspec build
 dotspec check
 ```
 
-```text nocopy
+```text
 specs/requirements/avoid-double-booking.requirement.spec.md          # edit
 specification/booking-desk.system.spec-report.md                     # open first
 specification/requirements/prevent-a-second-reservation.requirement.spec-report.md
@@ -84,6 +86,6 @@ generated page is stale; run dotspec build in this project
 
 Run `dotspec build` and then `dotspec check`. The check should now report zero errors. Reopen the requirement report to see the new rationale. Commit `dotspec.yaml`, `specs/`, `AGENTS.md`, and `specification/` together.
 
-[Repair a stale specification](/troubleshooting/spec-stale) explains this finding.
+[Repair a stale specification](</troubleshooting/spec-stale>) explains this finding.
 
-To see a requirement checked against a running application, follow [What survives a restart?](/examples/restart). To write your own criterion, use [Write an assessable requirement](/guides/write-an-assessable-requirement).
+To see a requirement checked against a running application, follow [What survives a restart?](</examples/restart>). To write your own criterion, use [Write an assessable requirement](</guides/write-an-assessable-requirement>).

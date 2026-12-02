@@ -8,6 +8,14 @@ import (
 
 var AttributeLayout = specfile.Layout{Kind: "quality-attribute", Suffix: specfile.AttributeSuffix}
 
+var AttributeForm = specfile.Form[*attributeMetadata](AttributeLayout.Kind)
+
+type attributeMetadata struct {
+	specfile.Metadata `yaml:",inline"`
+	ID                string   `yaml:"id"`
+	Parents           []string `yaml:"subattribute_of"`
+}
+
 type AttributeDocument struct {
 	Attribute
 	References *specfile.ReferenceDocument
@@ -18,12 +26,8 @@ func ParseQualityAttribute(path string, data []byte) (*AttributeDocument, error)
 }
 
 func ParseQualityAttributeMarkdown(path string, input *specfile.Markdown) (*AttributeDocument, error) {
-	var meta struct {
-		specfile.Metadata `yaml:",inline"`
-		ID                string   `yaml:"id"`
-		Parents           []string `yaml:"subattribute_of"`
-	}
-	doc, err := input.TypedOutline(AttributeLayout.Kind, &meta)
+	var meta attributeMetadata
+	doc, err := AttributeForm.Outline(input, &meta)
 	if err != nil {
 		return nil, err
 	}

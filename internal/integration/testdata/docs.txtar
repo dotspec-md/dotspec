@@ -30,6 +30,20 @@ stdout 'guides/write-a-job'
 exec dotspec __complete docs jo
 stdout '^job$'
 
+# Shared website guidance is discoverable and opens with an installed CLI.
+exec dotspec docs quickstart
+stdout 'dotspec overview'
+stdout 'Build your first specification'
+exec dotspec docs explanations/overview#save-an-errand
+stdout '^### Save an errand'
+stdout 'dotspec docs examples/todo/specification/use-cases/save-an-errand-for-later.use-case.spec-report.md'
+exec dotspec docs guides/build-your-first-specification
+stdout 'dotspec init --example booking-desk'
+! stdout 'InstallAlpha'
+exec dotspec docs spec.stale
+stdout 'Generated specification is stale'
+stdout 'dotspec check'
+
 # Creating a draft leads directly to the how-to, and its links work offline.
 exec dotspec new job resume
 stdout 'dotspec docs guides/write-a-job'

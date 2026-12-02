@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 	"sync"
@@ -88,6 +89,23 @@ func SectionSlot(class, title string) (string, bool) {
 		return "", false
 	}
 	return slot, true
+}
+
+// SectionHeadings enumerates the Markdown headings accepted by SectionSlot.
+func SectionHeadings(class string) []string {
+	titles := map[string]bool{}
+	for slot := range schemaCatalog().Classes[class].Slots {
+		title := sentenceCase(slot)
+		if _, ok := SectionSlot(class, title); ok {
+			titles[title] = true
+		}
+	}
+	for title := range irregularHeadings {
+		if _, ok := SectionSlot(class, title); ok {
+			titles[title] = true
+		}
+	}
+	return slices.Sorted(maps.Keys(titles))
 }
 
 const verificationProcedureAdvice = "List each verification procedure under verification in the frontmatter, and keep any account of what it exercises under Evidence."

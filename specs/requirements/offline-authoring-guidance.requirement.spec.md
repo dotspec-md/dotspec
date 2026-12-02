@@ -31,6 +31,10 @@ Required local reading in handbook pages and linked walkthroughs opens in the in
 
 Before an instruction to run a command, the reader can identify the working directory, selected project and files it assumes. When an example uses the dotspec checkout, the guidance identifies how to do the same work in the reader’s own project where applicable. A bundled specification can be read from an empty directory. Inspecting or editing a project uses files in the selected project.
 
+The `quickstart` topic introduces the worked example and how specifications fit together. The website and installed handbook publish the same specification explanations and shared walkthroughs from handbook Markdown. The website can add installation steps and navigation. The installed CLI can start at a page or a diagnostic and follow its required reading offline.
+
+Each built-in authoring kind, including reusable quality models, has a format reference in the installed handbook and on the website. It lists the default file path, frontmatter keys and recognized level-two headings for that revision. It distinguishes the headings in a new draft from those required for parsing. The generated documentation check reports stale reference output.
+
 ## Evidence
 
 The [publication check](../../internal/integration/handbook_test.go) follows authored local links from outside the checkout and checks supplemental citations against their repository targets. The [offline discovery scenarios](../../internal/integration/testdata/docs.txtar) exercise help, topic selection, search, diagnostic lookup, exact destinations, completion and redirection. The [package check](../../scripts/package-knowledge/test_package.py) compares index links with the topic catalog.

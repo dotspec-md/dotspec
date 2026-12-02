@@ -37,12 +37,16 @@ This repository is the source of truth for the public docs at `dotspec.md`. Mint
 
 | What are you changing? | Where to edit |
 | --- | --- |
-| Website landing page, quickstart, or navigation | Edit the MDX page under [`mintlify/`](mintlify/) or the navigation in [`docs.json`](mintlify/docs.json). Site-wide styles live in [`style.css`](mintlify/style.css). |
-| How to write a specification | Edit the [CLI handbook](docs/cli-handbook/README.md). The CLI ships these guides offline. Run `mise run generate` to refresh the web handbook in `mintlify/handbook.mdx`, `mintlify/guides/` and `mintlify/explanations/`. |
+| Website landing page, installation controls, or navigation | Edit the MDX page under [`mintlify/`](mintlify/) or the navigation in [`docs.json`](mintlify/docs.json). Site-wide styles live in [`style.css`](mintlify/style.css). |
+| Shared explanations, quickstart, authoring guides, and troubleshooting | Edit the [CLI handbook](docs/cli-handbook/README.md). The CLI ships these guides offline. Run `mise run generate` to refresh their web pages, including the [quickstart](mintlify/get-started/first-requirement.mdx). Each generated page names its source. |
 | Commands, flags, or command output examples | Edit the Cobra command or example and run `mise run generate` to refresh the [CLI reference](docs/reference/cli.md) and [command examples](docs/reference/command-examples.md), along with every public command page in `mintlify/cli/`. |
 | A worked example | Edit the [To-do project](examples/todo/README.md), rebuild its report if the specifications changed, and run `mise run example-check`. Run `mise run generate` to republish its reports under `mintlify/examples/`. Link readers to the relevant source, report section, or test. |
 
-The [website generator](scripts/generate/web.go) publishes every handbook page, every report in the To-do and Booking desk examples, and every public command. It fills the `Handbook`, `To-do app`, `Booking desk` and `CLI reference` groups wherever [`docs.json`](mintlify/docs.json) places them; edit the rest of the navigation by hand. Links between published pages stay on the site, and links to authored sources, tests and code go to GitHub. CI checks the generated files against their sources with `mise run generated-check`.
+The [website generator](scripts/generate/web.go) publishes every handbook page, every report in the To-do and Booking desk examples, and every public command. It fills the `Guides`, `Personal task list`, `Booking desk` and `CLI reference` groups wherever [`docs.json`](mintlify/docs.json) places them; edit the rest of the navigation by hand. Links between published pages stay on the site, and links to authored sources, tests and code go to GitHub. CI checks the generated files against their sources with `mise run generated-check`.
+
+Use ordinary Markdown for shared instructions and link to repository sources by relative path. The CLI supplies offline reading commands. The web generator resolves the same links to web destinations and can add presentation such as tabs or installation controls. Add a topic destination in [topics.json](docs/cli-handbook/topics.json) to make shared material discoverable. The website sidebar and the CLI's first page after creating a draft can have different orders.
+
+The website builds from `main`. An installed CLI carries the handbook from its own revision. The public quickstart names the release selected by the two installer redirects in [docs.json](mintlify/docs.json). The web docs workflow runs the rendered quickstart's commands with that released binary. To run the same check locally, use `python3 scripts/check-release/quickstart.py --binary /absolute/path/to/dotspec`.
 
 For website changes, run the same checks as the web docs workflow from the repository root.
 

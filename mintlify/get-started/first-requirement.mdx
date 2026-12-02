@@ -4,33 +4,39 @@ sidebarTitle: "Quickstart"
 description: "Generate a worked specification, read the booking guarantee, and change it."
 ---
 
+{/* Generated from docs/cli-handbook/guides/build-your-first-specification.md by mise run generate. */}
+
 import InstallAlpha from "/snippets/install-alpha.mdx";
 
-## Install the alpha
+## Install dotspec 0.1.0-alpha.2
 
-Copy the block for your terminal. The installer prints the version when the native CLI is ready.
+Copy the block for your terminal. The installer prints the version when it is ready.
 
 <InstallAlpha />
 
-[Other install methods and installer source](/get-started/install)
+[Other install methods](/get-started/install) · [Preview the finished report](/examples/booking-desk/requirements/prevent-a-second-reservation)
 
 ## Open a worked requirement
 
-In a directory where you keep projects, run:
+With dotspec installed, open a directory where you keep projects. Choose one that does not already contain a `booking-desk` entry. Run the following command.
 
-```sh wrap
+```sh
 dotspec init --example booking-desk
 ```
 
-Open the requirement report printed by the command. Under **Statement**, see what happens when two guests request the same room. Under **Criterion**, see which reservation must remain on the books. [Preview the finished report](/examples/booking-desk/requirements/prevent-a-second-reservation).
+Open the requirement report printed by the command. Under **Statement**, see what happens when two guests request the same room. Under **Criterion**, see which reservation must remain on the books.
 
 ## Change the promise
 
-Open the source file printed by the command. In its criterion, give the desk a more specific response to the second guest, such as offering to check another room. Save the file, then run these commands from the directory where you created the example:
+Open the source file printed by the command. Under **Criterion**, add this sentence.
+
+> Offer to check another room for the second guest.
+
+Save the file. From the directory that contains `booking-desk`, run the following commands.
 
 ```sh
 dotspec -C booking-desk build
 dotspec -C booking-desk check
 ```
 
-Reopen the report and find the revised response under **Criterion**. To start a project with your own system name, follow [Write a booking requirement from scratch](/get-started/write-a-requirement).
+Reopen the report and find the revised response under **Criterion**. To start a project with your own system name, follow [Write a booking requirement from scratch](</get-started/write-a-requirement>).

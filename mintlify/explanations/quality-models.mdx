@@ -15,3 +15,16 @@ A dotspec model can draw on an international standard or a concern familiar to a
 Applying a model in dotspec copies selected attributes and their ancestors into the system as independent declarations. That lets a team tailor a definition to its product. If a later edition broadens the reusable definition, a team can review whether to adopt that change without silently changing the meaning of existing classifications. A requirement draws its labels from its own system's declarations. The acceptable result belongs with that requirement. [System quality attributes](</explanations/system-quality-attributes>).
 
 When several projects could reuse the vocabulary, follow [Define a quality model](</guides/define-a-quality-model>).
+
+## Format reference
+
+| Part | Format |
+| --- | --- |
+| Default file path | `specs/quality-models/<slug>.quality-model.md` |
+| Required frontmatter | `type: quality-model` |
+| Optional frontmatter keys | `id` |
+| Title | One nonempty level-one heading before the sections |
+| Level-two headings from `dotspec new quality-model` | `Description`, `Edition`, `Sources`, `Quality attributes` |
+| Other recognized level-two headings | `Open questions` |
+
+All level-two headings are optional for parsing. Run `dotspec check` for advice about missing content.

@@ -42,3 +42,16 @@ A **job story** expresses a circumstance, motivation and intended progress in on
 A job map describes what the performer seeks to accomplish at each step. Richard Allen’s *User Needs Mapping* starts with a user need and follows the people, procedures and technology the performer relies on. A desired outcome lets the team focus on one difficulty. See *User Needs Mapping* (1st ed., 2025), ch. 4, steps 3–7. [Allen’s worked moviegoer map](https://www.userneedsmapping.com/moviegoer-walkthrough).
 
 In To-do, keeping the entry “Plumber” available tomorrow helps only if the owner can recover the next action from it. A restart test can check that the entry survived. Watching someone resume the errand shows what else they need to consult. [Full desired outcome](../../../examples/todo/specs/jobs/personal-commitments.job.spec.md#less-reconstruction) · [Connect a need to product behavior](../guides/write-a-job.md#connect-a-need-to-product-behavior).
+
+## Format reference
+
+| Part | Format |
+| --- | --- |
+| Default file path | `specs/jobs/<slug>.job.spec.md` |
+| Required frontmatter | `type: job-spec` |
+| Optional frontmatter keys | `id`, `specifications`, `verification` |
+| Title | One nonempty level-one heading before the sections |
+| Level-two headings from `dotspec new job` | `Job`, `Performer`, `Situation`, `Motivation`, `Intended progress` |
+| Other recognized level-two headings | `Adopts`, `Authority`, `Derived from`, `Evidence`, `Open questions`, `Outcomes`, `Related specifications`, `Relies on`, `Specification system`, `Steps`, `Supports` |
+
+All level-two headings are optional for parsing. Run `dotspec check` for advice about missing content.

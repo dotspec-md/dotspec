@@ -31,6 +31,8 @@ func SpecificationAnchor(name string) string {
 	return "specification." + RenderedHeadingIDs{}.Next(name)
 }
 
+func allowsCatalog(kind string) bool { return kind != "quality-model" }
+
 func (md *Markdown) Catalog(kind string) ([]CatalogEntry, error) {
 	var result []CatalogEntry
 	for _, field := range []string{SpecificationsField, VerificationField} {
@@ -38,7 +40,7 @@ func (md *Markdown) Catalog(kind string) ([]CatalogEntry, error) {
 		if list == nil {
 			continue
 		}
-		if kind == "quality-model" {
+		if !allowsCatalog(kind) {
 			return nil, diagnostic.Error("catalog.invalid", "A quality model is reference material. Declare specification sources and verification on a specification.", md.MetadataLocation(field))
 		}
 		entries, err := catalogList(list, field)

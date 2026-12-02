@@ -12,6 +12,8 @@ import (
 
 var Layout = specfile.Layout{Kind: "quality-model", Collection: "quality-models", Suffix: specfile.QualityModelSuffix, SlugExample: "organization-quality"}
 
+var Form = specfile.Form[*metadata](Layout.Kind)
+
 type metadata struct {
 	specfile.Metadata `yaml:",inline"`
 	ID                string `yaml:"id"`
@@ -83,7 +85,7 @@ func Parse(data []byte) (*QualityModel, error) {
 func ParseMarkdown(input *specfile.Markdown) (*QualityModel, error) {
 	data := input.Source
 	var meta metadata
-	doc, err := input.TypedOutline(Layout.Kind, &meta)
+	doc, err := Form.Outline(input, &meta)
 	if err != nil {
 		return nil, err
 	}

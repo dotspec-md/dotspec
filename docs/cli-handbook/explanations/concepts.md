@@ -15,3 +15,16 @@ This is how the actions give the **abstract state** its shape. State captures th
 The Checklist definition makes sense wherever someone needs to track unfinished work. In the To-do system, **My checklist** names a particular use of that definition for one person’s tasks. A different system might use Checklist twice, once for equipment to pack and once for inspections to finish. Both uses could share the meaning of Complete and Reopen while referring to different entries. dotspec gives each use a name in its system or component so a reader can tell which one participates in an interaction. The concept file alone leaves that choice open. Even a single use gives a promise a subject: the restart requirement and the follow-up rule target My checklist, not every system that adopts Checklist. [My checklist in the To-do system](../../../examples/todo/specs/personal-task-list.system.spec.md#my-checklist).
 
 To describe a concept and test its purpose against a change in the story, see [Specify a concept](../guides/specify-a-concept.md).
+
+## Format reference
+
+| Part | Format |
+| --- | --- |
+| Default file path | `specs/concepts/<slug>.concept.spec.md` |
+| Required frontmatter | `type: concept-spec` |
+| Optional frontmatter keys | `id`, `specifications`, `verification` |
+| Title | One nonempty level-one heading before the sections |
+| Level-two headings from `dotspec new concept` | `Purpose`, `State`, `Actions`, `Operational principles` |
+| Other recognized level-two headings | `Adopts`, `Authority`, `Derived from`, `Effects table`, `Evidence`, `Open questions`, `Related specifications`, `Relies on`, `Specification system`, `Supports` |
+
+All level-two headings are optional for parsing. Run `dotspec check` for advice about missing content.

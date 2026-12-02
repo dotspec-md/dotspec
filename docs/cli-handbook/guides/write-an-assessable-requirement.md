@@ -1,6 +1,6 @@
 # Write an assessable requirement
 
-Start with a decision about what the system owes someone. Aim for a requirement that lets a reviewer judge a result, including a case just outside its scope. Have the decision or a reference to its source at hand. [What makes a requirement assessable?](../explanations/requirements.md).
+Start with a decision about what the system owes someone. Aim for a requirement that lets a reviewer judge a result, including a case just outside its scope. Have the decision or a reference to its source at hand. [What makes a requirement assessable?](../explanations/requirements.md) · [Format reference](../explanations/requirements.md#format-reference).
 
 ## Give the commitment a home
 

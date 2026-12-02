@@ -11,9 +11,16 @@ import (
 
 var Layout = specfile.SystemLayout
 
+var Form = specfile.Form[*systemMetadata](Layout.Kind)
+
 type metadata struct {
 	specfile.Metadata `yaml:",inline"`
 	ID                string `yaml:"id,omitempty"`
+}
+
+type systemMetadata struct {
+	metadata        `yaml:",inline"`
+	GlossarySources []string `yaml:"glossary_sources,omitempty"`
 }
 
 const Template = `---
@@ -105,11 +112,8 @@ func Parse(data []byte) (*System, error) {
 
 func ParseMarkdown(input *specfile.Markdown) (*System, error) {
 
-	var meta struct {
-		metadata        `yaml:",inline"`
-		GlossarySources []string `yaml:"glossary_sources,omitempty"`
-	}
-	doc, err := input.TypedOutline(Layout.Kind, &meta)
+	var meta systemMetadata
+	doc, err := Form.Outline(input, &meta)
 	if err != nil {
 		return nil, err
 	}

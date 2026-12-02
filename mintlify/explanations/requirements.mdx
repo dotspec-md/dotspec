@@ -1,5 +1,6 @@
 ---
 title: "What makes a requirement assessable?"
+sidebarTitle: "Requirement"
 ---
 
 {/* Generated from docs/cli-handbook/explanations/requirements.md by mise run generate. */}
@@ -23,3 +24,16 @@ Two readers could agree on how to verify each requirement and still disagree abo
 Bertrand Meyer suggests looking for a counterexample when judging verifiability. Wording that rules out an observable result can guide a test before any test has run. The restart test records entries in all three views, restarts the application and compares the entries it gets back. A passing run is verification evidence for those conditions. Validation asks whether preserving that information actually helps a person resume unfinished work. Observing someone return to their list could reveal that they also need a reminder of the next step. The existing test could still pass. [Meyer, *Handbook of Requirements and Business Analysis* (2022), §4.12](https://doi.org/10.1007/978-3-031-06739-6) · [ISO/IEC/IEEE 29148:2018, §§6.5.2–6.5.3](https://www.iso.org/standard/72089.html) · [To-do verification example](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/restart.requirement.spec.md#evidence>).
 
 To put a commitment into words and try a case on either side of it, follow [Write an assessable requirement](</guides/write-an-assessable-requirement>).
+
+## Format reference
+
+| Part | Format |
+| --- | --- |
+| Default file path | `specs/requirements/<slug>.requirement.spec.md` |
+| Required frontmatter | `type: requirement-spec` |
+| Optional frontmatter keys | `id`, `quality_attributes`, `specifications`, `verification` |
+| Title | One nonempty level-one heading before the sections |
+| Level-two headings from `dotspec new requirement` | `Applies to`, `Statement`, `Rationale` |
+| Other recognized level-two headings | `Adopts`, `Authority`, `Criterion`, `Derived from`, `Evidence`, `Open questions`, `Refines`, `Related specifications`, `Relies on`, `Specification system`, `Supports` |
+
+All level-two headings are optional for parsing. Run `dotspec check` for advice about missing content.

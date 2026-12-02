@@ -11,3 +11,16 @@ For example, the restart requirement covers functioning storage and a restart on
 A system can also group a specific attribute under a broader one. Grouping durability under reliability, for example, would help a reader browsing reliability find the restart requirement. Preserving the entries through a restart could still take longer than the person can wait. Group membership supplies a route to related requirements. Each commitment keeps its own conditions and criteria.
 
 To give a concern its local definition and classify the relevant requirements, follow [Define a quality attribute for a system](../guides/define-a-system-quality-attribute.md).
+
+## Format reference
+
+| Part | Format |
+| --- | --- |
+| Default file path | `specs/quality/<id>/<id>.quality-attribute.spec.md` |
+| Required frontmatter | `type: quality-attribute-spec` |
+| Optional frontmatter keys | `id`, `specifications`, `subattribute_of`, `verification` |
+| Title | One nonempty level-one heading before the sections |
+| Level-two headings from `dotspec new quality-attribute` | `Definition` |
+| Other recognized level-two headings | `Adopts`, `Authority`, `Derived from`, `Evidence`, `Open questions`, `Related specifications`, `Relies on`, `Supports` |
+
+All level-two headings are optional for parsing. Run `dotspec check` for advice about missing content.

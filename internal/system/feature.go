@@ -8,6 +8,8 @@ import (
 
 var FeatureLayout = specfile.Layout{Kind: "feature", Collection: "features", Suffix: ".feature.spec.md", SlugExample: "resume-work"}
 
+var FeatureForm = specfile.Form[*metadata](FeatureLayout.Kind)
+
 type Feature struct {
 	Name       string
 	ID         string
@@ -16,7 +18,7 @@ type Feature struct {
 
 func ParseFeature(input *specfile.Markdown) (*Feature, error) {
 	var meta metadata
-	doc, err := input.TypedOutline(FeatureLayout.Kind, &meta)
+	doc, err := FeatureForm.Outline(input, &meta)
 	if err != nil {
 		return nil, err
 	}

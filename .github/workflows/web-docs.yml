@@ -4,10 +4,14 @@ on:
     branches: [main]
     paths:
       - 'mintlify/**'
+      - 'scripts/check-release/quickstart.py'
+      - 'docs/cli-handbook/guides/build-your-first-specification.md'
       - '.github/workflows/web-docs.yml'
   pull_request:
     paths:
       - 'mintlify/**'
+      - 'scripts/check-release/quickstart.py'
+      - 'docs/cli-handbook/guides/build-your-first-specification.md'
       - '.github/workflows/web-docs.yml'
 permissions:
   contents: read
@@ -25,3 +29,11 @@ jobs:
           package-manager-cache: false
       - run: npm exec --yes --package=mint@4.3.97 -- mint validate
       - run: npm exec --yes --package=mint@4.3.97 -- mint broken-links --check-anchors --check-redirects
+      - name: Exercise the quickstart with its published release
+        working-directory: .
+        shell: bash
+        run: |
+          tag=$(python3 scripts/check-release/quickstart.py --tag)
+          curl -fsSL "https://raw.githubusercontent.com/dotspec-md/dotspec/$tag/install/install.sh" -o "$RUNNER_TEMP/install-dotspec.sh"
+          sh "$RUNNER_TEMP/install-dotspec.sh"
+          python3 scripts/check-release/quickstart.py --binary "$HOME/.dotspec/bin/dotspec"

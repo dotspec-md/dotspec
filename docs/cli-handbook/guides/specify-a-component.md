@@ -1,6 +1,6 @@
 # Specify a component
 
-Identify the responsibility a caller relies on and the part that can discharge it. Choose its parent system or component in the same project. If the caller uses an independently operated system outside that boundary, describe the service the caller requires under **Required interfaces** in the caller’s specification. [Components and their responsibilities](../explanations/components.md).
+Identify the responsibility a caller relies on and the part that can discharge it. Choose its parent system or component in the same project. If the caller uses an independently operated system outside that boundary, describe the service the caller requires under **Required interfaces** in the caller’s specification. [Components and their responsibilities](../explanations/components.md). [Format reference](../explanations/components.md#format-reference).
 
 For a new part, start in your project root with the parent specification and a directory for the part. Create that directory if needed. In the example below the parent is `specs/personal-task-list.system.spec.md` and `app/` has no declaration of its own. Substitute your name and paths. If the part already has a declaration, edit that file.
 

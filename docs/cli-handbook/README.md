@@ -1,5 +1,7 @@
 # The dotspec handbook
 
+New to dotspec? [Build your first specification](guides/build-your-first-specification.md) or read the [dotspec overview](explanations/overview.md).
+
 ## What am I trying to specify?
 
 Choose the subject you want to write about. Open its explanation to understand which decisions belong there, or its how-to guide to draft and assess a specification.
@@ -9,6 +11,14 @@ For the distinction between a specification, one of its parts, and supporting ma
 Run `dotspec docs` from any directory to browse the topics offline.
 
 <!-- Generated topic navigation -->
+
+### Getting started
+
+Build a worked specification, change a requirement, and see how the specifications fit together. Run `dotspec docs quickstart`.
+
+- [Build your first specification](guides/build-your-first-specification.md) (How-to)
+- [dotspec overview](explanations/overview.md) (Explanation)
+- [Write a booking requirement from scratch](guides/write-a-booking-requirement.md) (How-to)
 
 ### Systems
 
@@ -69,6 +79,8 @@ Write a promise a reader can assess and review whether related requirements can 
 - [Write an assessable requirement](guides/write-an-assessable-requirement.md) (How-to)
 - [What makes a requirement assessable?](explanations/requirements.md) (Explanation)
 - [Review a set of requirements](guides/review-a-set-of-requirements.md) (How-to)
+- [Generated specification is stale (spec.stale)](guides/repair-a-stale-specification.md) (How-to)
+- [What survives a restart?](guides/check-what-survives-a-restart.md) (How-to)
 
 ### Quality models
 

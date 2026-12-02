@@ -31,7 +31,7 @@ const repositoryRoot = "../.."
 func invocationPages(t *testing.T) []string {
 	t.Helper()
 	var pages []string
-	for _, dir := range []string{"docs/cli-handbook", "docs/reference", "docs/maintainers", "specs", "internal/integration/specs", "skills"} {
+	for _, dir := range []string{"mintlify", "docs/cli-handbook", "docs/reference", "docs/maintainers", "specs", "internal/integration/specs", "skills"} {
 		pages = append(pages, markdownFiles(t, dir, func(file string) bool {
 			return file != "docs/reference/cli.md" && file != "docs/reference/command-examples.md" &&
 				!strings.HasPrefix(file, "docs/maintainers/plans/")
@@ -57,7 +57,7 @@ func markdownFiles(t *testing.T, dir string, keep func(string) bool) []string {
 	t.Helper()
 	var files []string
 	err := fs.WalkDir(os.DirFS(repositoryRoot), dir, func(file string, entry fs.DirEntry, err error) error {
-		if err == nil && !entry.IsDir() && path.Ext(file) == ".md" && keep(file) {
+		if err == nil && !entry.IsDir() && (path.Ext(file) == ".md" || path.Ext(file) == ".mdx") && keep(file) {
 			files = append(files, file)
 		}
 		return err
@@ -79,6 +79,9 @@ func TestDocumentedInvocationsResolve(t *testing.T) {
 		data, err := os.ReadFile(filepath.Join(repositoryRoot, page))
 		if err != nil {
 			t.Fatal(err)
+		}
+		if strings.HasPrefix(page, "mintlify/") && bytes.Contains(data, []byte(" by mise run generate. */}")) {
+			continue
 		}
 		found = append(found, markdownInvocations(page, data)...)
 	}
@@ -170,6 +173,14 @@ func TestInvocationResolution(t *testing.T) {
 	}
 }
 
+func TestHandwrittenMDXInvocations(t *testing.T) {
+	page := "<Tab title=\"Windows\">\nRun `dotspec docs job`.\n\n```powershell wrap\n.\\dotspec.exe check --obsolete\n```\n</Tab>\n"
+	calls := markdownInvocations("mintlify/sample.mdx", []byte(page))
+	if len(calls) != 2 || calls[0].text != "dotspec docs job" || calls[1].source != "mintlify/sample.mdx:5" || resolveInvocation(calls[1].text) == nil {
+		t.Fatalf("failed to check handwritten MDX commands: %+v", calls)
+	}
+}
+
 func TestInvocationExtraction(t *testing.T) {
 	page := "Run `dotspec check` or `dotspec.yaml`.\n\n```sh\n# setup\ndotspec docs job\n$ dotspec sources --json\n```\n\n```text\ndotspec ignored output\n```\n\nOr `mise exec -- go run . check --all`.\n"
 	var got []string
@@ -211,12 +222,27 @@ func commandLine(value string, checkout bool) (string, bool) {
 			break
 		}
 	}
+	for _, prefix := range []string{"./dotspec ", `.\dotspec.exe `, "npx dotspec@alpha "} {
+		if rest, ok := strings.CutPrefix(value, prefix); ok {
+			return "dotspec " + rest, true
+		}
+	}
+	if strings.HasPrefix(value, "npx ") {
+		if _, args, ok := strings.Cut(value, " dotspec "); ok {
+			return "dotspec " + args, true
+		}
+	}
 	return value, value == "dotspec" || strings.HasPrefix(value, "dotspec ")
 }
+
+var mdxBlockTags = regexp.MustCompile(`(?m)^[ \t]*</?[a-zA-Z][^>\n]*>[ \t]*$`)
 
 // markdownInvocations reads code spans that start with the dotspec command or
 // run it from this checkout's sources, and command lines in shell code blocks.
 func markdownInvocations(page string, data []byte) []invocation {
+	if path.Ext(page) == ".mdx" {
+		data = mdxBlockTags.ReplaceAll(data, nil)
+	}
 	md := specfile.NewMarkdown(data)
 	offset := len(md.Source) - len(md.Body)
 	line := func(at int) string {
@@ -245,7 +271,7 @@ func markdownInvocations(page string, data []byte) []invocation {
 			return mdast.WalkSkipChildren, nil
 		case *mdast.FencedCodeBlock:
 			switch string(n.Language(md.Body)) {
-			case "sh", "shell", "bash", "console", "zsh":
+			case "sh", "shell", "bash", "console", "zsh", "powershell", "pwsh":
 			default:
 				return mdast.WalkSkipChildren, nil
 			}
