@@ -1,27 +1,133 @@
 ---
-title: "dotspec"
-description: "Write software requirements in Markdown, check them with the CLI, and build a specification your team can read."
+title: "Record what your software must do, and why"
+sidebarTitle: "Overview"
+description: "Write requirements in Markdown alongside your code. dotspec builds one specification where readers can follow each promise to the model or contract that defines it, or to the test that checks it."
+mode: "wide"
+keywords: ["requirements", "specification", "Markdown", "traceability", "acceptance test"]
 ---
 
 import InstallAlpha from "/snippets/install-alpha.mdx";
 
-A dotspec project records what a software system must do and why. Its Markdown specifications can point to the exact model assertion, interface contract, or acceptance test that defines or checks a requirement.
+## Follow a promise to its test
+
+This requirement from the To-do example names the test that checks it. `dotspec build` turns it into a report that resolves the test to its definition and lists the other specifications that connect to it.
+
+<Columns cols={2}>
+<div className="report-pair">
+
+<p className="report-pair-label">You write</p>
+
+```markdown specs/requirements/restart.requirement.spec.md (excerpt) wrap
+---
+type: requirement-spec
+quality_attributes: [durability]
+verification:
+  - name: Restart acceptance test
+    source: ../../tests/acceptance.py#verify
+---
+# Preserve tasks across restart
+
+## Statement
+
+After the service acknowledges a change, stopping and restarting it on the same database must preserve each surviving entry’s identity, title and state. …
+
+## Relies on
+
+[Same local storage](../personal-task-list.system.spec.md#same-local-storage).
+```
+
+</div>
+<div className="report-pair">
+
+<p className="report-pair-label">dotspec builds</p>
+
+<div className="report-preview">
+
+<p className="report-preview-title">Preserve tasks across restart</p>
+
+<p className="report-preview-heading">Statement</p>
+
+<div className="spec-statement">
+
+After the service acknowledges a change, stopping and restarting it on the same database must preserve each surviving entry’s identity, title and state. …
+
+</div>
+
+<p className="report-preview-heading">Relies on</p>
+
+[Same local storage](/examples/todo/assumptions#same-local-storage)
+
+<p className="report-preview-heading">Verification</p>
+
+[Restart acceptance test](https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L177), resolved to `def verify` on line 177
+
+<p className="report-preview-heading">Related specifications</p>
+
+- Basis for [Acknowledge after commit](/examples/todo/components/task-service/requirements/acknowledge-after-commit)
+- Feature [Pick up where I left off](/examples/todo/features/pick-up-where-i-left-off)
+- Quality attribute [Durability](/examples/todo/quality/durability/durability)
+
+</div>
+
+[Open the full report](/examples/todo/requirements/preserve-tasks-across-restart)
+
+</div>
+</Columns>
+
+## Write, build, check
+
+<Steps>
+  <Step title="Write a specification">
+    Each specification is a Markdown file under `specs/`. Start a requirement from its template:
+
+    ```sh
+    dotspec new requirement avoid-double-booking
+    ```
+  </Step>
+  <Step title="Build the readable specification">
+    `dotspec build` generates the report under `specification/` and prints its entry point. Commit it with the sources, so teammates can read it where they read the code.
+
+    ```sh
+    dotspec build
+    ```
+  </Step>
+  <Step title="Check that sources and report agree">
+    `dotspec check` reports findings. If you edit a source and forget to rebuild, it tells you:
+
+    ```text nocopy
+    error [spec.stale]
+    generated page is stale; run dotspec build in this project
+    ```
+
+    Run the same check in CI against the committed report. [Repair a stale specification](/troubleshooting/spec-stale)
+  </Step>
+</Steps>
 
 ## Install the alpha
 
 <InstallAlpha />
 
-Then create a worked specification in a new `booking-desk` directory:
+Then create a worked specification in a new `booking-desk` directory and open the requirement report named in the output:
 
-```sh
+```sh wrap
 dotspec init --example booking-desk
 ```
 
-Open the requirement report named in the output. [Other install methods and installer source](/get-started/install)
+[Other install methods and installer source](/get-started/install)
 
-<CardGroup cols={2}>
-  <Card title="Build your first specification" href="/get-started/first-requirement">Edit the double-booking criterion and see your change in the report.</Card>
-  <Card title="Explore the To-do specification" href="/examples/restart-requirement">See which tasks must survive a restart, which storage assumption matters, and which test checks the promise.</Card>
-</CardGroup>
+## Keep going
 
-[Choose a handbook topic](/guides/choose-a-topic) or [look up a CLI command](/cli/overview).
+<Columns cols={2}>
+  <Card title="Build your first specification" icon="play" href="/get-started/first-requirement">
+    Edit the double-booking criterion and see your change in the report.
+  </Card>
+  <Card title="What survives a restart?" icon="rotate" href="/examples/restart">
+    Follow two everyday errands from a durability requirement to the test that kills and restarts the To-do service.
+  </Card>
+  <Card title="Handbook" icon="book-open" href="/handbook">
+    Choose what you want to specify, then open its how-to guide or explanation.
+  </Card>
+  <Card title="CLI reference" icon="terminal" href="/cli/overview">
+    Look up every command and its flags.
+  </Card>
+</Columns>

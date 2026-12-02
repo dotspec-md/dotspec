@@ -1,0 +1,129 @@
+/*
+ * Report sections. scripts/generate wraps the body of these sections in a
+ * class named after the section; the headings stay so their anchors work.
+ */
+#content .spec-statement {
+  border-left: 3px solid rgb(var(--primary));
+  background: rgb(var(--primary) / 0.06);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.875rem 1.25rem;
+  font-size: 1.0625rem;
+}
+
+html.dark #content .spec-statement {
+  border-left-color: rgb(var(--primary-light));
+  background: rgb(var(--primary-light) / 0.08);
+}
+
+#content .spec-statement > :first-child,
+#content .spec-target > :first-child,
+#content .spec-verification > :first-child,
+#content .spec-related > :first-child,
+#content .spec-relation > :first-child {
+  margin-top: 0;
+}
+
+#content .spec-statement > :last-child,
+#content .spec-target > :last-child,
+#content .spec-verification > :last-child,
+#content .spec-related > :last-child,
+#content .spec-relation > :last-child {
+  margin-bottom: 0;
+}
+
+#content .spec-target {
+  border: 1px solid rgb(var(--primary) / 0.35);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+
+html.dark #content .spec-target {
+  border-color: rgb(var(--primary-light) / 0.35);
+}
+
+#content .spec-verification,
+#content .spec-related {
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.25rem;
+}
+
+html.dark #content .spec-verification,
+html.dark #content .spec-related {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* Refines, Relies on, Supports and Derived from read as labelled links. */
+#content h2:has(+ .spec-relation) {
+  margin-top: 1.5rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(107 114 128);
+}
+
+html.dark #content h2:has(+ .spec-relation) {
+  color: rgb(156 163 175);
+}
+
+#content .spec-relation {
+  margin-top: 0;
+}
+
+#content .spec-verification {
+  border-left: 3px solid rgb(var(--primary));
+}
+
+html.dark #content .spec-verification {
+  border-left-color: rgb(var(--primary-light));
+}
+
+/* Landing page: source next to the report it builds. */
+#content .report-pair-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(var(--primary));
+}
+
+html.dark #content .report-pair-label {
+  color: rgb(var(--primary-light));
+}
+
+#content .report-preview {
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+html.dark #content .report-preview {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+#content .report-preview-title {
+  margin: 0 0 1rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+#content .report-preview-heading {
+  margin: 1.25rem 0 0.375rem;
+  font-weight: 600;
+}
+
+/*
+ * The floating assistant bar covers the bottom of the reading column, and the
+ * per-code-block assistant button sits on top of long commands on small
+ * screens. The assistant stays available from the top bar.
+ */
+[data-assistant-bar],
+[data-has-floating-buttons] button[aria-label="Ask Assistant"] {
+  display: none !important;
+}

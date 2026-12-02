@@ -1,0 +1,63 @@
+---
+title: "Show which replies need follow-up"
+---
+
+{/* Generated from examples/todo/specification/requirements/show-which-replies-need-follow-up.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded follow-up date and whether follow-up is due under the [follow-up policy](</examples/todo/business-rules/when-a-reply-needs-chasing>).
+
+</div>
+
+## Applies to
+
+**Targets:** [Task list forms](</examples/todo/interfaces/task-list-forms>).
+
+### Conditions
+
+Use the local calendar day on the computer serving the list when it prepares the page. A page left open overnight is assessed when it is next loaded.
+
+## Criterion
+
+For an entry marked for Friday, Thursday’s view reads **Upcoming**. Friday’s and Saturday’s views read **Follow up now** if the owner is still waiting. In all three cases the owner can see what reply they are chasing. Moving the entry to Open at midnight would violate the promise even if the follow-up date were still visible there.
+
+## Supports
+
+<div className="spec-relation">
+
+[Notice a stalled errand](</examples/todo/jobs/see-personal-commitments-through>).
+
+</div>
+
+## Derived from
+
+<div className="spec-relation">
+
+[When a reply needs chasing](</examples/todo/business-rules/when-a-reply-needs-chasing>).
+
+</div>
+
+## Rationale
+
+Someone who has already called three shops needs to know which call to make again today and what answer to ask for.
+
+## Evidence
+
+The [form acceptance test](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py>) checks the reply, date and cue for entries dated before, on and after today. The [time-zone cases](</examples/todo/quality/durability/durability-sources#saved-follow-up-dates-across-time-zones>) cover returning to a saved list on a different local day.
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Follow up when someone owes me a reply](</examples/todo/features/follow-up-when-someone-owes-me-a-reply>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/follow-up.requirement.spec.md#show-which-replies-need-follow-up>)

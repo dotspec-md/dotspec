@@ -1,130 +1,283 @@
 {
   "$schema": "https://www.mintlify.com/docs.json",
   "colors": {
-    "primary": "#196B55",
+    "dark": "#196B55",
     "light": "#65C7A4",
-    "dark": "#196B55"
+    "primary": "#196B55"
+  },
+  "favicon": "/logo/favicon.svg",
+  "footer": {
+    "socials": {
+      "github": "https://github.com/dotspec-md/dotspec"
+    }
+  },
+  "logo": {
+    "dark": "/logo/dark.svg",
+    "href": "https://dotspec.md",
+    "light": "/logo/light.svg"
   },
   "name": "dotspec",
   "navbar": {
     "links": [
       {
-        "label": "GitHub",
-        "href": "https://github.com/dotspec-md/dotspec"
+        "href": "https://github.com/dotspec-md/dotspec",
+        "label": "GitHub"
       }
-    ]
+    ],
+    "primary": {
+      "href": "/get-started/first-requirement",
+      "label": "Quickstart",
+      "type": "button"
+    }
   },
   "navigation": {
-    "groups": [
+    "tabs": [
       {
-        "group": "Get started",
-        "pages": [
-          "get-started/overview",
-          "get-started/first-requirement",
-          "get-started/install",
-          "get-started/write-a-requirement",
-          "examples/restart",
-          "examples/restart-requirement",
-          "examples/storage-assumption",
-          "troubleshooting/spec-stale"
-        ]
-      },
-      {
-        "group": "Write specifications",
-        "pages": [
-          "guides/choose-a-topic",
-          "guides/describe-a-system",
-          "guides/write-an-assessable-requirement",
-          "guides/catalog-a-specification"
-        ]
-      },
-      {
-        "group": "CLI reference",
-        "pages": [
-          "cli/build",
-          "cli/check",
+        "groups": [
           {
-            "group": "completion",
+            "group": "Get started",
             "pages": [
-              "cli/completion-bash",
-              "cli/completion-fish",
-              "cli/completion-powershell",
-              "cli/completion-zsh"
-            ],
-            "root": "cli/completion"
-          },
-          "cli/docs",
-          "cli/help",
-          "cli/init",
-          {
-            "group": "list",
-            "pages": [
-              "cli/list-business-rule",
-              "cli/list-component",
-              "cli/list-concept",
-              "cli/list-feature",
-              "cli/list-job",
-              "cli/list-quality-attribute",
-              "cli/list-quality-model",
-              "cli/list-requirement",
-              "cli/list-system",
-              "cli/list-use-case"
-            ],
-            "root": "cli/list"
+              "get-started/overview",
+              "get-started/first-requirement",
+              "get-started/write-a-requirement",
+              "get-started/install"
+            ]
           },
           {
-            "group": "new",
+            "group": "Examples",
             "pages": [
-              "cli/new-business-rule",
-              "cli/new-component",
-              "cli/new-concept",
-              "cli/new-feature",
-              "cli/new-job",
-              "cli/new-quality-attribute",
-              "cli/new-quality-model",
-              "cli/new-requirement",
-              "cli/new-system",
-              "cli/new-use-case"
-            ],
-            "root": "cli/new"
+              "examples/restart",
+              {
+                "group": "To-do app",
+                "pages": [
+                  {
+                    "group": "Jobs",
+                    "pages": [
+                      "examples/todo/jobs/see-personal-commitments-through",
+                      "examples/todo/jobs/take-care-of-an-errand-i-have-to-leave-for-later"
+                    ]
+                  },
+                  {
+                    "group": "Use cases",
+                    "pages": [
+                      "examples/todo/use-cases/decide-what-to-do-about-a-waiting-errand",
+                      "examples/todo/use-cases/save-an-errand-for-later",
+                      "examples/todo/use-cases/see-what-is-left-to-do"
+                    ]
+                  },
+                  {
+                    "group": "Features",
+                    "pages": [
+                      "examples/todo/features/follow-up-when-someone-owes-me-a-reply",
+                      "examples/todo/features/pick-up-where-i-left-off"
+                    ]
+                  },
+                  {
+                    "group": "Requirements",
+                    "pages": [
+                      "examples/todo/requirements/keep-recorded-work-available",
+                      "examples/todo/requirements/preserve-tasks-across-restart",
+                      "examples/todo/requirements/show-which-replies-need-follow-up"
+                    ]
+                  },
+                  {
+                    "group": "Business rules",
+                    "pages": [
+                      "examples/todo/business-rules/keep-completed-tasks-until-i-remove-them",
+                      "examples/todo/business-rules/when-a-reply-needs-chasing"
+                    ]
+                  },
+                  {
+                    "group": "Concepts",
+                    "pages": [
+                      "examples/todo/concepts/checklist"
+                    ]
+                  },
+                  {
+                    "group": "Concept uses",
+                    "pages": [
+                      "examples/todo/concept-uses/my-checklist"
+                    ]
+                  },
+                  {
+                    "group": "Interfaces",
+                    "pages": [
+                      "examples/todo/interfaces/task-list-forms"
+                    ]
+                  },
+                  {
+                    "group": "Quality attributes",
+                    "pages": [
+                      "examples/todo/quality/durability/durability"
+                    ]
+                  },
+                  {
+                    "group": "Quality models",
+                    "pages": [
+                      "examples/todo/quality-models/personal-data-quality"
+                    ]
+                  },
+                  {
+                    "group": "Components",
+                    "pages": [
+                      "examples/todo/components/task-service/requirements/acknowledge-after-commit",
+                      "examples/todo/components/task-service/task-service"
+                    ]
+                  },
+                  "examples/todo/assumptions",
+                  "examples/todo/goals",
+                  "examples/todo/quality-models",
+                  "examples/todo/specifications"
+                ],
+                "root": "examples/todo/personal-task-list"
+              },
+              {
+                "group": "Booking desk",
+                "pages": [
+                  {
+                    "group": "Requirements",
+                    "pages": [
+                      "examples/booking-desk/requirements/prevent-a-second-reservation"
+                    ]
+                  },
+                  "examples/booking-desk/specifications"
+                ],
+                "root": "examples/booking-desk/booking-desk"
+              }
+            ]
           },
           {
-            "group": "snapshot",
+            "group": "Handbook",
             "pages": [
-              "cli/snapshot-export",
-              "cli/snapshot-schema",
-              "cli/snapshot-validate"
-            ],
-            "root": "cli/snapshot"
+              "handbook",
+              "guides/describe-a-system",
+              "guides/specify-a-component",
+              "guides/write-a-job",
+              "guides/define-the-scope-of-a-feature",
+              "guides/write-a-business-rule",
+              "guides/write-a-use-case",
+              "guides/specify-a-concept",
+              "guides/write-an-assessable-requirement",
+              "guides/review-a-set-of-requirements",
+              "guides/define-a-quality-model",
+              "guides/define-a-system-quality-attribute",
+              "guides/catalog-a-specification",
+              {
+                "group": "Explanations",
+                "pages": [
+                  "explanations/systems",
+                  "explanations/what-belongs-in-a-specification",
+                  "explanations/components",
+                  "explanations/jobs-to-be-done",
+                  "explanations/features",
+                  "explanations/business-rules",
+                  "explanations/use-cases",
+                  "explanations/concepts",
+                  "explanations/requirements",
+                  "explanations/quality-models",
+                  "explanations/system-quality-attributes",
+                  "explanations/specification-sources"
+                ]
+              }
+            ]
           },
-          "cli/sources"
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "troubleshooting/spec-stale"
+            ]
+          }
         ],
-        "root": "cli/overview"
+        "tab": "Documentation"
+      },
+      {
+        "groups": [
+          {
+            "group": "CLI reference",
+            "pages": [
+              "cli/overview",
+              "cli/build",
+              "cli/check",
+              {
+                "group": "completion",
+                "pages": [
+                  "cli/completion-bash",
+                  "cli/completion-fish",
+                  "cli/completion-powershell",
+                  "cli/completion-zsh"
+                ],
+                "root": "cli/completion"
+              },
+              "cli/docs",
+              "cli/help",
+              "cli/init",
+              {
+                "group": "list",
+                "pages": [
+                  "cli/list-business-rule",
+                  "cli/list-component",
+                  "cli/list-concept",
+                  "cli/list-feature",
+                  "cli/list-job",
+                  "cli/list-quality-attribute",
+                  "cli/list-quality-model",
+                  "cli/list-requirement",
+                  "cli/list-system",
+                  "cli/list-use-case"
+                ],
+                "root": "cli/list"
+              },
+              {
+                "group": "new",
+                "pages": [
+                  "cli/new-business-rule",
+                  "cli/new-component",
+                  "cli/new-concept",
+                  "cli/new-feature",
+                  "cli/new-job",
+                  "cli/new-quality-attribute",
+                  "cli/new-quality-model",
+                  "cli/new-requirement",
+                  "cli/new-system",
+                  "cli/new-use-case"
+                ],
+                "root": "cli/new"
+              },
+              {
+                "group": "snapshot",
+                "pages": [
+                  "cli/snapshot-export",
+                  "cli/snapshot-schema",
+                  "cli/snapshot-validate"
+                ],
+                "root": "cli/snapshot"
+              },
+              "cli/sources"
+            ]
+          }
+        ],
+        "tab": "CLI reference"
       }
     ]
   },
   "redirects": [
     {
-      "source": "/index",
-      "destination": "/get-started/overview"
+      "destination": "/get-started/overview",
+      "source": "/index"
     },
     {
-      "source": "/quickstart",
-      "destination": "/get-started/first-requirement"
+      "destination": "/get-started/first-requirement",
+      "source": "/quickstart"
     },
     {
-      "source": "/handbook",
-      "destination": "/guides/choose-a-topic"
-    },
-    {
-      "source": "/install.sh",
       "destination": "https://raw.githubusercontent.com/dotspec-md/dotspec/v0.1.0-alpha.2/install/install.sh",
-      "permanent": false
+      "permanent": false,
+      "source": "/install.sh"
     },
     {
-      "source": "/install.ps1",
       "destination": "https://raw.githubusercontent.com/dotspec-md/dotspec/v0.1.0-alpha.2/install/install.ps1",
-      "permanent": false
+      "permanent": false,
+      "source": "/install.ps1"
     }
   ],
   "theme": "mint"
