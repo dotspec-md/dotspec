@@ -1,0 +1,9 @@
+exec dotspec init --example booking-desk
+stdout 'Open booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md'
+grep 'must decline a second request' booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md
+exec dotspec -C booking-desk check
+stdout '0 errors'
+status 2 dotspec init --example booking-desk
+exists booking-desk/dotspec.yaml
+status 2 dotspec init --example other
+! exists other

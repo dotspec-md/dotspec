@@ -53,6 +53,8 @@ archives:
 checksum:
   extra_files:
     - glob: .release/dotspec-knowledge.zip
+    - glob: install/install.sh
+    - glob: install/install.ps1
   name_template: checksums.txt
 release:
   draft: true
@@ -61,6 +63,8 @@ release:
   make_latest: false
   extra_files:
     - glob: .release/dotspec-knowledge.zip
+    - glob: install/install.sh
+    - glob: install/install.ps1
   github:
     owner: dotspec-md
     name: dotspec

@@ -17,6 +17,7 @@ How effectively contributors can author, inspect, and maintain specifications.
 
 - [Find authoring guidance in the installed CLI](<../../requirements/find-authoring-guidance-in-the-installed-cli.requirement.spec-report.md>)
 - [Find the governing source of a product decision](<../../requirements/find-the-governing-source-of-a-product-decision.requirement.spec-report.md>)
+- [Open a worked requirement on first run](<../../requirements/open-a-worked-requirement-on-first-run.requirement.spec-report.md>)
 - [Read and verify the generated requirements specification](<../../requirements/read-and-verify-the-generated-requirements-specification.requirement.spec-report.md>)
 
 **Subattributes**

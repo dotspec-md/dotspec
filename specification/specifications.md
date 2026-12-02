@@ -10,6 +10,7 @@ generated_by: dotspec
 - [Adoption into the nearest system, refusal of a declared attribute and parent reuse](<use-cases/adopt-quality-attribute.use-case.sources.md#adoption-into-the-nearest-system-refusal-of-a-declared-attribute-and-parent-reuse>) *(Adopt a quality attribute for a system)*
 - [Advice on assumptions without Basis or Applicability and interfaces without a contract link](<use-cases/check-specifications.use-case.sources.md#advice-on-assumptions-without-basis-or-applicability-and-interfaces-without-a-contract-link>) *(Check specifications before committing)*
 - [Advice permits a successful check](<requirements/advice-permits-success.requirement.spec-report.md>) *(Requirements)*
+- [Booking desk first run](<requirements/open-a-worked-requirement-on-first-run.requirement.sources.md#booking-desk-first-run>) *(Open a worked requirement on first run)*
 - [Build the generated specification](<use-cases/build-generated-specification.use-case.spec-report.md>) *(Use cases)*
 - [Check specifications before committing](<use-cases/check-specifications.use-case.spec-report.md>) *(Use cases)*
 - [Command Invocation](<concepts/cli-interaction.concept.spec-report.md>) *(Concepts)*
@@ -33,6 +34,7 @@ generated_by: dotspec
 - [Job Map](<concepts/job-map.concept.spec-report.md>) *(Concepts)*
 - [Manage Requirements](<jobs/manage-requirements.job.spec-report.md>) *(Jobs)*
 - [Offline guidance](<requirements/find-authoring-guidance-in-the-installed-cli.requirement.sources.md#offline-guidance>) *(Find authoring guidance in the installed CLI)*
+- [Open a worked requirement on first run](<requirements/open-a-worked-requirement-on-first-run.requirement.spec-report.md>) *(Requirements)*
 - [Performance](<quality/performance/performance.quality-attribute.spec-report.md>) *(Quality attributes)*
 - [Prepare specifications for review](<use-cases/prepare-specifications.use-case.spec-report.md>) *(Use cases)*
 - [Preserve source and represented content in specification snapshots](<requirements/model-source-fidelity.requirement.spec-report.md>) *(Requirements)*

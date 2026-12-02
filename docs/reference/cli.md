@@ -206,10 +206,12 @@ Learn more: dotspec docs system
 
 ```sh
 dotspec init Bookings
+dotspec init --example booking-desk
 ```
 
 | Flag | Default | Description |
 | --- | --- | --- |
+| `--example` | `false` | build the named worked example in a new subdirectory (booking-desk) |
 | `-h, --help` | `false` | help for init |
 | `--json` | `false` | emit the result as JSON |
 | `--name <project>` | `` | project name written to dotspec.yaml; defaults to the system name's slug |

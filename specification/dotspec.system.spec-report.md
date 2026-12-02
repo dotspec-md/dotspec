@@ -130,6 +130,7 @@ arguments, standard streams, and exit statuses.
 - [Find the governing source of a product decision](<requirements/find-the-governing-source-of-a-product-decision.requirement.spec-report.md>) — An author must be able to specify behavior in Markdown or name the source that governs it in its native form. …
 - [Inspection preserves source material](<requirements/inspection-preserves-source.requirement.spec-report.md>) — Inspection must leave source-file contents and paths unchanged, without creating, deleting, or renaming source files.
 - [Isolate specification projects in a workspace](<requirements/isolate-specification-projects-in-a-workspace.requirement.spec-report.md>) — Each dotspec.yaml declares the name of the specification project rooted in its directory. …
+- [Open a worked requirement on first run](<requirements/open-a-worked-requirement-on-first-run.requirement.spec-report.md>) — A contributor on macOS, Linux or Windows must be able to install the native CLI for their supported architecture and generate a populated specification with one further command in the same terminal.
 - [Preserve source and represented content in specification snapshots](<requirements/model-source-fidelity.requirement.spec-report.md>) — Export must preserve the meaning and order of authored Markdown, including conditions, criteria, reference destinations, and the locations of unsupported or malformed content. …
 - [Read and verify the generated requirements specification](<requirements/read-and-verify-the-generated-requirements-specification.requirement.spec-report.md>) — For a project with one root system and the generated specification enabled, contributors must be able to generate a deterministic Markdown requirements specification and check its fidelity, navigation, and freshness with the project-wide check. …
 - [Reject initialization at an existing target](<requirements/reject-existing-target.requirement.spec-report.md>) — When the target path already exists, initialization must terminate with an unsuccessful exit status.
@@ -139,6 +140,7 @@ arguments, standard streams, and exit statuses.
 
 - [Adoption into the nearest system, refusal of a declared attribute and parent reuse](<use-cases/adopt-quality-attribute.use-case.sources.md#adoption-into-the-nearest-system-refusal-of-a-declared-attribute-and-parent-reuse>)
 - [Advice on assumptions without Basis or Applicability and interfaces without a contract link](<use-cases/check-specifications.use-case.sources.md#advice-on-assumptions-without-basis-or-applicability-and-interfaces-without-a-contract-link>)
+- [Booking desk first run](<requirements/open-a-worked-requirement-on-first-run.requirement.sources.md#booking-desk-first-run>)
 - [Create and inspect](<use-cases/create-specification.use-case.sources.md#create-and-inspect>)
 - [Diagnostics and exit statuses](<use-cases/check-specifications.use-case.sources.md#diagnostics-and-exit-statuses>)
 - [Export and offline validation](<use-cases/export-specification-model.use-case.sources.md#export-and-offline-validation>)

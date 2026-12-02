@@ -54,3 +54,17 @@ tag and its assets intact. If only npm publication failed, dispatch
 `gh workflow run release.yml -f tag=vX.Y.Z` for the existing release. Check
 `npm view dotspec@<version> dist.integrity` and `npx --yes dotspec@<version> --version`
 after publishing. Issue a new version when a distributed artifact needs a fix.
+
+## Promote the public installers
+
+Before tagging, set the release tag in `install/install.sh` and
+`install/install.ps1`. GoReleaser attaches both files to the draft. The
+release matrix installs from the draft archives and builds the Booking desk
+example before publication. The installers accept an absolute local archive
+directory through `DOTSPEC_RELEASE_DIR` for this test.
+
+After publication, update the temporary redirects for `/install.sh` and
+`/install.ps1` in `mintlify/docs.json` to the raw scripts at that tag. Check
+that both public URLs return the tagged contents, then run
+`gh workflow run install-smoke.yml -f tag=vX.Y.Z`. Each runner uses the
+published quickstart commands and checks the example report in the same shell.

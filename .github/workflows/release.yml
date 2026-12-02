@@ -38,6 +38,10 @@ jobs:
         run: |
           state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)
           if [[ "$state" == false ]]; then exit 1; fi
+      - name: Check installer release pins
+        run: |
+          grep -Fx "    tag=$TAG" install/install.sh
+          grep -Fx "    \$tag = '$TAG'" install/install.ps1
       - run: goreleaser release --clean
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -64,15 +68,38 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Download the draft npm tarball
+      - name: Download draft installers, archives and npm tarball
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           [[ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == true ]]
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'dotspec-*.tgz' --dir "$RUNNER_TEMP/npm-smoke"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'dotspec_*' --pattern 'checksums.txt' --pattern 'install.*' --dir "$RUNNER_TEMP/install-smoke"
           sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)
           echo "RELEASE_SHA=$sha" >> "$GITHUB_ENV"
+      - name: Install the draft archive on macOS or Linux
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/install-smoke"
+          export DOTSPEC_RELEASE_DIR="$PWD"
+          export PATH="$HOME/.dotspec/bin:$PATH"
+          sh install.sh
+          dotspec --version | grep -F "${TAG#v} (${RELEASE_SHA:0:7})"
+          dotspec init --example booking-desk
+          dotspec -C booking-desk check
+      - name: Install the draft archive on Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          Set-Location "$env:RUNNER_TEMP/install-smoke"
+          $env:DOTSPEC_RELEASE_DIR = (Get-Location).Path
+          & ./install.ps1
+          if ((dotspec --version) -ne "dotspec $($env:TAG.Substring(1)) ($($env:RELEASE_SHA.Substring(0,7)))") { throw 'Unexpected build' }
+          dotspec init --example booking-desk
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotspec -C booking-desk check
       - name: Install and exercise the native CLI
         shell: bash
         run: |

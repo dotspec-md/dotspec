@@ -22,8 +22,11 @@ func newInitCommand() *cobra.Command {
 		Use: "init <system-name>", Short: "Start a specification project",
 		Long: "Start a specification project in the working directory. Init writes dotspec.yaml, which declares the project, and the root system specification, whose heading is <system-name> and whose filename is derived from it. The project name defaults to the system name's slug. " +
 			"Init refuses to overwrite either file and exits 2 instead. When the directory lies inside another project, init says so: that project's discovery now stops at the new manifest.\n\nLearn more: dotspec docs system",
-		Example: "dotspec init Bookings", Args: operands(1, 1),
+		Example: "dotspec init Bookings\ndotspec init --example booking-desk", Args: operands(1, 1),
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if example, _ := cmd.Flags().GetBool("example"); example {
+				return initExample(cmd, args[0])
+			}
 			project := flagValue(cmd, "name")
 			if project == "" {
 				project = specfile.NameSlug(args[0])
@@ -54,6 +57,8 @@ func newInitCommand() *cobra.Command {
 		},
 	}
 	stringFlag(cmd.Flags(), "name", "", "<project>", "", "project name written to dotspec.yaml; defaults to the system name's slug")
+	cmd.Flags().Bool("example", false, "build the named worked example in a new subdirectory (booking-desk)")
+	cmd.MarkFlagsMutuallyExclusive("example", "name")
 	addJSON(cmd)
 	return cmd
 }
