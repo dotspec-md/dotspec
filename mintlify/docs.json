@@ -21,6 +21,8 @@
         "pages": [
           "get-started/overview",
           "get-started/first-requirement",
+          "get-started/install",
+          "get-started/write-a-requirement",
           "examples/restart",
           "examples/restart-requirement",
           "examples/storage-assumption",
@@ -113,6 +115,16 @@
     {
       "source": "/handbook",
       "destination": "/guides/choose-a-topic"
+    },
+    {
+      "source": "/install.sh",
+      "destination": "https://raw.githubusercontent.com/dotspec-md/dotspec/v0.1.0-alpha.2/install/install.sh",
+      "permanent": false
+    },
+    {
+      "source": "/install.ps1",
+      "destination": "https://raw.githubusercontent.com/dotspec-md/dotspec/v0.1.0-alpha.2/install/install.ps1",
+      "permanent": false
     }
   ],
   "theme": "mint"

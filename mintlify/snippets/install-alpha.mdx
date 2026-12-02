@@ -1,0 +1,19 @@
+import { PlatformTabs } from "/snippets/platform-tabs.jsx";
+
+<PlatformTabs>
+<Tab title="macOS / Linux / WSL">
+
+```sh
+export PATH="$HOME/.dotspec/bin:$PATH"
+curl -fsSL https://dotspec.md/install.sh | sh
+```
+
+</Tab>
+<Tab title="Windows PowerShell">
+
+```powershell
+irm https://dotspec.md/install.ps1 | iex
+```
+
+</Tab>
+</PlatformTabs>

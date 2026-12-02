@@ -1,0 +1,71 @@
+---
+title: "Install dotspec"
+sidebarTitle: "Install options"
+description: "Install, update, pin, or remove the dotspec CLI on macOS, Linux, and Windows."
+---
+
+import InstallAlpha from "/snippets/install-alpha.mdx";
+
+## Standalone installer
+
+Copy the block for your terminal. It installs the current alpha for your user, checks the release archive against its published SHA-256, and prints the version. You can run `dotspec init --example booking-desk` immediately in the same terminal.
+
+<InstallAlpha />
+
+On macOS and Linux the binary lives in `~/.dotspec/bin`. The installer adds that directory to your shell startup file. On Windows it lives in `%LOCALAPPDATA%\dotspec\bin`, which the installer adds to your user Path. Rerun the same command to update. To remove, delete the installed executable and remove the corresponding PATH entry.
+
+[Read the shell installer](https://github.com/dotspec-md/dotspec/blob/v0.1.0-alpha.2/install/install.sh) · [Read the PowerShell installer](https://github.com/dotspec-md/dotspec/blob/v0.1.0-alpha.2/install/install.ps1)
+
+## Homebrew
+
+On macOS or Linux with Homebrew, run:
+
+```sh
+brew install dotspec-md/tap/dotspec
+```
+
+Update with `brew upgrade dotspec`. Remove with `brew uninstall dotspec`.
+
+## npm and Go
+
+If you already use Node.js, try the handbook with `npx dotspec@alpha docs job`. To install globally or update from the registry's alpha channel, run `npm install --global dotspec@alpha`. Remove with `npm uninstall --global dotspec`.
+
+For the exact npm package attached to alpha.2, including in CI:
+
+```sh
+npx --yes --package=https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec-0.1.0-alpha.2.tgz dotspec --version
+```
+
+With Go installed, build the tagged version:
+
+```sh
+go install github.com/dotspec-md/dotspec@v0.1.0-alpha.2
+```
+
+Put Go's binary directory (`go env GOBIN`, or the `bin` directory under `go env GOPATH` by default) on your PATH. To update, install the new tag. To remove, delete the dotspec executable from that directory.
+
+## Manual download
+
+Choose a release archive for your computer. WSL uses a Linux archive.
+
+| Platform | x64 | Arm64 |
+| --- | --- | --- |
+| macOS | [Intel Mac](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_darwin_amd64.tar.gz) | [Apple silicon](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_darwin_arm64.tar.gz) |
+| Linux | [Linux x64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_linux_amd64.tar.gz) | [Linux Arm64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_linux_arm64.tar.gz) |
+| Windows | [Windows x64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_windows_amd64.zip) | [Windows Arm64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_windows_arm64.zip) |
+
+Download [checksums.txt](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/checksums.txt) from the same release. Compare the digest for the archive filename with the output of `shasum -a 256 FILE` on macOS, `sha256sum FILE` on Linux, or `Get-FileHash FILE -Algorithm SHA256` in PowerShell. Substitute your downloaded filename for `FILE`.
+
+After the digests match, extract the archive. In the extracted directory run `./dotspec --version` or, on Windows, `.\dotspec.exe --version`. For regular use on macOS or Linux, run these commands from the extracted directory:
+
+```sh
+mkdir -p "$HOME/.local/bin"
+install -m 755 dotspec "$HOME/.local/bin/dotspec"
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Add the export to your shell startup file if that directory is missing in new terminals. On Windows, move `dotspec.exe` to a directory you own, open **Edit environment variables for your account**, select **Path → Edit → New**, add that directory, and open a new terminal. To update, replace it with the verified executable from the next release. To remove, delete that executable. The separate `dotspec-knowledge.zip` contains the optional AXM handbook bundle.
+
+## Pin a version in CI
+
+Use the archive and checksum from a specific tag or the exact npm tarball above. Run `dotspec --version` to record the build, then `dotspec check --all` in the checkout. For interactive use, [build your first specification](/get-started/first-requirement).

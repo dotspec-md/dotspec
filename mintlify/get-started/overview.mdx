@@ -3,10 +3,24 @@ title: "dotspec"
 description: "Write software requirements in Markdown, check them with the CLI, and build a specification your team can read."
 ---
 
+import InstallAlpha from "/snippets/install-alpha.mdx";
+
 A dotspec project records what a software system must do and why. Its Markdown specifications can point to the exact model assertion, interface contract, or acceptance test that defines or checks a requirement.
 
+## Install the alpha
+
+<InstallAlpha />
+
+Then create a worked specification in a new `booking-desk` directory:
+
+```sh
+dotspec init --example booking-desk
+```
+
+Open the requirement report named in the output. [Other install methods and installer source](/get-started/install)
+
 <CardGroup cols={2}>
-  <Card title="Build your first specification" href="/get-started/first-requirement">Install the alpha and give a hotel booking desk one promise a teammate can review.</Card>
+  <Card title="Build your first specification" href="/get-started/first-requirement">Edit the double-booking criterion and see your change in the report.</Card>
   <Card title="Explore the To-do specification" href="/examples/restart-requirement">See which tasks must survive a restart, which storage assumption matters, and which test checks the promise.</Card>
 </CardGroup>
 
