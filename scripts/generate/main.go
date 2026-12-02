@@ -60,7 +60,7 @@ func run(check bool) error {
 		{"docs/reference/cli.md", reference.String()},
 		{"docs/reference/command-examples.md", gallery},
 	}
-	web, err := webPages(commands)
+	web, err := webPages(commands, map[string]string{handbookIndex: guideMap})
 	if err != nil {
 		return err
 	}
@@ -69,27 +69,23 @@ func run(check bool) error {
 	for _, f := range web {
 		wanted[f.path] = true
 	}
-	existing, err := filepath.Glob(filepath.Join("mintlify", "cli", "*.mdx"))
-	if err != nil {
-		return err
-	}
 	var stale []string
-	for _, name := range existing {
-		if wanted[filepath.ToSlash(name)] {
-			continue
+	err = filepath.WalkDir("mintlify", func(name string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.IsDir() || filepath.Ext(name) != ".mdx" || wanted[filepath.ToSlash(name)] {
+			return err
 		}
 		data, err := os.ReadFile(name)
-		if err != nil {
+		if err != nil || !bytes.Contains(data, []byte(generatedMarker)) {
 			return err
-		}
-		if !bytes.Contains(data, []byte("{/* Generated from Cobra command tree by mise run generate. */}")) {
-			continue
 		}
 		if check {
-			stale = append(stale, name)
-		} else if err := os.Remove(name); err != nil {
-			return err
+			stale = append(stale, filepath.ToSlash(name))
+			return nil
 		}
+		return os.Remove(name)
+	})
+	if err != nil {
+		return err
 	}
 	for _, file := range files {
 		path := filepath.Join(root, file.path)

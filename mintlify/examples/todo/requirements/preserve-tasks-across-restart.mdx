@@ -6,12 +6,16 @@ title: "Preserve tasks across restart"
 
 ## Statement
 
+<div className="spec-statement">
+
 After the service acknowledges a change, stopping and restarting it on the same
 database must preserve each surviving entry’s identity, title and state. For a waiting entry, the expected reply and follow-up date must also survive. Deleted entries must stay absent.
 
+</div>
+
 ## Applies to
 
-**Targets:** [My checklist](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/concept-uses/my-checklist.concept-use.spec-report.md>).
+**Targets:** [My checklist](</examples/todo/concept-uses/my-checklist>).
 
 ### Conditions
 
@@ -22,23 +26,39 @@ before the process stops.
 
 ### Measure
 
-Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. The cue for the saved date is assessed on the day of return under [Show which replies need follow-up](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/requirements/show-which-replies-need-follow-up.requirement.spec-report.md>).
+Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. The cue for the saved date is assessed on the day of return under [Show which replies need follow-up](</examples/todo/requirements/show-which-replies-need-follow-up>).
 
 ### Target
 
+<div className="spec-target">
+
 Zero discrepancies across Open, Waiting and Completed.
+
+</div>
 
 ## Refines
 
-[Keep recorded work available](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/requirements/keep-recorded-work-available.requirement.spec-report.md>).
+<div className="spec-relation">
+
+[Keep recorded work available](</examples/todo/requirements/keep-recorded-work-available>).
+
+</div>
 
 ## Relies on
 
-[Same local storage](</examples/storage-assumption#same-local-storage>).
+<div className="spec-relation">
+
+[Same local storage](</examples/todo/assumptions#same-local-storage>).
+
+</div>
 
 ## Supports
 
-[Less reconstruction](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction>).
+<div className="spec-relation">
+
+[Less reconstruction](</examples/todo/jobs/see-personal-commitments-through#less-reconstruction>).
+
+</div>
 
 ## Evidence
 
@@ -50,22 +70,30 @@ A list that loses track of earlier decisions forces the person to reconstruct th
 
 ## Verification
 
+<div className="spec-verification">
+
 - [Restart acceptance test](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L177>)
+
+</div>
 
 ## Related specifications
 
+<div className="spec-related">
+
 **Basis for**
 
-- [Acknowledge after commit](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/components/task-service/requirements/acknowledge-after-commit.requirement.spec-report.md>)
+- [Acknowledge after commit](</examples/todo/components/task-service/requirements/acknowledge-after-commit>)
 
 **Feature**
 
-- [Follow up when someone owes me a reply](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>)
-- [Pick up where I left off](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/features/pick-up-where-i-left-off.feature.spec-report.md>)
+- [Follow up when someone owes me a reply](</examples/todo/features/follow-up-when-someone-owes-me-a-reply>)
+- [Pick up where I left off](</examples/todo/features/pick-up-where-i-left-off>)
 
 **Quality attribute**
 
-- [Durability](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/quality/durability/durability.quality-attribute.spec-report.md>)
+- [Durability](</examples/todo/quality/durability/durability>)
+
+</div>
 
 ---
 

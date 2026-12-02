@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"github.com/dotspec-md/dotspec/internal/cli"
+	"github.com/dotspec-md/dotspec/internal/guide"
 	"github.com/spf13/cobra"
 	"os"
 	"path/filepath"
@@ -21,10 +22,20 @@ func TestGeneratedArtifactsAndReadOnlyDriftCheck(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "docs", "cli-handbook", "README.md"), []byte("# Documentation map\n\n<!-- Generated topic navigation -->\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	for _, slug := range publishedGuides {
-		body := "# Test guide\n\n[Related](catalog-a-specification.md#choose-the-source) · [Map](../README.md)\n\n`[Example](example.md)`\n"
-		if err := os.WriteFile(filepath.Join(dir, handbookDir, slug+".md"), []byte(body), 0o644); err != nil {
-			t.Fatal(err)
+	// The generated handbook map links every topic page, so each needs a stand-in.
+	for _, topic := range guide.Topics() {
+		for _, destination := range topic.Pages {
+			page := filepath.Join(dir, destination.Page)
+			if _, err := os.Stat(page); err == nil {
+				continue
+			}
+			body := "# Test guide\n\n[Related](../guides/catalog-a-specification.md#choose-the-source) · [Map](../README.md) · [Source](../../../examples/todo/specs/personal-task-list.system.spec.md)\n\n`[Example](example.md)`\n"
+			if err := os.MkdirAll(filepath.Dir(page), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(page, []byte(body), 0o644); err != nil {
+				t.Fatal(err)
+			}
 		}
 	}
 	if err := os.CopyFS(filepath.Join(dir, "mintlify"), os.DirFS("../../mintlify")); err != nil {
@@ -42,7 +53,7 @@ func TestGeneratedArtifactsAndReadOnlyDriftCheck(t *testing.T) {
 	root.AddCommand(extra)
 	assertRoute := func(name string, want bool) {
 		t.Helper()
-		files, err := webPages(root)
+		files, err := webPages(root, nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -88,7 +99,7 @@ func TestGeneratedArtifactsAndReadOnlyDriftCheck(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, expected := range []string{"/guides/catalog-a-specification#choose-the-source", githubSource + "docs/cli-handbook/README.md", "`[Example](example.md)`"} {
+	for _, expected := range []string{"/guides/catalog-a-specification#choose-the-source", "(</handbook>)", githubSource + "examples/todo/specs/personal-task-list.system.spec.md", "`[Example](example.md)`"} {
 		if !strings.Contains(string(guide), expected) {
 			t.Fatalf("web guide is missing %q", expected)
 		}

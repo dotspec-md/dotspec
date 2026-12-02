@@ -9,43 +9,9 @@ import (
 	"strings"
 
 	"github.com/dotspec-md/dotspec/internal/cli"
-	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
 const restartReport = "examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md"
-const assumptionReport = "examples/todo/specification/assumptions.md"
-
-var reportRoutes = map[string]string{restartReport: "examples/restart-requirement", assumptionReport: "examples/storage-assumption"}
-
-func publishReport(file string) (generatedFile, error) {
-	data, err := os.ReadFile(file)
-	if err != nil {
-		return generatedFile{}, err
-	}
-	_, body, ok := strings.Cut(string(specfile.Normalize(data)), "\n---\n")
-	if !ok {
-		return generatedFile{}, fmt.Errorf("missing report frontmatter: %s", file)
-	}
-	_, body, ok = strings.Cut(body, "\n# ")
-	if !ok {
-		return generatedFile{}, fmt.Errorf("missing report title: %s", file)
-	}
-	title, body, _ := strings.Cut(body, "\n")
-	var lines []string
-	for _, line := range strings.Split(body, "\n") {
-		if !strings.HasPrefix(line, "<!-- dotspec-doc ") {
-			lines = append(lines, line)
-		}
-	}
-	content, err := webGuide(file, []byte(strings.Join(lines, "\n")))
-	if err != nil {
-		return generatedFile{}, err
-	}
-	if file == restartReport {
-		content += "\n\n[Run the restart acceptance test](/examples/restart#run-the-two-checks).\n"
-	}
-	return webPage(reportRoutes[file], title, file, content), nil
-}
 
 // Capture the CLI's real streams and exit codes in a fresh project.
 func checkWalkthrough() (content string, err error) {

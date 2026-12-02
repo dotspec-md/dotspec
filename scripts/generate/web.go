@@ -1,49 +1,84 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"net/url"
 	"os"
 	"path"
+	"path/filepath"
+	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 
+	"github.com/dotspec-md/dotspec/internal/guide"
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/spf13/cobra"
 )
 
-const handbookDir = "docs/cli-handbook/guides/"
+const handbookDir = "docs/cli-handbook/"
+const handbookIndex = handbookDir + "README.md"
 const githubSource = "https://github.com/dotspec-md/dotspec/blob/main/"
+const generatedMarker = " by mise run generate. */}"
 
-var publishedGuides = []string{"describe-a-system", "write-an-assessable-requirement", "catalog-a-specification"}
+// Each example project's generated specification becomes a sidebar group of the same name.
+var exampleProjects = []struct{ dir, group string }{
+	{"examples/booking-desk", "Booking desk"},
+	{"examples/todo", "To-do app"},
+}
 
-func webPages(commands *cobra.Command) ([]generatedFile, error) {
-	var pages []generatedFile
-	for _, slug := range publishedGuides {
-		source := handbookDir + slug + ".md"
-		data, err := os.ReadFile(source)
-		if err != nil {
-			return nil, err
-		}
-		body, err := webGuide(source, specfile.Normalize(data))
-		if err != nil {
-			return nil, fmt.Errorf("publish %s: %w", source, err)
-		}
-		heading, body, ok := strings.Cut(body, "\n")
-		if !ok || !strings.HasPrefix(heading, "# ") {
-			return nil, fmt.Errorf("missing guide title in %s", source)
-		}
-		pages = append(pages, webPage("guides/"+slug, heading[2:], source, body))
+// Sidebar order and labels for an example's specification folders.
+var exampleKinds = []struct{ dir, label string }{
+	{"jobs", "Jobs"},
+	{"use-cases", "Use cases"},
+	{"features", "Features"},
+	{"requirements", "Requirements"},
+	{"business-rules", "Business rules"},
+	{"concepts", "Concepts"},
+	{"concept-uses", "Concept uses"},
+	{"interfaces", "Interfaces"},
+	{"quality", "Quality attributes"},
+	{"quality-models", "Quality models"},
+	{"components", "Components"},
+}
+
+// A Markdown document republished as a web page.
+type webDoc struct {
+	file, route, title, body string
+	report                   bool
+	// Heading anchors as GitHub renders them, mapped to the site's anchor ("" when it has none).
+	anchors map[string]string
+}
+
+type webSite struct {
+	docs   []*webDoc
+	byFile map[string]*webDoc
+}
+
+// overrides supplies content generated in this run, so pages never lag their source by one run.
+func webPages(commands *cobra.Command, overrides map[string]string) ([]generatedFile, error) {
+	site, err := loadWebSite(overrides)
+	if err != nil {
+		return nil, err
 	}
-	for _, file := range []string{restartReport, assumptionReport} {
-		page, err := publishReport(file)
+	var pages []generatedFile
+	for _, doc := range site.docs {
+		body, err := site.rewriteLinks(doc.file, []byte(doc.body))
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("publish %s: %w", doc.file, err)
 		}
-		pages = append(pages, page)
+		if doc.report {
+			body = decorateReport(body)
+		}
+		if doc.file == restartReport {
+			body += "\n\n[Run the restart acceptance test](/examples/restart#run-the-two-checks).\n"
+		}
+		pages = append(pages, webPage(doc.route, doc.title, doc.file, body))
 	}
 	walkthrough, err := checkWalkthrough()
 	if err != nil {
@@ -84,54 +119,105 @@ func webPages(commands *cobra.Command) ([]generatedFile, error) {
 		}
 		return map[string]any{"group": label, "root": route, "pages": children}
 	}
-	group := visit(commands)
-	const config = "mintlify/docs.json"
-	data, err := os.ReadFile(config)
-	if err != nil {
-		return nil, err
-	}
-	var site map[string]json.RawMessage
-	if err = json.Unmarshal(data, &site); err != nil {
-		return nil, err
-	}
-	var nav map[string]json.RawMessage
-	if err = json.Unmarshal(site["navigation"], &nav); err != nil {
-		return nil, err
-	}
-	var groups []json.RawMessage
-	if err = json.Unmarshal(nav["groups"], &groups); err != nil {
-		return nil, err
-	}
-	found := false
-	for i, raw := range groups {
-		var meta struct{ Group string }
-		if err = json.Unmarshal(raw, &meta); err != nil {
+	cli := visit(commands).(map[string]any)
+	cli["pages"] = append([]any{cli["root"]}, cli["pages"].([]any)...)
+	delete(cli, "root")
+	groups := map[string]any{"CLI reference": cli, "Handbook": site.handbookGroup()}
+	for _, project := range exampleProjects {
+		group, err := site.exampleGroup(project.dir, project.group)
+		if err != nil {
 			return nil, err
 		}
-		if meta.Group == "CLI reference" {
-			groups[i], err = json.Marshal(group)
-			if err != nil {
+		groups[project.group] = group
+	}
+	config, err := navigationConfig(groups)
+	if err != nil {
+		return nil, err
+	}
+	return append(pages, config), nil
+}
+
+func loadWebSite(overrides map[string]string) (*webSite, error) {
+	site := &webSite{byFile: map[string]*webDoc{}}
+	add := func(file, route string, report bool) error {
+		var data []byte
+		if content, ok := overrides[file]; ok {
+			data = []byte(content)
+		} else {
+			var err error
+			if data, err = os.ReadFile(file); err != nil {
+				return err
+			}
+		}
+		data = specfile.Normalize(data)
+		doc := &webDoc{file: file, route: route, report: report, anchors: siteAnchors(file, data)}
+		text := string(data)
+		if front, rest, ok := strings.Cut(text, "\n---\n"); ok && strings.HasPrefix(front, "---\n") {
+			text = rest
+		}
+		// Reports open with a breadcrumb; the sidebar already places the page.
+		if !strings.HasPrefix(text, "# ") {
+			_, after, ok := strings.Cut(text, "\n# ")
+			if !ok {
+				return fmt.Errorf("missing title in %s", file)
+			}
+			text = "# " + after
+		}
+		title, body, _ := strings.Cut(strings.TrimPrefix(text, "# "), "\n")
+		var lines []string
+		for _, line := range strings.Split(body, "\n") {
+			// MDX rejects HTML comments, and these only guide maintainers.
+			if trimmed := strings.TrimSpace(line); strings.HasPrefix(trimmed, "<!--") && strings.HasSuffix(trimmed, "-->") {
+				continue
+			}
+			lines = append(lines, line)
+		}
+		doc.title, doc.body = title, strings.Join(lines, "\n")
+		for _, other := range site.docs {
+			if other.route == route {
+				return fmt.Errorf("%s and %s both publish to /%s", other.file, file, route)
+			}
+		}
+		site.docs = append(site.docs, doc)
+		site.byFile[file] = doc
+		return nil
+	}
+	if err := add(handbookIndex, "handbook", false); err != nil {
+		return nil, err
+	}
+	for _, folder := range []string{"guides", "explanations"} {
+		files, err := filepath.Glob(handbookDir + folder + "/*.md")
+		if err != nil {
+			return nil, err
+		}
+		for _, file := range files {
+			file = filepath.ToSlash(file)
+			if err := add(file, folder+"/"+strings.TrimSuffix(path.Base(file), ".md"), false); err != nil {
 				return nil, err
 			}
-			found = true
 		}
 	}
-	if !found {
-		return nil, errors.New("missing CLI reference navigation group")
+	for _, project := range exampleProjects {
+		root := project.dir + "/specification"
+		err := filepath.WalkDir(root, func(file string, entry fs.DirEntry, err error) error {
+			if err != nil || entry.IsDir() || !strings.HasSuffix(file, ".md") {
+				return err
+			}
+			file = filepath.ToSlash(file)
+			rel := strings.TrimPrefix(file, root+"/")
+			// "slug.kind.spec-report.md" publishes as "slug"; linked-source pages as "slug-sources".
+			name, rest, _ := strings.Cut(path.Base(rel), ".")
+			if strings.HasSuffix(rest, ".sources.md") {
+				name += "-sources"
+			}
+			route := path.Join("examples", path.Base(project.dir), path.Dir(rel), name)
+			return add(file, route, true)
+		})
+		if err != nil {
+			return nil, err
+		}
 	}
-	nav["groups"], err = json.Marshal(groups)
-	if err != nil {
-		return nil, err
-	}
-	site["navigation"], err = json.Marshal(nav)
-	if err != nil {
-		return nil, err
-	}
-	data, err = json.MarshalIndent(site, "", "  ")
-	if err != nil {
-		return nil, err
-	}
-	return append(pages, generatedFile{config, string(data) + "\n"}), nil
+	return site, nil
 }
 
 func commandRoute(cmd *cobra.Command) string {
@@ -141,15 +227,22 @@ func commandRoute(cmd *cobra.Command) string {
 	return "cli/" + strings.ReplaceAll(strings.TrimPrefix(cmd.CommandPath(), cmd.Root().Name()+" "), " ", "-")
 }
 
+// Shorter sidebar labels for generated pages whose titles repeat their section.
+var sidebarTitles = map[string]string{"handbook": "Choose a topic", "cli/overview": "Overview"}
+
 func webPage(route, title, source, body string) generatedFile {
-	content := fmt.Sprintf("---\ntitle: %q\n---\n\n{/* Generated from %s by mise run generate. */}\n\n%s\n", title, source, strings.TrimSpace(body))
+	front := fmt.Sprintf("title: %q\n", title)
+	if label, ok := sidebarTitles[route]; ok {
+		front += fmt.Sprintf("sidebarTitle: %q\n", label)
+	}
+	content := fmt.Sprintf("---\n%s---\n\n{/* Generated from %s%s\n\n%s\n", front, source, generatedMarker, strings.TrimSpace(body))
 	return generatedFile{"mintlify/" + route + ".mdx", content}
 }
 
 // Change link destinations without touching examples, labels or heading anchors.
 // The content parser resolves reference-style links and gives byte ranges even
 // when a link contains an image.
-func webGuide(source string, data []byte) (string, error) {
+func (s *webSite) rewriteLinks(source string, data []byte) (string, error) {
 	type replacement struct {
 		start, end int
 		suffix     string
@@ -171,11 +264,12 @@ func webGuide(source string, data []byte) (string, error) {
 		if _, err := os.Stat(file); err != nil {
 			return "", err
 		}
-		slug := strings.TrimSuffix(path.Base(file), ".md")
-		if route, ok := reportRoutes[file]; ok {
-			dest.Path = "/" + route
-		} else if file == handbookDir+slug+".md" && slices.Contains(publishedGuides, slug) {
-			dest.Path = "/guides/" + slug
+		// Authored sources, tests and models stay on GitHub, where readers see the files themselves.
+		if doc := s.byFile[file]; doc != nil && kind == "link" {
+			dest.Path = "/" + doc.route
+			if anchor, ok := doc.anchors[dest.Fragment]; ok {
+				dest.Fragment = anchor
+			}
 		} else {
 			dest.Scheme, dest.Host, dest.Path = "https", "github.com", "/dotspec-md/dotspec/blob/main/"+file
 		}
@@ -204,4 +298,207 @@ func webGuide(source string, data []byte) (string, error) {
 	}
 	out.Write(data[offset:])
 	return out.String(), nil
+}
+
+var duplicateAnchor = regexp.MustCompile(`^(.+)-([0-9]+)$`)
+
+// GitHub numbers repeated headings x, x-1, x-2; Mintlify numbers them x, x-2,
+// x-3 and gives h5 and h6 headings no anchor.
+func siteAnchors(file string, data []byte) map[string]string {
+	anchors := map[string]string{}
+	seen := map[string]int{}
+	parsed := model.ParseContent(file, data)
+	for _, fragment := range parsed.Fragments {
+		anchor := model.String(fragment, "generated_anchor")
+		site := anchor
+		if match := duplicateAnchor.FindStringSubmatch(anchor); match != nil && strconv.Itoa(seen[match[1]]) == match[2] {
+			site = fmt.Sprintf("%s-%d", match[1], seen[match[1]]+1)
+			seen[match[1]]++
+		} else {
+			seen[anchor] = 1
+		}
+		if model.Number(parsed.NodeByID[model.String(fragment, "content_node")]["heading_level"]) >= 5 {
+			site = ""
+		}
+		anchors[anchor] = site
+	}
+	return anchors
+}
+
+// Report sections that get their own styling on the site. Headings stay as
+// written so their anchors keep working; only the section body is wrapped.
+var reportPanels = map[string]string{
+	"## Statement":              "spec-statement",
+	"### Target":                "spec-target",
+	"## Refines":                "spec-relation",
+	"## Relies on":              "spec-relation",
+	"## Supports":               "spec-relation",
+	"## Derived from":           "spec-relation",
+	"## Verification":           "spec-verification",
+	"## Related specifications": "spec-related",
+}
+
+func decorateReport(body string) string {
+	var out []string
+	open, fenced := 0, false
+	closePanel := func() {
+		if open > 0 {
+			for len(out) > 0 && out[len(out)-1] == "" {
+				out = out[:len(out)-1]
+			}
+			out = append(out, "", "</div>", "")
+			open = 0
+		}
+	}
+	for _, line := range strings.Split(body, "\n") {
+		if strings.HasPrefix(line, "```") || strings.HasPrefix(line, "~~~") {
+			fenced = !fenced
+		}
+		if !fenced {
+			level := len(line) - len(strings.TrimLeft(line, "#"))
+			heading := level > 0 && strings.HasPrefix(line[level:], " ")
+			if (heading && level <= open) || line == "---" {
+				closePanel()
+			}
+			if class, ok := reportPanels[line]; ok {
+				out = append(out, line, "", `<div className="`+class+`">`)
+				open = level
+				continue
+			}
+		}
+		out = append(out, line)
+	}
+	closePanel()
+	return strings.Join(out, "\n")
+}
+
+// Guides first, in the order the handbook topics present them, then explanations.
+func (s *webSite) handbookGroup() any {
+	var guides, explanations []any
+	seen := map[string]bool{}
+	place := func(doc *webDoc) {
+		if doc == nil || seen[doc.file] {
+			return
+		}
+		seen[doc.file] = true
+		switch {
+		case strings.HasPrefix(doc.route, "guides/"):
+			guides = append(guides, doc.route)
+		case strings.HasPrefix(doc.route, "explanations/"):
+			explanations = append(explanations, doc.route)
+		}
+	}
+	for _, topic := range guide.Topics() {
+		for _, destination := range topic.Pages {
+			place(s.byFile[filepath.ToSlash(destination.Page)])
+		}
+	}
+	for _, doc := range s.docs {
+		place(doc)
+	}
+	pages := append(append([]any{"handbook"}, guides...), map[string]any{"group": "Explanations", "pages": explanations})
+	return map[string]any{"group": "Handbook", "pages": pages}
+}
+
+// The system report is the group's landing page. Each specification folder becomes
+// a nested group; index pages at the top level follow. Linked-source pages and
+// nested indexes stay reachable through report links only.
+func (s *webSite) exampleGroup(project, label string) (any, error) {
+	prefix := "examples/" + path.Base(project) + "/"
+	root := ""
+	folders := map[string][]*webDoc{}
+	var indexes []*webDoc
+	for _, doc := range s.docs {
+		rel, ok := strings.CutPrefix(doc.route, prefix)
+		if !ok || strings.HasSuffix(doc.route, "-sources") {
+			continue
+		}
+		folder, _, nested := strings.Cut(rel, "/")
+		switch {
+		case !nested && strings.HasSuffix(doc.file, ".system.spec-report.md"):
+			root = doc.route
+		case !nested:
+			indexes = append(indexes, doc)
+		case strings.HasSuffix(doc.file, "report.md"):
+			folders[folder] = append(folders[folder], doc)
+		}
+	}
+	if root == "" {
+		return nil, fmt.Errorf("missing system report in %s", project)
+	}
+	byTitle := func(a, b *webDoc) int { return strings.Compare(a.title, b.title) }
+	var pages []any
+	for _, kind := range exampleKinds {
+		docs := folders[kind.dir]
+		delete(folders, kind.dir)
+		if len(docs) == 0 {
+			continue
+		}
+		slices.SortFunc(docs, byTitle)
+		var routes []any
+		for _, doc := range docs {
+			routes = append(routes, doc.route)
+		}
+		pages = append(pages, map[string]any{"group": kind.label, "pages": routes})
+	}
+	if len(folders) > 0 {
+		return nil, fmt.Errorf("add a sidebar label to exampleKinds for %v", folders)
+	}
+	slices.SortFunc(indexes, byTitle)
+	for _, doc := range indexes {
+		pages = append(pages, doc.route)
+	}
+	return map[string]any{"group": label, "root": root, "pages": pages}, nil
+}
+
+// Replace each generated group wherever the authored navigation places it.
+func navigationConfig(groups map[string]any) (generatedFile, error) {
+	const config = "mintlify/docs.json"
+	data, err := os.ReadFile(config)
+	if err != nil {
+		return generatedFile{}, err
+	}
+	var site any
+	if err = json.Unmarshal(data, &site); err != nil {
+		return generatedFile{}, err
+	}
+	nav, ok := site.(map[string]any)["navigation"]
+	if !ok {
+		return generatedFile{}, errors.New("missing navigation in " + config)
+	}
+	found := map[string]bool{}
+	var replace func(any) any
+	replace = func(node any) any {
+		switch value := node.(type) {
+		case map[string]any:
+			if name, ok := value["group"].(string); ok {
+				if group, ok := groups[name]; ok {
+					found[name] = true
+					return group
+				}
+			}
+			for key, child := range value {
+				value[key] = replace(child)
+			}
+		case []any:
+			for i, child := range value {
+				value[i] = replace(child)
+			}
+		}
+		return node
+	}
+	site.(map[string]any)["navigation"] = replace(nav)
+	for name := range groups {
+		if !found[name] {
+			return generatedFile{}, fmt.Errorf("missing %s navigation group in %s", name, config)
+		}
+	}
+	var out bytes.Buffer
+	encoder := json.NewEncoder(&out)
+	encoder.SetEscapeHTML(false)
+	encoder.SetIndent("", "  ")
+	if err = encoder.Encode(site); err != nil {
+		return generatedFile{}, err
+	}
+	return generatedFile{config, out.String()}, nil
 }
