@@ -20,6 +20,10 @@
   "navbar": {
     "links": [
       {
+        "href": "/get-started/overview",
+        "label": "Docs"
+      },
+      {
         "href": "https://github.com/dotspec-md/dotspec",
         "icon": "github",
         "label": "dotspec-md/dotspec"
