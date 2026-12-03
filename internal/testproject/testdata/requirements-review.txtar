@@ -42,9 +42,9 @@ The team maintains dates, responsibilities and acceptance records here or in its
 ## Retention boundary decision
 
 Resolve acceptable clock offset before retention-boundary test acceptance.
--- specs/business-rules/retention.business-rule.spec.md --
+-- specs/rules/retention.rule.spec.md --
 ---
-type: business-rule-spec
+type: rule-spec
 ---
 # Recovery window
 
@@ -58,7 +58,7 @@ Workspace members may recover accidentally deleted documents during the 30 days 
 
 ## Rationale
 
-The organization commits to a bounded recovery period. This business rule does not itself specify the storage implementation.
+The organization commits to a bounded recovery period. This rule does not itself specify the storage implementation.
 
 ## Applies to
 
@@ -440,7 +440,7 @@ The premise that production clock offset stays within the agreed tolerance, and 
 
 ##### Basis
 
-[Clock observation](#clock-observation) and the [recovery window](business-rules/retention.business-rule.spec.md).
+[Clock observation](#clock-observation) and the [recovery window](rules/retention.rule.spec.md).
 
 ##### Participants
 
@@ -712,7 +712,7 @@ When an authorized workspace member requests restoration before the 30-day recov
 
 ## Derived from
 
-[Recovery window](../business-rules/retention.business-rule.spec.md) supplies the time boundary.
+[Recovery window](../rules/retention.rule.spec.md) supplies the time boundary.
 
 ## Supports
 

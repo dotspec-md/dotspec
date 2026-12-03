@@ -1,6 +1,6 @@
 title: Core domain model
 description: A focused reference for maintainers and authors understanding business requirements, user requirements,
-  software requirements, and their traceability. Business rules describe business constraints independently
+  software requirements, and their traceability. Rules describe the decisions that govern an activity independently
   of enforcement. Jobs describe user progress; use cases describe software interactions. Supporting and generic
   model machinery remains available in the complete reference.
 subsets:
@@ -52,7 +52,7 @@ types:
   - required_interfaces
   - provided_interfaces
   - project_references
-  BusinessRule:
+  Rule:
   - statement
   - applicability
   - applies_to
@@ -206,7 +206,7 @@ diagrams:
   - System
   - Component
   - QualityModel
-  - BusinessRule
+  - Rule
   - Job
   - UseCase
   - Concept
@@ -239,13 +239,13 @@ diagrams:
   nodes:
   - System
   - Component
-  - BusinessRule
+  - Rule
   - Job
   - UseCase
   - Concept
   - Requirement
   paths:
-  - BusinessRule.specification_system
+  - Rule.specification_system
   - Job.specification_system
   - UseCase.specification_system
   - Concept.specification_system
@@ -314,7 +314,7 @@ diagrams:
 - title: Software behavior
   description: Use cases describe interactions and alternatives; concepts describe purposeful state and actions.
     These are complementary views, with no mandatory authoring or execution order. Steps may explicitly illustrate
-    requirements, business rules or actions; this does not prove completeness.
+    requirements, rules or actions; this does not prove completeness.
   nodes:
   - UseCase
   - Scenario
@@ -323,7 +323,7 @@ diagrams:
   - Concept
   - ConceptAction
   - Requirement
-  - BusinessRule
+  - Rule
   paths:
   - UseCase.main_success_scenario
   - UseCase.extensions
@@ -371,19 +371,19 @@ diagrams:
   - JobStep
   - DesiredOutcome
   - Requirement
-  - BusinessRule
+  - Rule
   - DomainElement
   - Goal
   paths:
   - UseCase.subject_system
   - UseCase.supports
   - Requirement.applies_to
-  - BusinessRule.applies_to
+  - Rule.applies_to
   inheritance: false
 - title: Motivation, basis and assumptions
   description: Concern subsets are independent of artifact kind and core/supporting/generic classification.
     Explicit support describes intended contribution; derivation records a basis rather than entailment. Requirements
-    may link directly to a business rule or design decision without an intervening user record. Assumptions
+    may link directly to a rule or design decision without an intervening user record. Assumptions
     condition validity. These links do not impose authoring order or prove satisfaction.
   nodes:
   - TraceableElement
@@ -402,19 +402,19 @@ diagrams:
   inheritance: false
 - title: Requirements and use cases
   description: A requirement file specifies one general property. Use cases describe interactions that exercise it.
-    Refinement preserves a parent commitment and must be acyclic; multiple parents are permitted. A business
-    rule refines only another business rule. Use cases involve named concept uses many-to-many; neither view
+    Refinement preserves a parent commitment and must be acyclic; multiple parents are permitted. A rule
+    refines only another rule. Use cases involve named concept uses many-to-many; neither view
     is the mandatory parent of the other.
   nodes:
   - TraceableElement
   - Requirement
-  - BusinessRule
+  - Rule
   - UseCase
   - ConceptUse
   - Concept
   paths:
   - Requirement.refines
-  - BusinessRule.refines
+  - Rule.refines
   - UseCase.involves
   - ConceptUse.definition
   inheritance: false

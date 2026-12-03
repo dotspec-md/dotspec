@@ -11,8 +11,8 @@ generated_by: dotspec
 - [Decide what to do about a waiting errand](<use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md>) *(Use cases)*
 - [Durability](<quality/durability/durability.quality-attribute.spec-report.md>) *(Quality attributes)*
 - [Follow up when someone owes me a reply](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>) *(Features)*
-- [Follow-up decision table](<business-rules/when-a-reply-needs-chasing.business-rule.sources.md#follow-up-decision-table>) *(When a reply needs chasing)*
-- [Keep completed tasks until I remove them](<business-rules/keep-completed-tasks-until-i-remove-them.business-rule.spec-report.md>) *(Business rules)*
+- [Follow-up decision table](<rules/when-a-reply-needs-chasing.rule.sources.md#follow-up-decision-table>) *(When a reply needs chasing)*
+- [Keep completed tasks until I remove them](<rules/keep-completed-tasks-until-i-remove-them.rule.spec-report.md>) *(Rules)*
 - [Keep recorded work available](<requirements/keep-recorded-work-available.requirement.spec-report.md>) *(Requirements)*
 - [Personal task list](<personal-task-list.system.spec-report.md>) *(Systems)*
 - [Pick up where I left off](<features/pick-up-where-i-left-off.feature.spec-report.md>) *(Features)*
@@ -28,4 +28,4 @@ generated_by: dotspec
 - [Take care of an errand I have to leave for later](<jobs/take-care-of-an-errand-i-have-to-leave-for-later.job.spec-report.md>) *(Jobs)*
 - [Task form actions and fields](<components/task-service/task-service.component.sources.md#task-form-actions-and-fields>) *(Task service)*
 - [Task service](<components/task-service/task-service.component.spec-report.md>) *(Components)*
-- [When a reply needs chasing](<business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md>) *(Business rules)*
+- [When a reply needs chasing](<rules/when-a-reply-needs-chasing.rule.spec-report.md>) *(Rules)*

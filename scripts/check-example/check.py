@@ -17,7 +17,7 @@ ACCEPTANCE = Path("tests/acceptance.py")
 TYPES = {
     "system": ("", "Personal task list"),
     "feature": ("pick-up-where-i-left-off", "Pick up where I left off"),
-    "business-rule": ("completion", "Keep completed tasks until I remove them"),
+    "rule": ("completion", "Keep completed tasks until I remove them"),
     "job": ("personal-commitments", "See personal commitments through"),
     "use-case": ("resume-list", "Decide what to do about a waiting errand"),
     "concept": ("checklist", "Checklist"),
@@ -117,14 +117,14 @@ def check_project(cli, project, tmp):
     job = one("Job", slug="personal-commitments")
     availability = one("Requirement", slug="availability", authored_id="keep-recorded-work-available")
     assert availability["id"] in targets(requirement, "refines"), "missing restart refinement"
-    assert one("BusinessRule", slug="completion")["id"] in targets(availability, "derived_from")
+    assert one("Rule", slug="completion")["id"] in targets(availability, "derived_from")
     assert any(availability["id"] in targets(step, "illustrates") for step in elements
                if step["kind"] == "ScenarioStep" and step["source_document"] == use["source_document"])
     assert job["id"] in targets(use, "supports")
     assert one("DesiredOutcome", owner=job["id"], authored_id="less-reconstruction")["id"] in targets(requirement, "supports")
     sources = {s["id"]: s for s in model["sources"]}
     # This project exercises each specification type and the quality model reference type.
-    root_types = {"System", "Component", "Job", "UseCase", "Concept", "BusinessRule",
+    root_types = {"System", "Component", "Job", "UseCase", "Concept", "Rule",
                   "Requirement", "Feature", "QualityModel", "SystemQualityAttribute"}
     primary = {e["id"]: e for e in elements if e["kind"] in root_types}
     assert {e["kind"] for e in primary.values()} == root_types
@@ -195,7 +195,7 @@ def spec_journey(cli, tmp):
     overview = root.read_text(encoding="utf-8")
     navigation_groups = [
         ("Intent", ["Purpose", "Overview", "Goals", "Stakeholders", "Jobs"]),
-        ("Context", ["Scope", "Environment", "Assumptions", "Business rules"]),
+        ("Context", ["Scope", "Environment", "Assumptions", "Rules"]),
         ("Behavior", ["Features", "Use cases"]),
         ("", ["Quality Attributes"]),
         ("", ["Requirements"]),
@@ -217,7 +217,7 @@ def spec_journey(cli, tmp):
     assert "Preserve tasks across restart" in catalog
     for label, source in [
         ("Renaming an entry by identity", "specs/concepts/rename.als"),
-        ("Follow-up decision table", "specs/business-rules/follow-up.csv"),
+        ("Follow-up decision table", "specs/rules/follow-up.csv"),
         ("Task form actions and fields", "app/list.html"),
     ]:
         declaring_page = follow(root.parent / "specifications.md", label)
@@ -264,7 +264,7 @@ def spec_journey(cli, tmp):
             assert any(target == detail and fragment == anchor for _, target, fragment, _ in markdown_links(page))
     rule = follow(root, "Keep completed tasks until I remove them")
     statement = rule.read_text(encoding="utf-8").split("## Statement\n\n", 1)[1].split("\n\n", 1)[0]
-    assert statement in overview.split("\n## Business rules\n", 1)[1].split("\n## ", 1)[0]
+    assert statement in overview.split("\n## Rules\n", 1)[1].split("\n## ", 1)[0]
     stakeholders = overview.split("## Stakeholders\n", 1)[1].split("\n## ", 1)[0]
     assert 'personal-task-list.system.spec.md#list-owner"} -->' in stakeholders
     assert "[View section source]" not in stakeholders
@@ -281,7 +281,7 @@ def spec_journey(cli, tmp):
     assert "\n  - [My checklist](<concept-uses/my-checklist.concept-use.spec-report.md>)" in concepts
     assert follow(root, "Checklist") == follow(follow(root, "My checklist"), "Checklist")
     for collection, name, fragment in (
-        ("Business rules", "Keep completed tasks until I remove them", "business-rules"),
+        ("Rules", "Keep completed tasks until I remove them", "rules"),
         ("Jobs", "See personal commitments through", "jobs"),
         ("Requirements", "Preserve tasks across restart", "requirements"),
         ("Use cases", "Decide what to do about a waiting errand", "use-cases"),

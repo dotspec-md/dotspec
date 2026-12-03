@@ -16,7 +16,7 @@
   {
     "page": "docs/reference/layout.md",
     "rules": {
-      "layout.business-rule-name": "project-layout",
+      "layout.rule-name": "project-layout",
       "layout.concept-name": "project-layout",
       "layout.job-name": "project-layout",
       "layout.quality-model-name": "project-layout",

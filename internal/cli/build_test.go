@@ -353,8 +353,8 @@ func TestOverviewListsEverySpecificationWithOrWithoutPreview(t *testing.T) {
 	const system = "---\ntype: system-spec\n---\n# Notes\n\n## Purpose\nKeep notes.\n\n## Scope\nOne notebook.\n\n"
 	for _, name := range []string{"Draft", "Review", "Publish", "Archive"} {
 		slug := strings.ToLower(name)
-		writeFixture(t, "specs/business-rules/"+slug+".business-rule.spec.md",
-			"---\ntype: business-rule-spec\n---\n# "+name+" rule\n\n## Statement\nKeep the "+slug+" record.\n\n## Applies to\n**Targets:** [Notes](../notes.system.spec.md).\n")
+		writeFixture(t, "specs/rules/"+slug+".rule.spec.md",
+			"---\ntype: rule-spec\n---\n# "+name+" rule\n\n## Statement\nKeep the "+slug+" record.\n\n## Applies to\n**Targets:** [Notes](../notes.system.spec.md).\n")
 		writeFixture(t, "specs/features/"+slug+".feature.spec.md", "---\ntype: feature-spec\n---\n# "+name+" notes\n")
 	}
 	for _, narrative := range []string{"", "The archive keeps all published notes."} {
@@ -367,13 +367,13 @@ func TestOverviewListsEverySpecificationWithOrWithoutPreview(t *testing.T) {
 			t.Fatal(err)
 		}
 		page := string(data)
-		for _, route := range []string{"[Business rules](<#business-rules>)", "[Features](<#features>)"} {
+		for _, route := range []string{"[Rules](<#rules>)", "[Features](<#features>)"} {
 			if strings.Count(page, route) != 1 {
 				t.Fatalf("expected one navigation route %s in %s", route, page)
 			}
 		}
 		if strings.Contains(page, "## Requirements\n") || !strings.Contains(page, "## Features\n\n- [Archive notes]") ||
-			!strings.Contains(page, "## Business rules\n\n- [Archive rule]") || !strings.Contains(page, narrative) {
+			!strings.Contains(page, "## Rules\n\n- [Archive rule]") || !strings.Contains(page, narrative) {
 			t.Fatal(page)
 		}
 	}
@@ -1091,10 +1091,10 @@ func TestReportPreviewsAsCollectionsGrow(t *testing.T) {
 
 	// A second parent can live in another project, where the authored file
 	// remains the destination. Both parents belong on the refining requirement.
-	const rulePath = "policy/specs/business-rules/retention.business-rule.spec.md"
+	const rulePath = "policy/specs/rules/retention.rule.spec.md"
 	writeFixture(t, "policy/dotspec.yaml", "name: policy\n")
 	writeFixture(t, "policy/specs/policy.system.spec.md", "---\ntype: system-spec\n---\n# Policy\n\n## Purpose\nRetain notes.\n\n## Scope\nShared policy.\n")
-	writeFixture(t, rulePath, "---\ntype: business-rule-spec\n---\n# Retention\n\n## Statement\nKeep archived notes.\n")
+	writeFixture(t, rulePath, "---\ntype: rule-spec\n---\n# Retention\n\n## Statement\nKeep archived notes.\n")
 	localFile := "specs/requirements/local.requirement.spec.md"
 	local, err := os.ReadFile(localFile)
 	if err != nil {

@@ -28,7 +28,7 @@ A new list has no entries.
 ### Invariants
 
 - Each entry appears in exactly one view, named for its state.
-- Every Waiting entry carries both an expected reply and a follow-up day. Open and Completed entries carry neither. The day determines when to check back under [When a reply needs chasing](<../business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md>).
+- Every Waiting entry carries both an expected reply and a follow-up day. Open and Completed entries carry neither. The day determines when to check back under [When a reply needs chasing](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>).
 - Actions select entries by identity. Two errands can have the same title. Acting on one leaves the other alone.
 
 ## Actions
@@ -90,7 +90,7 @@ Take back the next action on a waiting commitment when the person can move the w
 
 <!-- dotspec-doc {"type":"concept-action-spec-report","documents":"../../specs/concepts/checklist.concept.spec.md#complete"} -->
 
-Mark an open or waiting commitment settled. If the person selected Complete in Open and the entry is now Waiting, reject the old action. They can still choose Complete from Waiting. See the [shared check for actions on an entry](<#effects-table>) and the [completion rule](<../business-rules/keep-completed-tasks-until-i-remove-them.business-rule.spec-report.md>).
+Mark an open or waiting commitment settled. If the person selected Complete in Open and the entry is now Waiting, reject the old action. They can still choose Complete from Waiting. See the [shared check for actions on an entry](<#effects-table>) and the [completion rule](<../rules/keep-completed-tasks-until-i-remove-them.rule.spec-report.md>).
 
 ### Reopen
 

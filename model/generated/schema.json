@@ -94,7 +94,7 @@
         },
         "Applicability": {
             "additionalProperties": false,
-            "description": "Operating context covered by an requirement or business rule, with optional explicit dimensions. For outcomes of use, identify users, tasks, equipment or assistance, and environment. Record the required operating context here.",
+            "description": "Operating context covered by a requirement or rule, with optional explicit dimensions. For outcomes of use, identify users, tasks, equipment or assistance, and environment. Record the required operating context here.",
             "properties": {
                 "conditions": {
                     "$ref": "#/$defs/RichContent"
@@ -260,155 +260,6 @@
                 "kind"
             ],
             "title": "AuthoredDocumentRoot",
-            "type": "object"
-        },
-        "BusinessRule": {
-            "additionalProperties": false,
-            "description": "A declarative business constraint independent of the software or process that enforces it.",
-            "properties": {
-                "adopts": {
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "applicability": {
-                    "$ref": "#/$defs/Applicability"
-                },
-                "authored_id": {
-                    "description": "An explicitly authored ID when present; no manufactured global identifier.",
-                    "type": "string"
-                },
-                "authority_and_evidence": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored authority for the specification."
-                },
-                "derived_from_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the derived from relationship."
-                },
-                "directory_system": {
-                    "description": "Governing system supplied by directory discovery when the author did not select a system.",
-                    "type": "string"
-                },
-                "evidence": {
-                    "$ref": "#/$defs/RichContent"
-                },
-                "exceptions": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored qualifications or references to exception rules; no inferred exemption."
-                },
-                "id": {
-                    "description": "Required snapshot-local record identity; does not require a globally stable authored ID.",
-                    "pattern": "[\\s\\S]+",
-                    "type": "string"
-                },
-                "kind": {
-                    "const": "BusinessRule",
-                    "description": "Concrete record type discriminator.",
-                    "type": "string"
-                },
-                "name": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored title or item name, if present."
-                },
-                "open_questions": {
-                    "description": "Explicitly distinguished questions, in authored order.",
-                    "items": {
-                        "$ref": "#/$defs/OpenQuestion"
-                    },
-                    "type": "array"
-                },
-                "preamble": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored content between the title and the first named section."
-                },
-                "rationale": {
-                    "$ref": "#/$defs/RichContent"
-                },
-                "refines_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the refines relationship."
-                },
-                "related_specifications": {
-                    "$ref": "#/$defs/ContextualReferences",
-                    "description": "Contextual citations of related specifications of any type, with their explanation; no implicit support, refinement, enforcement or compliance relation."
-                },
-                "relies_on_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the relies on relationship."
-                },
-                "slug": {
-                    "description": "Path-derived current slug where applicable.",
-                    "type": "string"
-                },
-                "source_document": {
-                    "type": "string"
-                },
-                "source_fragment": {
-                    "type": "string"
-                },
-                "specification_owner": {
-                    "anyOf": [
-                        {
-                            "type": "string"
-                        }
-                    ],
-                    "description": "Nearest system or component used for source lookup within the project.",
-                    "type": "string"
-                },
-                "specification_system_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the specification system relationship."
-                },
-                "specifications": {
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "statement": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "The rule expressed in business language, independently of enforcement."
-                },
-                "supports_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored Markdown qualifying the supports relationship."
-                },
-                "verification": {
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                }
-            },
-            "required": [
-                "source_document",
-                "id",
-                "kind"
-            ],
-            "title": "BusinessRule",
-            "type": "object"
-        },
-        "BusinessRuleSpecReport": {
-            "additionalProperties": false,
-            "description": "",
-            "properties": {
-                "documents": {
-                    "description": "The documented subject, serialized as a relative URI to its authored heading.",
-                    "type": "string"
-                },
-                "type": {
-                    "const": "business-rule-spec-report",
-                    "description": "Serialized document type fixed by the concrete class.",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "documents",
-                "type"
-            ],
-            "title": "BusinessRuleSpecReport",
             "type": "object"
         },
         "ByteSpan": {
@@ -2757,6 +2608,155 @@
             "title": "RichContent",
             "type": "object"
         },
+        "Rule": {
+            "additionalProperties": false,
+            "description": "A decision about what counts, what is allowed, or what must happen, independent of the software or process that enforces it.",
+            "properties": {
+                "adopts": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "applicability": {
+                    "$ref": "#/$defs/Applicability"
+                },
+                "authored_id": {
+                    "description": "An explicitly authored ID when present; no manufactured global identifier.",
+                    "type": "string"
+                },
+                "authority_and_evidence": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored authority for the specification."
+                },
+                "derived_from_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored Markdown qualifying the derived from relationship."
+                },
+                "directory_system": {
+                    "description": "Governing system supplied by directory discovery when the author did not select a system.",
+                    "type": "string"
+                },
+                "evidence": {
+                    "$ref": "#/$defs/RichContent"
+                },
+                "exceptions": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored qualifications or references to exception rules; no inferred exemption."
+                },
+                "id": {
+                    "description": "Required snapshot-local record identity; does not require a globally stable authored ID.",
+                    "pattern": "[\\s\\S]+",
+                    "type": "string"
+                },
+                "kind": {
+                    "const": "Rule",
+                    "description": "Concrete record type discriminator.",
+                    "type": "string"
+                },
+                "name": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored title or item name, if present."
+                },
+                "open_questions": {
+                    "description": "Explicitly distinguished questions, in authored order.",
+                    "items": {
+                        "$ref": "#/$defs/OpenQuestion"
+                    },
+                    "type": "array"
+                },
+                "preamble": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored content between the title and the first named section."
+                },
+                "rationale": {
+                    "$ref": "#/$defs/RichContent"
+                },
+                "refines_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored Markdown qualifying the refines relationship."
+                },
+                "related_specifications": {
+                    "$ref": "#/$defs/ContextualReferences",
+                    "description": "Contextual citations of related specifications of any type, with their explanation; no implicit support, refinement, enforcement or compliance relation."
+                },
+                "relies_on_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored Markdown qualifying the relies on relationship."
+                },
+                "slug": {
+                    "description": "Path-derived current slug where applicable.",
+                    "type": "string"
+                },
+                "source_document": {
+                    "type": "string"
+                },
+                "source_fragment": {
+                    "type": "string"
+                },
+                "specification_owner": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        }
+                    ],
+                    "description": "Nearest system or component used for source lookup within the project.",
+                    "type": "string"
+                },
+                "specification_system_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored Markdown qualifying the specification system relationship."
+                },
+                "specifications": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "statement": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "The rule stated in the terms of the activity it governs, independently of enforcement."
+                },
+                "supports_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored Markdown qualifying the supports relationship."
+                },
+                "verification": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "source_document",
+                "id",
+                "kind"
+            ],
+            "title": "Rule",
+            "type": "object"
+        },
+        "RuleSpecReport": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "documents": {
+                    "description": "The documented subject, serialized as a relative URI to its authored heading.",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "rule-spec-report",
+                    "description": "Serialized document type fixed by the concrete class.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "documents",
+                "type"
+            ],
+            "title": "RuleSpecReport",
+            "type": "object"
+        },
         "ScanScope": {
             "additionalProperties": false,
             "description": "Declared scan boundary and completion, independently of whether individual documents are valid.",
@@ -3037,7 +3037,7 @@
                                 "$ref": "#/$defs/System"
                             },
                             {
-                                "$ref": "#/$defs/BusinessRule"
+                                "$ref": "#/$defs/Rule"
                             },
                             {
                                 "$ref": "#/$defs/Job"
@@ -3102,7 +3102,7 @@
                     "type": "string"
                 },
                 "model_version": {
-                    "const": "0.38.0-draft",
+                    "const": "0.39.0-draft",
                     "type": "string"
                 },
                 "references": {
@@ -3463,7 +3463,7 @@
                 "components",
                 "jobs",
                 "features",
-                "business-rules",
+                "rules",
                 "use-cases",
                 "concepts",
                 "requirements",
@@ -3566,7 +3566,7 @@
                 "component-spec",
                 "system-spec",
                 "job-spec",
-                "business-rule-spec",
+                "rule-spec",
                 "use-case-spec",
                 "concept-spec",
                 "requirement-spec"
@@ -3729,7 +3729,7 @@
                 },
                 "constraints": {
                     "$ref": "#/$defs/RichContent",
-                    "description": "Externally imposed limits on the solutions available for this system. The narrative can identify the source of a limit and link to the Requirement or BusinessRule that states it authoritatively."
+                    "description": "Externally imposed limits on the solutions available for this system. The narrative can identify the source of a limit and link to the Requirement or Rule that states it authoritatively."
                 },
                 "derived_from_content": {
                     "$ref": "#/$defs/RichContent",
@@ -4680,7 +4680,7 @@
                         "$ref": "#/$defs/System"
                     },
                     {
-                        "$ref": "#/$defs/BusinessRule"
+                        "$ref": "#/$defs/Rule"
                     },
                     {
                         "$ref": "#/$defs/Job"
@@ -4745,7 +4745,7 @@
             "type": "string"
         },
         "model_version": {
-            "const": "0.38.0-draft",
+            "const": "0.39.0-draft",
             "type": "string"
         },
         "references": {

@@ -99,7 +99,7 @@ func subjectPreview(s *subject) string {
 	}
 	title := map[string]string{
 		"Concept": "Purpose", "UseCase": "Goal", "Job": "Job",
-		"Requirement": "Statement", "BusinessRule": "Statement",
+		"Requirement": "Statement", "Rule": "Statement",
 	}[s.kind()]
 	h := s.name
 	if title != "" {

@@ -331,7 +331,7 @@ def reference_markdown(catalog: dict[str, Any], raw_model: dict[str, Any]) -> by
 
 def glossary_markdown(catalog: dict[str, Any]) -> bytes:
     terms = {
-        "Business rule": "BusinessRule", "Component": "Component",
+        "Rule": "Rule", "Component": "Component",
         "Concept": "Concept", "Feature": "Feature", "Job": "Job",
         "Quality attribute": "QualityAttribute", "Requirement": "Requirement", "System": "System",
         "System stakeholder role": "SystemStakeholderRole", "Use case": "UseCase",

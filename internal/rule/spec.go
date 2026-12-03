@@ -1,5 +1,5 @@
-// Package businessrule reads business constraints independently of enforcement.
-package businessrule
+// Package rule reads rules independently of their enforcement.
+package rule
 
 import (
 	"strings"
@@ -8,7 +8,7 @@ import (
 	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
-var Layout = specfile.Layout{Kind: "business-rule", Collection: "business-rules", Suffix: ".business-rule.spec.md", SlugExample: "purchase-approval"}
+var Layout = specfile.Layout{Kind: "rule", Collection: "rules", Suffix: ".rule.spec.md", SlugExample: "purchase-approval"}
 
 var Form = specfile.Form[*metadata](Layout.Kind)
 
@@ -18,22 +18,22 @@ type metadata struct {
 }
 
 const Template = `---
-type: business-rule-spec
+type: rule-spec
 ---
 
-# New business rule
+# New rule
 
 ## Statement
 
-State the business constraint independently of how it is enforced.
+State what counts, what is allowed, or what must happen.
 
 ## Applies to
 
-Describe the business activity, subjects, and applicable conditions.
+Describe the activity, subjects, and conditions the rule covers.
 
 ## Rationale
 
-Explain why this rule exists and the business objective it serves.
+Explain why this rule exists and the purpose it serves.
 
 ## Authority
 
@@ -49,8 +49,8 @@ Link to software requirements or use cases that address this rule. Describe thei
 a link alone does not establish enforcement or compliance.
 `
 
-// BusinessRule expresses a business constraint independently of enforcement.
-type BusinessRule struct {
+// Rule states a governing decision independently of its enforcement.
+type Rule struct {
 	References            *specfile.ReferenceDocument    `json:"-"`
 	ID                    string                         `json:"id,omitempty"`
 	Slug                  string                         `json:"slug"`
@@ -67,11 +67,11 @@ type BusinessRule struct {
 	SectionLocations      map[string]diagnostic.Location `json:"-"`
 }
 
-func Read(path string) (*BusinessRule, error) {
+func Read(path string) (*Rule, error) {
 	return readFrom(&specfile.SourceSet{}, path)
 }
 
-func readFrom(files *specfile.SourceSet, path string) (*BusinessRule, error) {
+func readFrom(files *specfile.SourceSet, path string) (*Rule, error) {
 	spec, slug, err := specfile.ReadMember(files, Layout, path, ParseMarkdown)
 	if err != nil {
 		return nil, err
@@ -83,19 +83,19 @@ func readFrom(files *specfile.SourceSet, path string) (*BusinessRule, error) {
 
 // Parse accepts unfinished content, but rejects ambiguous document structure
 // and unresolved same-document references. Check commands resolve file links.
-func Parse(data []byte) (*BusinessRule, error) {
+func Parse(data []byte) (*Rule, error) {
 	return ParseMarkdown(specfile.NewMarkdown(data))
 }
 
-func ParseMarkdown(input *specfile.Markdown) (*BusinessRule, error) {
+func ParseMarkdown(input *specfile.Markdown) (*Rule, error) {
 	var meta metadata
 	doc, err := Form.Outline(input, &meta)
 	if err != nil {
 		return nil, err
 	}
-	spec := &BusinessRule{ID: meta.ID, Name: doc.Name, Markdown: strings.TrimSpace(string(doc.Source)), Location: doc.NameLocation, SectionLocations: make(map[string]diagnostic.Location)}
+	spec := &Rule{ID: meta.ID, Name: doc.Name, Markdown: strings.TrimSpace(string(doc.Source)), Location: doc.NameLocation, SectionLocations: make(map[string]diagnostic.Location)}
 	var ids specfile.Identifiers
-	if err := ids.Register(spec.ID, "business-rule", input.MetadataLocation("id")); err != nil {
+	if err := ids.Register(spec.ID, "rule", input.MetadataLocation("id")); err != nil {
 		return nil, err
 	}
 	ids.AddAnchors(doc.Anchors)

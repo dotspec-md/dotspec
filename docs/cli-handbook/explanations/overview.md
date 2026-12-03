@@ -30,7 +30,7 @@ In **See what is left to do**, you open the list and see the parcel in Open. The
 
 Suppose you are waiting for the plumber to confirm a visit. The feature **Follow up when someone owes me a reply** also depends on the list surviving a restart. It links to the same requirement, which covers the expected reply and follow-up date for waiting errands. If the team changes which details must survive, it has one promise to revise. [Read the follow-up feature](../../../examples/todo/specification/features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md)
 
-Open the generated system report to see how the feature relates to jobs, business rules, and quality attributes. Follow a requirement to its criterion to find out how to judge the result. **View source** takes you to the file that defines the promise. [Explore the Personal task list](../../../examples/todo/specification/personal-task-list.system.spec-report.md)
+Open the generated system report to see how the feature relates to jobs, rules, and quality attributes. Follow a requirement to its criterion to find out how to judge the result. **View source** takes you to the file that defines the promise. [Explore the Personal task list](../../../examples/todo/specification/personal-task-list.system.spec-report.md)
 
 ## Make your first change
 

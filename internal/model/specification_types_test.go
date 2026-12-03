@@ -159,7 +159,7 @@ func TestSystemNarrativeSectionsAndGoals(t *testing.T) {
 func TestUseCaseGuaranteesSupportAndIllustration(t *testing.T) {
 	root := t.TempDir()
 	conformanceWrite(t, root, "specs/lending-desk.system.spec.md", typedSystem)
-	conformanceWrite(t, root, "specs/business-rules/limit.business-rule.spec.md", "---\ntype: business-rule-spec\nid: limit\n---\n# Loan limit\n\n## Statement\n\nA member holds at most three items.\n")
+	conformanceWrite(t, root, "specs/rules/limit.rule.spec.md", "---\ntype: rule-spec\nid: limit\n---\n# Loan limit\n\n## Statement\n\nA member holds at most three items.\n")
 	conformanceWrite(t, root, "specs/use-cases/manage.use-case.spec.md", "---\ntype: use-case-spec\n---\n# Manage loans\n\n## Goal\n\nKeep loans in order.\n\n## Goal level\n\nSummary.\n")
 	conformanceWrite(t, root, "specs/use-cases/borrow.use-case.spec.md", `---
 type: use-case-spec
@@ -191,7 +191,7 @@ User task.
 
 1. The member requests an item.
 2. The desk confirms the loan.
-   - **Illustrates:** [Loan limit](../business-rules/limit.business-rule.spec.md).
+   - **Illustrates:** [Loan limit](../rules/limit.rule.spec.md).
 
 ## Sequence
 
@@ -208,7 +208,7 @@ This sequence is representative.
 	s := result.Snapshot
 	checkSourceText(t, s)
 	borrow, manage := designRecord(t, s, "UseCase", "Borrow an item"), designRecord(t, s, "UseCase", "Manage loans")
-	rule := designRecord(t, s, "BusinessRule", "Loan limit")
+	rule := designRecord(t, s, "Rule", "Loan limit")
 	if !slices.Equal(Strings(borrow["supports"]), []string{String(manage, "id")}) {
 		t.Fatal("a use case supports its higher-level use case", borrow["supports"])
 	}
@@ -226,29 +226,29 @@ This sequence is representative.
 		}
 	}
 	if !illustrated {
-		t.Fatal("a step may illustrate a business rule")
+		t.Fatal("a step may illustrate a rule")
 	}
 }
 
-func TestBusinessRuleRefinesOnlyBusinessRules(t *testing.T) {
+func TestRuleRefinesOnlyRules(t *testing.T) {
 	root := t.TempDir()
 	conformanceWrite(t, root, "specs/lending-desk.system.spec.md", typedSystem)
 	conformanceWrite(t, root, "specs/requirements/record.requirement.spec.md", "---\ntype: requirement-spec\n---\n# Record\n\n## Statement\n\nRecord each loan.\n")
-	conformanceWrite(t, root, "specs/business-rules/limit.business-rule.spec.md", "---\ntype: business-rule-spec\n---\n# Limit\n\n## Statement\n\nAt most three items.\n")
-	conformanceWrite(t, root, "specs/business-rules/student-limit.business-rule.spec.md", "---\ntype: business-rule-spec\n---\n# Student limit\n\n## Statement\n\nStudents hold at most two items.\n\n## Refines\n\n[Limit](limit.business-rule.spec.md).\n")
+	conformanceWrite(t, root, "specs/rules/limit.rule.spec.md", "---\ntype: rule-spec\n---\n# Limit\n\n## Statement\n\nAt most three items.\n")
+	conformanceWrite(t, root, "specs/rules/student-limit.rule.spec.md", "---\ntype: rule-spec\n---\n# Student limit\n\n## Statement\n\nStudents hold at most two items.\n\n## Refines\n\n[Limit](limit.rule.spec.md).\n")
 	result := conformanceExport(t, root)
 	if result.ExitCode != 0 {
 		t.Fatal(result.Snapshot.Diagnostics)
 	}
-	student, limit := designRecord(t, result.Snapshot, "BusinessRule", "Student limit"), designRecord(t, result.Snapshot, "BusinessRule", "Limit")
+	student, limit := designRecord(t, result.Snapshot, "Rule", "Student limit"), designRecord(t, result.Snapshot, "Rule", "Limit")
 	if !slices.Equal(Strings(student["refines"]), []string{String(limit, "id")}) {
 		t.Fatal("rule-to-rule refinement lost", student["refines"])
 	}
-	traceEdit(t, root, "specs/business-rules/student-limit.business-rule.spec.md", "[Limit](limit.business-rule.spec.md)", "[Record](../requirements/record.requirement.spec.md)")
+	traceEdit(t, root, "specs/rules/student-limit.rule.spec.md", "[Limit](limit.rule.spec.md)", "[Record](../requirements/record.requirement.spec.md)")
 	result = conformanceExport(t, root)
-	student = designRecord(t, result.Snapshot, "BusinessRule", "Student limit")
+	student = designRecord(t, result.Snapshot, "Rule", "Student limit")
 	if result.ExitCode == 0 || len(Strings(student["refines"])) != 0 {
-		t.Fatal("a business rule must not refine a software requirement", student["refines"])
+		t.Fatal("a rule must not refine a software requirement", student["refines"])
 	}
 }
 
@@ -274,7 +274,7 @@ func TestFormerInlineDeclarationsAreLocatedAtTheirHeading(t *testing.T) {
 		{"system", ""}, {"component", ""}, {"use-case", ""}, {"concept", ""},
 		{"system", "## Provided interfaces\n### Requests\n"}, {"concept", "## Actions\n### Restore\n"},
 		{"system", "## Concept uses\n### Archive\n"}, {"component", "## Synchronizations\n### Restore entry\n"},
-		{"requirement", ""}, {"business-rule", ""}, {"job", ""},
+		{"requirement", ""}, {"rule", ""}, {"job", ""},
 	} {
 		t.Run(tc.kind+"/"+tc.container, func(t *testing.T) {
 			heading := "##"

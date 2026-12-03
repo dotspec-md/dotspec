@@ -47,7 +47,7 @@
           "explanations/components",
           "explanations/jobs-to-be-done",
           "explanations/features",
-          "explanations/business-rules",
+          "explanations/rules",
           "explanations/use-cases",
           "explanations/concepts",
           "explanations/requirements",
@@ -62,7 +62,7 @@
           "guides/specify-a-component",
           "guides/write-a-job",
           "guides/define-the-scope-of-a-feature",
-          "guides/write-a-business-rule",
+          "guides/write-a-rule",
           "guides/write-a-use-case",
           "guides/specify-a-concept",
           "guides/write-an-assessable-requirement",
@@ -110,10 +110,10 @@
                 ]
               },
               {
-                "group": "Business rules",
+                "group": "Rules",
                 "pages": [
-                  "examples/todo/business-rules/keep-completed-tasks-until-i-remove-them",
-                  "examples/todo/business-rules/when-a-reply-needs-chasing"
+                  "examples/todo/rules/keep-completed-tasks-until-i-remove-them",
+                  "examples/todo/rules/when-a-reply-needs-chasing"
                 ]
               },
               {
@@ -215,7 +215,6 @@
               {
                 "group": "list",
                 "pages": [
-                  "cli/list-business-rule",
                   "cli/list-component",
                   "cli/list-concept",
                   "cli/list-feature",
@@ -223,6 +222,7 @@
                   "cli/list-quality-attribute",
                   "cli/list-quality-model",
                   "cli/list-requirement",
+                  "cli/list-rule",
                   "cli/list-system",
                   "cli/list-use-case"
                 ],
@@ -231,7 +231,6 @@
               {
                 "group": "new",
                 "pages": [
-                  "cli/new-business-rule",
                   "cli/new-component",
                   "cli/new-concept",
                   "cli/new-feature",
@@ -239,6 +238,7 @@
                   "cli/new-quality-attribute",
                   "cli/new-quality-model",
                   "cli/new-requirement",
+                  "cli/new-rule",
                   "cli/new-system",
                   "cli/new-use-case"
                 ],

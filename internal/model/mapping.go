@@ -8,12 +8,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/dotspec-md/dotspec/internal/businessrule"
 	"github.com/dotspec-md/dotspec/internal/concept"
 	"github.com/dotspec-md/dotspec/internal/diagnostic"
 	"github.com/dotspec-md/dotspec/internal/job"
 	"github.com/dotspec-md/dotspec/internal/qualitymodel"
 	"github.com/dotspec-md/dotspec/internal/requirement"
+	"github.com/dotspec-md/dotspec/internal/rule"
 	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/dotspec-md/dotspec/internal/system"
 	"github.com/dotspec-md/dotspec/internal/usecase"
@@ -65,9 +65,9 @@ func MapDomain(doc *ParsedDocument, kind string) Mapping {
 		if err == nil {
 			authoredID = v.ID
 		}
-	case "business-rule":
-		var v *businessrule.BusinessRule
-		v, err = businessrule.ParseMarkdown(doc.Syntax)
+	case "rule":
+		var v *rule.Rule
+		v, err = rule.ParseMarkdown(doc.Syntax)
 		if err == nil {
 			authoredID = v.ID
 		}
@@ -165,7 +165,7 @@ func MapDomain(doc *ParsedDocument, kind string) Mapping {
 			}
 		case "quality-model":
 			mapped = m.qualityModel(r, section)
-		case "business-rule", "requirement":
+		case "rule", "requirement":
 			mapped = m.requirement(r, section)
 		case "component":
 			mapped = m.componentSection(r, section)

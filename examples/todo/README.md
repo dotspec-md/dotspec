@@ -51,7 +51,7 @@ Open the [Specifications index](specification/specifications.md) and choose the 
 | --- | --- |
 | Which calendar dates can someone enter? | The feature delegates the set of accepted and rejected examples to a [whole Go test suite](app/follow_up_date_test.go). From `examples/todo/app`, run `go test -run "^TestFollowUpDate" .`. |
 | What happens to a saved date when the local day changes across time zones? | Durability delegates this case to [the acceptance suite](tests/acceptance.py) at `verify_changed_day`. The remaining tests cover other decisions. |
-| When is it time to chase a reply? | The [decision table](specs/business-rules/follow-up.csv) defines the cutoff. The project configuration also flags new business-rule CSV files for catalog review. |
+| When is it time to chase a reply? | The [decision table](specs/rules/follow-up.csv) defines the cutoff. The project configuration also flags new rule CSV files for catalog review. |
 | What happens when I rename one of two identically titled errands? | The [`rename` predicate](specs/concepts/rename.als) defines the change by identity. The same file includes a bounded check for preservation of other titles. |
 | Which actions and fields does the browser submit? | The [HTML form template](app/list.html) is the contract. The interface separately names the external provision governing the redirect after submission. |
 

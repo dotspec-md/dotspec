@@ -9,7 +9,7 @@ source: "../../specs/requirements/follow-up.requirement.spec.md#show-which-repli
 
 ## Statement
 
-Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded follow-up date and whether follow-up is due under the [follow-up policy](<../business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md>).
+Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded follow-up date and whether follow-up is due under the [follow-up policy](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>).
 
 ## Applies to
 
@@ -29,7 +29,7 @@ For an entry marked for Friday, Thursday’s view reads **Upcoming**. Friday’s
 
 ## Derived from
 
-[When a reply needs chasing](<../business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md>).
+[When a reply needs chasing](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>).
 
 ## Rationale
 

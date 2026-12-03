@@ -1,4 +1,4 @@
-package businessrule
+package rule
 
 import (
 	"github.com/dotspec-md/dotspec/internal/check"
@@ -7,5 +7,5 @@ import (
 )
 
 func CheckType() check.Type {
-	return speccollection.CheckType(Layout, readFrom, func(spec *BusinessRule) *specfile.ReferenceDocument { return spec.References }, Check)
+	return speccollection.CheckType(Layout, readFrom, func(spec *Rule) *specfile.ReferenceDocument { return spec.References }, Check)
 }

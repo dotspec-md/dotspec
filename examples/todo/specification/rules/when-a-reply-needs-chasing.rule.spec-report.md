@@ -1,15 +1,15 @@
 ---
 generated_by: dotspec
-type: business-rule-spec-report
-source: "../../specs/business-rules/follow-up.business-rule.spec.md#when-a-reply-needs-chasing"
+type: rule-spec-report
+source: "../../specs/rules/follow-up.rule.spec.md#when-a-reply-needs-chasing"
 ---
-[Personal task list](<../personal-task-list.system.spec-report.md>) › [Business rules](<../personal-task-list.system.spec-report.md#business-rules>)
+[Personal task list](<../personal-task-list.system.spec-report.md>) › [Rules](<../personal-task-list.system.spec-report.md#rules>)
 
 # When a reply needs chasing
 
 ## Statement
 
-For a reply the person is still waiting for, the [follow-up decision table](<when-a-reply-needs-chasing.business-rule.sources.md#follow-up-decision-table>) determines whether to chase it by comparing today with the chosen day.
+For a reply the person is still waiting for, the [follow-up decision table](<when-a-reply-needs-chasing.rule.sources.md#follow-up-decision-table>) determines whether to chase it by comparing today with the chosen day.
 
 ## Applies to
 
@@ -33,12 +33,12 @@ Suppose my guest arrives on Friday. I choose Wednesday to chase the plumber so I
 
 - [Show which replies need follow-up](<../requirements/show-which-replies-need-follow-up.requirement.spec-report.md>)
 
-## Business rules
+## Rules
 
 ### Linked
 
-- [Follow-up decision table](<../../specs/business-rules/follow-up.csv>)
+- [Follow-up decision table](<../../specs/rules/follow-up.csv>)
 
 ---
 
-[View source](<../../specs/business-rules/follow-up.business-rule.spec.md#when-a-reply-needs-chasing>)
+[View source](<../../specs/rules/follow-up.rule.spec.md#when-a-reply-needs-chasing>)

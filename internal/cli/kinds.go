@@ -5,11 +5,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/dotspec-md/dotspec/internal/businessrule"
 	"github.com/dotspec-md/dotspec/internal/concept"
 	"github.com/dotspec-md/dotspec/internal/job"
 	"github.com/dotspec-md/dotspec/internal/qualitymodel"
 	"github.com/dotspec-md/dotspec/internal/requirement"
+	"github.com/dotspec-md/dotspec/internal/rule"
 	"github.com/dotspec-md/dotspec/internal/speccollection"
 	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/dotspec-md/dotspec/internal/system"
@@ -82,9 +82,9 @@ func kinds() []kind {
 		collection(concept.Layout, "Describe purposeful product behavior through state and actions", "concepts",
 			"Describe the purpose, state, actions, and operational principle as they become known.", concept.Init,
 			heading(concept.Read, func(s *concept.Concept) string { return s.Name })),
-		collection(businessrule.Layout, "Describe business constraints independently of their enforcement", "business rules",
-			"Describe the business constraint, applicability, rationale, authority, and exceptions as they become known.", businessrule.Init,
-			heading(businessrule.Read, func(s *businessrule.BusinessRule) string { return s.Name })),
+		collection(rule.Layout, "State what governs a decision independently of its enforcement", "rules",
+			"Describe the rule, applicability, rationale, authority, and exceptions as they become known.", rule.Init,
+			heading(rule.Read, func(s *rule.Rule) string { return s.Name })),
 		{layout: requirement.Layout, short: "Specify required results, rules, properties, and restrictions", plural: "requirements", operand: "<slug>",
 			examples: []string{requirement.Layout.SlugExample},
 			guidance: "Describe the scope, statement, any criterion, rationale, and verification as they become known.",

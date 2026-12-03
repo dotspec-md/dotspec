@@ -5,7 +5,7 @@ type: requirement-spec
 
 ## Statement
 
-Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded follow-up date and whether follow-up is due under the [follow-up policy](../business-rules/follow-up.business-rule.spec.md).
+Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded follow-up date and whether follow-up is due under the [follow-up policy](../rules/follow-up.rule.spec.md).
 
 ## Supports
 
@@ -25,7 +25,7 @@ For an entry marked for Friday, Thursday’s view reads **Upcoming**. Friday’s
 
 ## Derived from
 
-[When a reply needs chasing](../business-rules/follow-up.business-rule.spec.md).
+[When a reply needs chasing](../rules/follow-up.rule.spec.md).
 
 ## Rationale
 

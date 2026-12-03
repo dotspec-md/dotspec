@@ -10,7 +10,7 @@ Use **Statement** for one required behavior or property. Use **Rationale** for t
 
 ## Check the promise against its source
 
-Suppose a draft says a reply marked for Friday becomes due on Saturday. Two testers could agree exactly how to check it. Compare their answer with the owner's decision to chase the reply **on Friday**. The draft is verifiable and still gets the day wrong. Correct the requirement against the [follow-up policy](../../../examples/todo/specs/business-rules/follow-up.business-rule.spec.md#statement).
+Suppose a draft says a reply marked for Friday becomes due on Saturday. Two testers could agree exactly how to check it. Compare their answer with the owner's decision to chase the reply **on Friday**. The draft is verifiable and still gets the day wrong. Correct the requirement against the [follow-up policy](../../../examples/todo/specs/rules/follow-up.rule.spec.md#statement).
 
 Use the source to review **correctness** and **necessity**. What did the person actually ask for? If you removed this obligation, which need would go unmet? Check that the detail is **appropriate** to the subject. The owner needs an acknowledged change to survive a restart. The ordering of a database commit and a browser response belongs with the service that controls it. Ask whether each condition qualifies the same promise. Preserving an acknowledged entry across restart is a **singular** obligation even though the details to preserve depend on whether the errand was open, waiting or completed. Split obligations when they can change independently. [ISO/IEC/IEEE 29148:2018, §5.2.5](https://www.iso.org/standard/72089.html) · [Task service commitment](../../../examples/todo/app/specs/requirements/acknowledge-after-commit.requirement.spec.md).
 

@@ -62,7 +62,7 @@ Each script supplies its inputs, commands and expected observations. Read the go
 
 | Governing source | Executable cases |
 | --- | --- |
-| [Concept format](<../../model/markdown-mapping.md#concept>) and [business-rule mapping](<../../model/markdown-mapping.md#business-rule>) | [Concept commands](<../../internal/integration/testdata/concepts.txtar>), [business-rule commands](<../../internal/integration/testdata/business-rules.txtar>) |
+| [Concept format](<../../model/markdown-mapping.md#concept>) and [rule mapping](<../../model/markdown-mapping.md#rule>) | [Concept commands](<../../internal/integration/testdata/concepts.txtar>), [rule commands](<../../internal/integration/testdata/rules.txtar>) |
 | [System quality attributes](<../../docs/reference/model/index.md#systemqualityattribute>), [quality attribute adoption](<../../docs/reference/cli.md#dotspec-new-quality-attribute>) and [requirement format](<../../model/markdown-mapping.md#requirement>) | [Explicit model selection and incremental adoption](<../../internal/integration/testdata/quality-convention.txtar>), [quality models and system population](<../../internal/integration/testdata/quality-models.txtar>), [classified requirements](<../../internal/integration/testdata/classified-requirements.txtar>), [general requirements](<../../internal/integration/testdata/requirements.txtar>) |
 
 The Go test harness executes these scripts; it does not define additional

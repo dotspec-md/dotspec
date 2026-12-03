@@ -62,7 +62,7 @@ Commands must work without interactive prompts.
   associations may be null. Every `location` has the same shape and carries `path`.
 - Text paths are relative to the working directory, so any specification path
   printed by `list` or `sources` can be pasted into `check`; JSON paths are
-  absolute. Include source positions and stable rule IDs when available. Never
+  absolute. Include source positions and stable diagnostic IDs when available. Never
   invent source positions.
 - Text output is prose for a reader, not a dump of the JSON. Print no enum values
   such as `blocked-by-source`; state them in words. Omit an incidental field that

@@ -22,7 +22,7 @@ The generated specification presents the relationships the authored specificatio
 | Report | What to look for |
 | --- | --- |
 | [System architecture](specification/personal-task-list.system.spec-report.md#interfaces) | The system provides Task list forms. |
-| [System business rules](specification/personal-task-list.system.spec-report.md#business-rules) | The follow-up policy says who still owns a result when the chosen day passes. |
+| [System rules](specification/personal-task-list.system.spec-report.md#rules) | The follow-up policy says who still owns a result when the chosen day passes. |
 | [Job steps](specification/jobs/see-personal-commitments-through.job.spec-report.md#steps) | The steps appear in authored order. Recall outstanding work lists Less reconstruction under **Applies here**. |
 | [Job outcomes](specification/jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction) | Less reconstruction appears as a desired outcome, with a link to the restart requirement that supports it. |
 | [Restart requirement](specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#refines) | The restart requirement refines the standalone availability requirement. |
@@ -40,7 +40,7 @@ Each case changes one fact from the walkthrough. The answers come from the autho
 | `job` | A neighbor agrees to collect a parcel. Have I finished the job of getting it to my guest? | Only if the guest has received it or somebody has accepted responsibility for the remaining result. I might establish that by phone even if I never open the list. [Job endpoint](specs/jobs/personal-commitments.job.spec.md#settle-the-commitment) |
 | `system` | The courier emails a delivery receipt. Does the entry move? | The owner reads the message elsewhere and decides what to record. The list has no inbox. [Scope](specs/personal-task-list.system.spec.md#scope) |
 | `feature` | I closed my laptop while waiting on three shops. Which behavior helps me pick one to chase? | I can see which replies I’m still waiting for and which are due for follow-up. [Feature scope](specs/features/follow-up.feature.spec.md#groups) |
-| `business-rule` | I owe delivery on Saturday and planned to chase on Thursday. Where does the errand belong on Friday morning? | Still waiting, with follow-up due. Saturday is the promise to the recipient. Thursday is my decision about when to act on silence. [Follow-up rule](specs/business-rules/follow-up.business-rule.spec.md#statement) |
+| `rule` | I owe delivery on Saturday and planned to chase on Thursday. Where does the errand belong on Friday morning? | Still waiting, with follow-up due. Saturday is the promise to the recipient. Thursday is my decision about when to act on silence. [Follow-up rule](specs/rules/follow-up.rule.spec.md#statement) |
 | `use-case` | Two couriers reply. One asks for the door code. The other confirms delivery, which I verify. | Resume the first errand to supply the code. Complete the second. Receiving a message alone settles neither decision. [Return paths](specs/use-cases/resume-list.use-case.spec.md#main-success-scenario) |
 | `concept` | Two entries have the same title. I revise the first wait, rename it, complete it and reopen it. | Its identity and revised title survive, its wait is cleared, and the second entry is untouched. [Checklist invariants and effects](specs/concepts/checklist.concept.spec.md#effects-table) |
 | `component` | One tab still offers Complete in Open after another tab moved the parcel to Waiting. Which part decides whether the old form is valid? | The local service checks the current state at submission. It rejects the old form and leaves the parcel waiting. [Task service responsibilities](app/specs/task-service.component.spec.md#responsibilities) |
@@ -70,7 +70,7 @@ These are the review assignments for fields that currently have no populated wit
 | Missing fields | Where to exercise the distinction |
 | --- | --- |
 | `SystemQualityAttribute.derived_from`, `SystemQualityAttribute.relies_on`, `SystemQualityAttribute.supports` | Give a proposed quality attribute a research basis, identify an assumption it relies on, and trace the goal it supports. |
-| `BusinessRule.refines`, `BusinessRule.refines_content` | In a scratch copy, add a retention business rule that refines *Keep completed tasks until I remove them*. Check that its Refines endpoint is the general business rule. |
+| `Rule.refines`, `Rule.refines_content` | In a scratch copy, add a retention rule that refines *Keep completed tasks until I remove them*. Check that its Refines endpoint is the general rule. |
 | `Component.concept_uses`, `Component.synchronizations` | In a scratch copy, declare a local feature under Task service. Link a pair of local concept uses through a synchronization and trace their owners. |
 | `Component.interacts_with`, `Component.interacts_with_content`, `Component.required_interfaces`, `Component.out_of_scope` | In a scratch copy, add an external clock. Compare interaction and interface direction in the overview. |
 | `GlossaryTerm.related_terms`, `AuthoredDocumentRoot.preamble`, `System.constraints` | In a scratch copy, add a preamble, a system constraint and a glossary cross-reference using a Markdown reference definition. Inspect original text, occurrence and resolved target. |

@@ -51,12 +51,12 @@ Group the behaviors that together deliver a benefit a stakeholder can recognize.
 - [Define the scope of a feature](guides/define-the-scope-of-a-feature.md) (How-to)
 - [What holds a feature together?](explanations/features.md) (Explanation)
 
-### Business rules
+### Rules
 
-State what governs a business decision, identify its authority, and test its scope with concrete cases. Run `dotspec docs business-rule`.
+State what governs a decision, identify its authority, and test its scope with concrete cases. Run `dotspec docs rule`.
 
-- [Write a business rule](guides/write-a-business-rule.md) (How-to)
-- [Business rules](explanations/business-rules.md) (Explanation)
+- [Write a rule](guides/write-a-rule.md) (How-to)
+- [Rules](explanations/rules.md) (Explanation)
 
 ### Use cases
 

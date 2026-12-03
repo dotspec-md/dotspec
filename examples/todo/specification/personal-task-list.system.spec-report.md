@@ -15,7 +15,7 @@ A personal checklist for errands I want to remember and work I have already fini
 [Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)
 
 **Context**\
-[Scope](<#scope>) · [Environment](<#environment>) · [Assumptions](<#assumptions>) · [Business rules](<#business-rules>)
+[Scope](<#scope>) · [Environment](<#environment>) · [Assumptions](<#assumptions>) · [Rules](<#rules>)
 
 **Behavior**\
 [Features](<#features>) · [Use cases](<#use-cases>)
@@ -50,7 +50,7 @@ At breakfast I remember to return the library books and mail a parcel. I write b
 
 The [library and parcel scenario](<../specs/return-to-errands.feature>) gives the expected list at each visit, including after a restart. When I reopen the books from Completed, the books move to Open while my browser stays in Completed. The [return destinations](<../specs/return-views.csv>) give the address for each view.
 
-Sometimes the next action belongs to someone else. The [follow-up example](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>) shows how I keep track of a reply. The [follow-up decision table](<../specs/business-rules/follow-up.csv>) says when that reply is due for a chase.
+Sometimes the next action belongs to someone else. The [follow-up example](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>) shows how I keep track of a reply. The [follow-up decision table](<../specs/rules/follow-up.csv>) says when that reply is due for a chase.
 
 ## Goals
 
@@ -85,14 +85,14 @@ The browser and service run on the same computer. The owner can close either bet
 
 - [Same local storage](<assumptions.md#same-local-storage>) — The person returns to the same writable database file.
 
-## Business rules
+## Rules
 
-- [Keep completed tasks until I remove them](<business-rules/keep-completed-tasks-until-i-remove-them.business-rule.spec-report.md>) — A completed task must stay on the person's list until they delete it.
-- [When a reply needs chasing](<business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md>) — For a reply the person is still waiting for, the follow-up decision table determines whether to chase it by comparing today with the chosen day.
+- [Keep completed tasks until I remove them](<rules/keep-completed-tasks-until-i-remove-them.rule.spec-report.md>) — A completed task must stay on the person's list until they delete it.
+- [When a reply needs chasing](<rules/when-a-reply-needs-chasing.rule.spec-report.md>) — For a reply the person is still waiting for, the follow-up decision table determines whether to chase it by comparing today with the chosen day.
 
 ### Linked
 
-- [Follow-up decision table](<business-rules/when-a-reply-needs-chasing.business-rule.sources.md#follow-up-decision-table>)
+- [Follow-up decision table](<rules/when-a-reply-needs-chasing.rule.sources.md#follow-up-decision-table>)
 
 ## Features
 

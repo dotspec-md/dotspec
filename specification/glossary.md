@@ -7,17 +7,9 @@ generated_by: dotspec
 
 **Browse by topic**
 
-- **Business requirements** · [Business rule](<#business-rule>), [System](<#system>), [System stakeholder role](<#system-stakeholder-role>)
+- **Business requirements** · [Rule](<#rule>), [System](<#system>), [System stakeholder role](<#system-stakeholder-role>)
 - **Software requirements** · [Component](<#component>), [Concept](<#concept>), [Feature](<#feature>), [Quality attribute](<#quality-attribute>), [Requirement](<#requirement>), [System](<#system>), [Use case](<#use-case>)
 - **User requirements** · [Job](<#job>)
-
-## Business rule
-
-<!-- dotspec-doc {"type":"glossary-term-spec-report","documents":"../docs/reference/model/glossary.md#business-rule"} -->
-
-A declarative business constraint independent of the software or process that enforces it.
-
-Business requirements · [Model reference](<../docs/reference/model/index.md#businessrule>) · [Term source](<../docs/reference/model/glossary.md#business-rule>)
 
 ## Component
 
@@ -25,7 +17,7 @@ Business requirements · [Model reference](<../docs/reference/model/index.md#bus
 
 A named part of a system with a described responsibility and boundary. Neither its declaration nor code location establishes structural parentage.
 
-Software requirements · [Model reference](<../docs/reference/model/index.md#component>)
+Software requirements · [Model reference](<../docs/reference/model/index.md#component>) · [Term source](<../docs/reference/model/glossary.md#component>)
 
 ## Concept
 
@@ -80,6 +72,14 @@ One required property or behavior, declared in its own requirement specification
 Software requirements · [Model reference](<../docs/reference/model/index.md#requirement>)
 
 From [Feature](<#feature-relationships>) · Can group a requirement.
+
+## Rule
+
+<!-- dotspec-doc {"type":"glossary-term-spec-report","documents":"../docs/reference/model/glossary.md#rule"} -->
+
+A decision about what counts, what is allowed, or what must happen, independent of the software or process that enforces it.
+
+Business requirements · [Model reference](<../docs/reference/model/index.md#rule>)
 
 ## System
 

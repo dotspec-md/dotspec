@@ -64,7 +64,7 @@ func systemOutline(architecture []overviewSection) []overviewSection {
 			context = append(context, overviewSection{title: title, level: level, sources: []string{field}, omitEmptyPassages: true})
 		}
 	}
-	context = append(context, overviewDirectory("BusinessRule"))
+	context = append(context, overviewDirectory("Rule"))
 	sections = append(sections, navGroup("Context", context...)...)
 	sections = append(sections, navGroup("Behavior", features, overviewDirectory("UseCase"))...)
 	sections = append(sections, qualityAttributes, overviewDirectory("Requirement"))

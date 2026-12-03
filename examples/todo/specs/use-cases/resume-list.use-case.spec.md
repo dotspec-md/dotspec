@@ -52,7 +52,7 @@ While the errand remains in Waiting, the person can identify the outstanding rep
 
 ## Sequence
 
-The person can act on a reply as soon as it arrives. Their chosen day governs when to chase an unanswered message. [When a reply needs chasing](../business-rules/follow-up.business-rule.spec.md).
+The person can act on a reply as soon as it arrives. Their chosen day governs when to chase an unanswered message. [When a reply needs chasing](../rules/follow-up.rule.spec.md).
 
 ## Extensions
 

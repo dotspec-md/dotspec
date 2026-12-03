@@ -27,7 +27,7 @@ If the books are completed and the parcel is open, returning to Open shows just 
 
 ## Derived from
 
-[Keep completed tasks until I remove them](../business-rules/completion.business-rule.spec.md).
+[Keep completed tasks until I remove them](../rules/completion.rule.spec.md).
 
 ## Rationale
 

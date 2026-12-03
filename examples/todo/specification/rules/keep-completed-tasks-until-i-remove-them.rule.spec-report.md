@@ -1,9 +1,9 @@
 ---
 generated_by: dotspec
-type: business-rule-spec-report
-source: "../../specs/business-rules/completion.business-rule.spec.md#keep-completed-tasks-until-i-remove-them"
+type: rule-spec-report
+source: "../../specs/rules/completion.rule.spec.md#keep-completed-tasks-until-i-remove-them"
 ---
-[Personal task list](<../personal-task-list.system.spec-report.md>) › [Business rules](<../personal-task-list.system.spec-report.md#business-rules>)
+[Personal task list](<../personal-task-list.system.spec-report.md>) › [Rules](<../personal-task-list.system.spec-report.md#rules>)
 
 # Keep completed tasks until I remove them
 
@@ -35,4 +35,4 @@ If I find a library book in my bag tomorrow, I can reopen the errand I crossed o
 
 ---
 
-[View source](<../../specs/business-rules/completion.business-rule.spec.md#keep-completed-tasks-until-i-remove-them>)
+[View source](<../../specs/rules/completion.rule.spec.md#keep-completed-tasks-until-i-remove-them>)

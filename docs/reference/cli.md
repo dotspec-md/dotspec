@@ -59,7 +59,7 @@ dotspec check [<path>] [flags]
 
 Check authored specifications and the reference documents they cite, using the same discovery rules as list. With no `<path>`, check covers the enclosing project; a directory narrows it to that subtree, and a specification file checks that file and the context it requests. A whole-project check in a project declared with dotspec.yaml also checks that the generated specification is current, unless build.enabled is false. With --all, check covers every project discovered in the workspace separately and exits with the highest project exit code.
 
-A passing check means no checked file has an error finding under dotspec's automated authoring rules. Exits 1 when error findings are reported.
+A passing check means no checked file has an error finding from dotspec's automated checks. Exits 1 when error findings are reported.
 
 Learn more: dotspec docs docs/reference/inspection.md#check-specifications
 
@@ -161,7 +161,7 @@ dotspec completion zsh
 Browse the offline authoring handbook
 
 ```sh
-dotspec docs [<topic> | <page>[#<section>] | <rule> | <words>...] [flags]
+dotspec docs [<topic> | <page>[#<section>] | <diagnostic-id> | <words>...] [flags]
 ```
 
 Browse topics, open a page or section, or search this version's handbook and bundled examples. Topic names and exact addresses open directly. Enter words to find matching pages.
@@ -239,8 +239,8 @@ Kinds:
                       dotspec docs use-case
   concept             Describe purposeful product behavior through state and actions
                       dotspec docs concept
-  business-rule       Describe business constraints independently of their enforcement
-                      dotspec docs business-rule
+  rule                State what governs a decision independently of its enforcement
+                      dotspec docs rule
   requirement         Specify required results, rules, properties, and restrictions
                       dotspec docs requirement
   quality-attribute   Adopt a quality attribute for a system, blank or from a quality model
@@ -251,27 +251,6 @@ Kinds:
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for list |
-
-## dotspec list business-rule
-
-List business rules by system
-
-```sh
-dotspec list business-rule [flags]
-```
-
-List business rules by system. Describe business constraints independently of their enforcement.
-
-Learn more: dotspec docs business-rule
-
-```sh
-dotspec list business-rule
-```
-
-| Flag | Default | Description |
-| --- | --- | --- |
-| `-h, --help` | `false` | help for business-rule |
-| `--json` | `false` | emit the result as JSON |
 
 ## dotspec list component
 
@@ -420,6 +399,27 @@ dotspec list requirement
 | `-h, --help` | `false` | help for requirement |
 | `--json` | `false` | emit the result as JSON |
 
+## dotspec list rule
+
+List rules by system
+
+```sh
+dotspec list rule [flags]
+```
+
+List rules by system. State what governs a decision independently of its enforcement.
+
+Learn more: dotspec docs rule
+
+```sh
+dotspec list rule
+```
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `-h, --help` | `false` | help for rule |
+| `--json` | `false` | emit the result as JSON |
+
 ## dotspec list system
 
 List systems by directory
@@ -485,8 +485,8 @@ Kinds:
                       dotspec docs use-case
   concept             Describe purposeful product behavior through state and actions
                       dotspec docs concept
-  business-rule       Describe business constraints independently of their enforcement
-                      dotspec docs business-rule
+  rule                State what governs a decision independently of its enforcement
+                      dotspec docs rule
   requirement         Specify required results, rules, properties, and restrictions
                       dotspec docs requirement
   quality-attribute   Adopt a quality attribute for a system, blank or from a quality model
@@ -497,27 +497,6 @@ Kinds:
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for new |
-
-## dotspec new business-rule
-
-Create a business-rule specification
-
-```sh
-dotspec new business-rule <slug> [flags]
-```
-
-Describe business constraints independently of their enforcement. Writes `specs/business-rules/<slug>.business-rule.spec.md` below the working directory.
-
-Learn more: dotspec docs business-rule
-
-```sh
-dotspec new business-rule purchase-approval
-```
-
-| Flag | Default | Description |
-| --- | --- | --- |
-| `-h, --help` | `false` | help for business-rule |
-| `--json` | `false` | emit the result as JSON |
 
 ## dotspec new component
 
@@ -670,6 +649,27 @@ dotspec new requirement reject-existing-target
 | --- | --- | --- |
 | `--attribute <id>` | `` | classify the requirement by this quality attribute of its governing system |
 | `-h, --help` | `false` | help for requirement |
+| `--json` | `false` | emit the result as JSON |
+
+## dotspec new rule
+
+Create a rule specification
+
+```sh
+dotspec new rule <slug> [flags]
+```
+
+State what governs a decision independently of its enforcement. Writes `specs/rules/<slug>.rule.spec.md` below the working directory.
+
+Learn more: dotspec docs rule
+
+```sh
+dotspec new rule purchase-approval
+```
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `-h, --help` | `false` | help for rule |
 | `--json` | `false` | emit the result as JSON |
 
 ## dotspec new system

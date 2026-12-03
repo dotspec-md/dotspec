@@ -117,7 +117,7 @@ Calls and replies happen outside the list. The person interprets what they hear 
 
 ## Sequence
 
-The person can act on a reply as soon as it arrives. Their chosen day governs when to chase an unanswered message. [When a reply needs chasing](<../business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md>).
+The person can act on a reply as soon as it arrives. Their chosen day governs when to chase an unanswered message. [When a reply needs chasing](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>).
 
 ## Related specifications
 

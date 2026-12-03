@@ -46,7 +46,7 @@ var irregularHeadings = map[string]string{
 // headingOwners restrict a title to the classes that author it as a section.
 // Other classes declaring the same slot set it some other way.
 var headingOwners = map[string][]string{
-	"Job": {"Job"}, "Statement": {"Requirement", "BusinessRule"}, "Boundary": {"Component"},
+	"Job": {"Job"}, "Statement": {"Requirement", "Rule"}, "Boundary": {"Component"},
 	"System boundary": {"UseCase"}, "Steps": {"Job"}, "Applicability": {"Assumption", "AdoptedProvision"},
 	"Quality attributes": {"QualityModel"},
 }
@@ -137,7 +137,7 @@ var schemaCatalog = sync.OnceValue(func() authoringCatalog {
 })
 
 var documentRootClasses = map[string]string{
-	"business-rule":     "BusinessRule",
+	"rule":              "Rule",
 	"component":         "Component",
 	"concept":           "Concept",
 	"feature":           "Feature",

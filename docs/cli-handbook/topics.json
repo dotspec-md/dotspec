@@ -99,21 +99,22 @@
     ]
   },
   {
-    "topic": "business-rule",
-    "title": "Business rules",
-    "description": "State what governs a business decision, identify its authority, and test its scope with concrete cases.",
+    "topic": "rule",
+    "synonyms": ["rules", "business rule", "business rules"],
+    "title": "Rules",
+    "description": "State what governs a decision, identify its authority, and test its scope with concrete cases.",
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/write-a-business-rule.md",
+        "page": "docs/cli-handbook/guides/write-a-rule.md",
         "rules": {
-          "business-rule.statement": "state-one-decision",
-          "business-rule.applies-to": "try-the-boundaries-and-exceptions",
-          "business-rule.authority": "establish-the-authority-and-rationale",
-          "business-rule.rationale": "establish-the-authority-and-rationale"
+          "rule.statement": "state-one-decision",
+          "rule.applies-to": "try-the-boundaries-and-exceptions",
+          "rule.authority": "establish-the-authority-and-rationale",
+          "rule.rationale": "establish-the-authority-and-rationale"
         }
       },
       {
-        "page": "docs/cli-handbook/explanations/business-rules.md"
+        "page": "docs/cli-handbook/explanations/rules.md"
       }
     ]
   },

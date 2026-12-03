@@ -13,10 +13,10 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/dotspec-md/dotspec/internal/businessrule"
 	"github.com/dotspec-md/dotspec/internal/concept"
 	"github.com/dotspec-md/dotspec/internal/qualitymodel"
 	"github.com/dotspec-md/dotspec/internal/requirement"
+	"github.com/dotspec-md/dotspec/internal/rule"
 	"github.com/dotspec-md/dotspec/internal/system"
 	"github.com/dotspec-md/dotspec/internal/usecase"
 	"github.com/spf13/cobra"
@@ -53,7 +53,7 @@ func prepareExample(t *testing.T, command string) {
 	writeFixture(t, "specs/jobs/develop-requirements.job.spec.md", jobFixture)
 	writeFixture(t, "specs/use-cases/check-specifications.use-case.spec.md", usecase.Template)
 	writeFixture(t, "specs/concepts/job-map.concept.spec.md", concept.Template)
-	writeFixture(t, "specs/business-rules/purchase-approval.business-rule.spec.md", businessrule.Template)
+	writeFixture(t, "specs/rules/purchase-approval.rule.spec.md", rule.Template)
 	writeFixture(t, "specs/requirements/diagnostic-severity.requirement.spec.md", requirement.Template)
 	writeFixture(t, "specs/requirements/reject-existing-target.requirement.spec.md", requirement.Template)
 	if _, err := qualitymodel.Init(".", "organization-quality", "iso-25010-2023"); err != nil {
@@ -309,7 +309,7 @@ func TestOperandConventions(t *testing.T) {
 		valid    bool
 	}{
 		{"<slug>", true}, {"<id>...", true}, {"<file>|-", true}, {"<file>|x", false}, {"[source-path]", true}, {"[<path>]", true},
-		{"[<topic> | <page>[#<section>] | <rule> | <words>...]", true},
+		{"[<topic> | <page>[#<section>] | <diagnostic-id> | <words>...]", true},
 		{"SNAPSHOT", false}, {"[SYSTEM]", false}, {"snapshot", false}, {"<Slug>", false},
 		{"<slug", false}, {"[<path>", false}, {"<a <b>>", false},
 	} {

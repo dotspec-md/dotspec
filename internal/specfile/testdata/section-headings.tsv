@@ -8,20 +8,6 @@ Assumption	Open questions
 Assumption	Relies on
 Assumption	Supports
 AuthoredDocumentRoot	Open questions
-BusinessRule	Adopts
-BusinessRule	Applies to
-BusinessRule	Authority
-BusinessRule	Derived from
-BusinessRule	Evidence
-BusinessRule	Exceptions
-BusinessRule	Open questions
-BusinessRule	Rationale
-BusinessRule	Refines
-BusinessRule	Related specifications
-BusinessRule	Relies on
-BusinessRule	Specification system
-BusinessRule	Statement
-BusinessRule	Supports
 Component	Adopts
 Component	Architecture
 Component	Authority
@@ -159,6 +145,20 @@ Requirement	Relies on
 Requirement	Specification system
 Requirement	Statement
 Requirement	Supports
+Rule	Adopts
+Rule	Applies to
+Rule	Authority
+Rule	Derived from
+Rule	Evidence
+Rule	Exceptions
+Rule	Open questions
+Rule	Rationale
+Rule	Refines
+Rule	Related specifications
+Rule	Relies on
+Rule	Specification system
+Rule	Statement
+Rule	Supports
 Scenario	Open questions
 ScenarioStep	Open questions
 Snapshot	Scope

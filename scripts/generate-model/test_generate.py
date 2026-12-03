@@ -108,7 +108,7 @@ class CatalogTests(unittest.TestCase):
     def test_projection_paths_are_derived_from_relationship_fields(self):
         projections = self.catalog["projections"]
         self.assertEqual(projections, sorted(set(projections)))
-        for path in ("TraceableElement.supports", "Requirement.refines", "BusinessRule.refines", "System.goals",
+        for path in ("TraceableElement.supports", "Requirement.refines", "Rule.refines", "System.goals",
                      "Job.steps", "Feature.groups",
                      "System.enclosing_system", "SystemContextSpecification.specification_system"):
             self.assertIn(path, projections)
@@ -182,7 +182,7 @@ class ModelViewTests(unittest.TestCase):
         validate_groups(self.catalog)
         self.assertEqual(len(self.catalog['subsets']), 8)
         self.assertEqual(self.catalog['classes']['UseCase']['subsets'], ['software-requirements'])
-        self.assertEqual(self.catalog['classes']['BusinessRule']['subsets'], ['business-requirements'])
+        self.assertEqual(self.catalog['classes']['Rule']['subsets'], ['business-requirements'])
         self.assertEqual(self.catalog['classes']['Job']['subsets'], ['user-requirements'])
         self.assertEqual(set(self.catalog['classes']['System']['subsets']), {'business-requirements', 'software-requirements'})
 
@@ -234,13 +234,13 @@ class ModelViewTests(unittest.TestCase):
     def test_diagram_edges_follow_model_endpoint_changes(self):
         from model_views import core_markdown
         c = copy.deepcopy(self.catalog)
-        c['classes']['BusinessRule']['slots']['specification_system']['reference_ranges'] = ['Concept']
+        c['classes']['Rule']['slots']['specification_system']['reference_ranges'] = ['Concept']
         v = copy.deepcopy(self.view)
-        diagram = next(d for d in v['diagrams'] if 'BusinessRule.specification_system' in d['paths'])
+        diagram = next(d for d in v['diagrams'] if 'Rule.specification_system' in d['paths'])
         diagram['show_cardinality'] = True
         output = core_markdown(c, v).decode()
-        self.assertIn('BusinessRule --> "0..1" Concept : specification system', output)
-        self.assertNotIn('BusinessRule --> "0..1" System : specification system', output)
+        self.assertIn('Rule --> "0..1" Concept : specification system', output)
+        self.assertNotIn('Rule --> "0..1" System : specification system', output)
         self.assertIn('SystemContextSpecification <|-- Requirement', output)
         self.assertIn('SystemContextSpecification <|-- Component', output)
 

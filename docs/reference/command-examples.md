@@ -384,7 +384,7 @@ dotspec sources --json
     "path": "$PROJECT",
     "types": [
       "quality-model",
-      "business-rule",
+      "rule",
       "system",
       "component",
       "feature",

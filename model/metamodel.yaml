@@ -169,14 +169,14 @@ classes:
         equals_string: adopted-provision-report
       documents:
         range: AdoptedProvision
-  BusinessRuleSpecReport:
+  RuleSpecReport:
     is_a: SubjectReport
     in_subset: [specification-documentation]
     slot_usage:
       type:
-        equals_string: business-rule-spec-report
+        equals_string: rule-spec-report
       documents:
-        range: BusinessRule
+        range: Rule
   JobSpecReport:
     is_a: SubjectReport
     in_subset: [specification-documentation]
@@ -308,7 +308,7 @@ classes:
       model_version:
         range: string
         required: true
-        equals_string: 0.38.0-draft
+        equals_string: 0.39.0-draft
       mapping_profile:
         range: string
         description: Versioned rules for mapping declared sections, metadata and references.
@@ -847,17 +847,17 @@ classes:
         range: RichContent
         inlined: true
         description: Authored Markdown qualifying the specification system relationship.
-  BusinessRule:
+  Rule:
     in_subset:
     - business-requirements
-    description: A declarative business constraint independent of the software or process that enforces it.
+    description: A decision about what counts, what is allowed, or what must happen, independent of the software or process that enforces it.
     is_a: SystemContextSpecification
     slot_usage:
       kind:
-        equals_string: BusinessRule
+        equals_string: Rule
     attributes:
       statement:
-        description: The rule expressed in business language, independently of enforcement.
+        description: The rule stated in the terms of the activity it governs, independently of enforcement.
         range: RichContent
         inlined: true
       applies_to:
@@ -879,7 +879,7 @@ classes:
         range: RichContent
         inlined: true
       refines:
-        range: BusinessRule
+        range: Rule
         multivalued: true
         description: Adds precision while preserving the referenced rule; not replacement, duplication or proof.
           Multiple parents are permitted.
@@ -1035,7 +1035,7 @@ classes:
         range: RichContent
         inlined: true
         description: Externally imposed limits on the solutions available for this system. The narrative can
-          identify the source of a limit and link to the Requirement or BusinessRule that states it authoritatively.
+          identify the source of a limit and link to the Requirement or Rule that states it authoritatively.
       glossary_source_paths:
         range: string
         multivalued: true
@@ -1529,7 +1529,7 @@ classes:
       illustrates:
         range: DomainElement
         multivalued: true
-        description: Requirements, business rules or actions explicitly illustrated by this step. No completeness
+        description: Requirements, rules or actions explicitly illustrated by this step. No completeness
           or execution assertion.
         annotations:
           occurrence_role: link
@@ -1537,7 +1537,7 @@ classes:
           trace_heading: Illustrates
         any_of:
         - range: Requirement
-        - range: BusinessRule
+        - range: Rule
         - range: ConceptAction
       illustrates_content:
         range: RichContent
@@ -1786,7 +1786,7 @@ classes:
       refines:
         range: DomainElement
         multivalued: true
-        description: Adds precision while preserving the referenced requirement or business rule; not replacement, duplication
+        description: Adds precision while preserving the referenced requirement or rule; not replacement, duplication
           or proof. Multiple parents are permitted.
         annotations:
           occurrence_role: link
@@ -1795,7 +1795,7 @@ classes:
           trace_heading: Refines
         any_of:
         - range: Requirement
-        - range: BusinessRule
+        - range: Rule
       refines_content:
         range: RichContent
         inlined: true
@@ -1823,7 +1823,7 @@ classes:
     - business-requirements
     - user-requirements
     - software-requirements
-    description: Operating context covered by an requirement or business rule, with optional explicit dimensions.
+    description: Operating context covered by a requirement or rule, with optional explicit dimensions.
       For outcomes of use, identify users, tasks, equipment or assistance, and environment. Record the required operating context here.
     attributes:
       content:
@@ -2430,7 +2430,7 @@ enums:
       components: {}
       jobs: {}
       features: {}
-      business-rules: {}
+      rules: {}
       use-cases: {}
       concepts: {}
       requirements: {}
@@ -2528,8 +2528,8 @@ enums:
         description: System.
       job-spec:
         description: Job.
-      business-rule-spec:
-        description: Business rule.
+      rule-spec:
+        description: Rule.
       use-case-spec:
         description: Use case.
       concept-spec:

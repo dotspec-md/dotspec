@@ -1,4 +1,4 @@
-package businessrule
+package rule
 
 import (
 	"os"
@@ -36,7 +36,7 @@ func TestLifecycleDiscoveryAndContext(t *testing.T) {
 	if got, err := Read(path); err != nil || got.Statement == "" {
 		t.Fatalf("read: %+v %v", got, err)
 	}
-	listed, err := speccollection.Members(root, Layout, "business rules", func(path string) (string, error) {
+	listed, err := speccollection.Members(root, Layout, "rules", func(path string) (string, error) {
 		rule, err := Read(path)
 		if err != nil {
 			return "", err

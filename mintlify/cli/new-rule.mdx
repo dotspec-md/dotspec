@@ -1,0 +1,26 @@
+---
+title: "dotspec new rule"
+---
+
+{/* Generated from Cobra command tree by mise run generate. */}
+
+Create a rule specification
+
+```sh
+dotspec new rule <slug> [flags]
+```
+
+State what governs a decision independently of its enforcement. Writes `specs/rules/<slug>.rule.spec.md` below the working directory.
+
+Learn more: dotspec docs rule
+
+```sh
+dotspec new rule purchase-approval
+```
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `-h, --help` | `false` | help for rule |
+| `--json` | `false` | emit the result as JSON |
+
+See [global flags](/cli/overview) for options available to every command.

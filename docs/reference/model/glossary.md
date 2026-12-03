@@ -2,16 +2,6 @@
 
 Generated from the [metamodel](../../../model/metamodel.yaml).
 
-## Business rule
-
-A declarative business constraint independent of the software or process that enforces it.
-
-[Model reference](index.md#businessrule)
-
-### Topics
-
-- Business requirements
-
 ## Component
 
 A named part of a system with a described responsibility and boundary. Neither its declaration nor code location establishes structural parentage.
@@ -81,6 +71,16 @@ One required property or behavior, declared in its own requirement specification
 ### Topics
 
 - Software requirements
+
+## Rule
+
+A decision about what counts, what is allowed, or what must happen, independent of the software or process that enforces it.
+
+[Model reference](index.md#rule)
+
+### Topics
+
+- Business requirements
 
 ## System
 

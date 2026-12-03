@@ -46,7 +46,7 @@ func TestLayeredTraceability(t *testing.T) {
 		r      Record
 		field  string
 		target Record
-	}{{req, "refines", parent}, {uc, "involves", use}, {parent, "derived_from", elementKind(t, s, "BusinessRule")}, {req, "relies_on", elementKind(t, s, "Assumption")}, {elementKind(t, s, "Job"), "supports", elementKind(t, s, "Goal")}} {
+	}{{req, "refines", parent}, {uc, "involves", use}, {parent, "derived_from", elementKind(t, s, "Rule")}, {req, "relies_on", elementKind(t, s, "Assumption")}, {elementKind(t, s, "Job"), "supports", elementKind(t, s, "Goal")}} {
 		if !slices.Equal(Strings(tc.r[tc.field]), []string{String(tc.target, "id")}) {
 			t.Fatalf("%s: %v", tc.field, tc.r)
 		}
@@ -68,7 +68,7 @@ func TestLayeredTraceability(t *testing.T) {
 	}
 	checkSourceText(t, s)
 	forged := cloneSnapshot(t, s)
-	designRecord(t, forged, "Requirement", "Preserve document metadata on restoration")["refines"] = []string{String(elementKind(t, forged, "BusinessRule"), "id")}
+	designRecord(t, forged, "Requirement", "Preserve document metadata on restoration")["refines"] = []string{String(elementKind(t, forged, "Rule"), "id")}
 	requireFinding(t, forged, "shape.invalid")
 	borrowed := cloneSnapshot(t, s)
 	for _, ref := range borrowed.References {
@@ -88,7 +88,7 @@ func TestTraceTargetErrorsAndDeferredReferences(t *testing.T) {
 		{"goal cannot be refined", "specs/requirements/restoration.requirement.spec.md", "[Restore retained content](restore-content.requirement.spec.md)", "[Goal](../document-workspace.system.spec.md#reduce-lost-work)", "refines", 1},
 		{"goal is not assumption", "specs/requirements/restoration.requirement.spec.md", "[Trusted time](../document-workspace.system.spec.md#trusted-time)", "[Goal](../document-workspace.system.spec.md#reduce-lost-work)", "relies_on", 1},
 		{"concept is not motivation", "specs/jobs/recover.job.spec.md", "[Reduce lost work](../document-workspace.system.spec.md#reduce-lost-work)", "[Trash](../concepts/trash.concept.spec.md)", "supports", 1},
-		{"external basis deferred", "specs/requirements/restore-content.requirement.spec.md", "[Recovery window](../business-rules/retention.business-rule.spec.md)", "[Policy](https://example.com/policy)", "derived_from", 0},
+		{"external basis deferred", "specs/requirements/restore-content.requirement.spec.md", "[Recovery window](../rules/retention.rule.spec.md)", "[Policy](https://example.com/policy)", "derived_from", 0},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			root := traceFixture(t)
@@ -178,7 +178,7 @@ func TestTraceCitationsAndDrafts(t *testing.T) {
 }
 func TestSeveralRefinementParents(t *testing.T) {
 	root := traceFixture(t)
-	traceEdit(t, root, "specs/requirements/restoration.requirement.spec.md", "## Refines", "## Refines\n\n[Policy](../business-rules/retention.business-rule.spec.md)\n")
+	traceEdit(t, root, "specs/requirements/restoration.requirement.spec.md", "## Refines", "## Refines\n\n[Policy](../rules/retention.rule.spec.md)\n")
 	r := conformanceExport(t, root)
 	if r.ExitCode != 0 {
 		t.Fatal(r.Snapshot.Diagnostics)

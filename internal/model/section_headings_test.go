@@ -23,7 +23,7 @@ var headingHosts = []struct {
 	class, kind, before string
 	level               int
 }{
-	{"BusinessRule", "business-rule", "", 2},
+	{"Rule", "rule", "", 2},
 	{"Component", "component", componentPart, 2},
 	{"Concept", "concept", "", 2},
 	{"Feature", "feature", "", 2},

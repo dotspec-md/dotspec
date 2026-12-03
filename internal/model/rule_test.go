@@ -2,11 +2,11 @@ package model
 
 import "testing"
 
-func TestBusinessRuleExportBindingsAndContextualReferences(t *testing.T) {
+func TestRuleExportBindingsAndContextualReferences(t *testing.T) {
 	dir := t.TempDir()
-	body := "---\r\ntype: business-rule-spec\r\nid: approval\r\n---\r\n# Approval\r\n## Statement\r\nManager approval is required.\r\n## Applies to\r\nAll purchases.\r\n### Conditions\r\nAbove the limit.\r\n## Rationale\r\nAccountability.\r\n## Authority\r\nBoard policy.\r\n## Exceptions\r\n\r\n## Related specifications\r\n[Purchase](../use-cases/purchase.use-case.spec.md).\r\n### Local detail\r\nPreserved extension.\r\n"
-	conformanceWrite(t, dir, "specs/business-rules/approval.business-rule.spec.md", "\ufeff"+body)
-	conformanceWrite(t, dir, "specs/use-cases/purchase.use-case.spec.md", "---\ntype: use-case-spec\n---\n# Purchase\n## Related specifications\n[Approval](../business-rules/approval.business-rule.spec.md#approval).\n")
+	body := "---\r\ntype: rule-spec\r\nid: approval\r\n---\r\n# Approval\r\n## Statement\r\nManager approval is required.\r\n## Applies to\r\nAll purchases.\r\n### Conditions\r\nAbove the limit.\r\n## Rationale\r\nAccountability.\r\n## Authority\r\nBoard policy.\r\n## Exceptions\r\n\r\n## Related specifications\r\n[Purchase](../use-cases/purchase.use-case.spec.md).\r\n### Local detail\r\nPreserved extension.\r\n"
+	conformanceWrite(t, dir, "specs/rules/approval.rule.spec.md", "\ufeff"+body)
+	conformanceWrite(t, dir, "specs/use-cases/purchase.use-case.spec.md", "---\ntype: use-case-spec\n---\n# Purchase\n## Related specifications\n[Approval](../rules/approval.rule.spec.md#approval).\n")
 	result := conformanceExport(t, dir)
 	if result.ExitCode != 0 {
 		t.Fatalf("export status %d", result.ExitCode)
@@ -14,7 +14,7 @@ func TestBusinessRuleExportBindingsAndContextualReferences(t *testing.T) {
 	checkSourceText(t, result.Snapshot)
 	var rule Record
 	for _, e := range result.Snapshot.Elements {
-		if String(e, "kind") == "BusinessRule" {
+		if String(e, "kind") == "Rule" {
 			rule = e
 		}
 	}

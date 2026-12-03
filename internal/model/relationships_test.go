@@ -34,8 +34,8 @@ The actor submits the address through the delivery service.
 ## Success guarantees
 The recipient can read the address.
 `)
-	conformanceWrite(t, root, "specs/business-rules/consent.business-rule.spec.md", `---
-type: business-rule-spec
+	conformanceWrite(t, root, "specs/rules/consent.rule.spec.md", `---
+type: rule-spec
 ---
 # Recipient consent
 ## Statement
@@ -75,7 +75,7 @@ func TestExplicitSemanticRelationships(t *testing.T) {
 	if len(Strings(uc["supports"])) != 2 {
 		t.Fatal("missing supported job/step", uc)
 	}
-	for _, kind := range []string{"BusinessRule", "Requirement"} {
+	for _, kind := range []string{"Rule", "Requirement"} {
 		r := elementKind(t, s, kind)
 		if !slices.Equal(Strings(r["applies_to"]), []string{String(uc, "id")}) {
 			t.Fatal(r)
@@ -85,7 +85,7 @@ func TestExplicitSemanticRelationships(t *testing.T) {
 	for _, a := range s.Relationships() {
 		projections[String(a, "projection_path")]++
 	}
-	for path, count := range map[string]int{"UseCase.subject_system": 1, "TraceableElement.supports": 2, "BusinessRule.applies_to": 1, "Requirement.applies_to": 1} {
+	for path, count := range map[string]int{"UseCase.subject_system": 1, "TraceableElement.supports": 2, "Rule.applies_to": 1, "Requirement.applies_to": 1} {
 		if projections[path] != count {
 			t.Fatalf("projection %s: %d, want %d", path, projections[path], count)
 		}
@@ -98,7 +98,7 @@ func TestExplicitSemanticRelationships(t *testing.T) {
 
 func TestContextualLinksDoNotAssertSemanticRelations(t *testing.T) {
 	root := relationshipFixture(t)
-	for _, file := range []string{"specs/use-cases/share.use-case.spec.md", "specs/business-rules/consent.business-rule.spec.md", "specs/requirements/delivery.requirement.spec.md"} {
+	for _, file := range []string{"specs/use-cases/share.use-case.spec.md", "specs/rules/consent.rule.spec.md", "specs/requirements/delivery.requirement.spec.md"} {
 		p := filepath.Join(root, file)
 		data, err := os.ReadFile(p)
 		if err != nil {
@@ -111,7 +111,7 @@ func TestContextualLinksDoNotAssertSemanticRelations(t *testing.T) {
 	}
 	s := conformanceExport(t, root).Snapshot
 	for _, a := range s.Relationships() {
-		if slices.Contains([]string{"UseCase.subject_system", "TraceableElement.supports", "Requirement.applies_to", "BusinessRule.applies_to"}, String(a, "projection_path")) {
+		if slices.Contains([]string{"UseCase.subject_system", "TraceableElement.supports", "Requirement.applies_to", "Rule.applies_to"}, String(a, "projection_path")) {
 			t.Fatal("citation inferred a domain claim", a)
 		}
 	}

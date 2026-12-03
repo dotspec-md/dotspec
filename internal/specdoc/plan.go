@@ -107,7 +107,7 @@ type entry struct {
 var families = map[string]string{
 	"SystemQualityAttribute": "quality", "System": "systems", "Component": "components", "Feature": "features",
 	"ConceptUse": "concept-uses", "Interface": "interfaces", "Synchronization": "synchronizations",
-	"QualityModel": "quality-models", "Requirement": "requirements", "BusinessRule": "business-rules",
+	"QualityModel": "quality-models", "Requirement": "requirements", "Rule": "rules",
 	"Job": "jobs", "UseCase": "use-cases", "Concept": "concepts",
 }
 
@@ -498,7 +498,7 @@ func (p *planner) indexTargets() {
 		}
 	}
 	for _, s := range p.subjects {
-		if s.kind() == "BusinessRule" || s.kind() == "Requirement" {
+		if s.kind() == "Rule" || s.kind() == "Requirement" {
 			for _, target := range model.Strings(s.r["applies_to"]) {
 				if owner := p.pages[target]; owner != nil && (owner.kind() == "System" || owner.kind() == "Component") {
 					e := entry{title: s.name.title, target: s.file, preview: subjectPreview(s)}

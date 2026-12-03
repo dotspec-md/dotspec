@@ -1,11 +1,10 @@
----
-title: "Business rules"
-sidebarTitle: "Business rule"
----
+# Rules
 
-{/* Generated from docs/cli-handbook/explanations/business-rules.md by mise run generate. */}
+A rule states what counts, what is allowed, or what must happen in a particular situation. Often called a *business rule*, it governs the decision however people or software carry out the work.
 
-A business rule states a constraint an organization adopts or is obliged to follow. Suppose Finance adopts a policy requiring independent approval before a customer refund above USD 500 can be paid. The approver must be someone other than the requester. If the payment system went offline and staff issued refunds by hand, the same approval would still be due. Meyer uses the **source of the constraint** to distinguish a business rule from a physical limit or an engineering decision. [Meyer, *Handbook of Requirements and Business Analysis* (2022), §1.7.2](https://doi.org/10.1007/978-3-031-06739-6).
+On a personal task list, a rule can say that a reply is due for follow-up when the chosen day arrives. The person can use the same rule with a paper list. A separate requirement says which replies the app must show. [When a reply needs chasing](../../../examples/todo/specs/rules/follow-up.rule.spec.md) · [Show which replies need follow-up](../../../examples/todo/specs/requirements/follow-up.requirement.spec.md).
+
+Suppose Finance requires independent approval before a refund above USD 500 can be paid. Would the same decision apply if staff issued refunds by hand? Yes. The policy still requires someone other than the requester to approve the refund. The source of the constraint helps distinguish a rule from a physical limit or an engineering decision. [Meyer, *Handbook of Requirements and Business Analysis* (2022), §1.7.2](https://doi.org/10.1007/978-3-031-06739-6).
 
 ## What does the rule let someone decide?
 
@@ -19,23 +18,23 @@ The policy owner can change the refund threshold. The product team can change ho
 
 | Subject | What it contributes |
 | --- | --- |
-| Business rule | Establishes which refunds require independent approval and when it is due. Its authority might be a finance policy, a recorded decision, or a binding external provision. |
+| Rule | Establishes which refunds require independent approval and when it is due. Its authority might be a finance policy, a recorded decision, or a binding external provision. |
 | Requirement | Commits the payment service to hold a refund while approval required by the rule is outstanding. Its criterion says how to tell whether the service kept that commitment. |
-| Use case | Describes how an approver reviews a request and what happens if they decline it. The scenario can cite the same rule wherever the decision arises. [Refund review paths](</guides/write-a-use-case#explore-what-can-change-the-outcome>). |
+| Use case | Describes how an approver reviews a request and what happens if they decline it. The scenario can cite the same rule wherever the decision arises. [Refund review paths](../guides/write-a-use-case.md#explore-what-can-change-the-outcome). |
 
 A team could meet the policy through a manual review. Holding a payment in software is an additional product decision. Keeping one rule to cite makes it possible to review the consequences of a threshold change across every workflow that uses it. This follows the Business Rules Group’s principle of rule independence and the distinction ISO makes between business policies and the system requirements that address them. [Business Rules Manifesto, v2.0, arts. 2.2–2.3 and 4.5–4.6](https://www.businessrulesgroup.org/brmanifesto/BRManifesto.pdf) · [ISO/IEC/IEEE 29148:2018, §9.4.11](https://www.iso.org/standard/72089.html).
 
-To develop a rule from an interview or policy document, see [Write a business rule](</guides/write-a-business-rule>).
+To develop a rule from an interview or policy document, see [Write a rule](../guides/write-a-rule.md).
 
 ## Format reference
 
 | Part | Format |
 | --- | --- |
-| Default file path | `specs/business-rules/<slug>.business-rule.spec.md` |
-| Required frontmatter | `type: business-rule-spec` |
+| Default file path | `specs/rules/<slug>.rule.spec.md` |
+| Required frontmatter | `type: rule-spec` |
 | Optional frontmatter keys | `id`, `specifications`, `verification` |
 | Title | One nonempty level-one heading before the sections |
-| Level-two headings from `dotspec new business-rule` | `Statement`, `Applies to`, `Rationale`, `Authority`, `Exceptions`, `Related specifications` |
+| Level-two headings from `dotspec new rule` | `Statement`, `Applies to`, `Rationale`, `Authority`, `Exceptions`, `Related specifications` |
 | Other recognized level-two headings | `Adopts`, `Derived from`, `Evidence`, `Open questions`, `Refines`, `Relies on`, `Specification system`, `Supports` |
 
 All level-two headings are optional for parsing. Run `dotspec check` for advice about missing content.

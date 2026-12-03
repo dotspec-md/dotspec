@@ -58,7 +58,7 @@ The cut removes roughly 2,000 lines of Go source, about 1,400 lines of tests and
   - Output is parseable, and empty arrays come back as `[]` rather than null.
   - `--dry-run` appears only on commands that write.
   - JSON paths are absolute (`cli-design.md:24`), and `scripts/check-spec-sources` relies on that.
-- **Offline guidance.** `dotspec docs` addresses topics, `page#section`, rule IDs and words. Every finding prints `Guide: dotspec docs <rule>`. This is the explain-a-code pattern, grounded in the offline-authoring-guidance requirement.
+- **Offline guidance.** `dotspec docs` addresses topics, `page#section`, diagnostic IDs and words. Every finding prints `Guide: dotspec docs <diagnostic-id>`. This is the explain-a-code pattern, grounded in the offline-authoring-guidance requirement.
 - **`check` covers the generated spec.** A whole-project check also verifies that the generated specification is up to date ("Generated specification: checked"). A focused check reports it as `out-of-scope`.
 - **Project isolation.** A nested `dotspec.yaml` bounds discovery and needs no flags.
 - **Generated reference.** `docs/reference/cli.md` is generated from `NewRoot()`, and `TestDeclaredCommandExamples` executes every example. Keep both; they make the restructure cheap.
@@ -73,7 +73,7 @@ The cut removes roughly 2,000 lines of Go source, about 1,400 lines of tests and
 
 **Evidence.**
 - `cli.go:198` hand-lists 11 constructors using five construction patterns:
-  - Only concept, business-rule and use-case go through `specKind` (`speckind.go:120-170`).
+  - Only concept, rule and use-case go through `specKind` (`speckind.go:120-170`).
   - Requirement, job and quality-model use bespoke `newSpecAction` loops.
   - Feature and capability use `product.go`.
   - System and component are hand-built.
@@ -119,7 +119,7 @@ The cut removes roughly 2,000 lines of Go source, about 1,400 lines of tests and
 `requirement.measurement-basis` is already a check rule, so it needs no move.
 
 **Recommendation.**
-- Move the assumption and interface-contract advisories into `check` with stable rule IDs. Handle `relationship.motivation` according to Open decision 7.
+- Move the assumption and interface-contract advisories into `check` with stable diagnostic IDs. Handle `relationship.motivation` according to Open decision 7.
 - Delete the five views, `--relative-to` and `model product`.
 - Keep `Snapshot.Product` internal. Move the `check.py` membership assertions into Go tests or onto the generated system report.
 - Rename the remaining group to `snapshot export|schema|validate`. `Snapshot` is the metamodel class (`metamodel.yaml:310`), and the use case already calls the artifact "a faithful, structured snapshot".
@@ -342,7 +342,7 @@ Author
   dotspec new job <slug>
   dotspec new use-case <slug> [--template brief|expanded]
   dotspec new concept <slug>
-  dotspec new business-rule <slug>
+  dotspec new rule <slug>
   dotspec new requirement <slug> [--attribute <id>]
   dotspec new quality-attribute <id>... [--from <model>] [--dry-run]
                                                     blank without --from; with --from copies terms and
@@ -364,7 +364,7 @@ Publish
   dotspec snapshot validate <file>|-
 
 Help
-  dotspec docs [<topic> | <page>[#<section>] | <rule> | <words>...]
+  dotspec docs [<topic> | <page>[#<section>] | <diagnostic-id> | <words>...]
   dotspec help [<command>]
   dotspec completion <shell>
   (dotspec man: hidden; dotspec.1 generated into release archives)
@@ -536,7 +536,7 @@ Each step is a separate change. Each one updates its own specs, handbook, txtar,
 
 1. **Safety net.** Add the invocation test from Finding H, covering Markdown, Go string literals and `cli.md#dotspec-*` fragments. Add the placeholder and flag-help contract test.
 2. **Help hygiene.** Add the suggesting Args validator and named-operand errors, wrap filesystem errors, indent examples, hide `man` and generate the man page in a goreleaser hook.
-3. **Advisories.** Move the assumption Basis/Applicability prompt and the interface-contract prompt into `check` with rule IDs. Handle `relationship.motivation` according to Open decision 7.
+3. **Advisories.** Move the assumption Basis/Applicability prompt and the interface-contract prompt into `check` with diagnostic IDs. Handle `relationship.motivation` according to Open decision 7.
 4. **Model views.**
    - Remove the five views and `--relative-to`.
    - Repoint the 10+ handbook guides, `docs.txtar:94-104`, `COVERAGE.md:53`, the todo README and `maintainers/handbook.md:82` to report sections.

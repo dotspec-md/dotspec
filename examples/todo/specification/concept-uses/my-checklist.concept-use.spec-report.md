@@ -23,10 +23,10 @@ I can cross off one errand, leave another open and put a task back if there is m
 
 **Applies here**
 
-- [Keep completed tasks until I remove them](<../business-rules/keep-completed-tasks-until-i-remove-them.business-rule.spec-report.md>)
+- [Keep completed tasks until I remove them](<../rules/keep-completed-tasks-until-i-remove-them.rule.spec-report.md>)
 - [Keep recorded work available](<../requirements/keep-recorded-work-available.requirement.spec-report.md>)
 - [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>)
-- [When a reply needs chasing](<../business-rules/when-a-reply-needs-chasing.business-rule.spec-report.md>)
+- [When a reply needs chasing](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>)
 
 **Used in**
 

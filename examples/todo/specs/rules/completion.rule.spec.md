@@ -1,5 +1,5 @@
 ---
-type: business-rule-spec
+type: rule-spec
 ---
 # Keep completed tasks until I remove them
 

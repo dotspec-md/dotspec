@@ -9,7 +9,6 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/dotspec-md/dotspec/internal/businessrule"
 	"github.com/dotspec-md/dotspec/internal/check"
 	"github.com/dotspec-md/dotspec/internal/cli"
 	"github.com/dotspec-md/dotspec/internal/concept"
@@ -17,6 +16,7 @@ import (
 	"github.com/dotspec-md/dotspec/internal/job"
 	"github.com/dotspec-md/dotspec/internal/qualitymodel"
 	"github.com/dotspec-md/dotspec/internal/requirement"
+	"github.com/dotspec-md/dotspec/internal/rule"
 	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/dotspec-md/dotspec/internal/speckinds"
 	"github.com/dotspec-md/dotspec/internal/system"
@@ -38,7 +38,7 @@ var formatPages = map[string]formatPage{
 	string(system.AttributeForm): {"system-quality-attributes", system.AttributeForm.FrontmatterFields},
 	string(job.Form):             {"jobs-to-be-done", job.Form.FrontmatterFields},
 	string(concept.Form):         {"concepts", concept.Form.FrontmatterFields},
-	string(businessrule.Form):    {"business-rules", businessrule.Form.FrontmatterFields},
+	string(rule.Form):            {"rules", rule.Form.FrontmatterFields},
 	string(usecase.Form):         {"use-cases", usecase.Form.FrontmatterFields},
 	string(requirement.Form):     {"requirements", requirement.Form.FrontmatterFields},
 	string(qualitymodel.Form):    {"quality-models", qualitymodel.Form.FrontmatterFields},

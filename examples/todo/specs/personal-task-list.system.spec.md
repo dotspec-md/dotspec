@@ -27,7 +27,7 @@ At breakfast I remember to return the library books and mail a parcel. I write b
 
 The [library and parcel scenario](return-to-errands.feature) gives the expected list at each visit, including after a restart. When I reopen the books from Completed, the books move to Open while my browser stays in Completed. The [return destinations](return-views.csv) give the address for each view.
 
-Sometimes the next action belongs to someone else. The [follow-up example](features/follow-up.feature.spec.md) shows how I keep track of a reply. The [follow-up decision table](business-rules/follow-up.csv) says when that reply is due for a chase.
+Sometimes the next action belongs to someone else. The [follow-up example](features/follow-up.feature.spec.md) shows how I keep track of a reply. The [follow-up decision table](rules/follow-up.csv) says when that reply is due for a chase.
 
 ## Goals
 

@@ -108,7 +108,7 @@ The [publication test](../../internal/integration/handbook_test.go) reads local 
 In the [topic catalog](../cli-handbook/topics.json), list each topic's pages in
 reading order. The first is the direct destination after creating a draft.
 Include synonyms people use for the topic. On a page, map each diagnostic
-rule ID to a heading fragment or an empty string for the listed destination.
+diagnostic ID to a heading fragment or an empty string for the listed destination.
 A page can serve several topics. Map cross-type inspection and layout findings in [the technical diagnostic destinations](../reference/diagnostics.json). Run `mise run generate` to refresh the
 [handbook topic index](../cli-handbook/README.md#what-am-i-trying-to-specify) and reference, then `mise run check` to check
 the installed commands, destinations, anchors, and package.

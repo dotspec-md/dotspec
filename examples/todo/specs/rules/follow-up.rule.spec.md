@@ -1,8 +1,8 @@
 ---
-type: business-rule-spec
+type: rule-spec
 specifications:
   - name: Follow-up decision table
-    defines: business-rules
+    defines: rules
     source: follow-up.csv
 ---
 # When a reply needs chasing

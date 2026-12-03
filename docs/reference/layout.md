@@ -40,7 +40,7 @@ qualities. Attribute definitions declare their parents with `subattribute_of`.
 `init` and `new` use predictable destinations beneath the working directory. Systems
 and components go in `specs/`, and `new quality-attribute` writes `specs/quality/<id>/` beneath the enclosing system's directory. Collection defaults are `specs/jobs/`,
 `specs/use-cases/`, `specs/concepts/`, `specs/requirements/`,
-`specs/features/`, `specs/business-rules/` and `specs/quality-models/`. You can move the files
+`specs/features/`, `specs/rules/` and `specs/quality-models/`. You can move the files
 next to code or group them by feature. Keep their typed filename suffixes.
 
 A focused `check` selects one file by its source path, which resolves relative to the

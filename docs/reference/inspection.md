@@ -53,7 +53,7 @@ labels and jobs without an associated system also remain valid. A successful
 check makes no claim about completeness, research validation, or whether
 desired outcomes are achieved.
 
-Each finding includes a stable rule ID, severity (`error` or `advice`), message,
+Each finding includes a stable diagnostic ID (the `rule` field in JSON), severity (`error` or `advice`), message,
 and source path. Findings include a section or element, line, and column when
 available; duplicate definitions include the earlier source location too.
 Lines and columns are one-based, columns count Unicode code points, and line
@@ -126,11 +126,11 @@ JSON schema version `1` contains:
 
 Locations contain `path` and optional `line`, `column`, and `element`. Report
 source paths are absolute; text displays them relative to the current directory
-when possible. Every JSON result uses this location shape. Use rule IDs rather than matching message text in automation.
+when possible. Every JSON result uses this location shape. Use diagnostic IDs rather than matching message text in automation.
 
-Examples of diagnostic rules include the following.
+Examples of diagnostics include the following.
 
-| Rule IDs | Meaning |
+| Diagnostic IDs | Meaning |
 | --- | --- |
 | `layout.subject-ambiguous`, `layout.subject-name`, `layout.job-name`, `layout.use-case-name`, `layout.concept-name` | Conflicting subject declarations or invalid filenames. |
 | `metadata.frontmatter`, `metadata.invalid`, `metadata.type` | Frontmatter fences, valid YAML and accepted fields, or the declared type. |

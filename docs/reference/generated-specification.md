@@ -75,7 +75,7 @@ Expand **On this page** to jump to a section in reading order. On a system repor
 | Environment | Conditions in the surrounding world that help explain the requirements |
 | Assumptions | Named premises in declaration order. Follow a premise to its full statement, basis, applicability and the requirements that rely on it. |
 | Constraints | Externally imposed limits on the solutions available for this system |
-| Business rules | Linked local and applicable rules with statement excerpts |
+| Rules | Linked local and applicable rules with statement excerpts |
 | Features | Product features and their authored descriptions |
 | Use cases | Linked interactions with their authored goals |
 | Quality Attributes | Every attribute declared for this system, with a short definition excerpt. Follow an attribute to see its parent and child attributes and the requirements it classifies. |
@@ -124,7 +124,7 @@ A system, component, feature, or concept use can supply a short
 Description. System and component reports use the description as their lead. Other subject reports open with the Description section. A feature report follows it with Purpose and then Overview when they are authored. The index entry reuses
 an excerpt from the first paragraph. An entry with no description shows
 the subject name alone. Interfaces use their introductory description and quality
-models use their Description section. For requirements and business rules, a
+models use their Description section. For requirements and rules, a
 short Statement introduces the promise or rule. Use cases use their Goal and
 jobs use their Job statement. Concept definitions use their Purpose.
 
