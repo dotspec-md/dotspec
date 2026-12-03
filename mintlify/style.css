@@ -108,14 +108,20 @@ html.dark #content .spec-verification {
   padding: clamp(2rem, 5vw, 4.25rem) 0 clamp(2.5rem, 5vw, 4.25rem);
 }
 
-.ds-intro h1 {
-  margin: 1.4rem 0 1.1rem;
-  font: 500 clamp(2.7rem, 5.6vw, 5rem)/1.04 Georgia, serif;
-  letter-spacing: -0.052em;
-  color: var(--ink);
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  src: url("/fonts/barlow-semi-condensed-600-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
 }
 
-.ds-intro h1 em { color: var(--accent); }
+.ds-intro h1 {
+  margin: 1.4rem 0 1.1rem;
+  font: 600 clamp(2.7rem, 5.6vw, 5rem)/1.08 "Barlow Semi Condensed", sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
 
 .ds-intro p {
   max-width: 38rem;
@@ -198,7 +204,6 @@ html.dark #content .spec-verification {
 
 @media (max-width: 680px) {
   .ds-home { padding-inline: 1rem; }
-  .ds-intro h1 br { display: none; }
   .ds-example { grid-template-columns: 1fr; }
   .ds-links { border-left: 0; border-top: 1px solid var(--rule); padding: 1rem 0 0; }
 }
