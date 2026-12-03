@@ -103,7 +103,7 @@ func TestSearchRanksTopicAboveBody(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	guide := strings.Index(results, "dotspec docs guides/write-a-job\n")
+	guide := strings.Index(results, "dotspec docs specifications/jobs-to-be-done\n")
 	index := strings.Index(results, "dotspec docs README\n")
 	if guide < 0 || index <= guide {
 		t.Fatalf("expected the Jobs topic's how-to above the index page:\n%s", results)
@@ -111,8 +111,8 @@ func TestSearchRanksTopicAboveBody(t *testing.T) {
 }
 
 func TestTopicLookupNamesAreUnique(t *testing.T) {
-	topics := []Topic{{Name: "job", Title: "Jobs", Description: "Write a job.", Synonyms: []string{"jtbd"}, Pages: []Destination{{Page: "docs/cli-handbook/guides/write-a-job.md"}}}}
-	for _, collision := range []string{"job", "JTBD", "guides/write-a-job"} {
+	topics := []Topic{{Name: "job", Title: "Jobs", Description: "Write a job.", Synonyms: []string{"jtbd"}, Pages: []Destination{{Page: "docs/cli-handbook/specifications/jobs-to-be-done.md"}}}}
+	for _, collision := range []string{"job", "JTBD", "specifications/jobs-to-be-done"} {
 		conflict := topics[0]
 		conflict.Name = collision
 		conflict.Synonyms = nil

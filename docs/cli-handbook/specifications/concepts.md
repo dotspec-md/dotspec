@@ -1,4 +1,4 @@
-# Concepts in software design
+# Concepts
 
 In the To-do example, finishing an errand and deleting it both take it off the open list. Why have two actions? A person who finds more to do can reopen the finished errand with its original identity and title. Deleting the entry removes it altogether. From the open list alone, those outcomes look identical. [Checklist actions and effects](../../../examples/todo/specs/concepts/checklist.concept.spec.md#effects-table).
 
@@ -14,7 +14,17 @@ This is how the actions give the **abstract state** its shape. State captures th
 
 The Checklist definition makes sense wherever someone needs to track unfinished work. In the To-do system, **My checklist** names a particular use of that definition for one person’s tasks. A different system might use Checklist twice, once for equipment to pack and once for inspections to finish. Both uses could share the meaning of Complete and Reopen while referring to different entries. dotspec gives each use a name in its system or component so a reader can tell which one participates in an interaction. The concept file alone leaves that choice open. Even a single use gives a promise a subject: the restart requirement and the follow-up rule target My checklist, not every system that adopts Checklist. [My checklist in the To-do system](../../../examples/todo/specs/personal-task-list.system.spec.md#my-checklist).
 
-To describe a concept and test its purpose against a change in the story, see [Specify a concept](../guides/specify-a-concept.md).
+## Specify a concept
+
+From the project directory, run `dotspec new concept checklist`, using your own slug. Choose a short story in which someone gains the benefit named under **Purpose**.
+
+### Connect the actions to a purpose
+
+Under **Operational principles**, follow an errand from completion to reopening. What must still be true when the person finds more work to do? Under **State**, record the identity and status the checklist must remember. Give each action its own heading under **Actions** and say what changes and what survives. For example, completing an entry preserves its identity and clears its waiting details. [Checklist state and actions](../../../examples/todo/specs/concepts/checklist.concept.spec.md#state)
+
+### Try a different history
+
+Give a reviewer two errands with the same title. Complete the first, rename the second, then reopen the first. Can the reviewer predict which title they’ll see? If a stale action must be rejected, describe its **Guards** and **Rejections**. Run `dotspec check` from the project directory. Where a system adopts the concept, name its use under **Concept uses** and link its **Definition** to the concept file. [My checklist](../../../examples/todo/specs/personal-task-list.system.spec.md#my-checklist)
 
 ## Format reference
 

@@ -25,20 +25,18 @@
     "description": "Establish which promises the system makes and which conditions it relies on.",
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/describe-a-system.md",
+        "page": "docs/cli-handbook/specifications/systems.md",
         "rules": {
-          "assumption.applicability": "",
-          "assumption.basis": "",
-          "interface.contract": ""
+          "assumption.applicability": "describe-a-system",
+          "assumption.basis": "describe-a-system",
+          "interface.contract": "describe-a-system"
         }
-      },
-      {
-        "page": "docs/cli-handbook/explanations/systems.md"
       },
       {
         "page": "docs/cli-handbook/explanations/what-belongs-in-a-specification.md"
       }
-    ]
+    ],
+    "authoring_section": "describe-a-system"
   },
   {
     "topic": "component",
@@ -46,12 +44,10 @@
     "description": "Identify the part responsible for a behavior, its parent and its contracts.",
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/specify-a-component.md"
-      },
-      {
-        "page": "docs/cli-handbook/explanations/components.md"
+        "page": "docs/cli-handbook/specifications/components.md"
       }
-    ]
+    ],
+    "authoring_section": "specify-a-component"
   },
   {
     "topic": "job",
@@ -67,7 +63,7 @@
     ],
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/write-a-job.md",
+        "page": "docs/cli-handbook/specifications/jobs-to-be-done.md",
         "rules": {
           "job.outcome-empty": "how-would-the-performer-recognize-success",
           "job.performer": "who-owns-the-result",
@@ -75,15 +71,13 @@
         }
       },
       {
-        "page": "docs/cli-handbook/explanations/jobs-to-be-done.md"
-      },
-      {
         "page": "examples/todo/specs/jobs/errands.job.spec.md"
       },
       {
         "page": "examples/todo/specs/jobs/personal-commitments.job.spec.md"
       }
-    ]
+    ],
+    "authoring_section": "write-a-job"
   },
   {
     "topic": "feature",
@@ -91,32 +85,32 @@
     "description": "Group the behaviors that together deliver a benefit a stakeholder can recognize.",
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/define-the-scope-of-a-feature.md"
-      },
-      {
-        "page": "docs/cli-handbook/explanations/features.md"
+        "page": "docs/cli-handbook/specifications/features.md"
       }
-    ]
+    ],
+    "authoring_section": "define-a-feature"
   },
   {
     "topic": "rule",
-    "synonyms": ["rules", "business rule", "business rules"],
+    "synonyms": [
+      "rules",
+      "business rule",
+      "business rules"
+    ],
     "title": "Rules",
     "description": "State what governs a decision, identify its authority, and test its scope with concrete cases.",
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/write-a-rule.md",
+        "page": "docs/cli-handbook/specifications/rules.md",
         "rules": {
           "rule.statement": "state-one-decision",
           "rule.applies-to": "try-the-boundaries-and-exceptions",
           "rule.authority": "establish-the-authority-and-rationale",
           "rule.rationale": "establish-the-authority-and-rationale"
         }
-      },
-      {
-        "page": "docs/cli-handbook/explanations/rules.md"
       }
-    ]
+    ],
+    "authoring_section": "write-a-rule"
   },
   {
     "topic": "use-case",
@@ -124,7 +118,7 @@
     "description": "Describe the paths an actor can take toward a goal and what the system promises at each ending.",
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/write-a-use-case.md",
+        "page": "docs/cli-handbook/specifications/use-cases.md",
         "rules": {
           "use-case.goal": "name-the-actor-boundary-and-finish",
           "use-case.goal-level": "name-the-actor-boundary-and-finish",
@@ -136,11 +130,9 @@
           "use-case.extensions": "explore-what-can-change-the-outcome",
           "relationship.specification_system": "name-the-actor-boundary-and-finish"
         }
-      },
-      {
-        "page": "docs/cli-handbook/explanations/use-cases.md"
       }
-    ]
+    ],
+    "authoring_section": "write-a-use-case"
   },
   {
     "topic": "concept",
@@ -148,18 +140,16 @@
     "description": "Explain how a concept’s actions serve its purpose and how a system uses that behavior.",
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/specify-a-concept.md",
+        "page": "docs/cli-handbook/specifications/concepts.md",
         "rules": {
           "concept.actions": "connect-the-actions-to-a-purpose",
           "concept.operational-principle": "connect-the-actions-to-a-purpose",
           "concept.purpose": "connect-the-actions-to-a-purpose",
           "concept.state": "connect-the-actions-to-a-purpose"
         }
-      },
-      {
-        "page": "docs/cli-handbook/explanations/concepts.md"
       }
-    ]
+    ],
+    "authoring_section": "specify-a-concept"
   },
   {
     "topic": "requirement",
@@ -167,19 +157,16 @@
     "description": "Write a promise a reader can assess and review whether related requirements can serve a stakeholder goal together.",
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/write-an-assessable-requirement.md",
+        "page": "docs/cli-handbook/specifications/requirements.md",
         "rules": {
-          "requirement.applies-to": "decide-when-it-applies",
-          "requirement.statement": "give-the-commitment-a-home",
-          "requirement.rationale": "check-the-promise-against-its-source",
-          "structure.inline-requirement": "give-the-commitment-a-home",
+          "requirement.applies-to": "state-the-promise-and-its-scope",
+          "requirement.statement": "state-the-promise-and-its-scope",
+          "requirement.rationale": "state-the-promise-and-its-scope",
+          "structure.inline-requirement": "state-the-promise-and-its-scope",
           "requirement.undefined-attribute": "check-the-classification-and-the-promise",
           "requirement.measurement-basis": "state-how-to-judge-a-result",
           "relationship.measurement_basis": "state-how-to-judge-a-result"
         }
-      },
-      {
-        "page": "docs/cli-handbook/explanations/requirements.md"
       },
       {
         "page": "docs/cli-handbook/guides/review-a-set-of-requirements.md"
@@ -193,7 +180,8 @@
       {
         "page": "docs/cli-handbook/guides/check-what-survives-a-restart.md"
       }
-    ]
+    ],
+    "authoring_section": "write-a-requirement"
   },
   {
     "topic": "quality-model",
@@ -201,16 +189,14 @@
     "description": "Choose a shared vocabulary for the qualities that matter across systems.",
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/define-a-quality-model.md",
+        "page": "docs/cli-handbook/specifications/quality-models.md",
         "rules": {
           "quality-model.attributes": "define-and-group-the-shared-terms",
           "quality-model.description": "set-the-scope-and-basis"
         }
-      },
-      {
-        "page": "docs/cli-handbook/explanations/quality-models.md"
       }
-    ]
+    ],
+    "authoring_section": "define-a-quality-model"
   },
   {
     "topic": "quality-attribute",
@@ -218,17 +204,15 @@
     "description": "Define a quality for one system and connect it to requirements with assessable criteria.",
     "pages": [
       {
-        "page": "docs/cli-handbook/guides/define-a-system-quality-attribute.md",
+        "page": "docs/cli-handbook/specifications/system-quality-attributes.md",
         "rules": {
           "quality.cycle": "group-the-attribute-within-its-owner",
           "quality.definition": "select-or-define-the-term",
           "quality.subattribute": "group-the-attribute-within-its-owner"
         }
-      },
-      {
-        "page": "docs/cli-handbook/explanations/system-quality-attributes.md"
       }
-    ]
+    ],
+    "authoring_section": "define-a-quality-attribute"
   },
   {
     "topic": "catalog",

@@ -12,7 +12,7 @@ dotspec init Bookings
 Created dotspec.yaml for project bookings
 Created specs/bookings.system.spec.md
 Edit Description, Purpose, and Scope. Keep the filename in sync if you rename the system.
-Authoring guide: dotspec docs guides/describe-a-system
+Authoring guide: dotspec docs specifications/systems#describe-a-system
 ````
 
 ## new job develop-requirements
@@ -24,7 +24,7 @@ dotspec new job develop-requirements
 ````text
 Created specs/jobs/develop-requirements.job.spec.md
 Describe what the performer wants to accomplish and how they judge success.
-Authoring guide: dotspec docs guides/write-a-job
+Authoring guide: dotspec docs specifications/jobs-to-be-done#write-a-job
 ````
 
 ## list system
@@ -97,7 +97,7 @@ dotspec new use-case check-specifications
 ````text
 Created specs/use-cases/check-specifications.use-case.spec.md
 Edit the actor goal and system boundary; add success criteria, scenarios, and extensions as they become known.
-Authoring guide: dotspec docs guides/write-a-use-case
+Authoring guide: dotspec docs specifications/use-cases#write-a-use-case
 ````
 
 ## new use-case review-change --template expanded
@@ -109,7 +109,7 @@ dotspec new use-case review-change --template expanded
 ````text
 Created specs/use-cases/review-change.use-case.spec.md
 Edit the actor goal and system boundary; add success criteria, scenarios, and extensions as they become known.
-Authoring guide: dotspec docs guides/write-a-use-case
+Authoring guide: dotspec docs specifications/use-cases#write-a-use-case
 ````
 
 ## list use-case --json
@@ -215,7 +215,7 @@ dotspec new concept job-map
 ````text
 Created specs/concepts/job-map.concept.spec.md
 Describe the purpose, state, actions, and operational principle as they become known.
-Authoring guide: dotspec docs guides/specify-a-concept
+Authoring guide: dotspec docs specifications/concepts#specify-a-concept
 ````
 
 ## check specs/concepts/job-map.concept.spec.md --json
@@ -264,7 +264,7 @@ dotspec new requirement diagnostic-severity
 ````text
 Created specs/requirements/diagnostic-severity.requirement.spec.md
 Describe the scope, statement, any criterion, rationale, and verification as they become known.
-Authoring guide: dotspec docs guides/write-an-assessable-requirement
+Authoring guide: dotspec docs specifications/requirements#write-a-requirement
 ````
 
 ## check specs/requirements/diagnostic-severity.requirement.spec.md --json
@@ -313,7 +313,7 @@ dotspec new requirement reject-existing-target
 ````text
 Created specs/requirements/reject-existing-target.requirement.spec.md
 Describe the scope, statement, any criterion, rationale, and verification as they become known.
-Authoring guide: dotspec docs guides/write-an-assessable-requirement
+Authoring guide: dotspec docs specifications/requirements#write-a-requirement
 ````
 
 ## list requirement

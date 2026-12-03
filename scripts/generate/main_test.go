@@ -30,7 +30,7 @@ func TestGeneratedArtifactsAndReadOnlyDriftCheck(t *testing.T) {
 				continue
 			}
 			body := "# Test guide\n\n[Related](../guides/catalog-a-specification.md#choose-the-source) · [Map](../README.md) · [Source](../../../examples/todo/specs/personal-task-list.system.spec.md)\n\n`[Example](example.md)`\n"
-			if strings.Contains(destination.Page, "/explanations/") {
+			if strings.Contains(destination.Page, "/specifications/") {
 				body += formatHeading
 			}
 			if err := os.MkdirAll(filepath.Dir(page), 0o755); err != nil {
@@ -98,7 +98,7 @@ func TestGeneratedArtifactsAndReadOnlyDriftCheck(t *testing.T) {
 	if _, err := os.Stat(orphan); !os.IsNotExist(err) {
 		t.Fatal("obsolete page survived regeneration")
 	}
-	guide, err := os.ReadFile(filepath.Join(dir, "mintlify", "guides", "describe-a-system.mdx"))
+	guide, err := os.ReadFile(filepath.Join(dir, "mintlify", "specifications", "systems.mdx"))
 	if err != nil {
 		t.Fatal(err)
 	}

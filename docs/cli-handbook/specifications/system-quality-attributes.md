@@ -1,4 +1,4 @@
-# What does a quality mean for one system?
+# System quality attributes
 
 Someone asks whether the personal task list is durable. The answer depends on what the person expects to survive. Retaining the last *acknowledged* change across local sessions matters in the To-do example. Recovering an unsubmitted edit after a browser closes would be a different concern. A **system quality attribute** gives that distinction a name and a definition that authors of requirements for this system can share. [Durability in the personal task list](../../../examples/todo/specs/quality/durability/durability.quality-attribute.spec.md#definition).
 
@@ -10,7 +10,19 @@ For example, the restart requirement covers functioning storage and a restart on
 
 A system can also group a specific attribute under a broader one. Grouping durability under reliability, for example, would help a reader browsing reliability find the restart requirement. Preserving the entries through a restart could still take longer than the person can wait. Group membership supplies a route to related requirements. Each commitment keeps its own conditions and criteria.
 
-To give a concern its local definition and classify the relevant requirements, follow [Define a quality attribute for a system](../guides/define-a-system-quality-attribute.md).
+## Define a quality attribute
+
+### Select or define the term
+
+From the owning system’s directory, run `dotspec new quality-attribute durability` for a term you originate. To start from a reusable definition, preview an adoption with `dotspec new quality-attribute recoverability --from iso-25010-2023 --dry-run`. Review the term and its parents, then repeat the command without `--dry-run` to create them. Edit an existing declaration in place.
+
+### Group the attribute within its owner
+
+Under **Definition**, say which work a person expects to recover in this system. For the task list that includes the last acknowledged state of each errand. Use `subattribute_of` in frontmatter to list the IDs of broader attributes in the same system. From the system directory, run `dotspec check` and follow any missing parent or cycle back to the declaration.
+
+### Check it from a requirement
+
+In the requirement’s frontmatter, use a list such as `quality_attributes: [durability]` to classify the promise. Write the observable acceptance criterion in the requirement. From the project root, run `dotspec build` and open the attribute’s report to find the requirements that give the quality concrete meaning. [Durability](../../../examples/todo/specs/quality/durability/durability.quality-attribute.spec.md#definition)
 
 ## Format reference
 

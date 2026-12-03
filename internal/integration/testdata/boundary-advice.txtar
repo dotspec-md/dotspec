@@ -23,9 +23,9 @@ stdout '"advice": 1'
 ! stdout 'assumption\.'
 ! stderr .
 exec dotspec docs assumption.applicability
-stdout '^# Describe a system and its boundary'
+stdout '^## Describe a system'
 exec dotspec docs interface.contract
-stdout '^# Describe a system and its boundary'
+stdout '^## Describe a system'
 
 # Supplying Basis, Applicability and a contract link settles the advice.
 cp ../supported.system.spec.md specs/example.system.spec.md

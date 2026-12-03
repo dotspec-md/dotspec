@@ -65,7 +65,7 @@ def page_form(page):
         return 'example'
     if root == 'model' or path.is_relative_to('docs/reference'):
         return 'reference'
-    return {'explanations': 'explanation'}.get(path.relative_to(HANDBOOK).parts[0], 'guide')
+    return {'explanations': 'explanation', 'specifications': 'guide'}.get(path.relative_to(HANDBOOK).parts[0], 'guide')
 
 
 def publication_pages(catalog):

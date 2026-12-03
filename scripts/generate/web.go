@@ -208,7 +208,7 @@ func loadWebSite(overrides map[string]string) (*webSite, error) {
 	if err := add(handbookIndex, "handbook", false); err != nil {
 		return nil, err
 	}
-	for _, folder := range []string{"guides", "explanations"} {
+	for _, folder := range []string{"guides", "explanations", "specifications"} {
 		files, err := filepath.Glob(handbookDir + folder + "/*.md")
 		if err != nil {
 			return nil, err
@@ -265,17 +265,17 @@ var handbookWebPages = map[string]struct{ route, label, description string }{
 
 // Shorter sidebar labels for generated pages whose titles repeat their section.
 var sidebarTitles = map[string]string{
-	"handbook":                               "Browse authoring guides",
-	"cli/overview":                           "Overview",
-	"explanations/systems":                   "System",
-	"explanations/components":                "Component",
-	"explanations/jobs-to-be-done":           "Job to be done",
-	"explanations/features":                  "Feature",
-	"explanations/rules":                     "Rule",
-	"explanations/use-cases":                 "Use case",
-	"explanations/concepts":                  "Concept",
-	"explanations/requirements":              "Requirement",
-	"explanations/system-quality-attributes": "Quality attribute",
+	"handbook":                                 "Handbook index",
+	"cli/overview":                             "Overview",
+	"specifications/systems":                   "System",
+	"specifications/components":                "Component",
+	"specifications/jobs-to-be-done":           "Job to be done",
+	"specifications/features":                  "Feature",
+	"specifications/rules":                     "Rule",
+	"specifications/use-cases":                 "Use case",
+	"specifications/concepts":                  "Concept",
+	"specifications/requirements":              "Requirement",
+	"specifications/system-quality-attributes": "Quality attribute",
 }
 
 func webPage(route, title, source, body string) generatedFile {

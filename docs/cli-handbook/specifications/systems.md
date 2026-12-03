@@ -1,4 +1,4 @@
-# Systems and their boundaries
+# Systems
 
 If a task disappears after a restart, has the personal task list failed? That depends on what happened to the list. A system boundary identifies the subject whose behavior the team is specifying. The environment includes the people, systems and conditions outside that boundary that affect the result.
 
@@ -6,7 +6,14 @@ The To-do system exists to help one person resume unfinished work on one compute
 
 Bertrand Meyer distinguishes properties the project can decide from conditions the world imposes on it. dotspec lets an author record both in the system specification so a reader can see what a promise depends on. If the team undertook to restore tasks after disk loss, access to the old file would no longer suffice as an assumption for that promise. The team would have to explain where the recoverable copy comes from and what loss it can survive. Silence about disk loss would leave the question open. [Meyer, *Handbook of Requirements and Business Analysis* (2022), §§1.1.1–1.1.2, 1.7.3](https://doi.org/10.1007/978-3-031-06739-6).
 
-To record a boundary and try a case on either side of it, see [Describe a system and its boundary](../guides/describe-a-system.md).
+## Describe a system
+
+Start with two cases a stakeholder cares about. For the task list, restarting the service and losing its database both interrupt the owner’s work. Which case does the system promise to handle?
+
+1. In an empty project directory, run `dotspec init "Personal task list"`, substituting your system’s name. For an existing system, edit its declaration. To create a subsystem, run `dotspec new system "Reminders" --part-of ../specs/personal-task-list.system.spec.md` from the subsystem’s directory, using the relative path to its parent.
+2. State the benefit under **Purpose**. Under **Scope** and **Out of scope**, say what the owner can expect in each case. Name the role under **Stakeholders** and the intended benefit under **Goals** so other specifications can link to them.
+3. Under **Assumptions**, give each premise a named heading. For the restart promise, record why the same database should be available under **Basis** and when that premise holds under **Applicability**. For a provided or required interface, link its governing contract under **Contracts**.
+4. From the project root, run `dotspec check`. Ask the owner to predict what happens in both cases using only the declaration. [Worked system boundary](../../../examples/todo/specs/personal-task-list.system.spec.md#scope)
 
 ## Format reference
 

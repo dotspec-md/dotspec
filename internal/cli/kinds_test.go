@@ -34,7 +34,7 @@ func TestKindTableContracts(t *testing.T) {
 				}
 			}
 			code, out, errOut := invoke(append([]string{"new", k.layout.Kind}, args...)...)
-			if code != 0 || errOut != "" || !strings.HasPrefix(out, "Created ") || !strings.Contains(out, "Authoring guide: dotspec docs guides/") {
+			if code != 0 || errOut != "" || !strings.HasPrefix(out, "Created ") || !strings.Contains(out, "Authoring guide: "+authoringPage(k.layout.Kind)) {
 				t.Fatalf("new: %d %q %q", code, out, errOut)
 			}
 			if code, out, errOut := invoke(append([]string{"new", k.layout.Kind}, args...)...); code != 2 || out != "" || !strings.Contains(errOut, "refusing to overwrite") {

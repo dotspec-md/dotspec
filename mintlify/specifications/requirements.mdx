@@ -1,9 +1,9 @@
 ---
-title: "What makes a requirement assessable?"
+title: "Requirements"
 sidebarTitle: "Requirement"
 ---
 
-{/* Generated from docs/cli-handbook/explanations/requirements.md by mise run generate. */}
+{/* Generated from docs/cli-handbook/specifications/requirements.md by mise run generate. */}
 
 Suppose a completed task comes back after a restart with the right title and a new identity. Has the application kept its promise? A requirement gives that question a determinate answer by stating which result is required and when the promise applies.
 
@@ -23,7 +23,21 @@ Two readers could agree on how to verify each requirement and still disagree abo
 
 Bertrand Meyer suggests looking for a counterexample when judging verifiability. Wording that rules out an observable result can guide a test before any test has run. The restart test records entries in all three views, restarts the application and compares the entries it gets back. A passing run is verification evidence for those conditions. Validation asks whether preserving that information actually helps a person resume unfinished work. Observing someone return to their list could reveal that they also need a reminder of the next step. The existing test could still pass. [Meyer, *Handbook of Requirements and Business Analysis* (2022), §4.12](https://doi.org/10.1007/978-3-031-06739-6) · [ISO/IEC/IEEE 29148:2018, §§6.5.2–6.5.3](https://www.iso.org/standard/72089.html) · [To-do verification example](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/restart.requirement.spec.md#evidence>).
 
-To put a commitment into words and try a case on either side of it, follow [Write an assessable requirement](</guides/write-an-assessable-requirement>).
+## Write a requirement
+
+From the owning system or component directory, run `dotspec new requirement preserve-entries`, using a slug for your promise. In the task-list example, the owner expects acknowledged changes to survive a restart.
+
+### State the promise and its scope
+
+Under **Statement**, say what must survive. Under **Applies to**, identify the subject with a `**Targets:**` link and state the operating conditions. In this case the owner returns to the same functioning database. Explain under **Rationale** what the owner would lose if saved work disappeared. Compare the draft with the owner’s actual decision. A test can verify a precisely stated promise that the owner never asked for. [Restart conditions](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/restart.requirement.spec.md#applies-to>)
+
+### State how to judge a result
+
+Try one result that meets the statement and one that violates it. A task returning with a new identity violates this promise even if the title looks right. If the decision depends on a measurement, describe it under **Criterion → Measure** and give or reference the acceptable **Target**. The example requires zero missing, changed, or unexpected entries. [Worked criterion](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/restart.requirement.spec.md#criterion>)
+
+### Check the classification and the promise
+
+If a system quality attribute helps readers find this requirement, put its ID in `quality_attributes`. From the project root, run `dotspec check`. Resolve an unknown attribute against the governing system. Link a verification procedure in frontmatter and describe the observations it makes under **Evidence**. When several promises serve the same goal, [review them together](</guides/review-a-set-of-requirements>).
 
 ## Format reference
 

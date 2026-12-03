@@ -26,7 +26,17 @@ func TestHandbookTopicsMatchAuthoredDocumentTypes(t *testing.T) {
 		for _, page := range topic.Pages {
 			forms[page.Form()] = true
 		}
-		if !forms["Explanation"] || !forms["How-to"] {
+		if !crossCuttingTopics[topic.Name] {
+			page := topic.Pages[0]
+			if page.Form() != "Specification" || topic.AuthoringSection == "" {
+				t.Errorf("topic %q needs a specification page and an authoring section", topic.Name)
+			}
+			for _, id := range []string{guide.StartingPage(topic.Name), page.ID() + "#format-reference"} {
+				if _, err := guide.Read(id); err != nil {
+					t.Errorf("topic %s: %s: %v", topic.Name, id, err)
+				}
+			}
+		} else if !forms["Explanation"] || !forms["How-to"] {
 			t.Errorf("topic %q needs an explanation and an authoring guide", topic.Name)
 		}
 	}

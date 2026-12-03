@@ -13,11 +13,12 @@ import (
 // A Topic groups destinations in editorial order. The first is the starting
 // point for a contributor who has just created a draft of this type.
 type Topic struct {
-	Name        string `json:"topic"`
-	Title       string
-	Description string
-	Synonyms    []string
-	Pages       []Destination
+	Name             string `json:"topic"`
+	AuthoringSection string `json:"authoring_section"`
+	Title            string
+	Description      string
+	Synonyms         []string
+	Pages            []Destination
 }
 
 // Rules map stable diagnostic IDs to heading fragments within this page.
@@ -42,6 +43,8 @@ func pageID(source string) string {
 
 func (d Destination) Form() string {
 	switch {
+	case strings.HasPrefix(d.Page, docs.Root+"/specifications/"):
+		return "Specification"
 	case strings.HasPrefix(d.Page, docs.Root+"/explanations/"):
 		return "Explanation"
 	case strings.HasPrefix(d.Page, docs.Root+"/guides/"):
@@ -137,7 +140,14 @@ func Topics() []Topic {
 
 func HasRule(rule string) bool { return handbook.rules[rule] != "" }
 
-func StartingPage(topic string) string { return handbook.topics[topic].Pages[0].ID() }
+func StartingPage(topic string) string {
+	t := handbook.topics[topic]
+	id := t.Pages[0].ID()
+	if t.AuthoringSection != "" {
+		return id + "#" + t.AuthoringSection
+	}
+	return id
+}
 
 // PageTitle uses the authored heading for both whole pages and section links.
 func (d Destination) PageTitle() (string, error) {

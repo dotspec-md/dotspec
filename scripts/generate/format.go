@@ -67,7 +67,7 @@ func formatReferences() (pages []generatedFile, err error) {
 		if err != nil {
 			return nil, fmt.Errorf("%s format reference: %w", kind.Layout.Kind, err)
 		}
-		page := handbookDir + "explanations/" + form.name + ".md"
+		page := handbookDir + "specifications/" + form.name + ".md"
 		source, err := os.ReadFile(page)
 		if err != nil {
 			return nil, err

@@ -55,7 +55,7 @@ stdout ': 0 errors, 0 advisories;'
 Created dotspec.yaml for project booking-desk
 Created specs/booking-desk.system.spec.md
 Edit Description, Purpose, and Scope. Keep the filename in sync if you rename the system.
-Authoring guide: dotspec docs guides/describe-a-system
+Authoring guide: dotspec docs specifications/systems#describe-a-system
 -- manifest.yaml --
 name: booking-desk
 -- legacy.system.spec.md --

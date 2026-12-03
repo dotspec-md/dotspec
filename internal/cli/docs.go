@@ -13,7 +13,7 @@ func newDocsCommand() *cobra.Command {
 		Use:     "docs [<topic> | <page>[#<section>] | <diagnostic-id> | <words>...]",
 		Short:   "Browse the offline authoring handbook",
 		Long:    "Browse topics, open a page or section, or search this version's handbook and bundled examples. Topic names and exact addresses open directly. Enter words to find matching pages.",
-		Example: "dotspec docs\ndotspec docs job\ndotspec docs success criteria\ndotspec docs guides/write-a-job\ndotspec docs job.performer",
+		Example: "dotspec docs\ndotspec docs job\ndotspec docs success criteria\ndotspec docs specifications/jobs-to-be-done\ndotspec docs job.performer",
 		ValidArgsFunction: func(_ *cobra.Command, args []string, prefix string) ([]string, cobra.ShellCompDirective) {
 			if len(args) > 0 {
 				return nil, cobra.ShellCompDirectiveNoFileComp

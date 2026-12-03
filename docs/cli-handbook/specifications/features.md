@@ -1,4 +1,4 @@
-# What holds a feature together?
+# Features
 
 What makes several behaviors one feature? Someone with a stake in the product can recognize what those behaviors let them do together. In To-do, **Pick up where I left off** lets me save an errand at breakfast and find it again tomorrow. Saving the parcel would do little good if it disappeared when I closed the list. Showing yesterday’s tasks would give me the wrong answer if the books I crossed off still appeared in Open. [Pick up where I left off](../../../examples/todo/specs/features/pick-up-where-i-left-off.feature.spec.md#groups).
 
@@ -6,7 +6,13 @@ That gives the feature a scope a reader can question. Suppose the team adds a co
 
 IREB's glossary describes features in terms of stakeholder value and explains why one feature can span several requirements. Paschen and Fuchs give a fleet-management example where searching by vehicle category and searching by location belong together because they help someone find a vehicle. Their table also records the increment in which each ability appears. In dotspec, **Groups** records which specifications describe the benefit. The author can link to the same restart requirement from every feature that relies on it, so a change to the guarantee has one place to be made. [IREB, *Glossary of Requirements Engineering Terminology*, v2.2.0, “Feature”](https://cpre.ireb.org/en/downloads-and-resources/glossary?first-letter=F&tag=cpre-glossary) · [Paschen and Fuchs, “Bridging communication gaps with a Feature Tree” (2015), table 2](https://re-magazine.ireb.org/articles/feature-tree) · [To-do restart guarantee](../../../examples/todo/specs/requirements/restart.requirement.spec.md#statement).
 
-To choose which specifications belong together, see [Define the scope of a feature](../guides/define-the-scope-of-a-feature.md).
+## Define a feature
+
+From the owning system or component directory, run `dotspec new feature resume-work`, substituting a slug for your feature. Name the benefit in the title. For **Pick up where I left off**, a returning owner should recognize the errand that still needs attention.
+
+Under **Groups**, link to the use cases and requirements that deliver that benefit. Saving the parcel and recovering it tomorrow both contribute. For each candidate, ask what the owner would lose if that behavior disappeared. An open-task count can be useful and still belong to a different feature.
+
+From the project root, run `dotspec build` and open the feature report in `specification/features/`. Follow the grouped links and try one case that depends on two members at once. [Worked feature](../../../examples/todo/specs/features/pick-up-where-i-left-off.feature.spec.md#groups) · [Review a set of requirements](../guides/review-a-set-of-requirements.md)
 
 ## Format reference
 

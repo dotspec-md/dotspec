@@ -1,4 +1,4 @@
-# What does a quality model help a team decide?
+# Quality models
 
 Suppose a parcel locker comes back online after an outage but has forgotten which compartments hold parcels. The operator who tracks uptime and the courier who needs to retrieve a parcel can give different accounts of how well the locker works. A **quality model** gives them shared terms for the properties they care about. Naming more than one property helps them see what a single observation can miss.
 
@@ -10,7 +10,17 @@ A dotspec model can draw on an international standard or a concern familiar to a
 
 Applying a model in dotspec copies selected attributes and their ancestors into the system as independent declarations. That lets a team tailor a definition to its product. If a later edition broadens the reusable definition, a team can review whether to adopt that change without silently changing the meaning of existing classifications. A requirement draws its labels from its own system's declarations. The acceptable result belongs with that requirement. [System quality attributes](system-quality-attributes.md).
 
-When several projects could reuse the vocabulary, follow [Define a quality model](../guides/define-a-quality-model.md).
+## Define a quality model
+
+From the project directory, run `dotspec list quality-model` to see the available project models. You can read the bundled model with `dotspec docs quality-models/iso-25010-2023`.
+
+### Set the scope and basis
+
+If a shared vocabulary is missing, run `dotspec new quality-model team-quality`, using your chosen slug. Identify the systems the vocabulary serves under **Description**, and record its **Edition** and **Sources**. For example, a task list and an expense tracker might both need a term for keeping acknowledged work available.
+
+### Define and group the shared terms
+
+Under **Quality attributes**, give each term a level-three heading, a unique ID such as `**ID:** durability`, and a definition each team can apply. A narrower term can name its parent IDs on a `**Sub-attribute of:**` line. Run `dotspec check` from the project root to find missing parents or cycles. Test the definition against an entry and a receipt. Each team can then [adopt the term for its system](system-quality-attributes.md#select-or-define-the-term). [Personal data quality](../../../examples/todo/specs/quality-models/personal-data.quality-model.md)
 
 ## Format reference
 

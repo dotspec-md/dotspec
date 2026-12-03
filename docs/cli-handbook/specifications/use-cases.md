@@ -12,13 +12,33 @@ The boundary determines whose behavior the account describes. An external identi
 
 ## Which paths belong together?
 
-Approval and refusal both belong in the reviewer’s use case. In either case, the reviewer needs to know what the application recorded against the request. Losing confirmation after submitting approval exposes a different problem. Finance may already have an approval on record while the reviewer has no way to tell. Recording the decision and letting the reviewer establish what was recorded are two parts of the same success guarantee. Until the reviewer can recover that information, their goal remains open. Whatever happens to the confirmation, a refund subject to independent review must stay unauthorized until approval is recorded. This *minimal guarantee* protects Finance at every ending. [Work through the branches](../guides/write-a-use-case.md#explore-what-can-change-the-outcome) · [Review their guarantees](../guides/write-a-use-case.md#review-guarantees-and-ordering).
+Approval and refusal both belong in the reviewer’s use case. In either case, the reviewer needs to know what the application recorded against the request. Losing confirmation after submitting approval exposes a different problem. Finance may already have an approval on record while the reviewer has no way to tell. Recording the decision and letting the reviewer establish what was recorded are two parts of the same success guarantee. Until the reviewer can recover that information, their goal remains open. Whatever happens to the confirmation, a refund subject to independent review must stay unauthorized until approval is recorded. This *minimal guarantee* protects Finance at every ending. [Work through the branches](#explore-what-can-change-the-outcome) · [Review their guarantees](#review-guarantees-and-ordering).
 
 ## Where does each decision live?
 
 The use case owns the interaction and its outcomes. Finance’s rule owns the conditions under which payment needs independent approval. A requirement can carry a distinct software commitment, such as making the recorded decision retrievable after an interruption. In dotspec a branch can cite a rule or a requirement at the point where it matters. A later change to the threshold or the recovery promise then has one place to be made. [Refund rule and its software implications](rules.md#how-does-the-rule-reach-the-software).
 
 A delivery story might cover recording a refusal in the first release. The use case still gives the team a place to discuss what happens when a reviewer loses confirmation. Cockburn develops this distinction between the behavioral account and increments of delivery in *Unifying User Stories, Use Cases, and Story Maps*, 2nd ed., §3.5, and *Slice the Problem, Grow the Solution*, v0.95b, ch. 8. [Cockburn’s books](https://alistaircockburn.com/Books) · [Use-Case 3.0, May 2024, pp. 20–23](https://www.ivarjacobson.com/files/use-case_3.0_v1.0.pdf).
+
+## Write a use case
+
+From the project directory, run `dotspec new use-case decide-refund`, using a slug that names the actor’s task. Use `--template expanded` when you want prompts for guarantees and extensions.
+
+### Name the actor, boundary, and finish
+
+For **Decide a refund request**, name the reviewer as **Primary actor** and the finance application as **System boundary**. State the **Goal** in the reviewer’s terms. The task ends when the reviewer knows which decision was recorded. **Goal level** identifies this as a user task. To associate the use case with a different specification system, link its system file under **Specification system**.
+
+### Describe an ordinary success
+
+Under **Main success scenario**, describe who does what at each step. The reviewer opens the request and records a decision. The application confirms which decision it saved. Give the application an observable response each time the reviewer depends on one.
+
+### Explore what can change the outcome
+
+Under **Extensions**, name the condition and handling for each consequential variation. A refusal can reach the reviewer’s goal. A lost confirmation leaves them unsure. Say how they can find the existing decision.
+
+### Review guarantees and ordering
+
+Record what the application promises after success and what must hold even on failure. Put a necessary ordering under **Sequence** when changing it would break a promise. Run `dotspec check` from the project root, then ask a reviewer to walk the lost-confirmation path through to its ending.
 
 ## Format reference
 

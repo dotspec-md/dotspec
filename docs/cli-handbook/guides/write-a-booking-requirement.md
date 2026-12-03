@@ -82,4 +82,4 @@ Run `dotspec build` and then `dotspec check`. The check should now report zero e
 
 [Repair a stale specification](repair-a-stale-specification.md) explains this finding.
 
-To see a requirement checked against a running application, follow [What survives a restart?](check-what-survives-a-restart.md). To write your own criterion, use [Write an assessable requirement](write-an-assessable-requirement.md).
+To see a requirement checked against a running application, follow [What survives a restart?](check-what-survives-a-restart.md). To write your own criterion, use [Write an assessable requirement](../specifications/requirements.md#write-a-requirement).

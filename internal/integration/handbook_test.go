@@ -168,7 +168,7 @@ func TestHandbookPublicationRegressions(t *testing.T) {
 	const source = "walkthrough.md"
 	for _, tc := range []struct{ link, wantError string }{
 		{"[required study](study.md)", "cannot open"},
-		{"[removed heading](docs/cli-handbook/guides/write-a-job.md#former-job-heading)", "unknown section"},
+		{"[removed heading](docs/cli-handbook/specifications/jobs-to-be-done.md#former-job-heading)", "unknown section"},
 		{"[study protocol (dotspec checkout)](study.md#research-note)", ""},
 		{"[study protocol (dotspec checkout)](missing.md)", "missing.md"},
 		{"[study protocol (dotspec checkout)](study.md#former-heading)", "no heading"},

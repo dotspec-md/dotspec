@@ -43,32 +43,22 @@
       {
         "group": "Specifications",
         "pages": [
-          "explanations/systems",
-          "explanations/components",
-          "explanations/jobs-to-be-done",
-          "explanations/features",
-          "explanations/use-cases",
-          "explanations/rules",
-          "explanations/requirements",
-          "explanations/system-quality-attributes",
-          "explanations/concepts"
+          "specifications/systems",
+          "specifications/components",
+          "specifications/jobs-to-be-done",
+          "specifications/features",
+          "specifications/use-cases",
+          "specifications/rules",
+          "specifications/requirements",
+          "specifications/system-quality-attributes",
+          "specifications/concepts"
         ]
       },
       {
         "group": "Guides",
         "pages": [
           "handbook",
-          "guides/describe-a-system",
-          "guides/specify-a-component",
-          "guides/write-a-job",
-          "guides/define-the-scope-of-a-feature",
-          "guides/write-a-rule",
-          "guides/write-a-use-case",
-          "guides/specify-a-concept",
-          "guides/write-an-assessable-requirement",
           "guides/review-a-set-of-requirements",
-          "guides/define-a-quality-model",
-          "guides/define-a-system-quality-attribute",
           "guides/catalog-a-specification"
         ]
       },
@@ -182,7 +172,6 @@
         "pages": [
           "explanations/what-belongs-in-a-specification",
           "explanations/specification-sources",
-          "explanations/quality-models",
           "get-started/write-a-requirement",
           "troubleshooting/spec-stale",
           "examples/restart",
@@ -193,6 +182,7 @@
       {
         "group": "Reference",
         "pages": [
+          "specifications/quality-models",
           {
             "expanded": false,
             "group": "CLI reference",

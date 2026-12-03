@@ -13,8 +13,8 @@ stdout 'What am I trying to specify'
 stdout 'dotspec docs job'
 exec dotspec docs job
 stdout 'Jobs to be done'
-stdout 'Write a job from a concrete situation \(How-to\)'
-stdout 'What makes something a job to be done.*Explanation'
+stdout 'Jobs to be done \(Specification\)'
+stdout 'specifications/jobs-to-be-done'
 cp stdout topic
 exec dotspec docs jtbd
 cmp stdout topic
@@ -25,8 +25,8 @@ stdout 'dotspec docs '
 cp stdout search
 exec dotspec docs 'success criteria'
 cmp stdout search
-exec dotspec __complete docs guides/write
-stdout 'guides/write-a-job'
+exec dotspec __complete docs specifications/jobs
+stdout 'specifications/jobs-to-be-done'
 exec dotspec __complete docs jo
 stdout '^job$'
 
@@ -46,14 +46,15 @@ stdout 'dotspec check'
 
 # Creating a draft leads directly to the how-to, and its links work offline.
 exec dotspec new job resume
-stdout 'dotspec docs guides/write-a-job'
-exec dotspec docs guides/write-a-job
-stdout '## Where does the job end'
-stdout 'dotspec docs guides/write-a-job#record-steps-and-shared-outcomes'
-exec dotspec docs 'guides/write-a-job#record-steps-and-shared-outcomes'
-stdout '^## Record steps and shared outcomes'
+stdout 'dotspec docs specifications/jobs-to-be-done#write-a-job'
+exec dotspec docs 'specifications/jobs-to-be-done#write-a-job'
+stdout '^### Where does the job end'
+stdout '^## Write a job'
+! stdout '^## Format reference'
+exec dotspec docs 'specifications/jobs-to-be-done#record-steps-and-shared-outcomes'
+stdout '^### Record steps and shared outcomes'
 stdout '#### Applies to'
-! stdout '^## Check the draft'
+! stdout '^### Connect a need'
 exec dotspec docs job
 stdout 'examples/todo/specs/jobs/personal-commitments.job.spec.md'
 exec dotspec docs examples/todo/specs/jobs/personal-commitments.job.spec.md
@@ -66,7 +67,7 @@ cmp stdout saved
 
 # A finding keeps its stable ID and the plain text guidance leads to the section.
 exec dotspec new requirement feedback
-stdout 'dotspec docs guides/write-an-assessable-requirement'
+stdout 'dotspec docs specifications/requirements#write-a-requirement'
 cp draft specs/requirements/feedback.requirement.spec.md
 exec dotspec check specs/requirements/feedback.requirement.spec.md --json
 stdout '"rule": "requirement.measurement-basis"'
@@ -74,15 +75,15 @@ stdout '"rule": "requirement.measurement-basis"'
 exec dotspec check specs/requirements/feedback.requirement.spec.md
 stdout 'Guide: dotspec docs requirement.measurement-basis'
 exec dotspec docs requirement.measurement-basis
-stdout '^## State how to judge a result'
+stdout '^### State how to judge a result'
 exec dotspec docs job.performer
-stdout '^## Who owns the result'
-! stdout '^## Where does the job end'
+stdout '^### Who owns the result'
+! stdout '^### Where does the job end'
 
 status 2 dotspec docs job.misspelled
 stderr 'job.misspelled.*run dotspec docs'
 ! stdout .
-status 2 dotspec docs 'guides/write-a-job#typo'
+status 2 dotspec docs 'specifications/jobs-to-be-done#typo'
 stderr 'typo.*run dotspec docs'
 status 2 dotspec docs guides/missing
 stderr 'guides/missing.*run dotspec docs'
@@ -107,7 +108,7 @@ cd reader
 exec dotspec docs 'examples/todo/specs/jobs/personal-commitments.job.spec.md#job'
 stdout '^## Job$'
 ! stdout '^## Performer'
-exec dotspec docs 'guides/write-a-job#connect-a-need-to-product-behavior'
+exec dotspec docs 'specifications/jobs-to-be-done#connect-a-need-to-product-behavior'
 stdout '`dotspec build` from your project root'
 stdout '`dotspec docs examples/todo/specification/jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction`'
 exec dotspec docs 'examples/todo/specification/jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction'

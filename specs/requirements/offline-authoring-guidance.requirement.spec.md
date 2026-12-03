@@ -33,7 +33,7 @@ Before an instruction to run a command, the reader can identify the working dire
 
 The `quickstart` topic introduces the worked example and how specifications fit together. The website and installed handbook publish the same specification explanations and shared walkthroughs from handbook Markdown. The website can add installation steps and navigation. The installed CLI can start at a page or a diagnostic and follow its required reading offline.
 
-Each built-in authoring kind, including reusable quality models, has a format reference in the installed handbook and on the website. It lists the default file path, frontmatter keys and recognized level-two headings for that revision. It distinguishes the headings in a new draft from those required for parsing. The generated documentation check reports stale reference output.
+Each built-in authoring kind, including reusable quality models, has one shared page in the installed handbook and on the website. It explains the kind, walks an author through drafting and checking it, and ends with the generated format reference. Creating a draft links directly to the authoring section. Standalone guides cover tasks such as reviewing several requirements together. It lists the default file path, frontmatter keys and recognized level-two headings for that revision. It distinguishes the headings in a new draft from those required for parsing. The generated documentation check reports stale reference output.
 
 ## Evidence
 

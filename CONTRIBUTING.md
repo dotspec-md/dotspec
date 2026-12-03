@@ -189,7 +189,7 @@ The command-example test executes examples declared on the Cobra tree. When the 
 The bundled ISO/IEC 25010:2023 model is authored Markdown under
 `internal/qualitymodel/specs/quality-models/`. The CLI embeds that file and
 publishes it offline as `dotspec docs quality-models/iso-25010-2023`. Edit
-definitions in the source file, retain attribution, and run `mise run generate`. The `internal/qualitymodel/apply` package relocates Markdown references while copying definitions into system attribute files. Try a selective copy in a disposable project and inspect its source attribution. [Apply selected attributes](docs/cli-handbook/guides/define-a-system-quality-attribute.md).
+definitions in the source file, retain attribution, and run `mise run generate`. The `internal/qualitymodel/apply` package relocates Markdown references while copying definitions into system attribute files. Try a selective copy in a disposable project and inspect its source attribution. [Apply selected attributes](docs/cli-handbook/specifications/system-quality-attributes.md#define-a-quality-attribute).
 
 Keep the bundled model's prompts original rather than importing quotations from
 the standard. Bundle another model only when it is MIT-compatible and a worked

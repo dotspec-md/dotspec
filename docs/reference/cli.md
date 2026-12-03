@@ -170,7 +170,7 @@ Browse topics, open a page or section, or search this version's handbook and bun
 dotspec docs
 dotspec docs job
 dotspec docs success criteria
-dotspec docs guides/write-a-job
+dotspec docs specifications/jobs-to-be-done
 dotspec docs job.performer
 ```
 

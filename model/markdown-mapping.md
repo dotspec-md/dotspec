@@ -28,7 +28,7 @@ Under `## Stakeholders`, each level-three heading declares one `SystemStakeholde
 
 ## Job
 
-Use a named heading for each step and outcome. An outcome can belong to the job or an individual step. Its body holds its statement and an optional **ID** gives it a stable authored identifier. An Applies to link can identify a step independently of containment. See the [worked heading structure](../docs/cli-handbook/guides/write-a-job.md#record-steps-and-shared-outcomes).
+Use a named heading for each step and outcome. An outcome can belong to the job or an individual step. Its body holds its statement and an optional **ID** gives it a stable authored identifier. An Applies to link can identify a step independently of containment. See the [worked heading structure](../docs/cli-handbook/specifications/jobs-to-be-done.md#record-steps-and-shared-outcomes).
 
 ## Use case
 

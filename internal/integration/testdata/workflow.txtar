@@ -40,7 +40,7 @@ status 2 dotspec unknown
 Created dotspec.yaml for project new-system
 Created specs/new-system.system.spec.md
 Edit Description, Purpose, and Scope. Keep the filename in sync if you rename the system.
-Authoring guide: dotspec docs guides/describe-a-system
+Authoring guide: dotspec docs specifications/systems#describe-a-system
 -- new-system.system.spec.md --
 ---
 type: system-spec
