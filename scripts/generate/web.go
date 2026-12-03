@@ -271,11 +271,11 @@ var sidebarTitles = map[string]string{
 	"explanations/components":                "Component",
 	"explanations/jobs-to-be-done":           "Job to be done",
 	"explanations/features":                  "Feature",
-	"explanations/rules":                     "Rules",
+	"explanations/rules":                     "Rule",
 	"explanations/use-cases":                 "Use case",
 	"explanations/concepts":                  "Concept",
 	"explanations/requirements":              "Requirement",
-	"explanations/system-quality-attributes": "System quality attribute",
+	"explanations/system-quality-attributes": "Quality attribute",
 }
 
 func webPage(route, title, source, body string) generatedFile {
