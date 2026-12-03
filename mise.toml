@@ -1,3 +1,7 @@
+# Prefer the pinned toolchain when a login shell prepends another Go installation.
+[settings]
+activate_aggressive = true
+
 [env]
 PYTHONUTF8 = "1"
 
@@ -71,12 +75,16 @@ run = "go run ./scripts/check-spec-sources"
 description = "Verify the To-do reference, command and model coverage and regression probes"
 run = "python -I scripts/check-example/check.py"
 
+[tasks.pre-push]
+description = "Check formatting, Go tests, specifications, and generated documentation before pushing"
+depends = ["fmt-check", "test", "spec-check", "generated-check"]
+
 [tasks.check]
 description = "Run the same complete gate locally and in CI"
 depends = ["fmt-check", "tidy-check", "lint", "test", "generated-check", "model-check", "model-test", "knowledge-test", "spec-check", "spec-sources-check", "release-check", "example-check"]
 
 [tasks.fuzz]
-description = "Fuzz each Markdown parser for ten seconds; also runs in CI"
+description = "Fuzz each Markdown parser for ten seconds before release"
 run = ["go test ./internal/system -run=^$ -fuzz=FuzzParse -fuzztime=10s -parallel=2", "go test ./internal/job -run=^$ -fuzz=FuzzStructuredJob -fuzztime=10s -parallel=2", "go test ./internal/usecase -run=^$ -fuzz=FuzzParse -fuzztime=10s -parallel=2", "go test ./internal/concept -run=^$ -fuzz=FuzzParse -fuzztime=10s -parallel=2", "go test ./internal/requirement -run=^$ -fuzz=FuzzParse -fuzztime=10s -parallel=2", "go test ./internal/rule -run=^$ -fuzz=FuzzParse -fuzztime=10s -parallel=2", "go test ./internal/qualitymodel -run=^$ -fuzz=FuzzParse -fuzztime=10s -parallel=2", "go test ./internal/model -run=^$ -fuzz=FuzzParseContent -fuzztime=10s -parallel=2"]
 
 [tasks.release-check]

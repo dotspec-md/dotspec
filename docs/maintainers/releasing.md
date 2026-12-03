@@ -20,17 +20,30 @@ mise run snapshot
 If a fuzz test fails, keep its reported input and resolve the failing assertion before tagging the revision.
 
 The snapshot task checks each archive for the public handbook, worked specifications and manual page, and rejects repository-only documentation. From `dist/`, choose the archive matching the host OS and architecture. Compare its SHA-256 digest with the entry for that filename in `checksums.txt` (use `shasum -a 256 FILE` on macOS, `sha256sum FILE` on Linux, or `Get-FileHash FILE -Algorithm SHA256` in PowerShell). A mismatch warrants a fresh build before distribution. Extract the archive into an empty directory and run its executable with `--version` and `docs job`. Check that the build identifies the intended revision and the installed handbook opens. [GoReleaser checksums](https://goreleaser.com/customization/package/checksum/) · [Snapshot builds](https://goreleaser.com/customization/publish/snapshots/). Snapshot builds never publish and may be run from an uncommitted worktree.
-Review and commit the final changes before creating a release tag.
 
-Push a SemVer tag on a commit that passed the hosted CI matrix. Use
-`v0.1.0-alpha.1`, `v0.1.0-alpha.2`, and so on for alpha releases.
-The release workflow builds a GitHub draft, packs the six checksummed executables
-into one npm tarball, then installs that tarball on Linux, macOS, and Windows.
-Each runner checks the version, opens the embedded handbook, and initializes,
-builds, and checks a project. A passing draft becomes a public GitHub release.
-Alpha releases carry the GitHub prerelease flag. Follow the tag run and verify
-the six platform archives, knowledge ZIP, checksums, and npm tarball.
-[Release workflow](../../.github/workflows/release.yml)
+## Release a tested main commit
+
+1. Set the same new version in `install/install.sh` and `install/install.ps1`, including the leading `v`. Use a version such as `v1.2.0` or `v1.2.0-alpha.1`. Commit and push to main, then wait for that push’s Ubuntu CI run to succeed.
+2. Start the Release workflow manually from main. Substitute the version from the installers.
+
+   ```sh
+   gh workflow run release.yml --ref main -f version=v1.2.0-alpha.1
+   ```
+
+   To rehearse, append `-f verify_only=true`. A rehearsal runs the same package build, fuzzing, native tests, and installation checks. Its version tag exists only in the runner’s checkout. You can use the version already pinned in both installers.
+3. Open the source job summary. It shows the selected SHA, the successful main push run that tested it, and whether main has since advanced. The workflow downloads that exact run’s manifest and preserves it for this dispatch. If you need a newer commit, wait for its CI result and start a new dispatch.
+4. Follow the release gates. GoReleaser builds six versioned archives from the selected SHA after checking both installer pins. The npm packer uses those same executables. The workflow fuzzes on Ubuntu and runs the native Go tests on macOS and Windows. All three platforms then install a checksummed archive and the npm tarball and exercise the CLI.
+5. On a publishing run, passing smoke tests allow the workflow to tag the pinned SHA, upload the verified assets to a GitHub draft, then publish it. Prereleases carry the GitHub prerelease flag. Verify the archives, checksums, installers, knowledge ZIP, and npm tarball on the release. With trusted publishing enabled, check the npm package too.
+
+   ```sh
+   gh release view v1.2.0-alpha.1
+   npm view dotspec@1.2.0-alpha.1 dist.integrity
+   npx --yes dotspec@1.2.0-alpha.1 --version
+   ```
+
+Use **Re-run failed jobs** on the original release run to retry a failed runner, upload, or npm publication. The run retains the selected main CI manifest and completed package artifact across attempts. A full rerun also restores these artifacts. If the source selection never completed or its artifact expired, start a fresh dispatch and check its selection. Use a new version for changes to published assets. [Release workflow](../../.github/workflows/release.yml)
+
+## Distribution channels
 
 The Homebrew tap polls published releases every six hours. Run
 `gh workflow run update.yml -R dotspec-md/homebrew-tap` to refresh immediately.
@@ -43,25 +56,11 @@ the GitHub release. With the owning npm account signed in, run
 npm's authentication prompt. Configure npm trusted publishing for the
 `dotspec` package, GitHub repository `dotspec-md/dotspec`, and workflow
 `release.yml` with publish permission. Set the repository Actions variable
-`NPM_TRUSTED_PUBLISHING=true` to enable subsequent tag publishes. The workflow
+`NPM_TRUSTED_PUBLISHING=true` to enable npm publication after release verification. The workflow
 uses GitHub OIDC and maps alpha versions to the npm `alpha` dist-tag.
 [Trusted publishing](https://docs.npmjs.com/trusted-publishers/)
 
-Retry a failed draft job from the tag run. To verify and publish an existing draft
-using the current workflow, dispatch
-`gh workflow run release.yml -f operation=finish-draft -f tag=vX.Y.Z`. Once public, keep that
-tag and its assets intact. If only npm publication failed, dispatch
-`gh workflow run release.yml -f tag=vX.Y.Z` for the existing release. Check
-`npm view dotspec@<version> dist.integrity` and `npx --yes dotspec@<version> --version`
-after publishing. Issue a new version when a distributed artifact needs a fix.
-
 ## Promote the public installers
-
-Before tagging, set the release tag in `install/install.sh` and
-`install/install.ps1`. GoReleaser attaches both files to the draft. The
-release matrix installs from the draft archives and builds the Booking desk
-example before publication. The installers accept an absolute local archive
-directory through `DOTSPEC_RELEASE_DIR` for this test.
 
 After publication, update the temporary redirects for `/install.sh` and
 `/install.ps1` in `mintlify/docs.json` to the raw scripts at that tag and run `mise run generate` to refresh the quickstart version. The web docs workflow installs that release and exercises the quickstart before the redirects go live. Check

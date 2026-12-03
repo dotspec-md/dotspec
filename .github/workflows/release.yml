@@ -1,63 +1,148 @@
 name: Release
+run-name: Release ${{ inputs.version }}${{ inputs.verify_only && ' (verification only)' || '' }}
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
     inputs:
-      tag:
-        description: Existing dotspec release tag
+      version:
+        description: Release version with leading v (e.g. v1.2.0-alpha.1)
         required: true
-      operation:
-        description: Release operation
-        type: choice
-        options: [publish-npm, finish-draft]
-        default: publish-npm
+        type: string
+      verify_only:
+        description: Exercise the packages and release gates without publishing
+        type: boolean
+        default: false
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: release-${{ inputs.tag || github.ref_name }}
+  group: release-${{ inputs.version }}
   cancel-in-progress: false
 env:
-  TAG: ${{ inputs.tag || github.ref_name }}
+  TAG: ${{ inputs.version }}
 jobs:
-  draft:
-    env:
-      GH_TOKEN: ${{ github.token }}
-    if: github.event_name == 'push'
+  source:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    outputs:
+      sha: ${{ steps.pin.outputs.sha }}
+      ci_run: ${{ steps.pin.outputs.ci_run }}
     steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - uses: jdx/mise-action@v4
-      - run: mise run model-setup
-      - run: mise run check
-      - name: Keep published releases immutable on reruns
+      - name: Validate the dispatch
         run: |
-          state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)
-          if [[ "$state" == false ]]; then exit 1; fi
-      - name: Check installer release pins
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          number='(0|[1-9][0-9]*)'
+          part="($number|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)"
+          [[ "$TAG" =~ ^v$number\.$number\.$number(-$part(\.$part)*)?$ ]]
+      - name: Download the exact main CI manifest
+        if: github.run_attempt == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list -R "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --event push \
+            --status success --limit 1 --json databaseId,headSha \
+            --jq '.[] | {run_id: .databaseId, sha: .headSha}' > expected.json
+          run_id=$(jq -er '.run_id | numbers' expected.json)
+          test -n "$run_id"
+          gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n main-ci
+          jq -e --slurpfile expected expected.json '. == $expected[0]' main-ci.json
+      - name: Preserve the verified selection for every attempt of this dispatch
+        if: github.run_attempt == '1'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-source
+          path: main-ci.json
+          if-no-files-found: error
+      - name: Restore the original selection on a rerun
+        if: github.run_attempt != '1'
+        uses: actions/download-artifact@v8
+        with:
+          name: release-source
+      - name: Show release source
+        id: pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(jq -er '.sha' main-ci.json)
+          ci_run=$(jq -er '.run_id' main-ci.json)
+          main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          advanced=no
+          if [[ "$main" != "$sha" ]]; then advanced=yes; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "ci_run=$ci_run" >> "$GITHUB_OUTPUT"
+          echo "Release $TAG uses $sha from [main CI $ci_run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$ci_run). Main has advanced: $advanced (current $main)." | tee -a "$GITHUB_STEP_SUMMARY"
+
+  package:
+    needs: source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for previously built packages in this run
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts")
+          echo "built=$(jq 'any(.artifacts[]; .name == "packages")' <<< "$artifacts")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        if: steps.existing.outputs.built == 'false'
+        with:
+          ref: ${{ needs.source.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@v4
+        if: steps.existing.outputs.built == 'false'
+      - name: Build versioned assets from the pinned revision
+        if: steps.existing.outputs.built == 'false'
+        env:
+          GORELEASER_CURRENT_TAG: ${{ env.TAG }}
+          VERIFY_ONLY: ${{ inputs.verify_only }}
         run: |
           grep -Fx "    tag=$TAG" install/install.sh
           grep -Fx "    \$tag = '$TAG'" install/install.ps1
-      - run: goreleaser release --clean
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-      - run: |
+          # A rehearsal can use the currently released version in this disposable checkout.
+          if [[ "$VERIFY_ONLY" == true ]]; then git tag -f "$TAG"; else git tag "$TAG"; fi
+          goreleaser release --clean --skip=publish
           python scripts/check-release/check.py
           python scripts/package-npm/pack.py "${TAG#v}" dist dist/npm
-          gh release upload "$TAG" dist/npm/*.tgz
+          mkdir "$RUNNER_TEMP/packages"
+          cp dist/dotspec_*.tar.gz dist/dotspec_*.zip dist/checksums.txt dist/npm/*.tgz \
+            .release/dotspec-knowledge.zip install/install.{sh,ps1} "$RUNNER_TEMP/packages/"
+      - uses: actions/upload-artifact@v7
+        if: steps.existing.outputs.built == 'false'
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages/
+          compression-level: 0
+          if-no-files-found: error
+
+  fuzz:
+    needs: source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.source.outputs.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@v4
+      - run: mise run fuzz
+
+  native:
+    needs: source
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26-intel, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.source.outputs.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@v4
+      - run: mise run test
+
   smoke:
-    needs: draft
-    if: >-
-      always() && !cancelled() &&
-      (needs.draft.result == 'success' || inputs.operation == 'finish-draft')
-    # GitHub requires push access to read a draft release. Only the download
-    # step receives the token. The package runs outside any checkout.
-    permissions:
-      contents: write
+    needs: [source, package, native, fuzz]
+    env:
+      RELEASE_SHA: ${{ needs.source.outputs.sha }}
     strategy:
       fail-fast: false
       matrix:
@@ -68,17 +153,11 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Download draft installers, archives and npm tarball
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          [[ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == true ]]
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'dotspec-*.tgz' --dir "$RUNNER_TEMP/npm-smoke"
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'dotspec_*' --pattern 'checksums.txt' --pattern 'install.*' --dir "$RUNNER_TEMP/install-smoke"
-          sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)
-          echo "RELEASE_SHA=$sha" >> "$GITHUB_ENV"
-      - name: Install the draft archive on macOS or Linux
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: ${{ runner.temp }}/install-smoke
+      - name: Install the archive on macOS or Linux
         if: runner.os != 'Windows'
         shell: bash
         run: |
@@ -89,7 +168,7 @@ jobs:
           dotspec --version | grep -F "${TAG#v} (${RELEASE_SHA:0:7})"
           dotspec init --example booking-desk
           dotspec -C booking-desk check
-      - name: Install the draft archive on Windows
+      - name: Install the archive on Windows
         if: runner.os == 'Windows'
         shell: powershell
         run: |
@@ -103,37 +182,58 @@ jobs:
       - name: Install and exercise the native CLI
         shell: bash
         run: |
+          mkdir "$RUNNER_TEMP/npm-smoke"
           cd "$RUNNER_TEMP/npm-smoke"
-          npm install --no-save --ignore-scripts ./dotspec-*.tgz
+          npm install --no-save --ignore-scripts "$RUNNER_TEMP/install-smoke/dotspec-${TAG#v}.tgz"
           npm exec --offline -- dotspec --version | grep -F "${TAG#v} (${RELEASE_SHA:0:7})"
           npm exec --offline -- dotspec docs job
           npm exec --offline -- dotspec init "Release smoke"
           npm exec --offline -- dotspec build
           npm exec --offline -- dotspec check
+
   publish:
-    if: always() && needs.smoke.result == 'success'
-    env:
-      GH_TOKEN: ${{ github.token }}
-    needs: smoke
+    needs: [source, smoke]
+    if: ${{ !inputs.verify_only }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    steps:
-      - name: Publish the verified release
-        run: |
-          if [[ "$TAG" == *-* ]]; then
-            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
-          else
-            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
-          fi
-  npm:
     env:
       GH_TOKEN: ${{ github.token }}
+      RELEASE_SHA: ${{ needs.source.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.source.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+      - name: Tag the tested commit and publish the verified assets
+        run: |
+          marker="Release $TAG from Actions run $GITHUB_RUN_ID (main CI ${{ needs.source.outputs.ci_run }})"
+          if git show-ref --verify --quiet "refs/tags/$TAG"; then
+            [[ "$(git rev-parse "refs/tags/$TAG^{commit}")" == "$RELEASE_SHA" ]]
+            [[ "$(git tag -l --format='%(contents:subject)' "$TAG")" == "$marker" ]]
+          else
+            git -c user.name=github-actions -c user.email=github-actions@github.com tag -a "$TAG" "$RELEASE_SHA" -m "$marker"
+            git push origin "refs/tags/$TAG"
+          fi
+          if ! state=$(gh release view "$TAG" --json isDraft --jq .isDraft); then
+            gh release create "$TAG" --verify-tag --draft --title "$TAG" --generate-notes
+          elif [[ "$state" == false ]]; then
+            exit 0
+          fi
+          gh release upload "$TAG" "$RUNNER_TEMP/packages/"* --clobber
+          if [[ "$TAG" == *-* ]]; then
+            gh release edit "$TAG" --draft=false --prerelease --latest=false
+          else
+            gh release edit "$TAG" --draft=false --latest
+          fi
+
+  npm:
     needs: publish
-    if: >-
-      always() && !cancelled() &&
-      ((needs.publish.result == 'success' && vars.NPM_TRUSTED_PUBLISHING == 'true') ||
-      inputs.operation == 'publish-npm')
+    if: vars.NPM_TRUSTED_PUBLISHING == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -143,14 +243,18 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Publish the verified npm tarball using trusted publishing
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+      - name: Publish the smoke-tested tarball with trusted publishing
         run: |
-          [[ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == false ]]
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'dotspec-*.tgz'
           file="dotspec-${TAG#v}.tgz"
+          integrity="sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)"
+          if [[ "$(npm view "dotspec@${TAG#v}" dist.integrity)" == "$integrity" ]]; then exit 0; fi
           channel=latest
           if [[ "$TAG" == *-* ]]; then
             channel=${TAG#*-}
             channel=${channel%%.*}
+            if [[ "$channel" =~ ^[0-9]+$ ]]; then channel=next; fi
           fi
           npm publish "./$file" --access public --tag "$channel" --provenance

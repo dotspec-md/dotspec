@@ -18,7 +18,7 @@ model generation. `model-setup` explicitly installs the locked LinkML toolchain
 in the ignored `.venv-model/` environment. The CLI itself runs entirely in Go.
 Runtime and test dependencies
 are pinned in `go.mod` and `go.sum`. Git is required for repository discovery and
-integration tests. The same check task runs on Linux, macOS, and Windows in CI.
+integration tests. Every push to main runs the full check on Ubuntu. The release workflow runs the Go tests on macOS and Windows and fuzzes the parsers on Ubuntu.
 Git attributes keep text files at LF line endings on every platform so formatting
 and generated-file checks compare the same bytes.
 
@@ -29,7 +29,7 @@ covers `snapshot`.
 
 `check` is read-only. It fails on generated-file drift and asks you to regenerate;
 it does not stage changes or install Git hooks. Run focused tests while iterating,
-then the full gate before submitting a change.
+then use the pre-push checks when landing a change.
 
 ## Documentation
 
@@ -202,9 +202,10 @@ runs in CI through `mise run check`. It builds the CLI, checks coverage of publi
 commands and model fields, tests the app across restart and rejects deliberately
 broken temporary copies. See the [To-do walkthrough](examples/todo/README.md).
 
-To enable the tracked pre-push hook in this clone, run
-`git config --local core.hooksPath .githooks`. This selects the repository's
-hook directory for the clone. If you already use another hooks directory, add
-`mise run spec-check` and `mise run example-check` to its pre-push hook. Git must be able to find
-mise on PATH. To undo the local setting, restore its previous value or run
-`git config --local --unset core.hooksPath` if it was previously unset.
+## Push to main
+
+Enable the tracked hook once per clone with `git config --local core.hooksPath .githooks`. If you already have custom hooks, keep their directory and add `mise run pre-push` to the existing pre-push hook, propagating failures. Git needs mise on PATH.
+
+Update your local main with `git pull --ff-only`, commit your changes, then run `git push origin main`. The hook checks formatting, runs `go test ./...`, validates the specifications, and detects generated documentation drift. You can run the same checks before committing with `mise run pre-push`.
+
+GitHub accepts ordinary fast-forward pushes and protects main against force pushes and deletion. Follow the push in Actions. A successful Ubuntu run uploads `main-ci.json` in the `main-ci` artifact, identifying the run and commit eligible for release. If CI fails, fix forward and push again. Website changes also trigger the path-filtered Mintlify and quickstart checks.
