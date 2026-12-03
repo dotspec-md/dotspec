@@ -44,14 +44,14 @@
         "group": "Specifications",
         "pages": [
           "explanations/systems",
+          "explanations/components",
           "explanations/jobs-to-be-done",
           "explanations/features",
           "explanations/use-cases",
           "explanations/rules",
           "explanations/requirements",
           "explanations/system-quality-attributes",
-          "explanations/concepts",
-          "explanations/components"
+          "explanations/concepts"
         ]
       },
       {
