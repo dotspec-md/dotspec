@@ -20,10 +20,6 @@
   "navbar": {
     "links": [
       {
-        "href": "/get-started/first-requirement",
-        "label": "Quickstart"
-      },
-      {
         "href": "https://github.com/dotspec-md/dotspec",
         "icon": "github",
         "label": "dotspec-md/dotspec"
@@ -267,5 +263,8 @@
       "source": "/install.ps1"
     }
   ],
+  "search": {
+    "prompt": "Search docs…"
+  },
   "theme": "mint"
 }
