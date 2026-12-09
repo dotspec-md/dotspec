@@ -169,7 +169,8 @@ flowchart LR
 
 ### Components
 
-- [Task service](<components/task-service/task-service.component.spec-report.md>) — Checks whether a submitted action still applies to the selected entry and records accepted changes.
+- [Task service](<components/task-service/task-service.component.spec-report.md>) — Checks whether a submitted action still applies to the selected entry and records accepted changes.\
+  Contributes to [Commitment follow-up](<#commitment-follow-up>) · Core
 
 ### Interfaces
 

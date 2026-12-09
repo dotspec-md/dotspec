@@ -18,6 +18,13 @@ grep 'Supporting for Dispatch' specification/components/scheduler/scheduler.comp
 grep 'Core for Dispatch' specification/components/scheduler/scheduler.component.spec-report.md
 grep 'Core for Route planner' specification/components/scheduler/scheduler.component.spec-report.md
 ! grep 'Generic for Dispatch' specification/components/scheduler/scheduler.component.spec-report.md
+# The architecture listing uses the part's own contribution links. Domains
+# assessed by a different system carry its name beside the role.
+grep '^- \[Scheduler\].*\n  Contributes to \[Driver allocation\]\(<#driver-allocation>\) · Supporting, \[Routing\]\(<#routing>\) · Core, \[Traffic prediction\]\(<\.\./\.\./partner/specs/route-planner\.system\.spec\.md#traffic-prediction>\) · Core for Route planner$' specification/dispatch.system.spec-report.md
+grep '^- \[Fleet\].*\n  Contributes to \[Address lookup\]\(<#address-lookup>\) · Generic$' specification/dispatch.system.spec-report.md
+! grep '^  Contributes to .*Exception handling' specification/dispatch.system.spec-report.md
+grep '^- \[Tracker\].*\n  Contributes to \[Exception handling\]\(<\.\./\.\./dispatch\.system\.spec-report\.md#exception-handling>\) · Unassessed for Dispatch$' specification/systems/fleet/fleet.system.spec-report.md
+! grep '^  Contributes to .*Address lookup' specification/systems/fleet/fleet.system.spec-report.md
 status 0 dotspec snapshot export
 cp stdout snapshot.json
 status 0 dotspec snapshot validate snapshot.json
@@ -69,6 +76,29 @@ type: component-spec
 ## Contributes to subdomains
 Schedule [Routing](../../specs/dispatch.system.spec.md#routing) and [Driver allocation](../../specs/dispatch.system.spec.md#driver-allocation).
 The scheduler uses [Traffic prediction](../../../partner/specs/route-planner.system.spec.md#traffic-prediction) to estimate travel time.
+The scheduler updates [Routing](../../specs/dispatch.system.spec.md#routing) when an estimate changes.
+-- project/fleet/specs/fleet.system.spec.md --
+---
+type: system-spec
+---
+# Fleet
+## Purpose
+Coordinate vehicles.
+## Part of
+[Dispatch](../../specs/dispatch.system.spec.md)
+## Contributes to subdomains
+Verify depots for [Address lookup](../../specs/dispatch.system.spec.md#address-lookup).
+-- project/fleet/tracker/specs/tracker.component.spec.md --
+---
+type: component-spec
+---
+# Tracker
+## Description
+Report interrupted journeys.
+## Part of
+[Fleet](../../specs/fleet.system.spec.md)
+## Contributes to subdomains
+Report lost vehicles for [Exception handling](../../../specs/dispatch.system.spec.md#exception-handling).
 -- partner/dotspec.yaml --
 name: partner
 -- partner/specs/route-planner.system.spec.md --

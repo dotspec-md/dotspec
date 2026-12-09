@@ -253,6 +253,14 @@ func writeIndexEntries(w *writer, title string, entries []entry, indent string) 
 		if len(e.children) > 0 && e.childLabel != "" {
 			line += " *" + inlineText(e.childLabel) + "*"
 		}
+		if len(e.contributions) > 0 {
+			var domains []string
+			for _, domain := range e.contributions {
+				w.requireLink(domain.target)
+				domains = append(domains, link(inlineText(domain.title), domain.target)+" · "+inlineText(domain.note))
+			}
+			line += "\\\n" + indent + "  Contributes to " + strings.Join(domains, ", ")
+		}
 		fmt.Fprintln(&w.out, line)
 		writeIndexEntries(w, title, e.children, indent+"  ")
 	}

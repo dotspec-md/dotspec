@@ -225,9 +225,9 @@ func contentText(md string) string {
 	return visibleText(markdownParser.Parse(text.NewReader(source)), source)
 }
 
-// A directory item is a bullet starting with one title link. Any following
-// preview is plain text, optionally with an italic note or label. A nested list holds the item's own members, one level
-// deeper. Keep malformed items in the count for diagnostics.
+// A directory item starts with a title link. Its preview can be followed by an
+// italic note or a line of subdomain links. A nested list holds its own members.
+// Keep malformed items in the count for diagnostics.
 func parseDirectoryRows(list *ast.List, body []byte) []directoryRow {
 	return appendDirectoryRows(nil, list, body, 0)
 }
@@ -251,6 +251,10 @@ func appendDirectoryRows(rows []directoryRow, list *ast.List, body []byte, depth
 				row.destination = string(util.URLEscape(link.Destination, true))
 				row.title = visibleText(link, body)
 				for sibling := link.NextSibling(); sibling != nil; sibling = sibling.NextSibling() {
+					if domain, ok := sibling.(*ast.Link); ok {
+						row.contributionTargets = append(row.contributionTargets, string(util.URLEscape(domain.Destination, true)))
+						continue
+					}
 					if sibling.Kind() != ast.KindText && sibling.Kind() != ast.KindString && sibling.Kind() != ast.KindEmphasis {
 						row.destination = ""
 						break
@@ -400,8 +404,11 @@ func checkPage(file string, expected *Page, p parsedPage, report func(string, st
 			row.destination = string(util.URLEscape([]byte(row.destination), true))
 			row.text = strings.Join(strings.Fields(row.text), " ")
 		}
-		if !slices.Equal(members, p.firstList[anchor]) || (directory.wholeSection && p.sectionLists[anchor] != 1) {
-			report("spec.membership", "directory at #"+anchor+" must list each scoped title and preview once in alphabetical order")
+		if !slices.EqualFunc(members, p.firstList[anchor], func(a, b directoryRow) bool {
+			return a.title == b.title && a.destination == b.destination && a.text == b.text &&
+				a.depth == b.depth && slices.Equal(a.contributionTargets, b.contributionTargets)
+		}) || (directory.wholeSection && p.sectionLists[anchor] != 1) {
+			report("spec.membership", "directory at #"+anchor+" must list each member once in alphabetical order with its expected text and links")
 		}
 	}
 }

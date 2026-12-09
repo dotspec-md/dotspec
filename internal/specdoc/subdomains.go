@@ -13,29 +13,68 @@ func strategicRole(domain model.Record) string {
 	return "Unassessed"
 }
 
-// Use the authored link to retain its source destination when its declaring
-// system is outside this report. Multiple citations still introduce one role.
-func (p *planner) renderSubdomainRoles(w *writer, s *subject) {
-	var domains []entry
-	seen := map[string]bool{}
+// Bind only the listed part's own contributions. A subsystem's members have
+// their own directory inside its report.
+func (p *planner) indexPartContributions() {
+	parts := map[string]*subject{}
 	for _, ref := range p.snapshot.References {
-		if attr(ref, "context_owner") != id(s.r) || attr(ref, "role") != "contributes_to_subdomains" {
+		if attr(ref, "role") != "contributes_to_subdomains" {
 			continue
 		}
+		part := p.pages[attr(ref, "context_owner")]
 		key := attr(model.Object(ref["resolution"]), "target")
-		domain := p.elements[key]
-		if attr(domain, "kind") != "Subdomain" || seen[key] {
+		if part == nil || attr(p.elements[key], "kind") != "Subdomain" {
 			continue
 		}
-		seen[key] = true
-		owner := p.elements[attr(domain, "owner")]
+		if part.subdomainLinks == nil {
+			part.subdomainLinks = map[string]string{}
+			parts[part.file] = part
+		}
+		if _, ok := part.subdomainLinks[key]; !ok {
+			part.subdomainLinks[key] = attr(ref, "authored_target")
+		}
+	}
+	for _, owner := range p.subjects {
+		perspective := attr(owner.r, "specification_system")
+		if owner.kind() == "System" {
+			perspective = id(owner.r)
+		}
+		for _, section := range owner.overview {
+			if section.directory == nil || (section.title != "Components" && section.title != "Subsystems") {
+				continue
+			}
+			for i := range section.directory.members {
+				member := &section.directory.members[i]
+				if part := parts[member.target]; part != nil {
+					member.contributions = p.subdomainEntries(owner.file, part, perspective)
+				}
+			}
+		}
+	}
+}
+
+// Use the authored target for links whose declaring system is outside the report.
+func (p *planner) subdomainEntries(file string, part *subject, perspective string) []entry {
+	var domains []entry
+	for key, target := range part.subdomainLinks {
+		domain := p.elements[key]
+		owner := attr(domain, "owner")
+		role := strategicRole(domain)
+		if owner != perspective {
+			role += " for " + attr(p.nodes[nameNode(p.elements[owner])], "decoded_text")
+		}
 		domains = append(domains, entry{
 			title:  attr(p.nodes[nameNode(domain)], "decoded_text"),
-			target: p.documentLink(w.file, s.source.path, attr(ref, "authored_target")),
-			note:   strategicRole(domain) + " for " + attr(p.nodes[nameNode(owner)], "decoded_text"),
+			target: p.documentLink(file, part.source.path, target),
+			note:   role,
 		})
 	}
 	sortEntries(domains)
+	return domains
+}
+
+func (p *planner) renderSubdomainRoles(w *writer, s *subject) {
+	domains := p.subdomainEntries(w.file, s, "")
 	var lines []string
 	for _, domain := range domains {
 		w.requireLink(domain.target)

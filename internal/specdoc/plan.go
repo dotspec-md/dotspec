@@ -67,6 +67,7 @@ type subject struct {
 	name                *heading
 	system              *subject
 	navigationParent    *subject
+	subdomainLinks      map[string]string         // resolved subdomain ID to its first authored target
 	catalogFragments    map[string]string         // authored declaration and generated section keys to visible Markdown heading IDs
 	declarations        map[string][]model.Record // keyed by the collection each native source defines
 	indexes             map[string]*collectionIndex
@@ -101,6 +102,7 @@ type entry struct {
 	declaration            model.Record // native row on its declaring report; target is already page-relative
 	title, target, preview string
 	note                   string  // italic aside after the preview
+	contributions          []entry // direct subdomains on an architecture row, with page-relative links
 	children               []entry // nested under this entry in a directory list
 	childLabel             string  // italic label introducing the children
 }
@@ -129,6 +131,7 @@ func Generate(root string, snapshot *model.Snapshot) (*Plan, error) {
 		return nil, err
 	}
 	p.indexTargets()
+	p.indexPartContributions()
 	plan := p.render()
 	return plan, addSourceContracts(p)
 }

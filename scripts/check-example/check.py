@@ -287,6 +287,8 @@ def spec_journey(cli, tmp):
     assert diagram.count('```mermaid') == 1 and 'subgraph owner["Personal task list"]' in diagram
     assert '["Task service"]' in diagram and '(["Task list forms"])' in diagram
     assert "[Task service]" in components and "- [Task list forms]" in interfaces
+    assert components.count("  Contributes to [Commitment follow-up](<#commitment-follow-up>) · Core") == 1
+    assert "Commitment follow-up" not in diagram and "Contributes to" not in interfaces
     service = follow(root, "Task service").read_text(encoding="utf-8")
     assert "```mermaid" not in service
     concepts = overview.split("\n## Concepts\n", 1)[1].split("\n## ", 1)[0]
@@ -437,6 +439,13 @@ def spec_journey(cli, tmp):
     assert "## Refines\n\n[Keep recorded work available]" in promise.read_text(encoding="utf-8")
     assert follow(root, "Decide what to do about a waiting errand") == use_case
     assert not (component.parent / "use-cases.md").exists()
+    # Both anchors exist on the system report. The directory row must link to
+    # the specific subdomain declared by Task service.
+    root.write_text(overview.replace("Contributes to [Commitment follow-up](<#commitment-follow-up>)",
+                                     "Contributes to [Commitment follow-up](<#subdomains>)"), encoding="utf-8")
+    report = json.loads(cli("check", "--json", cwd=project, status=1))
+    assert "spec.membership" in {item["rule"] for item in report["diagnostics"]}, report
+    cli("build", cwd=project)
     cli("check", cwd=project)
     for page, rule in [(promise, "spec.content"), (feature, "spec.navigation"),
                        (qualities, "spec.content"), (root, "spec.navigation"),

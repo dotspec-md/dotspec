@@ -9,6 +9,7 @@ import (
 
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/specfile"
+	"github.com/yuin/goldmark/util"
 )
 
 // addSourceContracts runs against the complete subject, heading, and collection
@@ -219,10 +220,11 @@ func addSourceContracts(p *planner) error {
 	return nil
 }
 
-// Each row contains one leading title link and its authored preview.
+// A directory row starts with the member's title link and can also link to its subdomains.
 type directoryRow struct {
 	title, destination, text string
-	depth                    int // nesting level within the directory list
+	contributionTargets      []string // ordered destinations after the leading title link
+	depth                    int      // nesting level within the directory list
 }
 
 type directoryContract struct {
@@ -247,7 +249,7 @@ func requireDirectory(page *Page, file, anchor, title string, members []entry, w
 			if member.declaration == nil {
 				dest = relative(file, member.target)
 			}
-			row := directoryRow{member.title, dest, member.title, depth}
+			row := directoryRow{title: member.title, destination: dest, text: member.title, depth: depth}
 			if preview := directoryPreview(title, member.preview); preview != "" {
 				row.text += " — " + preview
 			}
@@ -256,6 +258,14 @@ func requireDirectory(page *Page, file, anchor, title string, members []entry, w
 			}
 			if len(member.children) > 0 && member.childLabel != "" {
 				row.text += " " + member.childLabel
+			}
+			if len(member.contributions) > 0 {
+				var domains []string
+				for _, domain := range member.contributions {
+					domains = append(domains, domain.title+" · "+domain.note)
+					row.contributionTargets = append(row.contributionTargets, string(util.URLEscape([]byte(domain.target), true)))
+				}
+				row.text += " Contributes to " + strings.Join(domains, ", ")
 			}
 			contract.rows = append(contract.rows, row)
 			requireRoute(page, dest, inlineText(member.title))
