@@ -19,13 +19,13 @@ Checks whether a submitted action still applies to the selected entry and record
 
 A browser tab can still show Open after the owner has moved an errand to Waiting in another tab. When the service receives the old form, it compares the submitting view with the entry’s current state. A mismatch leaves the entry as it was and the browser receives a conflict. [Checklist action effects](../../specs/concepts/checklist.concept.spec.md#effects-table).
 
-The service records the expected reply and follow-up day used by the Waiting view. [Preserve tasks across restart](../../specs/requirements/restart.requirement.spec.md) defines what it must retain between runs.
+[Preserve tasks across restart](../../specs/requirements/restart.requirement.spec.md) defines what the service retains between runs.
 
 The service supplies the current local day when it prepares the Waiting view. [Acknowledge after commit](requirements/acknowledge-after-commit.requirement.spec.md) governs when it may report a successful change.
 
 ## Contributes to subdomains
 
-For [Commitment follow-up](../../specs/personal-task-list.system.spec.md#commitment-follow-up), the service retains the expected reply and follow-up day so the owner can resume the errand.
+The service records [which reply is expected and when to follow up](../../specs/personal-task-list.system.spec.md#commitment-follow-up).
 
 ## Contracts
 

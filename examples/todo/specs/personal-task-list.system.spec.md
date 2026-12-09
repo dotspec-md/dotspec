@@ -47,7 +47,7 @@ We want people to choose this list because it helps them resume a commitment aft
 
 ## Contributes to subdomains
 
-For [Commitment follow-up](#commitment-follow-up), the Waiting view brings due replies to the owner’s attention when they return to the list.
+The Waiting view shows [which replies are due](#commitment-follow-up) when the owner returns to the list.
 
 ## Stakeholders
 

@@ -262,9 +262,13 @@ func (p *planner) renderPassage(w *writer, s *subject, headings []*heading, offs
 			if h.explicitAnchor != "" {
 				w.text(`<a id="` + html.EscapeString(h.explicitAnchor) + `"></a>`)
 			}
-			if !merged || h != headings[0] {
+			if s.foldedContributions[h] == "" && (!merged || h != headings[0]) {
 				caption := p.headingMarkdown(w, s.source, h)
-				w.text(strings.Repeat("#", min(6, max(2, h.level-s.name.level+1+offset))) + " " + caption)
+				level := h.level - s.name.level + 1 + offset
+				if h.relocatedContribution {
+					level++
+				}
+				w.text(strings.Repeat("#", min(6, max(2, level))) + " " + caption)
 			}
 			if h.subjectKind != "" {
 				doc := subjectDocument(w.file, s.source, h)
@@ -276,9 +280,20 @@ func (p *planner) renderPassage(w *writer, s *subject, headings []*heading, offs
 		if h == s.name && s.kind() == "Feature" {
 			renderIndexMembers(w, "Use cases", p.featureGoals(s))
 		}
-		p.body(w, s.source, h)
+		if blocks := s.contributionBlocks[h]; len(blocks) > 0 {
+			for _, b := range blocks {
+				if b.home == "" {
+					w.text(p.rebasedContribution(w, b, nil))
+				}
+			}
+		} else {
+			p.body(w, s.source, h)
+		}
 		if h.unassessedSubdomain {
 			w.text("**Strategic role:** Unassessed")
+		}
+		if h.subjectKind == "Subdomain" {
+			p.renderContributors(w, h)
 		}
 		if h.level == s.name.level+1 && (h.title == "Extensions" || h.title == "Actions" || h.title == "Quality attributes") && !s.isOverview() {
 			p.sectionNavigation(w, h, headings[i+1:])
@@ -503,7 +518,11 @@ type replacement struct {
 // Rebase link destinations alongside any requested field breaks. Link edits
 // are disjoint even when an image is the label of a link.
 func (p *planner) rebasedText(w *writer, sf *sourceFile, start, end int, edits ...replacement) string {
-	edits = append(edits, sf.footnoteEdits(start, end, w.notePrefixes[sf])...)
+	return p.rebaseLinks(w, sf, start, end, "", edits...)
+}
+
+func (p *planner) rebaseLinks(w *writer, sf *sourceFile, start, end int, omit string, edits ...replacement) string {
+	edits = append(slices.Clone(edits), sf.footnoteEdits(start, end, w.notePrefixes[sf])...)
 	for _, n := range sf.links {
 		a, b := position(n, "start"), position(n, "end")
 		raw := attr(n, "destination")
@@ -512,6 +531,13 @@ func (p *planner) rebasedText(w *writer, sf *sourceFile, start, end int, edits .
 		}
 		target := p.documentLink(w.file, sf.path, raw)
 		if attr(n, "node_kind") == "link" {
+			if omit != "" && target == omit {
+				raw := sf.data[a:b]
+				if close := specfile.LinkLabelEnd([]byte(raw), 0); close >= 0 {
+					edits = append(edits, replacement{a, a + 1, ""}, replacement{a + close, b, ""})
+					continue
+				}
+			}
 			w.requireLink(target)
 		}
 		original := sf.data[a:b]
@@ -634,10 +660,8 @@ func (p *planner) relationships(w *writer, h *heading, showHeading bool) {
 	}
 	byLabel := map[string][]string{}
 	for _, r := range p.routes[h.node] {
-		if r.target == w.file && h.subjectKind == "Subdomain" && r.label == "Contributors" {
-			if contribution := h.owner.section("Contributes to subdomains"); contribution != nil {
-				r.target = p.targets[contribution.node]
-			}
+		if h.subjectKind == "Subdomain" && r.label == "Contributors" {
+			continue
 		}
 		if (r.target == w.file && r.label != "Referenced by") || (r.forward && authored[labeledLink{r.label, relative(w.file, r.target)}]) {
 			continue

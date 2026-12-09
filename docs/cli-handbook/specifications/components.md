@@ -16,7 +16,7 @@ Choose a promise a caller depends on. For the task service, a successful save me
 
 ## Describe a contribution to a subdomain
 
-Under **Contributes to subdomains**, link to a named entry in a system’s **Subdomains** section and describe the work this component performs. Task service retains the expected reply and follow-up day for Commitment follow-up. Its report shows the role that Personal task list assigned to that business activity beside the service’s responsibilities. Add a link for each subdomain the component serves. An architectural parent can have different contributions from its parts. [Task service](../../../examples/todo/app/specs/task-service.component.spec.md#contributes-to-subdomains) · [Assess a business subdomain](systems.md#assess-a-business-subdomain)
+Under **Contributes to subdomains**, link the words that describe what the component decides, records or delivers to the relevant subdomain heading. Task service records which reply is expected and when to follow up. A contribution can cross a subsystem or project boundary. For example, a scheduler that chooses a route using another system’s traffic forecast contributes to routing. It also contributes to forecasting if it revises the forecast from observed delays. Describe the service dependency under **Interacts with**. [Task service](../../../examples/todo/app/specs/task-service.component.spec.md#contributes-to-subdomains) · [Assess a business subdomain](systems.md#assess-a-business-subdomain)
 
 ## Format reference
 

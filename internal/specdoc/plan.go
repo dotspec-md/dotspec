@@ -51,10 +51,11 @@ type sourceFile struct {
 type heading struct {
 	node, title, anchor, explicitAnchor string
 	field                               string
-	bodyHeadings                        []string // rendered headings inside quotes and lists in this passage
+	bodyHeadings                        []model.Record // rendered headings inside quotes and lists in this passage
 	start, end, bodyEnd, level          int
 	owner                               *subject
 	detailEntry                         *heading // root of a passage collected on a detail page
+	relocatedContribution               bool
 	unassessedSubdomain                 bool
 	qualityAttribute                    bool
 	inGlossary                          bool
@@ -67,6 +68,8 @@ type subject struct {
 	name                *heading
 	system              *subject
 	navigationParent    *subject
+	contributionBlocks  map[*heading][]*contributionBlock
+	foldedContributions map[*heading]string       // source heading to its new home
 	subdomainLinks      map[string]string         // resolved subdomain ID to its first authored target
 	catalogFragments    map[string]string         // authored declaration and generated section keys to visible Markdown heading IDs
 	declarations        map[string][]model.Record // keyed by the collection each native source defines
@@ -95,6 +98,7 @@ type planner struct {
 
 	glossaryTargets map[string]map[string]string // scoped routes for terms shared between systems
 	routes          map[string][]route
+	contributors    map[string][]*contributionBlock // subdomain name node to authored passages
 }
 
 type entry struct {
@@ -131,7 +135,7 @@ func Generate(root string, snapshot *model.Snapshot) (*Plan, error) {
 		return nil, err
 	}
 	p.indexTargets()
-	p.indexPartContributions()
+	p.indexArchitectureContributions()
 	plan := p.render()
 	return plan, addSourceContracts(p)
 }
@@ -225,7 +229,7 @@ func (p *planner) read() error {
 			}
 			for len(bodyHeadings) > 0 && position(bodyHeadings[0], "start") < h.bodyEnd {
 				if position(bodyHeadings[0], "start") >= h.end {
-					h.bodyHeadings = append(h.bodyHeadings, attr(bodyHeadings[0], "decoded_text"))
+					h.bodyHeadings = append(h.bodyHeadings, bodyHeadings[0])
 				}
 				bodyHeadings = bodyHeadings[1:]
 			}
@@ -512,6 +516,7 @@ func (p *planner) indexTargets() {
 			}
 		}
 	}
+	p.indexContributions()
 	p.indexConceptDefinitions()
 	p.indexOpenQuestions()
 	p.indexSpecifications()
@@ -544,6 +549,9 @@ func (p *planner) indexTargets() {
 		if s.isOverview() {
 			s.overview = p.planOverview(s)
 			p.indexOverviewHeadings(s)
+			for h, home := range s.foldedContributions {
+				p.targets[h.node] = p.targets[home]
+			}
 			p.planCollectionHomes(s)
 		}
 	}

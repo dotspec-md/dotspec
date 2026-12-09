@@ -32,9 +32,9 @@ REPORTS = [
      "[Preserve tasks across restart](<requirements/preserve-tasks-across-restart.requirement.spec-report.md>)"),
     ("personal-task-list.system.spec-report.md",
      "## Subdomains\n\n### Commitment follow-up"),
-    ("personal-task-list.system.spec-report.md", "**Contributors**\n\n- [Personal task list](<#contributes-to-subdomains>)"),
+    ("personal-task-list.system.spec-report.md", "**Contributors**\n\n- **Personal task list** — The Waiting view shows which replies are due when the owner returns to the list."),
     ("components/task-service/task-service.component.spec-report.md",
-     "[Commitment follow-up](<../../personal-task-list.system.spec-report.md#commitment-follow-up>) *(Core for Personal task list)*"),
+     "[which reply is expected and when to follow up](<../../personal-task-list.system.spec-report.md#commitment-follow-up>) *(Commitment follow-up · Core for Personal task list)*"),
     ("interfaces/task-list-forms.interface.spec-report.md",
      "## Adopts\n\n### Redirect after an accepted form submission"),
     ("requirements/preserve-tasks-across-restart.requirement.spec-report.md",
@@ -204,7 +204,7 @@ def spec_journey(cli, tmp):
                for _, target, _, _ in markdown_links(page))
     overview = root.read_text(encoding="utf-8")
     navigation_groups = [
-        ("Intent", ["Purpose", "Overview", "Goals", "Subdomains", "Contributes to subdomains", "Stakeholders", "Jobs"]),
+        ("Intent", ["Purpose", "Overview", "Goals", "Subdomains", "Stakeholders", "Jobs"]),
         ("Context", ["Scope", "Environment", "Assumptions", "Rules"]),
         ("Behavior", ["Features", "Use cases"]),
         ("", ["Quality Attributes"]),
@@ -290,6 +290,12 @@ def spec_journey(cli, tmp):
     assert components.count("  Contributes to [Commitment follow-up](<#commitment-follow-up>) · Core") == 1
     assert "Commitment follow-up" not in diagram and "Contributes to" not in interfaces
     service = follow(root, "Task service").read_text(encoding="utf-8")
+    declaration = overview.split("\n### Commitment follow-up\n", 1)[1].split("\n## Stakeholders", 1)[0]
+    assert "Core for Personal task list" not in declaration and "(<#commitment-follow-up>)" not in declaration
+    assert overview.count("The Waiting view shows which replies are due") == 1
+    assert "- [Task service](<components/task-service/task-service.component.spec-report.md#contributes-to-subdomains>) — The service records which reply is expected and when to follow up." in declaration
+    contribution = service.split("\n## Contributes to subdomains\n", 1)[1].split("\n## ", 1)[0]
+    assert contribution.count("#commitment-follow-up>") == 1
     assert "```mermaid" not in service
     concepts = overview.split("\n## Concepts\n", 1)[1].split("\n## ", 1)[0]
     assert concepts.count("- [Checklist](<concepts/checklist.concept.spec-report.md>)") == 1
@@ -439,6 +445,11 @@ def spec_journey(cli, tmp):
     assert "## Refines\n\n[Keep recorded work available]" in promise.read_text(encoding="utf-8")
     assert follow(root, "Decide what to do about a waiting errand") == use_case
     assert not (component.parent / "use-cases.md").exists()
+    root.write_text(overview.replace(" — The service records which reply is expected and when to follow up.",
+                                     " — The service sends reminder emails."), encoding="utf-8")
+    report = json.loads(cli("check", "--json", cwd=project, status=1))
+    assert "spec.content" in {item["rule"] for item in report["diagnostics"]}, report
+    cli("build", cwd=project)
     # Both anchors exist on the system report. The directory row must link to
     # the specific subdomain declared by Task service.
     root.write_text(overview.replace("Contributes to [Commitment follow-up](<#commitment-follow-up>)",

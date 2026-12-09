@@ -60,27 +60,30 @@ func addSourceContracts(p *planner) error {
 					passagePage.SectionDocs[fragment] = doc
 				}
 			}
-			for _, n := range s.source.links {
-				if position(n, "start") < h.end || position(n, "end") > h.bodyEnd {
-					continue
-				}
-				raw := attr(n, "destination")
-				if raw == "" {
-					continue
-				}
-				link := p.documentLink(file, s.source.path, raw)
-				switch attr(n, "node_kind") {
-				case "link":
-					requireRoute(passagePage, link, "")
-				case "image":
-					passagePage.RequiredResources = append(passagePage.RequiredResources, link)
-				}
+			if h.subjectKind == "Subdomain" {
+				p.requireContributors(passagePage, h, fragment)
 			}
+			if blocks := s.contributionBlocks[h]; len(blocks) > 0 {
+				for _, b := range blocks {
+					home := fragment
+					if b.home != "" {
+						_, home, _ = strings.Cut(p.targets[b.home], "#")
+					}
+					passagePage.RequiredSectionContent[home] = append(passagePage.RequiredSectionContent[home], b.markdown())
+					omit := ""
+					if b.home != "" {
+						omit = relative(file, p.targets[b.home])
+					}
+					p.requirePassageLinks(passagePage, s.source, file, b.start, b.end, home, omit)
+				}
+				continue
+			}
+			p.requirePassageLinks(passagePage, s.source, file, h.end, h.bodyEnd, "", "")
 			if h.end < h.bodyEnd {
 				prose := sourceProse(s.source, h)
 
 				if fragment != "" {
-					passagePage.RequiredSectionContent[fragment] = []string{prose}
+					passagePage.RequiredSectionContent[fragment] = append(passagePage.RequiredSectionContent[fragment], prose)
 				}
 			}
 		}
@@ -92,7 +95,22 @@ func addSourceContracts(p *planner) error {
 			}
 			file, _, _ := strings.Cut(p.targets[h.node], "#")
 			destination := p.plan.Pages[file]
-			destination.RequiredContent = append(destination.RequiredContent, sourceProse(s.source, h))
+			if blocks := s.contributionBlocks[h]; len(blocks) > 0 {
+				for _, b := range blocks {
+					if b.home == "" {
+						destination.RequiredContent = append(destination.RequiredContent, b.markdown())
+					}
+				}
+			} else {
+				destination.RequiredContent = append(destination.RequiredContent, sourceProse(s.source, h))
+			}
+			if h.subjectKind == "Subdomain" {
+				for _, b := range p.contributors[h.node] {
+					if b.home == h.node {
+						destination.RequiredContent = append(destination.RequiredContent, b.markdown())
+					}
+				}
+			}
 		}
 		for title, idx := range s.indexes {
 			home, _, _ := strings.Cut(s.sectionIndex(title), "#")
@@ -180,7 +198,8 @@ func addSourceContracts(p *planner) error {
 	for _, a := range p.snapshot.Relationships() {
 		projection := attr(a, "projection_path")
 		rel, ok := reportRelation(projection)
-		if !ok {
+		// Contributions are checked at the authored passage and at the subdomain.
+		if !ok || rel.reverse.label == "Contributors" {
 			continue
 		}
 		left, right := attr(a, "subject"), attr(a, "object")
@@ -218,6 +237,29 @@ func addSourceContracts(p *planner) error {
 		}
 	}
 	return nil
+}
+
+func (p *planner) requirePassageLinks(page *Page, sf *sourceFile, file string, start, end int, section, omit string) {
+	for _, n := range sf.links {
+		raw := attr(n, "destination")
+		if raw == "" || position(n, "start") < start || position(n, "end") > end {
+			continue
+		}
+		dest := p.documentLink(file, sf.path, raw)
+		switch attr(n, "node_kind") {
+		case "link":
+			if dest == omit {
+				continue
+			}
+			if section != "" {
+				requireSectionRoute(page, section, dest)
+			} else {
+				requireRoute(page, dest, "")
+			}
+		case "image":
+			page.RequiredResources = append(page.RequiredResources, dest)
+		}
+	}
 }
 
 // A directory row starts with the member's title link and can also link to its subdomains.

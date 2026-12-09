@@ -69,8 +69,8 @@ Expand **On this page** to jump to a section in reading order. On a system repor
 | Purpose | The system’s authored purpose |
 | Overview | The authors’ explanation of what the system is and how its parts fit together |
 | Goals | Authored goals. Select a named goal to read its full statement and see which specifications support it. |
-| Subdomains | Each business activity in source order, with its strategic role, rationale and links to contributors. Links from other reports open the declaration at its heading here. |
-| Contributes to subdomains | The system’s contributions and the role each subdomain has for its declaring system. A component report shows its contributions alongside Responsibilities. |
+| Subdomains | Each business activity in source order, with its strategic role, rationale and what each contributor does. The declaring system’s own contribution appears here. Other contributors link to their authored explanations. Links from other reports open the declaration at its heading here. |
+| Contributes to subdomains | Contributions to subdomains declared elsewhere, with the declaring system’s assessment beside the first link. This section follows Responsibilities on a component report. |
 | Stakeholders | Named stakeholder roles in source order, each with its description and a heading that jobs and use cases can link to |
 | Jobs | Linked jobs with their authored job statements |
 | Scope | The work, people and situations the system serves, followed by agreed exclusions under **Out of scope** |

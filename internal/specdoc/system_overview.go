@@ -62,6 +62,7 @@ func (p *planner) planOverview(s *subject) []overviewSection {
 			groups[field] = append(groups[field], passage)
 		}
 	}
+	p.placeLocalContributions(s, groups)
 	for i := range sections {
 		section := &sections[i]
 		for _, title := range section.sources {
@@ -119,7 +120,7 @@ func (p *planner) indexOverviewHeadings(s *subject) {
 					continue
 				}
 				anchor := section.anchor
-				if h != s.name && (k != 0 || !section.merges(j)) {
+				if h != s.name && s.foldedContributions[h] == "" && (k != 0 || !section.merges(j)) {
 					anchor = ids.Next(h.reportTitle())
 					if explicit || anchor == "" {
 						h.explicitAnchor = "passage." + h.anchor
@@ -131,8 +132,8 @@ func (p *planner) indexOverviewHeadings(s *subject) {
 				if h != s.name {
 					p.targets[h.node] = s.file + "#" + anchor
 				}
-				for _, title := range h.bodyHeadings {
-					ids.Next(title)
+				for _, nested := range h.bodyHeadings {
+					ids.Next(attr(nested, "decoded_text"))
 				}
 			}
 		}
@@ -189,9 +190,6 @@ func (p *planner) renderOverview(w *writer, s *subject) {
 				members, _ = p.catalogMembers(s, section.collection, idx.members)
 			}
 			renderIndexMembers(w, section.collection, members)
-		}
-		if section.title == "Contributes to subdomains" {
-			p.renderSubdomainRoles(w, s)
 		}
 		for j, group := range section.passages {
 			merged := section.merges(j)
