@@ -32,7 +32,7 @@ var sectionSlots = setOf(
 	"sources", "edition", "basis", "supporting_content", "configuration", "dependencies", "counterpart",
 	"when", "where", "then", "semantics", "inputs", "outputs", "initiation", "effects", "rejections",
 	"guards", "caller_assumptions", "condition", "handling",
-	"goals", "assumptions", "outcomes", "actions", "required_interfaces", "provided_interfaces",
+	"subdomains", "contributes_to_subdomains", "goals", "assumptions", "outcomes", "actions", "required_interfaces", "provided_interfaces",
 	"glossary", "extensions", "concept_uses", "synchronizations",
 )
 
@@ -112,7 +112,7 @@ const verificationProcedureAdvice = "List each verification procedure under veri
 
 var collectionKinds = map[string]string{
 	"Adopts": "AdoptedProvision", "Stakeholders": "SystemStakeholderRole",
-	"Goals": "Goal", "Assumptions": "Assumption", "Steps": "JobStep", "Outcomes": "DesiredOutcome",
+	"Subdomains": "Subdomain", "Goals": "Goal", "Assumptions": "Assumption", "Steps": "JobStep", "Outcomes": "DesiredOutcome",
 	"Actions": "ConceptAction", "Required interfaces": "Interface", "Provided interfaces": "Interface",
 	"Quality attributes": "QualityModelAttribute", "Glossary": "GlossaryTerm",
 	"Extensions": "UseCaseExtension", "Concept uses": "ConceptUse", "Synchronizations": "Synchronization",
@@ -135,6 +135,9 @@ var schemaCatalog = sync.OnceValue(func() authoringCatalog {
 	}
 	return catalog
 })
+
+// EnumValues returns the vocabulary declared by the model for an authored field.
+func EnumValues(name string) []string { return slices.Clone(schemaCatalog().Enums[name]) }
 
 var documentRootClasses = map[string]string{
 	"rule":              "Rule",

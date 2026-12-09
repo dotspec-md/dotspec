@@ -10,7 +10,7 @@ import (
 
 // Section spans original Markdown, including any nested subsections.
 type Section struct {
-	Title                    string
+	Title, Anchor            string
 	Level                    int
 	Start, ContentStart, End int
 	Children                 []*Section
@@ -65,8 +65,10 @@ func (out *Outline) parseHeadings(kind string) (*Outline, error) {
 		}
 		name := strings.TrimSpace(inlineText(h, body))
 		location := out.Location(lineStart(body, h.Pos()), name)
-		if anchor, ok := h.AttributeString("id"); ok {
-			out.Anchors[string(anchor.([]byte))] = true
+		anchor := ""
+		if id, ok := h.AttributeString("id"); ok {
+			anchor = string(id.([]byte))
+			out.Anchors[anchor] = true
 		}
 		if h.Level == 1 {
 			if titles > 0 || name == "" {
@@ -81,7 +83,7 @@ func (out *Outline) parseHeadings(kind string) (*Outline, error) {
 		if titles == 0 {
 			return nil, diagnostic.Error("structure.section-order", fmt.Sprintf("%s name heading must precede %s", kind, name), location)
 		}
-		section := &Section{Title: name, Level: h.Level, Start: lineStart(body, h.Pos()), ContentStart: headingEnd(body, h), End: len(body)}
+		section := &Section{Title: name, Anchor: anchor, Level: h.Level, Start: lineStart(body, h.Pos()), ContentStart: headingEnd(body, h), End: len(body)}
 		for len(stack) > 0 && stack[len(stack)-1].Level >= h.Level {
 			stack[len(stack)-1].End = section.Start
 			stack = stack[:len(stack)-1]

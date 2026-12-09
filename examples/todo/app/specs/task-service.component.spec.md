@@ -23,6 +23,10 @@ The service records the expected reply and follow-up day used by the Waiting vie
 
 The service supplies the current local day when it prepares the Waiting view. [Acknowledge after commit](requirements/acknowledge-after-commit.requirement.spec.md) governs when it may report a successful change.
 
+## Contributes to subdomains
+
+For [Commitment follow-up](../../specs/personal-task-list.system.spec.md#commitment-follow-up), the service retains the expected reply and follow-up day so the owner can resume the errand.
+
 ## Contracts
 
 - The browser submits changes through [Task list forms](../../specs/personal-task-list.system.spec.md#task-list-forms), whose [form template](#specification.task-form-actions-and-fields) supplies the actions and fields.

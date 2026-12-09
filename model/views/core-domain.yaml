@@ -29,11 +29,17 @@ types:
   SystemStakeholderRole:
   - owner
   - description
+  Subdomain:
+  - business_activity
+  - strategic_role
+  - strategic_rationale
   Assumption:
   - statement
   - basis
   - applicability
   System:
+  - subdomains
+  - contributes_to_subdomains
   - purpose
   - overview
   - scope
@@ -165,6 +171,7 @@ types:
   - measure
   - target
   Component:
+  - contributes_to_subdomains
   - purpose
   - overview
   - responsibilities
@@ -231,6 +238,11 @@ diagrams:
   - System.provided_interfaces
   - Component.required_interfaces
   - Component.provided_interfaces
+  inheritance: false
+- title: Strategic subdomains
+  description: A system names business concerns and can assess their strategic role. Systems and components explicitly identify the concerns they contribute to.
+  nodes: [System, Component, Subdomain]
+  paths: [System.subdomains, System.contributes_to_subdomains, Component.contributes_to_subdomains]
   inheritance: false
 - title: Specification system association
   direction: TB

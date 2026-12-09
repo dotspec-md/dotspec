@@ -18,6 +18,8 @@ type Fields struct {
 	Values    map[string]string
 	Locations map[string]diagnostic.Location
 	lines     map[int]bool
+	// EndOffsets points just past each field line in Outline.Source.
+	EndOffsets map[string]int
 }
 
 // ReadFields reads `**Name:** value` lines for the accepted names from the
@@ -25,7 +27,7 @@ type Fields struct {
 // never declare fields. A repeated field is rejected at its second line, and
 // owner labels the section in that message.
 func (o *Outline) ReadFields(owner string, section *Section, names ...string) (Fields, error) {
-	f := Fields{Values: map[string]string{}, Locations: map[string]diagnostic.Location{}, lines: map[int]bool{}}
+	f := Fields{Values: map[string]string{}, Locations: map[string]diagnostic.Location{}, lines: map[int]bool{}, EndOffsets: map[string]int{}}
 	for _, node := range o.Nodes(section) {
 		if _, ok := node.(*ast.Paragraph); !ok {
 			continue
@@ -40,6 +42,7 @@ func (o *Outline) ReadFields(owner string, section *Section, names ...string) (F
 			if previous, exists := f.Locations[match[1]]; exists {
 				return f, diagnostic.Error("structure.duplicate-field", fmt.Sprintf("%s: duplicate %s field", owner, match[1]), location, previous)
 			}
+			f.EndOffsets[match[1]] = segment.Stop
 			f.Values[match[1]], f.Locations[match[1]] = match[2], location
 			f.lines[bytes.LastIndexByte(o.Source[:segment.Start], '\n')+1] = true
 		}

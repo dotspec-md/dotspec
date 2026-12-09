@@ -219,6 +219,14 @@ classes:
         equals_string: system-stakeholder-role-spec-report
       documents:
         range: SystemStakeholderRole
+  SubdomainSpecReport:
+    is_a: SubjectReport
+    in_subset: [specification-documentation]
+    slot_usage:
+      type:
+        equals_string: subdomain-spec-report
+      documents:
+        range: Subdomain
   GoalSpecReport:
     is_a: SubjectReport
     in_subset: [specification-documentation]
@@ -308,7 +316,7 @@ classes:
       model_version:
         range: string
         required: true
-        equals_string: 0.39.0-draft
+        equals_string: 0.40.0-draft
       mapping_profile:
         range: string
         description: Versioned rules for mapping declared sections, metadata and references.
@@ -933,6 +941,18 @@ classes:
       kind:
         equals_string: System
     attributes:
+      contributes_to_subdomains:
+        range: Subdomain
+        multivalued: true
+        description: Business subdomains to which this subject explicitly contributes.
+        annotations:
+          occurrence_role: link
+          relationship_category: semantic-association
+          trace_heading: Contributes to subdomains
+      contributes_to_subdomains_content:
+        range: RichContent
+        inlined: true
+        description: The author's explanation of this subject's contributions.
       project_references:
         range: ContextualReferences
         inlined: true
@@ -998,6 +1018,15 @@ classes:
         range: RichContent
         inlined: true
         description: The work this system covers, whom it serves and the situations for which it takes responsibility.
+      subdomains:
+        range: Subdomain
+        multivalued: true
+        list_elements_ordered: true
+        annotations:
+          relationship_category: declaration-containment
+          relationship_inverse: Subdomain.owner
+          relationship_label: declares
+        description: Business concerns assessed from this system's strategic perspective.
       goals:
         range: Goal
         multivalued: true
@@ -1100,7 +1129,7 @@ classes:
         inlined: true
         description: Authored Markdown qualifying the part of relationship.
     annotations:
-      owned_memberships: System.goals or System.stakeholder_roles or System.assumptions or System.glossary
+      owned_memberships: System.subdomains or System.goals or System.stakeholder_roles or System.assumptions or System.glossary
         or System.concept_uses or System.synchronizations
         or System.required_interfaces or System.provided_interfaces
   SystemStakeholderRole:
@@ -1123,6 +1152,30 @@ classes:
         range: RichContent
         inlined: true
         description: What people or organizations in this role care about, depend on, or decide.
+  Subdomain:
+    is_a: DomainElement
+    in_subset: [business-requirements]
+    description: A named area of business activity whose strategic role is assessed by its declaring system.
+    slot_usage:
+      kind:
+        equals_string: Subdomain
+    attributes:
+      owner:
+        range: System
+        required: true
+        annotations:
+          relationship_category: declaration-containment
+          relationship_inverse: System.subdomains
+      business_activity:
+        range: RichContent
+        inlined: true
+      strategic_role:
+        range: StrategicRole
+        description: Explicit strategic assessment. Omission leaves the subdomain unassessed.
+      strategic_rationale:
+        range: RichContent
+        inlined: true
+        description: Why this business concern has its assigned role for the declaring system.
   Goal:
     in_subset:
     - business-requirements
@@ -2177,6 +2230,18 @@ classes:
       kind:
         equals_string: Component
     attributes:
+      contributes_to_subdomains:
+        range: Subdomain
+        multivalued: true
+        description: Business subdomains to which this subject explicitly contributes.
+        annotations:
+          occurrence_role: link
+          relationship_category: semantic-association
+          trace_heading: Contributes to subdomains
+      contributes_to_subdomains_content:
+        range: RichContent
+        inlined: true
+        description: The author's explanation of this subject's contributions.
       concept_uses:
         range: ConceptUse
         multivalued: true
@@ -2382,6 +2447,14 @@ classes:
         description: Contextual references to participants or corresponding interfaces; no compatibility claim
           is inferred.
 enums:
+  StrategicRole:
+    permissible_values:
+      core:
+        description: Distinctive domain knowledge central to the product's strategy.
+      supporting:
+        description: Product-specific work needed to operate without providing strategic differentiation.
+      generic:
+        description: A business need adequately addressed by established solutions.
   ReadStatus:
     description: Whether the source was successfully read.
     permissible_values:

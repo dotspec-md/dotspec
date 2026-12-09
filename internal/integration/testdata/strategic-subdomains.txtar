@@ -1,0 +1,100 @@
+env HOME=$WORK/home
+env XDG_CACHE_HOME=$WORK/home/cache
+exec git init -q
+cd project
+status 0 dotspec build
+status 0 dotspec check
+stdout 'subdomain.rationale'
+grep '^\| \[Address lookup\].* \| Generic \| A standard lookup serves customers\. \| \[Dispatch\].* \|$' specification/dispatch.system.spec-report.md
+grep '^\| \[Routing\].* \| Core \| Customers choose us for routing\. \| \[Dispatch\].*, \[Scheduler\]' specification/dispatch.system.spec-report.md
+grep '^\| \[Exception handling\].* \| Unassessed \|  \|  \|$' specification/dispatch.system.spec-report.md
+grep 'Supporting for Dispatch' specification/components/scheduler/scheduler.component.spec-report.md
+grep 'Core for Dispatch' specification/components/scheduler/scheduler.component.spec-report.md
+grep 'Core for Route planner' specification/components/scheduler/scheduler.component.spec-report.md
+! grep 'Generic for Dispatch' specification/components/scheduler/scheduler.component.spec-report.md
+status 0 dotspec snapshot export
+cp stdout snapshot.json
+status 0 dotspec snapshot validate snapshot.json
+
+# Check relationship endpoints even in a focused check that does not render reports.
+cp ../wrong.component.spec.md app/specs/scheduler.component.spec.md
+status 1 dotspec check app/specs/scheduler.component.spec.md
+stdout 'subdomain.target'
+cp ../invalid.system.spec.md specs/dispatch.system.spec.md
+status 1 dotspec check specs/dispatch.system.spec.md
+stdout 'subdomain.strategic-role'
+
+-- project/dotspec.yaml --
+name: dispatch
+-- project/specs/dispatch.system.spec.md --
+---
+type: system-spec
+---
+# Dispatch
+## Purpose
+Arrange deliveries.
+## Subdomains
+### Routing
+Plan a route.
+**Strategic role:** CORE
+Customers choose us for routing.
+### Driver allocation
+Match a driver to a shift.
+
+**Strategic role:** Supporting
+
+### Exception handling
+Handle a delivery that cannot be completed.
+### Address lookup
+Look up an address.
+
+**Strategic role:** Generic
+
+A standard lookup serves customers.
+## Contributes to subdomains
+Use [Routing](#routing) to plan a delivery and [Address lookup](#address-lookup) to locate its destination.
+-- project/app/specs/scheduler.component.spec.md --
+---
+type: component-spec
+---
+# Scheduler
+## Part of
+[Dispatch](../../specs/dispatch.system.spec.md)
+## Contributes to subdomains
+Schedule [Routing](../../specs/dispatch.system.spec.md#routing) and [Driver allocation](../../specs/dispatch.system.spec.md#driver-allocation).
+The scheduler uses [Traffic prediction](../../../partner/specs/route-planner.system.spec.md#traffic-prediction) to estimate travel time.
+-- partner/dotspec.yaml --
+name: partner
+-- partner/specs/route-planner.system.spec.md --
+---
+type: system-spec
+---
+# Route planner
+## Purpose
+Plan journeys.
+## Subdomains
+### Traffic prediction
+Estimate changing travel times.
+
+**Strategic role:** Core
+
+Customers value our early detection of traffic jams.
+-- wrong.component.spec.md --
+---
+type: component-spec
+---
+# Scheduler
+## Part of
+[Dispatch](../../specs/dispatch.system.spec.md)
+## Contributes to subdomains
+[Purpose](../../specs/dispatch.system.spec.md#purpose)
+-- invalid.system.spec.md --
+---
+type: system-spec
+---
+# Dispatch
+## Purpose
+Arrange deliveries.
+## Subdomains
+### Routing
+**Strategic role:** critical

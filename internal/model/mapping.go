@@ -84,6 +84,7 @@ func MapDomain(doc *ParsedDocument, kind string) Mapping {
 		if err == nil {
 			authoredID = v.ID
 			glossarySources = v.GlossarySources
+			m.subdomains = v.Subdomains
 			err = system.Layout.CheckName(String(doc.Source, "locator"), v.Name)
 		}
 	case "job":
@@ -191,6 +192,7 @@ type domainMapper struct {
 	result      Mapping
 	next        int
 	traceMapped map[string]bool
+	subdomains  []system.Subdomain
 }
 
 func (m *domainMapper) id(suffix string) string {

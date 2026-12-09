@@ -21,6 +21,7 @@ The generated specification presents the relationships the authored specificatio
 
 | Report | What to look for |
 | --- | --- |
+| [Strategic subdomains](specification/personal-task-list.system.spec-report.md#subdomains) | Commitment follow-up is core for Personal task list. Follow its declaration to Task service and read the contribution beside its responsibilities. |
 | [System architecture](specification/personal-task-list.system.spec-report.md#interfaces) | The system provides Task list forms. |
 | [System rules](specification/personal-task-list.system.spec-report.md#rules) | The follow-up policy says who still owns a result when the chosen day passes. |
 | [Job steps](specification/jobs/see-personal-commitments-through.job.spec-report.md#steps) | The steps appear in authored order. Recall outstanding work lists Less reconstruction under **Applies here**. |

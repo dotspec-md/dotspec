@@ -59,7 +59,7 @@ func ParseComponentMarkdown(input *specfile.Markdown) (*Component, error) {
 	if err := doc.ValidateReferences(); err != nil {
 		return nil, err
 	}
-	return &Component{Name: doc.Name, ID: meta.ID, Parent: parent, References: doc.References(), advice: boundaryAdvice(doc)}, nil
+	return &Component{Name: doc.Name, ID: meta.ID, Parent: parent, References: doc.SubjectReferences(), advice: boundaryAdvice(doc)}, nil
 }
 
 func readComponent(files *specfile.SourceSet, path string) (*Component, error) {

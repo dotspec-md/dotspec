@@ -15,13 +15,15 @@ import (
 // ReferenceDocument exposes only declared identities and authored Markdown links.
 // It carries no inference about authority, applicability, or satisfaction.
 type ReferenceDocument struct {
-	Anchors map[string]bool
-	Links   []Reference
+	SubdomainAnchors map[string]bool
+	Anchors          map[string]bool
+	Links            []Reference
 }
 
 type Reference struct {
-	Destination string
-	Location    diagnostic.Location
+	SubdomainTarget bool
+	Destination     string
+	Location        diagnostic.Location
 	// Frontmatter references retain their catalog name and classification.
 	Name, Defines, VerifiedSpecification string
 }
@@ -38,6 +40,29 @@ func (o *Outline) References() *ReferenceDocument {
 		}
 	}
 	outlineLinks(o, o.AST, refs)
+	return refs
+}
+
+// SubjectReferences identifies the links that must reach a system-owned subdomain.
+func (o *Outline) SubjectReferences() *ReferenceDocument {
+	refs := o.References()
+	contributions := map[diagnostic.Location]bool{}
+	for _, section := range o.Sections {
+		switch section.Title {
+		case "Subdomains":
+			refs.SubdomainAnchors = map[string]bool{}
+			for _, entry := range section.Children {
+				refs.SubdomainAnchors[entry.Anchor] = true
+			}
+		case "Contributes to subdomains":
+			for _, link := range o.LinksWithin(section) {
+				contributions[link.Location] = true
+			}
+		}
+	}
+	for i := range refs.Links {
+		refs.Links[i].SubdomainTarget = contributions[refs.Links[i].Location]
+	}
 	return refs
 }
 

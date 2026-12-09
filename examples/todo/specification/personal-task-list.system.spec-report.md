@@ -12,7 +12,7 @@ A personal checklist for errands I want to remember and work I have already fini
 <summary>On this page</summary>
 
 **Intent**\
-[Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)
+[Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Subdomains](<#subdomains>) · [Contributes to subdomains](<#contributes-to-subdomains>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)
 
 **Context**\
 [Scope](<#scope>) · [Environment](<#environment>) · [Assumptions](<#assumptions>) · [Rules](<#rules>)
@@ -55,6 +55,18 @@ Sometimes the next action belongs to someone else. The [follow-up example](<feat
 ## Goals
 
 - [Resume unfinished work](<goals.md#resume-unfinished-work>) — Reduce the effort of working out what still needs attention.
+
+## Subdomains
+
+| Subdomain | Strategic role | Why it matters here | Contributors |
+| --- | --- | --- | --- |
+| [Commitment follow-up](<subdomains.md#commitment-follow-up>) | Core | We want people to choose this list because it helps them resume a commitment after someone else has had the next action. … | [Personal task list](<personal-task-list.system.spec-report.md>), [Task service](<components/task-service/task-service.component.spec-report.md>) |
+
+## Contributes to subdomains
+
+- [Commitment follow-up](<subdomains.md#commitment-follow-up>) *(Core for Personal task list)*
+
+For [Commitment follow-up](<subdomains.md#commitment-follow-up>), the Waiting view brings due replies to the owner’s attention when they return to the list.
 
 ## Stakeholders
 

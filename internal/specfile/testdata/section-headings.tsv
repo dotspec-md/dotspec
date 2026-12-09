@@ -14,6 +14,7 @@ Component	Authority
 Component	Boundary
 Component	Concept uses
 Component	Contracts
+Component	Contributes to subdomains
 Component	Derived from
 Component	Description
 Component	Evidence
@@ -172,6 +173,7 @@ Specification	Related specifications
 Specification	Relies on
 Specification	Supports
 SpecificationReference	Open questions
+Subdomain	Open questions
 Synchronization	Derived from
 Synchronization	Open questions
 Synchronization	Relies on
@@ -185,6 +187,7 @@ System	Assumptions
 System	Authority
 System	Concept uses
 System	Constraints
+System	Contributes to subdomains
 System	Derived from
 System	Description
 System	Environment
@@ -204,6 +207,7 @@ System	Relies on
 System	Required interfaces
 System	Scope
 System	Stakeholders
+System	Subdomains
 System	Supports
 System	Synchronizations
 SystemContextSpecification	Adopts

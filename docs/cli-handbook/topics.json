@@ -29,7 +29,10 @@
         "rules": {
           "assumption.applicability": "describe-a-system",
           "assumption.basis": "describe-a-system",
-          "interface.contract": "describe-a-system"
+          "interface.contract": "describe-a-system",
+          "subdomain.strategic-role": "assess-a-business-subdomain",
+          "subdomain.target": "assess-a-business-subdomain",
+          "subdomain.rationale": "assess-a-business-subdomain"
         }
       },
       {

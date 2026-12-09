@@ -146,7 +146,8 @@
               "examples/todo/assumptions",
               "examples/todo/goals",
               "examples/todo/quality-models",
-              "examples/todo/specifications"
+              "examples/todo/specifications",
+              "examples/todo/subdomains"
             ],
             "root": "examples/todo/personal-task-list"
           },

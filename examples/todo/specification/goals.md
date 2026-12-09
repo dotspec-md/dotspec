@@ -13,6 +13,10 @@ generated_by: dotspec
 
 Reduce the effort of working out what still needs attention.
 
+**Referenced by**
+
+- [Personal task list · Commitment follow-up](<subdomains.md#commitment-follow-up>)
+
 **Supported by**
 
 - [See personal commitments through](<jobs/see-personal-commitments-through.job.spec-report.md>)

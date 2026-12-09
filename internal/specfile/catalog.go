@@ -109,7 +109,7 @@ func catalogList(list *yaml.Node, field string) ([]CatalogEntry, error) {
 			if defines == nil {
 				return nil, invalid(item, "Give each specification a defines category.")
 			}
-			categories := schemaCatalog().Enums["SpecificationCategory"]
+			categories := EnumValues("SpecificationCategory")
 			if !slices.Contains(categories, defines.Value) {
 				return nil, invalid(defines, "Choose defines from "+strings.Join(categories, ", ")+".")
 			}

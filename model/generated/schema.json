@@ -322,6 +322,10 @@
                     "$ref": "#/$defs/ContextualReferences",
                     "description": "Links and narrative; external native artifacts remain authoritative. No implementation or satisfaction claim is inferred."
                 },
+                "contributes_to_subdomains_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "The author's explanation of this subject's contributions."
+                },
                 "derived_from_content": {
                     "$ref": "#/$defs/RichContent",
                     "description": "Authored Markdown qualifying the derived from relationship."
@@ -3013,6 +3017,9 @@
                                 "$ref": "#/$defs/SystemStakeholderRole"
                             },
                             {
+                                "$ref": "#/$defs/Subdomain"
+                            },
+                            {
                                 "$ref": "#/$defs/GlossaryTerm"
                             },
                             {
@@ -3102,7 +3109,7 @@
                     "type": "string"
                 },
                 "model_version": {
-                    "const": "0.39.0-draft",
+                    "const": "0.40.0-draft",
                     "type": "string"
                 },
                 "references": {
@@ -3574,6 +3581,96 @@
             "title": "SpecificationType",
             "type": "string"
         },
+        "StrategicRole": {
+            "description": "",
+            "enum": [
+                "core",
+                "supporting",
+                "generic"
+            ],
+            "title": "StrategicRole",
+            "type": "string"
+        },
+        "Subdomain": {
+            "additionalProperties": false,
+            "description": "A named area of business activity whose strategic role is assessed by its declaring system.",
+            "properties": {
+                "authored_id": {
+                    "description": "An explicitly authored ID when present; no manufactured global identifier.",
+                    "type": "string"
+                },
+                "business_activity": {
+                    "$ref": "#/$defs/RichContent"
+                },
+                "id": {
+                    "description": "Required snapshot-local record identity; does not require a globally stable authored ID.",
+                    "pattern": "[\\s\\S]+",
+                    "type": "string"
+                },
+                "kind": {
+                    "const": "Subdomain",
+                    "description": "Concrete record type discriminator.",
+                    "type": "string"
+                },
+                "name": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored title or item name, if present."
+                },
+                "open_questions": {
+                    "description": "Explicitly distinguished questions, in authored order.",
+                    "items": {
+                        "$ref": "#/$defs/OpenQuestion"
+                    },
+                    "type": "array"
+                },
+                "owner": {
+                    "type": "string"
+                },
+                "source_document": {
+                    "type": "string"
+                },
+                "source_fragment": {
+                    "type": "string"
+                },
+                "strategic_rationale": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Why this business concern has its assigned role for the declaring system."
+                },
+                "strategic_role": {
+                    "$ref": "#/$defs/StrategicRole",
+                    "description": "Explicit strategic assessment. Omission leaves the subdomain unassessed."
+                }
+            },
+            "required": [
+                "owner",
+                "source_document",
+                "id",
+                "kind"
+            ],
+            "title": "Subdomain",
+            "type": "object"
+        },
+        "SubdomainSpecReport": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "documents": {
+                    "description": "The documented subject, serialized as a relative URI to its authored heading.",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "subdomain-spec-report",
+                    "description": "Serialized document type fixed by the concrete class.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "documents",
+                "type"
+            ],
+            "title": "SubdomainSpecReport",
+            "type": "object"
+        },
         "SubjectReport": {
             "additionalProperties": false,
             "description": "The canonical generated account of one addressable subject in the selected snapshot.",
@@ -3731,6 +3828,10 @@
                     "$ref": "#/$defs/RichContent",
                     "description": "Externally imposed limits on the solutions available for this system. The narrative can identify the source of a limit and link to the Requirement or Rule that states it authoritatively."
                 },
+                "contributes_to_subdomains_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "The author's explanation of this subject's contributions."
+                },
                 "derived_from_content": {
                     "$ref": "#/$defs/RichContent",
                     "description": "Authored Markdown qualifying the derived from relationship."
@@ -3878,6 +3979,13 @@
                 },
                 "stakeholder_roles": {
                     "description": "Stakeholder roles declared by this system, in authored order.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "subdomains": {
+                    "description": "Business concerns assessed from this system's strategic perspective.",
                     "items": {
                         "type": "string"
                     },
@@ -4656,6 +4764,9 @@
                         "$ref": "#/$defs/SystemStakeholderRole"
                     },
                     {
+                        "$ref": "#/$defs/Subdomain"
+                    },
+                    {
                         "$ref": "#/$defs/GlossaryTerm"
                     },
                     {
@@ -4745,7 +4856,7 @@
             "type": "string"
         },
         "model_version": {
-            "const": "0.39.0-draft",
+            "const": "0.40.0-draft",
             "type": "string"
         },
         "references": {

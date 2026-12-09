@@ -4,13 +4,13 @@ Generated from [the canonical model](../../../model/metamodel.yaml) and [the vie
 
 A focused reference for maintainers and authors understanding business requirements, user requirements, software requirements, and their traceability. Rules describe the decisions that govern an activity independently of enforcement. Jobs describe user progress; use cases describe software interactions. Supporting and generic model machinery remains available in the complete reference.
 
-Model version: `0.39.0-draft`. See the [complete reference](index.md) for all fields and constraints.
+Model version: `0.40.0-draft`. See the [complete reference](index.md) for all fields and constraints.
 
 ## Core subsets
 
 | Subset | Responsibility | Selected types |
 | --- | --- | --- |
-| Business requirements (`core`) | Business objectives, scope, assumptions, and rules governing permissible business activity. | [DomainElement](index.md#domainelement), [Specification](index.md#specification), [TraceableElement](index.md#traceableelement), [Goal](index.md#goal), [SystemStakeholderRole](index.md#systemstakeholderrole), [Assumption](index.md#assumption), [System](index.md#system), [Rule](index.md#rule), [Applicability](index.md#applicability), [RequirementCriterion](index.md#requirementcriterion), [OpenQuestion](index.md#openquestion) |
+| Business requirements (`core`) | Business objectives, scope, assumptions, and rules governing permissible business activity. | [DomainElement](index.md#domainelement), [Specification](index.md#specification), [TraceableElement](index.md#traceableelement), [Goal](index.md#goal), [SystemStakeholderRole](index.md#systemstakeholderrole), [Subdomain](index.md#subdomain), [Assumption](index.md#assumption), [System](index.md#system), [Rule](index.md#rule), [Applicability](index.md#applicability), [RequirementCriterion](index.md#requirementcriterion), [OpenQuestion](index.md#openquestion) |
 | User requirements (`core`) | The progress people seek, their circumstances, work, and desired outcomes. | [DomainElement](index.md#domainelement), [Specification](index.md#specification), [TraceableElement](index.md#traceableelement), [Job](index.md#job), [JobStep](index.md#jobstep), [DesiredOutcome](index.md#desiredoutcome), [Applicability](index.md#applicability), [RequirementCriterion](index.md#requirementcriterion), [OpenQuestion](index.md#openquestion) |
 | Software requirements (`core`) | Software interactions, concept behavior, requirements, quality classifications and satisfaction criteria. | [DomainElement](index.md#domainelement), [Specification](index.md#specification), [TraceableElement](index.md#traceableelement), [Assumption](index.md#assumption), [System](index.md#system), [UseCase](index.md#usecase), [Scenario](index.md#scenario), [ScenarioStep](index.md#scenariostep), [UseCaseExtension](index.md#usecaseextension), [Concept](index.md#concept), [ConceptUse](index.md#conceptuse), [Synchronization](index.md#synchronization), [ConceptAction](index.md#conceptaction), [Requirement](index.md#requirement), [QualityModel](index.md#qualitymodel), [QualityAttribute](index.md#qualityattribute), [Applicability](index.md#applicability), [RequirementCriterion](index.md#requirementcriterion), [Component](index.md#component), [Feature](index.md#feature), [OpenQuestion](index.md#openquestion), [Interface](index.md#interface) |
 | Specification traceability (`core`) | Explicit connections between specification meaning, authored occurrences, and resolved relationships. | [SourceReference](index.md#sourcereference), [Resolution](index.md#resolution) |
@@ -82,6 +82,21 @@ classDiagram
     System *-- "0..*" Interface : provides interface
     Component *-- "0..*" Interface : requires interface
     Component *-- "0..*" Interface : provides interface
+```
+
+### Strategic subdomains
+
+A system names business concerns and can assess their strategic role. Systems and components explicitly identify the concerns they contribute to.
+
+```mermaid
+classDiagram
+    direction LR
+    class System
+    class Component
+    class Subdomain
+    System *-- "0..*" Subdomain : declares
+    System --> "0..*" Subdomain : contributes to subdomains
+    Component --> "0..*" Subdomain : contributes to subdomains
 ```
 
 ### Specification system association
@@ -406,6 +421,18 @@ Subsets: `business-requirements`. [SystemStakeholderRole](index.md#systemstakeho
 | `owner` | [System](index.md#system) | required |  |
 | `description` | [RichContent](index.md#richcontent) | optional | What people or organizations in this role care about, depend on, or decide. |
 
+### Subdomain
+
+A named area of business activity whose strategic role is assessed by its declaring system.
+
+Subsets: `business-requirements`. [Subdomain](index.md#subdomain) contains the complete definition.
+
+| Field | Range | Shape | Meaning |
+| --- | --- | --- | --- |
+| `business_activity` | [RichContent](index.md#richcontent) | optional |  |
+| `strategic_role` | `StrategicRole` | optional | Explicit strategic assessment. Omission leaves the subdomain unassessed. |
+| `strategic_rationale` | [RichContent](index.md#richcontent) | optional | Why this business concern has its assigned role for the declaring system. |
+
 ### Assumption
 
 An explicitly distinguished premise about the environment on which the specification relies; no inferred truth assertion.
@@ -426,6 +453,8 @@ Subsets: `business-requirements`, `software-requirements`. [System](index.md#sys
 
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
+| `subdomains` | [Subdomain](index.md#subdomain) | optional; ordered list | Business concerns assessed from this system's strategic perspective. |
+| `contributes_to_subdomains` | [Subdomain](index.md#subdomain) | optional; list | Business subdomains to which this subject explicitly contributes. |
 | `purpose` | [RichContent](index.md#richcontent) | optional | Why the system exists, including the situation it addresses and its intended benefit. |
 | `overview` | [RichContent](index.md#richcontent) | optional | An explanation of what this system is and how its parts fit together, for a reader new to it. It explains without committing; verifiable obligations remain requirements. |
 | `scope` | [RichContent](index.md#richcontent) | optional | The work this system covers, whom it serves and the situations for which it takes responsibility. |
@@ -717,6 +746,7 @@ Subsets: `software-requirements`. [Component](index.md#component) contains the c
 
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
+| `contributes_to_subdomains` | [Subdomain](index.md#subdomain) | optional; list | Business subdomains to which this subject explicitly contributes. |
 | `purpose` | [RichContent](index.md#richcontent) | optional | Benefit or reason for this component to exist. |
 | `overview` | [RichContent](index.md#richcontent) | optional | An explanation of what this component is and how its parts fit together, for a reader new to it. It explains without committing; verifiable obligations remain requirements. |
 | `responsibilities` | [RichContent](index.md#richcontent) | optional | Authored responsibilities identifying what this component is expected to do. |

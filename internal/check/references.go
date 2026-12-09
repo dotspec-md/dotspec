@@ -105,6 +105,17 @@ func (r *Report) inspectReferences(sources []string, discovered map[string]bool,
 			destination := link.Destination
 			location := link.Location
 			location.Path = source
+			u, parseErr := url.Parse(destination)
+			if link.SubdomainTarget {
+				if parseErr != nil || !isSubdomainLink(u) {
+					r.Diagnostics = append(r.Diagnostics, *diagnostic.Error("subdomain.target", "Link to a named subdomain in a system specification.", location))
+					continue
+				}
+				if u.Path == "" && !doc.SubdomainAnchors[u.Fragment] {
+					r.Diagnostics = append(r.Diagnostics, *diagnostic.Error("subdomain.target", "The fragment must name a declared subdomain.", location))
+					continue
+				}
+			}
 			if destination == "" || strings.HasPrefix(destination, "#") || strings.HasPrefix(destination, "/") {
 				continue
 			}
@@ -114,8 +125,7 @@ func (r *Report) inspectReferences(sources []string, discovered map[string]bool,
 				}
 				continue
 			}
-			u, err := url.Parse(destination)
-			if err != nil {
+			if parseErr != nil {
 				r.Diagnostics = append(r.Diagnostics, *diagnostic.Error("reference.invalid", fmt.Sprintf("invalid reference %q", destination), location))
 				continue
 			}
@@ -190,9 +200,20 @@ func (r *Report) inspectReferences(sources []string, discovered map[string]bool,
 				r.record(err, "scan.reference", target)
 				continue
 			}
+			if link.SubdomainTarget && targetDoc.Anchors[u.Fragment] && !targetDoc.SubdomainAnchors[u.Fragment] {
+				r.Diagnostics = append(r.Diagnostics, *diagnostic.Error("subdomain.target", "The fragment must name a declared subdomain.", location, diagnostic.Location{Path: target}))
+			}
 			if u.Fragment != "" && !targetDoc.Anchors[u.Fragment] {
 				r.Diagnostics = append(r.Diagnostics, *diagnostic.Error("reference.unresolved", fmt.Sprintf("reference %q has no matching declared ID or Markdown heading anchor", destination), location, diagnostic.Location{Path: target}))
 			}
 		}
 	}
+}
+
+// Subdomain contributions name a heading in the same or another local system specification.
+func isSubdomainLink(u *url.URL) bool {
+	if u.IsAbs() || u.Host != "" || strings.HasPrefix(u.Path, "/") || u.RawQuery != "" || u.ForceQuery || u.Fragment == "" {
+		return false
+	}
+	return u.Path == "" || specfile.SystemLayout.Match(filepath.Base(u.Path))
 }

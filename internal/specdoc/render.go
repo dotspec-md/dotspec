@@ -244,7 +244,7 @@ func (p *planner) renderPassage(w *writer, s *subject, headings []*heading, offs
 			continue
 		}
 		if h.detailEntry != nil && w.file == s.file {
-			if h.detailEntry == h {
+			if h.detailEntry == h && h.subjectKind != "Subdomain" {
 				body := sourceProse(s.source, h)
 				preview := paragraphPreview(body)
 				if h.subjectKind == "Assumption" {

@@ -15,6 +15,35 @@ func (m *domainMapper) system(r Record, s *Section) bool {
 	case "Project references":
 		m.contextField(r, "project_references", s.Content)
 		m.markSection(r, "project_references.content", s)
+	case "Subdomains":
+		m.declared(r, "subdomains", s)
+		for i, child := range s.Children {
+			subdomain := m.subdomains[i]
+			item := m.named("Subdomain", r, child)
+			activity := child.Intro
+			if subdomain.StrategicRole != "" {
+				item["strategic_role"] = subdomain.StrategicRole
+				values := m.fieldNodes(child, "Strategic role")
+				m.markField(item, "strategic_role", values)
+				var rationale []string
+				activity = nil
+				for _, node := range m.withoutFields(child, child.Intro, "Strategic role") {
+					if Number(Object(m.doc.NodeByID[node]["span"])["start"]) < subdomain.RoleEnd {
+						activity = append(activity, node)
+					} else {
+						rationale = append(rationale, node)
+					}
+				}
+				m.setRich(item, "strategic_rationale", rationale)
+				m.markField(item, "strategic_rationale", rationale)
+			}
+			m.setRich(item, "business_activity", activity)
+			m.markField(item, "business_activity", activity)
+			for _, sub := range child.Children {
+				m.subjectSection(item, sub)
+			}
+			appendID(r, "subdomains", String(item, "id"))
+		}
 	case "Stakeholders":
 		m.declared(r, "stakeholder_roles", s)
 		for _, child := range s.Children {

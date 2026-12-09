@@ -29,6 +29,8 @@ consulted Markdown, and other acquired reference targets.
 
 Every valid mapped specification file contributes one primary record of its declared type. A named part retains the identity of its declaring source. Each reusable quality model contributes a QualityModel reference root and its owned definitions. The export distinguishes selected reference types from selected specification types. Only requirement files contribute Requirement records. Multiple references to one requirement resolve to that same record. Offline validation reports a mismatched primary record or multiple primary subjects for one source.
 
+A system can declare named business subdomains in source order. Each subdomain belongs to that system and can carry a business activity, an explicit core, supporting or generic role and the rationale for that judgment. An omitted role leaves the assessment open. A system or component can explicitly contribute to several subdomains, and several subjects can contribute to the same subdomain. Inspection rejects an invalid role or contribution target and advises when an assigned role lacks a rationale.
+
 ## Rationale
 
 Consumers need both faithful source material and explicit domain meaning to

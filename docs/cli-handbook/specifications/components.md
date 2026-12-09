@@ -14,6 +14,10 @@ Choose a promise a caller depends on. For the task service, a successful save me
 2. Open the file the command prints. Follow **Part of** to confirm the parent. Under **Responsibilities**, describe what the caller relies on. Under **Boundary**, explain where another part takes over.
 3. Link any governing interface contract under **Contracts**. Give a commitment that needs its own criterion a requirement in the component’s directory. Run `dotspec check` from the project root and trace that requirement back to the component. [Task service](../../../examples/todo/app/specs/task-service.component.spec.md#responsibilities) · [Acknowledge after commit](../../../examples/todo/app/specs/requirements/acknowledge-after-commit.requirement.spec.md#statement)
 
+## Describe a contribution to a subdomain
+
+Under **Contributes to subdomains**, link to a named entry in a system’s **Subdomains** section and describe the work this component performs. Task service retains the expected reply and follow-up day for Commitment follow-up. Its report shows the role that Personal task list assigned to that business activity beside the service’s responsibilities. Add a link for each subdomain the component serves. An architectural parent can have different contributions from its parts. [Task service](../../../examples/todo/app/specs/task-service.component.spec.md#contributes-to-subdomains) · [Assess a business subdomain](systems.md#assess-a-business-subdomain)
+
 ## Format reference
 
 | Part | Format |
@@ -23,7 +27,7 @@ Choose a promise a caller depends on. For the task service, a successful save me
 | Optional frontmatter keys | `id`, `specifications`, `verification` |
 | Title | One nonempty level-one heading before the sections |
 | Level-two headings from `dotspec new component` | `Description`, `Part of` |
-| Other recognized level-two headings | `Adopts`, `Architecture`, `Authority`, `Boundary`, `Concept uses`, `Contracts`, `Derived from`, `Evidence`, `Implementation`, `Interacts with`, `Open questions`, `Out of scope`, `Overview`, `Provided interfaces`, `Purpose`, `Related specifications`, `Relies on`, `Required interfaces`, `Responsibilities`, `Supports`, `Synchronizations` |
+| Other recognized level-two headings | `Adopts`, `Architecture`, `Authority`, `Boundary`, `Concept uses`, `Contracts`, `Contributes to subdomains`, `Derived from`, `Evidence`, `Implementation`, `Interacts with`, `Open questions`, `Out of scope`, `Overview`, `Provided interfaces`, `Purpose`, `Related specifications`, `Relies on`, `Required interfaces`, `Responsibilities`, `Supports`, `Synchronizations` |
 | Required for parsing | `Part of` |
 
 Run `dotspec check` for advice about missing content.

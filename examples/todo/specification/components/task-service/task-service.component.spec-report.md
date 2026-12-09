@@ -13,6 +13,7 @@ Checks whether a submitted action still applies to the selected entry and record
 <summary>On this page</summary>
 
 - [Responsibilities](<#responsibilities>)
+- [Contributes to subdomains](<#contributes-to-subdomains>)
 - [Architecture](<#architecture>)
 - [Contracts](<#contracts>)
 - [Implementation](<#implementation>)
@@ -33,6 +34,12 @@ A browser tab can still show Open after the owner has moved an errand to Waiting
 The service records the expected reply and follow-up day used by the Waiting view. [Preserve tasks across restart](<../../requirements/preserve-tasks-across-restart.requirement.spec-report.md>) defines what it must retain between runs.
 
 The service supplies the current local day when it prepares the Waiting view. [Acknowledge after commit](<requirements/acknowledge-after-commit.requirement.spec-report.md>) governs when it may report a successful change.
+
+## Contributes to subdomains
+
+- [Commitment follow-up](<../../subdomains.md#commitment-follow-up>) *(Core for Personal task list)*
+
+For [Commitment follow-up](<../../subdomains.md#commitment-follow-up>), the service retains the expected reply and follow-up day so the owner can resume the errand.
 
 ## Architecture
 

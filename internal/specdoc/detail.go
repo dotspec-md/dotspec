@@ -9,10 +9,10 @@ import (
 )
 
 func isDetailCollection(title string) bool {
-	return title == "Goals" || title == "Assumptions"
+	return title == "Subdomains" || title == "Goals" || title == "Assumptions"
 }
 
-// A named goal or assumption owns its qualifications on the collection page.
+// Keep each named entry and its qualifications together on the collection page.
 func (p *planner) collectOverviewDetails(s *subject) {
 	var root *heading
 	var idx *collectionIndex
@@ -24,7 +24,7 @@ func (p *planner) collectOverviewDetails(s *subject) {
 			root = nil
 		}
 		switch h.subjectKind {
-		case "Goal", "Assumption":
+		case "Goal", "Assumption", "Subdomain":
 			root = h
 			idx = s.index(h.subjectKind + "s")
 			idx.passages = append(idx.passages, nil)

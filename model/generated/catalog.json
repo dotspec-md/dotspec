@@ -1200,6 +1200,48 @@
           "reference_ranges": [],
           "required": false
         },
+        "contributes_to_subdomains": {
+          "annotations": {
+            "occurrence_role": "link",
+            "relationship_basis": "Projection of explicit authored references; no semantic inference from prose.",
+            "relationship_category": "semantic-association",
+            "relationship_cycles": "permitted",
+            "relationship_inverse": "none",
+            "relationship_label": "contributes to subdomains",
+            "relationship_ordering": "unordered",
+            "relationship_scope": "Explicit acquired targets; cross-system references are permitted.",
+            "trace_heading": "Contributes to subdomains"
+          },
+          "any_of": [],
+          "description": "Business subdomains to which this subject explicitly contributes.",
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": true,
+          "ordered": false,
+          "range": "Subdomain",
+          "reference_ranges": [
+            "Subdomain"
+          ],
+          "required": false
+        },
+        "contributes_to_subdomains_content": {
+          "annotations": {},
+          "any_of": [],
+          "description": "The author's explanation of this subject's contributions.",
+          "identifier": false,
+          "inline_ranges": [
+            "RichContent"
+          ],
+          "inlined": true,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "RichContent",
+          "reference_ranges": [],
+          "required": false
+        },
         "derived_from": {
           "annotations": {
             "occurrence_role": "link",
@@ -11618,7 +11660,7 @@
           "annotations": {},
           "any_of": [],
           "description": "",
-          "equals_string": "0.39.0-draft",
+          "equals_string": "0.40.0-draft",
           "identifier": false,
           "inline_ranges": [],
           "inlined": false,
@@ -13142,6 +13184,280 @@
         "software-requirements"
       ]
     },
+    "Subdomain": {
+      "abstract": false,
+      "ancestors": [
+        "Subdomain",
+        "DomainElement",
+        "Record"
+      ],
+      "annotations": {},
+      "description": "A named area of business activity whose strategic role is assessed by its declaring system.",
+      "is_a": "DomainElement",
+      "mixins": [],
+      "rules": [],
+      "slots": {
+        "authored_id": {
+          "annotations": {},
+          "any_of": [],
+          "description": "An explicitly authored ID when present; no manufactured global identifier.",
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "string",
+          "reference_ranges": [],
+          "required": false
+        },
+        "business_activity": {
+          "annotations": {},
+          "any_of": [],
+          "description": "",
+          "identifier": false,
+          "inline_ranges": [
+            "RichContent"
+          ],
+          "inlined": true,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "RichContent",
+          "reference_ranges": [],
+          "required": false
+        },
+        "id": {
+          "annotations": {},
+          "any_of": [],
+          "description": "Required snapshot-local record identity; does not require a globally stable authored ID.",
+          "identifier": true,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "pattern": "[\\s\\S]+",
+          "range": "string",
+          "reference_ranges": [],
+          "required": true
+        },
+        "kind": {
+          "annotations": {},
+          "any_of": [],
+          "description": "Concrete record type discriminator.",
+          "equals_string": "Subdomain",
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "string",
+          "reference_ranges": [],
+          "required": true
+        },
+        "name": {
+          "annotations": {},
+          "any_of": [],
+          "description": "Authored title or item name, if present.",
+          "identifier": false,
+          "inline_ranges": [
+            "RichContent"
+          ],
+          "inlined": true,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "RichContent",
+          "reference_ranges": [],
+          "required": false
+        },
+        "open_questions": {
+          "annotations": {},
+          "any_of": [],
+          "description": "Explicitly distinguished questions, in authored order.",
+          "identifier": false,
+          "inline_ranges": [
+            "OpenQuestion"
+          ],
+          "inlined": true,
+          "inlined_as_list": true,
+          "multivalued": true,
+          "ordered": true,
+          "range": "OpenQuestion",
+          "reference_ranges": [],
+          "required": false
+        },
+        "owner": {
+          "annotations": {
+            "relationship_basis": "Explicit Markdown decomposition under the declared mapping profile.",
+            "relationship_category": "declaration-containment",
+            "relationship_cycles": "forbidden",
+            "relationship_inverse": "System.subdomains",
+            "relationship_label": "owner",
+            "relationship_ordering": "single target",
+            "relationship_scope": "Exactly one declaring owner in the same source document."
+          },
+          "any_of": [],
+          "description": "",
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "System",
+          "reference_ranges": [
+            "System"
+          ],
+          "required": true
+        },
+        "source_document": {
+          "annotations": {
+            "relationship_basis": "Recorded source or inspection evidence.",
+            "relationship_category": "provenance",
+            "relationship_cycles": "not-applicable",
+            "relationship_inverse": "none",
+            "relationship_label": "source document",
+            "relationship_ordering": "single target",
+            "relationship_scope": "Records in this snapshot; source locations retain their original document scope."
+          },
+          "any_of": [],
+          "description": "",
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "SourceDocument",
+          "reference_ranges": [
+            "SourceDocument"
+          ],
+          "required": true
+        },
+        "source_fragment": {
+          "annotations": {
+            "relationship_basis": "Recorded source or inspection evidence.",
+            "relationship_category": "provenance",
+            "relationship_cycles": "not-applicable",
+            "relationship_inverse": "none",
+            "relationship_label": "source fragment",
+            "relationship_ordering": "single target",
+            "relationship_scope": "Records in this snapshot; source locations retain their original document scope."
+          },
+          "any_of": [],
+          "description": "",
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "SourceFragment",
+          "reference_ranges": [
+            "SourceFragment"
+          ],
+          "required": false
+        },
+        "strategic_rationale": {
+          "annotations": {},
+          "any_of": [],
+          "description": "Why this business concern has its assigned role for the declaring system.",
+          "identifier": false,
+          "inline_ranges": [
+            "RichContent"
+          ],
+          "inlined": true,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "RichContent",
+          "reference_ranges": [],
+          "required": false
+        },
+        "strategic_role": {
+          "annotations": {},
+          "any_of": [],
+          "description": "Explicit strategic assessment. Omission leaves the subdomain unassessed.",
+          "enum_values": [
+            "core",
+            "supporting",
+            "generic"
+          ],
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "StrategicRole",
+          "reference_ranges": [],
+          "required": false
+        }
+      },
+      "subsets": [
+        "business-requirements"
+      ]
+    },
+    "SubdomainSpecReport": {
+      "abstract": false,
+      "ancestors": [
+        "SubdomainSpecReport",
+        "SubjectReport",
+        "GeneratedDocument"
+      ],
+      "annotations": {},
+      "description": "",
+      "is_a": "SubjectReport",
+      "mixins": [],
+      "rules": [],
+      "slots": {
+        "documents": {
+          "annotations": {
+            "relationship_basis": "Identity of the domain record mapped from the referenced heading.",
+            "relationship_category": "semantic-association",
+            "relationship_cycles": "permitted",
+            "relationship_inverse": "none",
+            "relationship_label": "documents",
+            "relationship_ordering": "single target",
+            "relationship_scope": "One selected subject of the concrete document's corresponding domain class."
+          },
+          "any_of": [],
+          "description": "The documented subject, serialized as a relative URI to its authored heading.",
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "Subdomain",
+          "reference_ranges": [
+            "Subdomain"
+          ],
+          "required": true
+        },
+        "type": {
+          "annotations": {},
+          "any_of": [],
+          "description": "Serialized document type fixed by the concrete class.",
+          "equals_string": "subdomain-spec-report",
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "string",
+          "reference_ranges": [],
+          "required": true
+        }
+      },
+      "subsets": [
+        "specification-documentation"
+      ]
+    },
     "SubjectReport": {
       "abstract": true,
       "ancestors": [
@@ -13656,7 +13972,7 @@
         "Record"
       ],
       "annotations": {
-        "owned_memberships": "System.goals or System.stakeholder_roles or System.assumptions or System.glossary or System.concept_uses or System.synchronizations or System.required_interfaces or System.provided_interfaces"
+        "owned_memberships": "System.subdomains or System.goals or System.stakeholder_roles or System.assumptions or System.glossary or System.concept_uses or System.synchronizations or System.required_interfaces or System.provided_interfaces"
       },
       "description": "The system described by a system document; subordinate systems retain their own boundaries and quality attributes.",
       "is_a": "Specification",
@@ -13769,6 +14085,48 @@
           "annotations": {},
           "any_of": [],
           "description": "Externally imposed limits on the solutions available for this system. The narrative can identify the source of a limit and link to the Requirement or Rule that states it authoritatively.",
+          "identifier": false,
+          "inline_ranges": [
+            "RichContent"
+          ],
+          "inlined": true,
+          "inlined_as_list": false,
+          "multivalued": false,
+          "ordered": false,
+          "range": "RichContent",
+          "reference_ranges": [],
+          "required": false
+        },
+        "contributes_to_subdomains": {
+          "annotations": {
+            "occurrence_role": "link",
+            "relationship_basis": "Projection of explicit authored references; no semantic inference from prose.",
+            "relationship_category": "semantic-association",
+            "relationship_cycles": "permitted",
+            "relationship_inverse": "none",
+            "relationship_label": "contributes to subdomains",
+            "relationship_ordering": "unordered",
+            "relationship_scope": "Explicit acquired targets; cross-system references are permitted.",
+            "trace_heading": "Contributes to subdomains"
+          },
+          "any_of": [],
+          "description": "Business subdomains to which this subject explicitly contributes.",
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": true,
+          "ordered": false,
+          "range": "Subdomain",
+          "reference_ranges": [
+            "Subdomain"
+          ],
+          "required": false
+        },
+        "contributes_to_subdomains_content": {
+          "annotations": {},
+          "any_of": [],
+          "description": "The author's explanation of this subject's contributions.",
           "identifier": false,
           "inline_ranges": [
             "RichContent"
@@ -14467,6 +14825,30 @@
           "range": "SystemStakeholderRole",
           "reference_ranges": [
             "SystemStakeholderRole"
+          ],
+          "required": false
+        },
+        "subdomains": {
+          "annotations": {
+            "relationship_basis": "Explicit Markdown decomposition under the declared mapping profile.",
+            "relationship_category": "declaration-containment",
+            "relationship_cycles": "forbidden",
+            "relationship_inverse": "Subdomain.owner",
+            "relationship_label": "declares",
+            "relationship_ordering": "authored presentation order; no execution order implied",
+            "relationship_scope": "Exactly one declaring owner in the same source document."
+          },
+          "any_of": [],
+          "description": "Business concerns assessed from this system's strategic perspective.",
+          "identifier": false,
+          "inline_ranges": [],
+          "inlined": false,
+          "inlined_as_list": false,
+          "multivalued": true,
+          "ordered": true,
+          "range": "Subdomain",
+          "reference_ranges": [
+            "Subdomain"
           ],
           "required": false
         },
@@ -17711,11 +18093,17 @@
       "use-case-spec",
       "concept-spec",
       "requirement-spec"
+    ],
+    "StrategicRole": [
+      "core",
+      "supporting",
+      "generic"
     ]
   },
-  "model_version": "0.39.0-draft",
+  "model_version": "0.40.0-draft",
   "projections": [
     "Component.concept_uses",
+    "Component.contributes_to_subdomains",
     "Component.interacts_with",
     "Component.part_of",
     "Component.provided_interfaces",
@@ -17746,6 +18134,7 @@
     "SpecificationReference.verification",
     "System.assumptions",
     "System.concept_uses",
+    "System.contributes_to_subdomains",
     "System.enclosing_system",
     "System.glossary",
     "System.goals",
@@ -17755,6 +18144,7 @@
     "System.quality_attributes",
     "System.required_interfaces",
     "System.stakeholder_roles",
+    "System.subdomains",
     "System.synchronizations",
     "SystemContextSpecification.directory_system",
     "SystemContextSpecification.specification_owner",
@@ -17836,7 +18226,7 @@
   },
   "representation_version": "0.4.0",
   "schema_id": "https://github.com/dotspec-md/dotspec/model/metamodel.yaml",
-  "source_sha256": "bcc179ac6dcbdcfe5e3e215fd9972f8144b45c92ff1c6e0ef27bdabdad7c85e2",
+  "source_sha256": "b15782f9818fd93308980bfca94395b81a911a3dc29f53ea1efeb9b958e11d68",
   "subsets": {
     "business-requirements": {
       "classification": "core",

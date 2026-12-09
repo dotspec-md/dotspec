@@ -1,6 +1,6 @@
 # Markdown mapping profile
 
-`dotspec-markdown/33` maps authored declarations to the classes and fields in the [model reference](../docs/reference/model/index.md). A `*.<kind>.spec.md` file declares one specification root with `type: <kind>-spec` and names it in the level-one heading. The root owns its nested elements. A reusable quality model is an independent reference root in `*.quality-model.md` with `type: quality-model`. Each named attribute in that file belongs to the model. The source text is normalized to UTF-8 with LF line endings and no leading byte-order mark.
+`dotspec-markdown/34` maps authored declarations to the classes and fields in the [model reference](../docs/reference/model/index.md). A `*.<kind>.spec.md` file declares one specification root with `type: <kind>-spec` and names it in the level-one heading. The root owns its nested elements. A reusable quality model is an independent reference root in `*.quality-model.md` with `type: quality-model`. Each named attribute in that file belongs to the model. The source text is normalized to UTF-8 with LF line endings and no leading byte-order mark.
 
 ## Shared mapping rules
 
@@ -9,6 +9,8 @@ Choose a level-two field belonging to the subject. Within a narrative field, Mar
 Omitting a narrative field leaves it absent. An explicitly empty field has an empty list of spans. Spans identify half-open byte intervals in the normalized source. The source also preserves spacing, punctuation, comments and any invalid text. Markdown linked as external documentation supplies source and heading anchors. A glossary explicitly selected by a system additionally supplies vocabulary terms.
 
 ## System
+
+Under **Subdomains**, each named level-three heading declares a Subdomain owned by the System. Introductory prose before the optional **Strategic role:** line supplies its business activity. The role normalizes to lowercase and the following prose supplies its strategic rationale. Links under **Contributes to subdomains** on a System or Component identify the declared subdomains it serves. The relationship retains its qualifying prose. Containment supplies no strategic classification.
 
 Purpose holds authored Markdown. The optional `## Overview` section maps to `System.overview` and preserves authored Markdown, including local subheadings. Components and features accept the same section as `Component.overview` and `Feature.overview`. Reports place it after Purpose wherever it is authored. The Project references section maps to `System.project_references`: its content preserves the explanation and its references identify the cited project records. Goals, interfaces, concept uses, synchronizations and inline glossary terms have named entries. Declare a system quality attribute in its own specification under the system’s quality directory. A reusable quality model declares its attributes by name under Quality attributes.
 

@@ -30,6 +30,11 @@ REPORTS = [
     ("personal-task-list.system.spec-report.md", "A completed task must stay"),
     ("personal-task-list.system.spec-report.md",
      "[Preserve tasks across restart](<requirements/preserve-tasks-across-restart.requirement.spec-report.md>)"),
+    ("personal-task-list.system.spec-report.md",
+     "| [Commitment follow-up](<subdomains.md#commitment-follow-up>) | Core |"),
+    ("subdomains.md", "**Contributors**\n\n- [Personal task list]"),
+    ("components/task-service/task-service.component.spec-report.md",
+     "[Commitment follow-up](<../../subdomains.md#commitment-follow-up>) *(Core for Personal task list)*"),
     ("interfaces/task-list-forms.interface.spec-report.md",
      "## Adopts\n\n### Redirect after an accepted form submission"),
     ("requirements/preserve-tasks-across-restart.requirement.spec-report.md",
@@ -105,6 +110,11 @@ def check_project(cli, project, tmp):
                 and r["resolution"]["status"] == "resolved"}
 
     requirement = one("Requirement", slug="restart")
+    subdomain = one("Subdomain", strategic_role="core")
+    system = one("System")
+    assert subdomain["owner"] == system["id"] and system["subdomains"] == [subdomain["id"]]
+    assert targets(system, "contributes_to_subdomains") == {subdomain["id"]}
+    assert targets(one("Component"), "contributes_to_subdomains") == {subdomain["id"]}
     adoption, = [e for e in elements if e["kind"] == "AdoptedProvision"]
     provision, = [r for r in model["references"] if r["id"] == adoption["provision"]]
     assert "rfc9110" in provision["authored_target"]
@@ -194,7 +204,7 @@ def spec_journey(cli, tmp):
                for _, target, _, _ in markdown_links(page))
     overview = root.read_text(encoding="utf-8")
     navigation_groups = [
-        ("Intent", ["Purpose", "Overview", "Goals", "Stakeholders", "Jobs"]),
+        ("Intent", ["Purpose", "Overview", "Goals", "Subdomains", "Contributes to subdomains", "Stakeholders", "Jobs"]),
         ("Context", ["Scope", "Environment", "Assumptions", "Rules"]),
         ("Behavior", ["Features", "Use cases"]),
         ("", ["Quality Attributes"]),
@@ -259,7 +269,11 @@ def spec_journey(cli, tmp):
         assert detail == root.parent / f"{collection}.md"
         assert f"## {title}\n" in detail.read_text(encoding="utf-8")
         assert f"**{inverse}**\n\n- [{related}]" in detail.read_text(encoding="utf-8")
-        assert "**Referenced by**" not in detail.read_text(encoding="utf-8")
+        citations = detail.read_text(encoding="utf-8").partition("**Referenced by**")[2].split("**", 1)[0].strip()
+        if collection == "goals":
+            assert citations == "- [Personal task list · Commitment follow-up](<subdomains.md#commitment-follow-up>)"
+        else:
+            assert not citations
         for page in (root, follow(detail, related)):
             assert any(target == detail and fragment == anchor for _, target, fragment, _ in markdown_links(page))
     rule = follow(root, "Keep completed tasks until I remove them")

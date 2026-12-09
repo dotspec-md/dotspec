@@ -141,6 +141,7 @@ Examples of diagnostics include the following.
 | `job.statement`, `job.performer`, `job.outcome-empty` | Advice about a missing job statement, performer, or outcome statement. |
 | `use-case.goal`, `use-case.system-boundary`, `use-case.primary-actor`, `use-case.goal-level`, `use-case.success-guarantees`, `use-case.main-success-scenario`, `use-case.extensions`, `use-case.sequence` | Advice about missing use-case content or scenario order. |
 | `concept.purpose`, `concept.state`, `concept.actions`, `concept.operational-principle` | Advice about missing concept content. |
+| `subdomain.strategic-role`, `subdomain.target`, `subdomain.rationale` | An invalid strategic role or contribution target is an error. An assigned role without an explanation produces advice. |
 | `assumption.basis`, `assumption.applicability`, `interface.contract` | Advice about a system assumption with no Basis or Applicability, or a system or component interface that links to no native contract. |
 | `scan.scope`, `scan.discovery`, `scan.read`, `scan.context`, `scan.reference` | Operational failures that prevent a complete check. |
 

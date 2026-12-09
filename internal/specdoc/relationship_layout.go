@@ -20,20 +20,21 @@ func inDirectory(label string) relationCaption {
 type relation struct{ forward, reverse relationCaption }
 
 var relations = map[string]relation{
-	"required_interfaces": {inDirectory("Required interfaces"), onDetail("Required by")},
-	"provided_interfaces": {inDirectory("Provided interfaces"), onDetail("Provided by")},
-	"subattribute_of":     {onDetail("Parent attribute"), onDetail("Subattributes")},
-	"groups":              {onDetail("Groups"), onDetail("Feature")},
-	"refines":             {onDetail("Refines"), onDetail("Refined by")},
-	"supports":            {onDetail("Supports"), onDetail("Supported by")},
-	"applies_to":          {onDetail("Applies to"), inDirectory("Applies here")},
-	"quality_attributes":  {onDetail("Quality attribute"), onDetail("Classifies")},
-	"derived_from":        {onDetail("Derived from"), onDetail("Basis for")},
-	"relies_on":           {onDetail("Relies on"), onDetail("Relied on by")},
-	"involves":            {onDetail("Involves"), onDetail("Used in")},
-	"illustrates":         {onDetail("Illustrates"), onDetail("Illustrated by")},
-	"definition":          {onDetail("Uses"), onDetail("Used as")},
-	"part_of":             {onDetail("Part of"), inDirectory("Parts")},
+	"required_interfaces":       {inDirectory("Required interfaces"), onDetail("Required by")},
+	"contributes_to_subdomains": {onDetail("Contributes to subdomains"), onDetail("Contributors")},
+	"provided_interfaces":       {inDirectory("Provided interfaces"), onDetail("Provided by")},
+	"subattribute_of":           {onDetail("Parent attribute"), onDetail("Subattributes")},
+	"groups":                    {onDetail("Groups"), onDetail("Feature")},
+	"refines":                   {onDetail("Refines"), onDetail("Refined by")},
+	"supports":                  {onDetail("Supports"), onDetail("Supported by")},
+	"applies_to":                {onDetail("Applies to"), inDirectory("Applies here")},
+	"quality_attributes":        {onDetail("Quality attribute"), onDetail("Classifies")},
+	"derived_from":              {onDetail("Derived from"), onDetail("Basis for")},
+	"relies_on":                 {onDetail("Relies on"), onDetail("Relied on by")},
+	"involves":                  {onDetail("Involves"), onDetail("Used in")},
+	"illustrates":               {onDetail("Illustrates"), onDetail("Illustrated by")},
+	"definition":                {onDetail("Uses"), onDetail("Used as")},
+	"part_of":                   {onDetail("Part of"), inDirectory("Parts")},
 }
 
 func reportRelation(projection string) (relation, bool) {
