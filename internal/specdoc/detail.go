@@ -9,7 +9,7 @@ import (
 )
 
 func isDetailCollection(title string) bool {
-	return title == "Subdomains" || title == "Goals" || title == "Assumptions"
+	return title == "Goals" || title == "Assumptions"
 }
 
 // Keep each named entry and its qualifications together on the collection page.
@@ -24,7 +24,7 @@ func (p *planner) collectOverviewDetails(s *subject) {
 			root = nil
 		}
 		switch h.subjectKind {
-		case "Goal", "Assumption", "Subdomain":
+		case "Goal", "Assumption":
 			root = h
 			idx = s.index(h.subjectKind + "s")
 			idx.passages = append(idx.passages, nil)
@@ -65,11 +65,24 @@ func (p *planner) indexDetailHeadings(s *subject) {
 // A citation to a named entry leads back to the passage where the link occurs.
 // When the model already supplies a relationship to its subject, that label
 // describes the connection more precisely.
-func (p *planner) indexDetailReferences() {
+func (p *planner) indexEntryReferences() {
 	entries := map[string]*heading{}
+	containingEntry := map[*heading]*heading{}
 	for _, src := range p.sources {
+		var subdomain *heading
 		for _, h := range src.headings {
-			if h.detailEntry != nil {
+			if subdomain != nil && h.level <= subdomain.level {
+				subdomain = nil
+			}
+			if h.subjectKind == "Subdomain" {
+				subdomain = h
+			}
+			root := h.detailEntry
+			if subdomain != nil {
+				root = subdomain
+			}
+			if root != nil {
+				containingEntry[h] = root
 				entries[p.targets[h.node]] = h
 			}
 		}
@@ -82,7 +95,7 @@ func (p *planner) indexDetailReferences() {
 			continue
 		}
 		from := src.headingAt(position(n, "start"))
-		if from == nil || from.owner == nil || from.detailEntry == h.detailEntry {
+		if from == nil || from.owner == nil || containingEntry[from] == containingEntry[h] {
 			continue
 		}
 		subject := p.targets[attr(ref, "context_owner")]

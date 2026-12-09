@@ -190,10 +190,7 @@ func (p *planner) renderOverview(w *writer, s *subject) {
 			}
 			renderIndexMembers(w, section.collection, members)
 		}
-		switch section.title {
-		case "Subdomains":
-			p.renderSubdomains(w, s)
-		case "Contributes to subdomains":
+		if section.title == "Contributes to subdomains" {
 			p.renderSubdomainRoles(w, s)
 		}
 		for j, group := range section.passages {

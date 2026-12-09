@@ -55,6 +55,7 @@ type heading struct {
 	start, end, bodyEnd, level          int
 	owner                               *subject
 	detailEntry                         *heading // root of a passage collected on a detail page
+	unassessedSubdomain                 bool
 	qualityAttribute                    bool
 	inGlossary                          bool
 	subjectKind                         string
@@ -239,6 +240,7 @@ func (p *planner) read() error {
 		h := headingByNode[nameNode(r)]
 		if h != nil {
 			h.subjectKind = attr(r, "kind")
+			h.unassessedSubdomain = h.subjectKind == "Subdomain" && attr(r, "strategic_role") == ""
 			h.qualityAttribute = h.subjectKind == "QualityModelAttribute" || h.subjectKind == "SystemQualityAttribute"
 		}
 		if sf == nil || families[attr(r, "kind")] == "" || h == nil {

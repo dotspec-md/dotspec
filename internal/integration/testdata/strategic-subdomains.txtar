@@ -5,9 +5,15 @@ cd project
 status 0 dotspec build
 status 0 dotspec check
 stdout 'subdomain.rationale'
-grep '^\| \[Address lookup\].* \| Generic \| A standard lookup serves customers\. \| \[Dispatch\].* \|$' specification/dispatch.system.spec-report.md
-grep '^\| \[Routing\].* \| Core \| Customers choose us for routing\. \| \[Dispatch\].*, \[Scheduler\]' specification/dispatch.system.spec-report.md
-grep '^\| \[Exception handling\].* \| Unassessed \|  \|  \|$' specification/dispatch.system.spec-report.md
+! exists specification/subdomains.md
+grep '(?s)^### Routing\n.*\n### Driver allocation\n.*\n### Exception handling\n.*\n### Address lookup\n' specification/dispatch.system.spec-report.md
+grep '^Customers choose us for routing\.$' specification/dispatch.system.spec-report.md
+grep '^### Exception handling$' specification/dispatch.system.spec-report.md
+grep '^\*\*Strategic role:\*\* Unassessed$' specification/dispatch.system.spec-report.md
+grep '^A standard lookup serves customers\.$' specification/dispatch.system.spec-report.md
+grep '\[Dispatch\]\(<#contributes-to-subdomains>\)' specification/dispatch.system.spec-report.md
+grep '\[Scheduler\]\(<components/scheduler/scheduler.component.spec-report.md>\)' specification/dispatch.system.spec-report.md
+grep '\[Routing\]\(<../../dispatch.system.spec-report.md#routing>\)' specification/components/scheduler/scheduler.component.spec-report.md
 grep 'Supporting for Dispatch' specification/components/scheduler/scheduler.component.spec-report.md
 grep 'Core for Dispatch' specification/components/scheduler/scheduler.component.spec-report.md
 grep 'Core for Route planner' specification/components/scheduler/scheduler.component.spec-report.md

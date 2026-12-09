@@ -31,10 +31,10 @@ REPORTS = [
     ("personal-task-list.system.spec-report.md",
      "[Preserve tasks across restart](<requirements/preserve-tasks-across-restart.requirement.spec-report.md>)"),
     ("personal-task-list.system.spec-report.md",
-     "| [Commitment follow-up](<subdomains.md#commitment-follow-up>) | Core |"),
-    ("subdomains.md", "**Contributors**\n\n- [Personal task list]"),
+     "## Subdomains\n\n### Commitment follow-up"),
+    ("personal-task-list.system.spec-report.md", "**Contributors**\n\n- [Personal task list](<#contributes-to-subdomains>)"),
     ("components/task-service/task-service.component.spec-report.md",
-     "[Commitment follow-up](<../../subdomains.md#commitment-follow-up>) *(Core for Personal task list)*"),
+     "[Commitment follow-up](<../../personal-task-list.system.spec-report.md#commitment-follow-up>) *(Core for Personal task list)*"),
     ("interfaces/task-list-forms.interface.spec-report.md",
      "## Adopts\n\n### Redirect after an accepted form submission"),
     ("requirements/preserve-tasks-across-restart.requirement.spec-report.md",
@@ -271,7 +271,7 @@ def spec_journey(cli, tmp):
         assert f"**{inverse}**\n\n- [{related}]" in detail.read_text(encoding="utf-8")
         citations = detail.read_text(encoding="utf-8").partition("**Referenced by**")[2].split("**", 1)[0].strip()
         if collection == "goals":
-            assert citations == "- [Personal task list · Commitment follow-up](<subdomains.md#commitment-follow-up>)"
+            assert citations == "- [Personal task list · Commitment follow-up](<personal-task-list.system.spec-report.md#commitment-follow-up>)"
         else:
             assert not citations
         for page in (root, follow(detail, related)):
@@ -329,9 +329,9 @@ def spec_journey(cli, tmp):
             assert re.search(r"^# " + re.escape(name) + r"\n\n## Description\n\n" + re.escape(description), text, re.M)
         assert text.count(description) == 1
         if collection:
-            line, = [line.lstrip() for line in overview.splitlines() if line.lstrip().startswith(f"- [{name}]")]
+            directory = re.search(rf"^#{{2,3}} {collection}$\n(.*?)(?=^#|\Z)", overview, re.M | re.S)[1]
+            line, = [line.lstrip() for line in directory.splitlines() if line.lstrip().startswith(f"- [{name}]")]
             preview = line.split(" — ", 1)[1].removesuffix("\\")
-        if collection:
             assert preview == description or (preview.endswith(" …") and description.startswith(preview[:-2]))
     # Every source in this fixture gets one report documenting its H1. Pages
     # for inline subjects document a deeper heading in that same source.

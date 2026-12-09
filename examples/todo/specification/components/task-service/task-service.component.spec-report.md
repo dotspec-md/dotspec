@@ -37,9 +37,9 @@ The service supplies the current local day when it prepares the Waiting view. [A
 
 ## Contributes to subdomains
 
-- [Commitment follow-up](<../../subdomains.md#commitment-follow-up>) *(Core for Personal task list)*
+- [Commitment follow-up](<../../personal-task-list.system.spec-report.md#commitment-follow-up>) *(Core for Personal task list)*
 
-For [Commitment follow-up](<../../subdomains.md#commitment-follow-up>), the service retains the expected reply and follow-up day so the owner can resume the errand.
+For [Commitment follow-up](<../../personal-task-list.system.spec-report.md#commitment-follow-up>), the service retains the expected reply and follow-up day so the owner can resume the errand.
 
 ## Architecture
 

@@ -58,15 +58,26 @@ Sometimes the next action belongs to someone else. The [follow-up example](<feat
 
 ## Subdomains
 
-| Subdomain | Strategic role | Why it matters here | Contributors |
-| --- | --- | --- | --- |
-| [Commitment follow-up](<subdomains.md#commitment-follow-up>) | Core | We want people to choose this list because it helps them resume a commitment after someone else has had the next action. … | [Personal task list](<personal-task-list.system.spec-report.md>), [Task service](<components/task-service/task-service.component.spec-report.md>) |
+### Commitment follow-up
+
+<!-- dotspec-doc {"type":"subdomain-spec-report","documents":"../specs/personal-task-list.system.spec.md#commitment-follow-up"} -->
+
+The owner decides which outstanding replies need attention today.
+
+**Strategic role:** Core
+
+We want people to choose this list because it helps them resume a commitment after someone else has had the next action. [Resume unfinished work](<goals.md#resume-unfinished-work>).
+
+**Contributors**
+
+- [Personal task list](<#contributes-to-subdomains>)
+- [Task service](<components/task-service/task-service.component.spec-report.md>)
 
 ## Contributes to subdomains
 
-- [Commitment follow-up](<subdomains.md#commitment-follow-up>) *(Core for Personal task list)*
+- [Commitment follow-up](<#commitment-follow-up>) *(Core for Personal task list)*
 
-For [Commitment follow-up](<subdomains.md#commitment-follow-up>), the Waiting view brings due replies to the owner’s attention when they return to the list.
+For [Commitment follow-up](<#commitment-follow-up>), the Waiting view brings due replies to the owner’s attention when they return to the list.
 
 ## Stakeholders
 

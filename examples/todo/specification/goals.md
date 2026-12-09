@@ -15,7 +15,7 @@ Reduce the effort of working out what still needs attention.
 
 **Referenced by**
 
-- [Personal task list · Commitment follow-up](<subdomains.md#commitment-follow-up>)
+- [Personal task list · Commitment follow-up](<personal-task-list.system.spec-report.md#commitment-follow-up>)
 
 **Supported by**
 

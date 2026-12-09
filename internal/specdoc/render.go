@@ -123,7 +123,7 @@ func relativeURL(from, file, frag string) string {
 }
 func (p *planner) render() *Plan {
 	p.indexRelationships()
-	p.indexDetailReferences()
+	p.indexEntryReferences()
 	p.indexCatalogFragments()
 	p.plan.EntryPoint = p.governing.file
 	if p.governing.file == projectIndex {
@@ -244,7 +244,7 @@ func (p *planner) renderPassage(w *writer, s *subject, headings []*heading, offs
 			continue
 		}
 		if h.detailEntry != nil && w.file == s.file {
-			if h.detailEntry == h && h.subjectKind != "Subdomain" {
+			if h.detailEntry == h {
 				body := sourceProse(s.source, h)
 				preview := paragraphPreview(body)
 				if h.subjectKind == "Assumption" {
@@ -277,6 +277,9 @@ func (p *planner) renderPassage(w *writer, s *subject, headings []*heading, offs
 			renderIndexMembers(w, "Use cases", p.featureGoals(s))
 		}
 		p.body(w, s.source, h)
+		if h.unassessedSubdomain {
+			w.text("**Strategic role:** Unassessed")
+		}
 		if h.level == s.name.level+1 && (h.title == "Extensions" || h.title == "Actions" || h.title == "Quality attributes") && !s.isOverview() {
 			p.sectionNavigation(w, h, headings[i+1:])
 		}
@@ -631,7 +634,12 @@ func (p *planner) relationships(w *writer, h *heading, showHeading bool) {
 	}
 	byLabel := map[string][]string{}
 	for _, r := range p.routes[h.node] {
-		if r.target == w.file || (r.forward && authored[labeledLink{r.label, relative(w.file, r.target)}]) {
+		if r.target == w.file && h.subjectKind == "Subdomain" && r.label == "Contributors" {
+			if contribution := h.owner.section("Contributes to subdomains"); contribution != nil {
+				r.target = p.targets[contribution.node]
+			}
+		}
+		if (r.target == w.file && r.label != "Referenced by") || (r.forward && authored[labeledLink{r.label, relative(w.file, r.target)}]) {
 			continue
 		}
 		if h == h.owner.name && r.directoryHome(h.owner, r.target) != "" {
