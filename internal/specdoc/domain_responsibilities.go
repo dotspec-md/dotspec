@@ -10,14 +10,14 @@ import (
 	"github.com/yuin/goldmark/text"
 )
 
-func strategicRole(domain model.Record) string {
-	if role := attr(domain, "strategic_role"); role != "" {
+func strategicRole(assessment model.Record) string {
+	if role := attr(assessment, "strategic_role"); role != "" {
 		return sentenceCase(role)
 	}
 	return "Unassessed"
 }
 
-// Each passage has one full-text home. Other subdomains it mentions link back
+// Each passage has one full-text home. Other domains it mentions link back
 // there. Keep qualifications with the paragraph or list that introduces them.
 type contributionBlock struct {
 	part       *subject
@@ -25,20 +25,46 @@ type contributionBlock struct {
 	start, end int
 	previews   map[string]string // excerpt around each domain link
 	domains    []string
-	home       string // local subdomain name node, or empty for the contributor's own section
-	roleEdits  []replacement
+	home       string // local domain name node, or empty for the contributor's own section
 }
 
 func (p *planner) indexContributions() {
 	p.contributors = map[string][]*contributionBlock{}
+	p.domainDescriptions = map[string]string{}
+	sourceText := map[string]string{}
+	for _, source := range p.snapshot.Sources {
+		sourceText[id(source)] = attr(source, "markdown")
+	}
+	p.domainStrategy = map[string]map[string]model.Record{}
+	for _, r := range p.snapshot.Elements {
+		if attr(r, "kind") == "Domain" {
+			for _, key := range model.Strings(model.Object(r["preamble"])["content_nodes"]) {
+				n := p.nodes[key]
+				if attr(n, "node_kind") == "paragraph" {
+					md := sourceText[attr(r, "source_document")]
+					start, end := position(n, "start"), position(n, "end")
+					p.domainDescriptions[id(r)] = inlineText(paragraphPreview(md[start:end]))
+					break
+				}
+			}
+		}
+		if attr(r, "kind") != "DomainAssessment" || attr(r, "assessed_domain") == "" {
+			continue
+		}
+		system := attr(r, "owner")
+		if p.domainStrategy[system] == nil {
+			p.domainStrategy[system] = map[string]model.Record{}
+		}
+		p.domainStrategy[system][attr(r, "assessed_domain")] = r
+	}
 	refs := map[*subject][]model.Record{}
 	for _, ref := range p.snapshot.References {
-		if attr(ref, "role") != "contributes_to_subdomains" {
+		if attr(ref, "role") != "domain_responsibilities" {
 			continue
 		}
 		part := p.pages[attr(ref, "context_owner")]
 		key := attr(model.Object(ref["resolution"]), "target")
-		if part == nil || attr(p.elements[key], "kind") != "Subdomain" {
+		if part == nil || attr(p.elements[key], "kind") != "Domain" {
 			continue
 		}
 		refs[part] = append(refs[part], ref)
@@ -46,15 +72,39 @@ func (p *planner) indexContributions() {
 	for part, occurrences := range refs {
 		p.indexSubjectContributions(part, occurrences)
 	}
+	for system, assessments := range p.domainStrategy {
+		for domain, assessment := range assessments {
+			key := nameNode(p.elements[domain])
+			dest := nameNode(assessment)
+			for _, b := range p.contributors[key] {
+				if !p.withinSystem(b.part, system) {
+					continue
+				}
+				b.previews[dest] = b.previews[key]
+				p.contributors[dest] = append(p.contributors[dest], b)
+			}
+		}
+	}
+}
+
+// Use structural membership only to scope a system report. The canonical
+// domain lists every explicitly linked responsibility in the selected project.
+func (p *planner) withinSystem(part *subject, system string) bool {
+	for s := part; s != nil; s = s.navigationParent {
+		if id(s.r) == system {
+			return true
+		}
+	}
+	return false
 }
 
 func (p *planner) indexSubjectContributions(part *subject, occurrences []model.Record) {
 	slices.SortStableFunc(occurrences, func(a, b model.Record) int { return cmp.Compare(position(a, "start"), position(b, "start")) })
-	part.subdomainLinks = map[string]string{}
+	part.domainLinks = map[string]string{}
 	part.contributionBlocks = map[*heading][]*contributionBlock{}
 	// Keep an authored block (including a list or quotation) intact when
-	// its links describe one responsibility spanning several subdomains.
-	nodes := model.Strings(model.Object(part.r["contributes_to_subdomains_content"])["content_nodes"])
+	// its links describe one responsibility spanning several domains.
+	nodes := model.Strings(model.Object(part.r["domain_responsibilities_content"])["content_nodes"])
 	for _, ref := range occurrences {
 		key := attr(model.Object(ref["resolution"]), "target")
 		pos := position(ref, "start")
@@ -81,18 +131,8 @@ func (p *planner) indexSubjectContributions(part *subject, occurrences []model.R
 			block.previews[nameNode(domain)] = excerpt
 			p.contributors[nameNode(domain)] = append(p.contributors[nameNode(domain)], block)
 		}
-		if _, seen := part.subdomainLinks[key]; !seen {
-			part.subdomainLinks[key] = attr(ref, "authored_target")
-			if attr(domain, "owner") != id(part.r) {
-				role := p.subdomainRole(domain, "")
-				title := attr(p.nodes[nameNode(domain)], "decoded_text")
-				label := contentText(part.source.passageMarkdown(pos, block.end))
-				if !strings.EqualFold(title, label) {
-					role = title + " · " + role
-				}
-				at := max(h.end, block.end)
-				block.roleEdits = append(block.roleEdits, replacement{at, at, " *(" + inlineText(role) + ")*"})
-			}
+		if _, seen := part.domainLinks[key]; !seen {
+			part.domainLinks[key] = attr(ref, "authored_target")
 		}
 	}
 	for h, blocks := range part.contributionBlocks {
@@ -101,8 +141,8 @@ func (p *planner) indexSubjectContributions(part *subject, occurrences []model.R
 			if i+1 < len(blocks) {
 				b.end = blocks[i+1].start
 			}
-			if !slices.ContainsFunc(b.domains, func(k string) bool { return attr(p.elements[k], "owner") != id(part.r) }) {
-				b.home = nameNode(p.elements[b.domains[0]])
+			if !slices.ContainsFunc(b.domains, func(k string) bool { return p.domainStrategy[id(part.r)][k] == nil }) {
+				b.home = nameNode(p.domainStrategy[id(part.r)][b.domains[0]])
 			}
 		}
 	}
@@ -142,7 +182,7 @@ func (p *planner) contributionExcerpt(part *subject, h *heading, nodes []string,
 func (p *planner) indexArchitectureContributions() {
 	parts := map[string]*subject{}
 	for _, s := range p.subjects {
-		if len(s.subdomainLinks) > 0 {
+		if len(s.domainLinks) > 0 {
 			parts[s.file] = s
 		}
 	}
@@ -158,7 +198,7 @@ func (p *planner) indexArchitectureContributions() {
 			for i := range section.directory.members {
 				member := &section.directory.members[i]
 				if part := parts[member.target]; part != nil {
-					member.contributions = p.subdomainEntries(owner.file, part, perspective)
+					member.contributions = p.domainEntries(owner.file, part, perspective)
 				}
 			}
 		}
@@ -166,11 +206,11 @@ func (p *planner) indexArchitectureContributions() {
 }
 
 // Use the authored target for links whose declaring system is outside the report.
-func (p *planner) subdomainEntries(file string, part *subject, perspective string) []entry {
+func (p *planner) domainEntries(file string, part *subject, perspective string) []entry {
 	var domains []entry
-	for key, target := range part.subdomainLinks {
+	for key, target := range part.domainLinks {
 		domain := p.elements[key]
-		role := p.subdomainRole(domain, perspective)
+		role := strategicRole(p.domainStrategy[perspective][key])
 		domains = append(domains, entry{
 			title:  attr(p.nodes[nameNode(domain)], "decoded_text"),
 			target: p.documentLink(file, part.source.path, target),
@@ -181,20 +221,11 @@ func (p *planner) subdomainEntries(file string, part *subject, perspective strin
 	return domains
 }
 
-func (p *planner) subdomainRole(domain model.Record, perspective string) string {
-	owner := attr(domain, "owner")
-	role := strategicRole(domain)
-	if owner != perspective {
-		role += " for " + attr(p.nodes[nameNode(p.elements[owner])], "decoded_text")
-	}
-	return role
-}
-
 // Move local prose into the contributor list. Named subsections retain their
 // own headings and anchors, including when they move below a declaration.
 func (p *planner) placeLocalContributions(s *subject, groups map[string][][]*heading) {
-	const field = "contributes_to_subdomains"
-	if s.kind() != "System" || len(s.contributionBlocks) == 0 || len(groups["subdomains"]) == 0 {
+	const field = "domain_responsibilities"
+	if s.kind() != "System" || len(s.contributionBlocks) == 0 || len(groups["domain_strategy"]) == 0 {
 		return
 	}
 	var remaining [][]*heading
@@ -239,7 +270,7 @@ func (p *planner) placeLocalContributions(s *subject, groups map[string][][]*hea
 			remaining = append(remaining, keep)
 			continue
 		}
-		home := groups["subdomains"][0][0].node
+		home := groups["domain_strategy"][0][0].node
 		if len(homes) == 1 {
 			for k := range homes {
 				home = k
@@ -247,20 +278,20 @@ func (p *planner) placeLocalContributions(s *subject, groups map[string][][]*hea
 		}
 		if len(ownBody) == 0 && strings.TrimSpace(sourceProse(s.source, root)) != "" {
 			// An introduction to separately titled contributions still belongs
-			// with them. Keep it in the Subdomains introduction.
-			intro := groups["subdomains"][0]
-			groups["subdomains"][0] = slices.Insert(intro, 1, root)
+			// with them. Keep it in the Domains introduction.
+			intro := groups["domain_strategy"][0]
+			groups["domain_strategy"][0] = slices.Insert(intro, 1, root)
 			home = intro[0].node
 		}
 		s.foldedContributions[root] = home
 	}
 	groups[field] = remaining
 	declarations := map[string]*heading{}
-	for i, group := range groups["subdomains"] {
+	for i, group := range groups["domain_strategy"] {
 		var placed []*heading
 		var domain string
 		for _, h := range group {
-			if h.subjectKind == "Subdomain" {
+			if h.subjectKind == "DomainAssessment" {
 				placed = append(placed, moved[domain]...)
 				domain = h.node
 				declarations[domain] = h
@@ -268,10 +299,10 @@ func (p *planner) placeLocalContributions(s *subject, groups map[string][][]*hea
 			placed = append(placed, h)
 		}
 		placed = append(placed, moved[domain]...)
-		groups["subdomains"][i] = placed
+		groups["domain_strategy"][i] = placed
 	}
 	// Headings inside a moved list or quotation still consume Markdown IDs at
-	// their new position, before the following subdomain's anchor is allocated.
+	// their new position, before the following domain's anchor is allocated.
 	for _, h := range s.source.headings {
 		if len(h.bodyHeadings) == 0 || len(s.contributionBlocks[h]) == 0 {
 			continue
@@ -290,7 +321,7 @@ func (p *planner) placeLocalContributions(s *subject, groups map[string][][]*hea
 }
 
 // Keep a titled subtree intact. Mixed local/foreign prose stays with the
-// contributor. Its local subdomains link back to the authored heading.
+// contributor. Its local domains link back to the authored heading.
 func (s *subject) contributionSubtreeHome(subtree []*heading, previous string) string {
 	var homes []string
 	for _, h := range subtree {
@@ -338,12 +369,12 @@ func (p *planner) renderContributors(w *writer, h *heading) {
 		label := inlineText(part.name.title)
 		first := blocks[0]
 		if part != h.owner {
-			lines = append(lines, "- "+w.link(label, p.targets[first.heading.node])+" — "+inlineText(first.previews[h.node]))
+			lines = append(lines, "- "+w.link(label, p.targets[first.destinationNode()])+" — "+inlineText(first.previews[h.node]))
 			continue
 		}
 		lines = append(lines, p.localContributor(w, h, blocks, label))
 	}
-	w.text("**Contributors**")
+	w.text("**Systems and components**")
 	w.text(strings.Join(lines, "\n"))
 }
 
@@ -388,13 +419,13 @@ func (b *contributionBlock) destinationNode() string {
 func (p *planner) rebasedContribution(w *writer, b *contributionBlock, home *heading) string {
 	omit := ""
 	if home != nil {
-		omit = relative(w.file, p.targets[home.node])
+		omit = p.documentLink(w.file, b.part.source.path, b.part.domainLinks[home.assessedDomain])
 	}
-	return p.rebaseLinks(w, b.part.source, b.start, b.end, omit, b.roleEdits...)
+	return p.rebaseLinks(w, b.part.source, b.start, b.end, omit)
 }
 
 func (b *contributionBlock) markdown() string {
-	return b.part.source.passageMarkdown(b.start, b.end, slices.Clone(b.roleEdits)...)
+	return b.part.source.passageMarkdown(b.start, b.end)
 }
 
 func (p *planner) requireContributors(page *Page, h *heading, anchor string) {
@@ -402,7 +433,7 @@ func (p *planner) requireContributors(page *Page, h *heading, anchor string) {
 	for _, b := range p.contributors[h.node] {
 		if b.part != h.owner {
 			if !seen[b.part] {
-				requireSectionRoute(page, anchor, relative(h.owner.file, p.targets[b.heading.node]))
+				requireSectionRoute(page, anchor, relative(h.owner.file, p.targets[b.destinationNode()]))
 				page.RequiredSectionContent[anchor] = append(page.RequiredSectionContent[anchor], inlineText(b.previews[h.node]))
 				seen[b.part] = true
 			}

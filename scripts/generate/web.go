@@ -36,6 +36,7 @@ var exampleProjects = []struct{ dir, group string }{
 var exampleKinds = []struct{ dir, label string }{
 	{"jobs", "Jobs"},
 	{"use-cases", "Use cases"},
+	{"domains", "Domains"},
 	{"features", "Features"},
 	{"requirements", "Requirements"},
 	{"rules", "Rules"},
@@ -270,6 +271,7 @@ var sidebarTitles = map[string]string{
 	"specifications/systems":                   "System",
 	"specifications/components":                "Component",
 	"specifications/jobs-to-be-done":           "Job to be done",
+	"specifications/domains":                   "Domain",
 	"specifications/features":                  "Feature",
 	"specifications/rules":                     "Rule",
 	"specifications/use-cases":                 "Use case",

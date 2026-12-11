@@ -46,6 +46,12 @@ func MapDomain(doc *ParsedDocument, kind string) Mapping {
 	var glossarySources []string
 	var labels []string
 	switch kind {
+	case "domain":
+		var v *system.Domain
+		v, err = system.ParseDomain(doc.Syntax)
+		if err == nil {
+			authoredID = v.ID
+		}
 	case "feature":
 		var v *system.Feature
 		v, err = system.ParseFeature(doc.Syntax)
@@ -84,7 +90,7 @@ func MapDomain(doc *ParsedDocument, kind string) Mapping {
 		if err == nil {
 			authoredID = v.ID
 			glossarySources = v.GlossarySources
-			m.subdomains = v.Subdomains
+			m.domainStrategy = v.DomainStrategy
 			err = system.Layout.CheckName(String(doc.Source, "locator"), v.Name)
 		}
 	case "job":
@@ -159,6 +165,12 @@ func MapDomain(doc *ParsedDocument, kind string) Mapping {
 		}
 		mapped := false
 		switch kind {
+		case "domain":
+			if section.Title == "Glossary" {
+				m.declared(r, "glossary", section)
+				m.glossaryTerms(r, "glossary", section.Children)
+				mapped = true
+			}
 		case "feature":
 			if section.Title == "Groups" {
 				m.structureReference(r, "groups", section)
@@ -188,11 +200,11 @@ func MapDomain(doc *ParsedDocument, kind string) Mapping {
 }
 
 type domainMapper struct {
-	doc         *ParsedDocument
-	result      Mapping
-	next        int
-	traceMapped map[string]bool
-	subdomains  []system.Subdomain
+	doc            *ParsedDocument
+	result         Mapping
+	next           int
+	traceMapped    map[string]bool
+	domainStrategy []system.DomainAssessment
 }
 
 func (m *domainMapper) id(suffix string) string {

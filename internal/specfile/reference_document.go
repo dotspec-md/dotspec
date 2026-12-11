@@ -2,6 +2,7 @@ package specfile
 
 import (
 	"bytes"
+	"net/url"
 	"regexp"
 	"strconv"
 	"strings"
@@ -15,15 +16,14 @@ import (
 // ReferenceDocument exposes only declared identities and authored Markdown links.
 // It carries no inference about authority, applicability, or satisfaction.
 type ReferenceDocument struct {
-	SubdomainAnchors map[string]bool
-	Anchors          map[string]bool
-	Links            []Reference
+	Anchors map[string]bool
+	Links   []Reference
 }
 
 type Reference struct {
-	SubdomainTarget bool
-	Destination     string
-	Location        diagnostic.Location
+	DomainTarget bool
+	Destination  string
+	Location     diagnostic.Location
 	// Frontmatter references retain their catalog name and classification.
 	Name, Defines, VerifiedSpecification string
 }
@@ -43,25 +43,64 @@ func (o *Outline) References() *ReferenceDocument {
 	return refs
 }
 
-// SubjectReferences identifies the links that must reach a system-owned subdomain.
+// Domain assessment titles contain a required link. Its URL is invisible
+// and must not become part of the fragment used by a report's source link.
+func domainHeadingAnchors(tree ast.Node, body []byte) {
+	ids := RenderedHeadingIDs{}
+	assigned := map[string]bool{}
+	strategy := false
+	_ = ast.Walk(tree, func(n ast.Node, entering bool) (ast.WalkStatus, error) {
+		h, ok := n.(*ast.Heading)
+		if !entering || !ok {
+			return ast.WalkContinue, nil
+		}
+		title := RenderedText(h, body)
+		visible := ids.Next(title)
+		top := h.Parent() == tree
+		if top && h.Level <= 2 {
+			strategy = h.Level == 2 && title == "Domain strategy"
+		}
+		original, _ := h.AttributeString("id")
+		raw, _ := original.([]byte)
+		if (strategy && top && h.Level == 3) || assigned[string(raw)] {
+			h.SetAttributeString("id", []byte(visible))
+			h.SetAttributeString("dotspec-rendered-id", true)
+			assigned[visible] = true
+		}
+		return ast.WalkContinue, nil
+	})
+}
+
+// HeadingLinks returns only occurrences in the heading itself.
+func (o *Outline) HeadingLinks(s *Section) []Reference {
+	var refs ReferenceDocument
+	for n := o.AST.FirstChild(); n != nil; n = n.NextSibling() {
+		if _, ok := n.(*ast.Heading); ok && n.Pos() >= s.Start && n.Pos() < s.ContentStart {
+			outlineLinks(o, n, &refs)
+			break
+		}
+	}
+	return refs.Links
+}
+
+func IsDomainTarget(u *url.URL) bool {
+	return !u.IsAbs() && u.Host == "" && !strings.HasPrefix(u.Path, "/") && u.Fragment == "" && u.RawQuery == "" && !u.ForceQuery && strings.HasSuffix(u.Path, ".domain.spec.md")
+}
+
+// SubjectReferences identifies the links that describe domain responsibilities.
 func (o *Outline) SubjectReferences() *ReferenceDocument {
 	refs := o.References()
 	contributions := map[diagnostic.Location]bool{}
 	for _, section := range o.Sections {
 		switch section.Title {
-		case "Subdomains":
-			refs.SubdomainAnchors = map[string]bool{}
-			for _, entry := range section.Children {
-				refs.SubdomainAnchors[entry.Anchor] = true
-			}
-		case "Contributes to subdomains":
+		case "Domain responsibilities":
 			for _, link := range o.LinksWithin(section) {
 				contributions[link.Location] = true
 			}
 		}
 	}
 	for i := range refs.Links {
-		refs.Links[i].SubdomainTarget = contributions[refs.Links[i].Location]
+		refs.Links[i].DomainTarget = contributions[refs.Links[i].Location]
 	}
 	return refs
 }

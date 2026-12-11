@@ -24,7 +24,7 @@ See the [core domain reference](core.md) for focused summaries and diagrams.
 
 **Business requirements** (`business-requirements`). Business objectives, scope, assumptions, and rules governing permissible business activity.
 
-[Applicability](#applicability), [Assumption](#assumption), [DomainElement](#domainelement), [GlossaryTerm](#glossaryterm), [Goal](#goal), [OpenQuestion](#openquestion), [RequirementCriterion](#requirementcriterion), [Rule](#rule), [Specification](#specification), [Subdomain](#subdomain), [System](#system), [SystemContextSpecification](#systemcontextspecification), [SystemStakeholderRole](#systemstakeholderrole), [TraceableElement](#traceableelement).
+[Applicability](#applicability), [Assumption](#assumption), [Domain](#domain), [DomainAssessment](#domainassessment), [DomainElement](#domainelement), [GlossaryTerm](#glossaryterm), [Goal](#goal), [OpenQuestion](#openquestion), [RequirementCriterion](#requirementcriterion), [Rule](#rule), [Specification](#specification), [System](#system), [SystemContextSpecification](#systemcontextspecification), [SystemStakeholderRole](#systemstakeholderrole), [TraceableElement](#traceableelement).
 
 **Software requirements** (`software-requirements`). Software interactions, concept behavior, requirements, quality classifications and satisfaction criteria.
 
@@ -46,7 +46,7 @@ See the [core domain reference](core.md) for focused summaries and diagrams.
 
 **Specification documentation** (`specification-documentation`). Roles, reader-facing content, and navigation of generated requirements documents.
 
-[AdoptedProvisionReport](#adoptedprovisionreport), [AssumptionSpecReport](#assumptionspecreport), [ComponentSpecReport](#componentspecreport), [ConceptActionSpecReport](#conceptactionspecreport), [ConceptSpecReport](#conceptspecreport), [ConceptUseSpecReport](#conceptusespecreport), [DesiredOutcomeSpecReport](#desiredoutcomespecreport), [FeatureSpecReport](#featurespecreport), [GeneratedDocument](#generateddocument), [GlossaryTermSpecReport](#glossarytermspecreport), [GoalSpecReport](#goalspecreport), [InterfaceSpecReport](#interfacespecreport), [JobSpecReport](#jobspecreport), [JobStepSpecReport](#jobstepspecreport), [QualityModelAttributeReport](#qualitymodelattributereport), [QualityModelReport](#qualitymodelreport), [RequirementSpecReport](#requirementspecreport), [RuleSpecReport](#rulespecreport), [ScenarioSpecReport](#scenariospecreport), [SubdomainSpecReport](#subdomainspecreport), [SubjectReport](#subjectreport), [SynchronizationSpecReport](#synchronizationspecreport), [SystemQualityAttributeSpecReport](#systemqualityattributespecreport), [SystemSpecReport](#systemspecreport), [SystemStakeholderRoleSpecReport](#systemstakeholderrolespecreport), [UseCaseExtensionSpecReport](#usecaseextensionspecreport), [UseCaseSpecReport](#usecasespecreport).
+[AdoptedProvisionReport](#adoptedprovisionreport), [AssumptionSpecReport](#assumptionspecreport), [ComponentSpecReport](#componentspecreport), [ConceptActionSpecReport](#conceptactionspecreport), [ConceptSpecReport](#conceptspecreport), [ConceptUseSpecReport](#conceptusespecreport), [DesiredOutcomeSpecReport](#desiredoutcomespecreport), [DomainAssessmentSpecReport](#domainassessmentspecreport), [DomainSpecReport](#domainspecreport), [FeatureSpecReport](#featurespecreport), [GeneratedDocument](#generateddocument), [GlossaryTermSpecReport](#glossarytermspecreport), [GoalSpecReport](#goalspecreport), [InterfaceSpecReport](#interfacespecreport), [JobSpecReport](#jobspecreport), [JobStepSpecReport](#jobstepspecreport), [QualityModelAttributeReport](#qualitymodelattributereport), [QualityModelReport](#qualitymodelreport), [RequirementSpecReport](#requirementspecreport), [RuleSpecReport](#rulespecreport), [ScenarioSpecReport](#scenariospecreport), [SubjectReport](#subjectreport), [SynchronizationSpecReport](#synchronizationspecreport), [SystemQualityAttributeSpecReport](#systemqualityattributespecreport), [SystemSpecReport](#systemspecreport), [SystemStakeholderRoleSpecReport](#systemstakeholderrolespecreport), [UseCaseExtensionSpecReport](#usecaseextensionspecreport), [UseCaseSpecReport](#usecasespecreport).
 
 ### Generic
 
@@ -206,12 +206,12 @@ Concrete; inherits [SystemContextSpecification](#systemcontextspecification).
 | `boundary_description` | [RichContent](#richcontent) | optional, embedded | What the component includes, excludes and delegates; normative commitments remain requirements. |
 | `concept_uses` | [ConceptUse](#conceptuse) | optional, ordered list, record ID |  |
 | `contracts` | [ContextualReferences](#contextualreferences) | optional, embedded | Links and narrative; external native artifacts remain authoritative. No implementation or satisfaction claim is inferred. |
-| `contributes_to_subdomains` | [Subdomain](#subdomain) | optional, list, record ID | Business subdomains to which this subject explicitly contributes. |
-| `contributes_to_subdomains_content` | [RichContent](#richcontent) | optional, embedded | The author's explanation of this subject's contributions. |
 | `derived_from` | [DomainElement](#domainelement) or [SourceFragment](#sourcefragment) | optional, list, record ID | Source or rationale for this element, including rules, decisions and requirements; not logical entailment. |
 | `derived_from_content` | [RichContent](#richcontent) | optional, embedded | Authored Markdown qualifying the derived from relationship. |
 | `description` | [RichContent](#richcontent) | optional, embedded | The role this component plays in its system. |
 | `directory_system` | [System](#system) | optional, record ID | Governing system supplied by directory discovery when the author did not select a system. |
+| `domain_responsibilities` | [Domain](#domain) | optional, list, record ID | Business domains in which this subject performs explicitly described work. |
+| `domain_responsibilities_content` | [RichContent](#richcontent) | optional, embedded | The author's explanation of this subject's contributions. |
 | `evidence` | [RichContent](#richcontent) | optional, embedded |  |
 | `id` | `string` | required, identifier | Required snapshot-local record identity; does not require a globally stable authored ID. pattern=`[\s\S]+` |
 | `implementation` | [ContextualReferences](#contextualreferences) | optional, embedded | Links and narrative; external native artifacts remain authoritative. No implementation or satisfaction claim is inferred. |
@@ -536,6 +536,76 @@ Concrete; inherits [Record](#record).
 | `parse_status` | `ParseStatus` | required |  |
 | `source` | [SourceDocument](#sourcedocument) | required, record ID |  |
 
+### Domain
+
+An independently defined area of business activity shared across systems.
+
+Subsets: `business-requirements`.
+
+Concrete; inherits [Specification](#specification).
+
+**owned_memberships:** Domain.glossary
+
+| Field | Range | Shape | Meaning |
+| --- | --- | --- | --- |
+| `adopts` | [AdoptedProvision](#adoptedprovision) | optional, ordered list, record ID |  |
+| `authored_id` | `string` | optional | An explicitly authored ID when present; no manufactured global identifier. |
+| `authority_and_evidence` | [RichContent](#richcontent) | optional, embedded | Authored authority for the specification. |
+| `derived_from` | [DomainElement](#domainelement) or [SourceFragment](#sourcefragment) | optional, list, record ID | Source or rationale for this element, including rules, decisions and requirements; not logical entailment. |
+| `derived_from_content` | [RichContent](#richcontent) | optional, embedded | Authored Markdown qualifying the derived from relationship. |
+| `evidence` | [RichContent](#richcontent) | optional, embedded |  |
+| `glossary` | [GlossaryTerm](#glossaryterm) | optional, ordered list, record ID | Explicitly named terms, in authored order. |
+| `id` | `string` | required, identifier | Required snapshot-local record identity; does not require a globally stable authored ID. pattern=`[\s\S]+` |
+| `kind` | `string` | required, fixed `Domain` | Concrete record type discriminator. |
+| `name` | [RichContent](#richcontent) | optional, embedded | Authored title or item name, if present. |
+| `open_questions` | [OpenQuestion](#openquestion) | optional, ordered list, embedded | Explicitly distinguished questions, in authored order. |
+| `preamble` | [RichContent](#richcontent) | optional, embedded | Authored content between the title and the first named section. |
+| `related_specifications` | [ContextualReferences](#contextualreferences) | optional, embedded | Contextual citations of related specifications of any type, with their explanation; no implicit support, refinement, enforcement or compliance relation. |
+| `relies_on` | [Assumption](#assumption) | optional, list, record ID | Assumptions on which the validity of this element depends. |
+| `relies_on_content` | [RichContent](#richcontent) | optional, embedded | Authored Markdown qualifying the relies on relationship. |
+| `slug` | `string` | optional | Path-derived current slug where applicable. |
+| `source_document` | [SourceDocument](#sourcedocument) | required, record ID |  |
+| `source_fragment` | [SourceFragment](#sourcefragment) | optional, record ID |  |
+| `specifications` | [SpecificationReference](#specificationreference) | optional, ordered list, record ID |  |
+| `supports` | [Goal](#goal) or [Job](#job) or [JobStep](#jobstep) or [DesiredOutcome](#desiredoutcome) or [UseCase](#usecase) | optional, list, record ID | Intended contribution to a goal, user progress or a higher-level use case; does not assert achievement. |
+| `supports_content` | [RichContent](#richcontent) | optional, embedded | Authored Markdown qualifying the supports relationship. |
+| `verification` | [VerificationProcedure](#verificationprocedure) | optional, ordered list, record ID |  |
+
+### DomainAssessment
+
+A system’s strategic assessment of an explicitly referenced business domain.
+
+Subsets: `business-requirements`.
+
+Concrete; inherits [DomainElement](#domainelement).
+
+| Field | Range | Shape | Meaning |
+| --- | --- | --- | --- |
+| `assessed_domain` | [Domain](#domain) | optional, record ID |  |
+| `authored_id` | `string` | optional | An explicitly authored ID when present; no manufactured global identifier. |
+| `id` | `string` | required, identifier | Required snapshot-local record identity; does not require a globally stable authored ID. pattern=`[\s\S]+` |
+| `kind` | `string` | required, fixed `DomainAssessment` | Concrete record type discriminator. |
+| `name` | [RichContent](#richcontent) | optional, embedded | Authored title or item name, if present. |
+| `open_questions` | [OpenQuestion](#openquestion) | optional, ordered list, embedded | Explicitly distinguished questions, in authored order. |
+| `owner` | [System](#system) | required, record ID |  |
+| `source_document` | [SourceDocument](#sourcedocument) | required, record ID |  |
+| `source_fragment` | [SourceFragment](#sourcefragment) | optional, record ID |  |
+| `strategic_rationale` | [RichContent](#richcontent) | optional, embedded | Why this business concern has its assigned role for the declaring system. |
+| `strategic_role` | `StrategicRole` | optional | Explicit strategic assessment. Omission leaves the domain unassessed. |
+
+### DomainAssessmentSpecReport
+
+
+
+Subsets: `specification-documentation`.
+
+Concrete; inherits [SubjectReport](#subjectreport).
+
+| Field | Range | Shape | Meaning |
+| --- | --- | --- | --- |
+| `documents` | [DomainAssessment](#domainassessment) | required, record ID | The documented subject, serialized as a relative URI to its authored heading. |
+| `type` | `string` | required, fixed `domain-assessment-spec-report` | Serialized document type fixed by the concrete class. |
+
 ### DomainElement
 
 A source-backed semantic record. Snapshot IDs are required; authored IDs remain optional except where the source format requires them.
@@ -553,6 +623,19 @@ Abstract; inherits [Record](#record).
 | `open_questions` | [OpenQuestion](#openquestion) | optional, ordered list, embedded | Explicitly distinguished questions, in authored order. |
 | `source_document` | [SourceDocument](#sourcedocument) | required, record ID |  |
 | `source_fragment` | [SourceFragment](#sourcefragment) | optional, record ID |  |
+
+### DomainSpecReport
+
+
+
+Subsets: `specification-documentation`.
+
+Concrete; inherits [SubjectReport](#subjectreport).
+
+| Field | Range | Shape | Meaning |
+| --- | --- | --- | --- |
+| `documents` | [Domain](#domain) | required, record ID | The documented subject, serialized as a relative URI to its authored heading. |
+| `type` | `string` | required, fixed `domain-spec-report` | Serialized document type fixed by the concrete class. |
 
 ### ExternalResource
 
@@ -652,7 +735,7 @@ Concrete; inherits [DomainElement](#domainelement).
 | `kind` | `string` | required, fixed `GlossaryTerm` | Concrete record type discriminator. |
 | `name` | [RichContent](#richcontent) | optional, embedded | Authored title or item name, if present. |
 | `open_questions` | [OpenQuestion](#openquestion) | optional, ordered list, embedded | Explicitly distinguished questions, in authored order. |
-| `owner` | [System](#system) or [Document](#document) | required, record ID |  |
+| `owner` | [System](#system) or [Domain](#domain) or [Document](#document) | required, record ID |  |
 | `related_terms` | [ContextualReferences](#contextualreferences) | optional, embedded |  |
 | `relationships` | [ContextualReferences](#contextualreferences) | optional, embedded | Authored statements linking this term to other terms, with their original wording and references. |
 | `source_document` | [SourceDocument](#sourcedocument) | required, record ID |  |
@@ -1446,41 +1529,6 @@ Concrete; inherits [DomainElement](#domainelement).
 | `source_fragment` | [SourceFragment](#sourcefragment) | optional, record ID |  |
 | `verification` | [VerificationProcedure](#verificationprocedure) | optional, ordered list, record ID |  |
 
-### Subdomain
-
-A named area of business activity whose strategic role is assessed by its declaring system.
-
-Subsets: `business-requirements`.
-
-Concrete; inherits [DomainElement](#domainelement).
-
-| Field | Range | Shape | Meaning |
-| --- | --- | --- | --- |
-| `authored_id` | `string` | optional | An explicitly authored ID when present; no manufactured global identifier. |
-| `business_activity` | [RichContent](#richcontent) | optional, embedded |  |
-| `id` | `string` | required, identifier | Required snapshot-local record identity; does not require a globally stable authored ID. pattern=`[\s\S]+` |
-| `kind` | `string` | required, fixed `Subdomain` | Concrete record type discriminator. |
-| `name` | [RichContent](#richcontent) | optional, embedded | Authored title or item name, if present. |
-| `open_questions` | [OpenQuestion](#openquestion) | optional, ordered list, embedded | Explicitly distinguished questions, in authored order. |
-| `owner` | [System](#system) | required, record ID |  |
-| `source_document` | [SourceDocument](#sourcedocument) | required, record ID |  |
-| `source_fragment` | [SourceFragment](#sourcefragment) | optional, record ID |  |
-| `strategic_rationale` | [RichContent](#richcontent) | optional, embedded | Why this business concern has its assigned role for the declaring system. |
-| `strategic_role` | `StrategicRole` | optional | Explicit strategic assessment. Omission leaves the subdomain unassessed. |
-
-### SubdomainSpecReport
-
-
-
-Subsets: `specification-documentation`.
-
-Concrete; inherits [SubjectReport](#subjectreport).
-
-| Field | Range | Shape | Meaning |
-| --- | --- | --- | --- |
-| `documents` | [Subdomain](#subdomain) | required, record ID | The documented subject, serialized as a relative URI to its authored heading. |
-| `type` | `string` | required, fixed `subdomain-spec-report` | Serialized document type fixed by the concrete class. |
-
 ### SubjectReport
 
 The canonical generated account of one addressable subject in the selected snapshot.
@@ -1545,7 +1593,7 @@ Subsets: `business-requirements`, `software-requirements`.
 
 Concrete; inherits [Specification](#specification).
 
-**owned_memberships:** System.subdomains or System.goals or System.stakeholder_roles or System.assumptions or System.glossary or System.concept_uses or System.synchronizations or System.required_interfaces or System.provided_interfaces
+**owned_memberships:** System.domain_strategy or System.goals or System.stakeholder_roles or System.assumptions or System.glossary or System.concept_uses or System.synchronizations or System.required_interfaces or System.provided_interfaces
 
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
@@ -1555,11 +1603,12 @@ Concrete; inherits [Specification](#specification).
 | `authority_and_evidence` | [RichContent](#richcontent) | optional, embedded | Authored authority for the specification. |
 | `concept_uses` | [ConceptUse](#conceptuse) | optional, ordered list, record ID |  |
 | `constraints` | [RichContent](#richcontent) | optional, embedded | Externally imposed limits on the solutions available for this system. The narrative can identify the source of a limit and link to the Requirement or Rule that states it authoritatively. |
-| `contributes_to_subdomains` | [Subdomain](#subdomain) | optional, list, record ID | Business subdomains to which this subject explicitly contributes. |
-| `contributes_to_subdomains_content` | [RichContent](#richcontent) | optional, embedded | The author's explanation of this subject's contributions. |
 | `derived_from` | [DomainElement](#domainelement) or [SourceFragment](#sourcefragment) | optional, list, record ID | Source or rationale for this element, including rules, decisions and requirements; not logical entailment. |
 | `derived_from_content` | [RichContent](#richcontent) | optional, embedded | Authored Markdown qualifying the derived from relationship. |
 | `description` | [RichContent](#richcontent) | optional, embedded | What this system is. |
+| `domain_responsibilities` | [Domain](#domain) | optional, list, record ID | Business domains in which this subject performs explicitly described work. |
+| `domain_responsibilities_content` | [RichContent](#richcontent) | optional, embedded | The author's explanation of this subject's contributions. |
+| `domain_strategy` | [DomainAssessment](#domainassessment) | optional, ordered list, record ID | Business concerns assessed from this system's strategic perspective. |
 | `enclosing_system` | [System](#system) | optional, record ID | Nearest discovered enclosing system document; not a declared part-of relationship. |
 | `environment` | [RichContent](#richcontent) | optional, embedded | Conditions in the surrounding world that matter to understanding this system’s requirements. These may concern how people work, the physical setting or the technology around the system. |
 | `evidence` | [RichContent](#richcontent) | optional, embedded |  |
@@ -1592,7 +1641,6 @@ Concrete; inherits [Specification](#specification).
 | `source_fragment` | [SourceFragment](#sourcefragment) | optional, record ID |  |
 | `specifications` | [SpecificationReference](#specificationreference) | optional, ordered list, record ID |  |
 | `stakeholder_roles` | [SystemStakeholderRole](#systemstakeholderrole) | optional, ordered list, record ID | Stakeholder roles declared by this system, in authored order. |
-| `subdomains` | [Subdomain](#subdomain) | optional, ordered list, record ID | Business concerns assessed from this system's strategic perspective. |
 | `supports` | [Goal](#goal) or [Job](#job) or [JobStep](#jobstep) or [DesiredOutcome](#desiredoutcome) or [UseCase](#usecase) | optional, list, record ID | Intended contribution to a goal, user progress or a higher-level use case; does not assert achievement. |
 | `supports_content` | [RichContent](#richcontent) | optional, embedded | Authored Markdown qualifying the supports relationship. |
 | `synchronizations` | [Synchronization](#synchronization) | optional, ordered list, record ID |  |
@@ -2031,6 +2079,7 @@ Markdown frontmatter types for authored specifications. Each type has exactly on
 | Value | Meaning |
 | --- | --- |
 | `quality-attribute-spec` | Named system quality attribute. |
+| `domain-spec` | Independently defined business domain. |
 | `feature-spec` | Stakeholder-visible behavior grouped across specifications. |
 | `component-spec` | Named component specification. |
 | `system-spec` | System. |

@@ -322,10 +322,6 @@
                     "$ref": "#/$defs/ContextualReferences",
                     "description": "Links and narrative; external native artifacts remain authoritative. No implementation or satisfaction claim is inferred."
                 },
-                "contributes_to_subdomains_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "The author's explanation of this subject's contributions."
-                },
                 "derived_from_content": {
                     "$ref": "#/$defs/RichContent",
                     "description": "Authored Markdown qualifying the derived from relationship."
@@ -337,6 +333,10 @@
                 "directory_system": {
                     "description": "Governing system supplied by directory discovery when the author did not select a system.",
                     "type": "string"
+                },
+                "domain_responsibilities_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "The author's explanation of this subject's contributions."
                 },
                 "evidence": {
                     "$ref": "#/$defs/RichContent"
@@ -1178,6 +1178,183 @@
             "title": "Document",
             "type": "object"
         },
+        "Domain": {
+            "additionalProperties": false,
+            "description": "An independently defined area of business activity shared across systems.",
+            "properties": {
+                "adopts": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "authored_id": {
+                    "description": "An explicitly authored ID when present; no manufactured global identifier.",
+                    "type": "string"
+                },
+                "authority_and_evidence": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored authority for the specification."
+                },
+                "derived_from_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored Markdown qualifying the derived from relationship."
+                },
+                "evidence": {
+                    "$ref": "#/$defs/RichContent"
+                },
+                "glossary": {
+                    "description": "Explicitly named terms, in authored order.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "id": {
+                    "description": "Required snapshot-local record identity; does not require a globally stable authored ID.",
+                    "pattern": "[\\s\\S]+",
+                    "type": "string"
+                },
+                "kind": {
+                    "const": "Domain",
+                    "description": "Concrete record type discriminator.",
+                    "type": "string"
+                },
+                "name": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored title or item name, if present."
+                },
+                "open_questions": {
+                    "description": "Explicitly distinguished questions, in authored order.",
+                    "items": {
+                        "$ref": "#/$defs/OpenQuestion"
+                    },
+                    "type": "array"
+                },
+                "preamble": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored content between the title and the first named section."
+                },
+                "related_specifications": {
+                    "$ref": "#/$defs/ContextualReferences",
+                    "description": "Contextual citations of related specifications of any type, with their explanation; no implicit support, refinement, enforcement or compliance relation."
+                },
+                "relies_on_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored Markdown qualifying the relies on relationship."
+                },
+                "slug": {
+                    "description": "Path-derived current slug where applicable.",
+                    "type": "string"
+                },
+                "source_document": {
+                    "type": "string"
+                },
+                "source_fragment": {
+                    "type": "string"
+                },
+                "specifications": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "supports_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored Markdown qualifying the supports relationship."
+                },
+                "verification": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "source_document",
+                "id",
+                "kind"
+            ],
+            "title": "Domain",
+            "type": "object"
+        },
+        "DomainAssessment": {
+            "additionalProperties": false,
+            "description": "A system’s strategic assessment of an explicitly referenced business domain.",
+            "properties": {
+                "authored_id": {
+                    "description": "An explicitly authored ID when present; no manufactured global identifier.",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "Required snapshot-local record identity; does not require a globally stable authored ID.",
+                    "pattern": "[\\s\\S]+",
+                    "type": "string"
+                },
+                "kind": {
+                    "const": "DomainAssessment",
+                    "description": "Concrete record type discriminator.",
+                    "type": "string"
+                },
+                "name": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Authored title or item name, if present."
+                },
+                "open_questions": {
+                    "description": "Explicitly distinguished questions, in authored order.",
+                    "items": {
+                        "$ref": "#/$defs/OpenQuestion"
+                    },
+                    "type": "array"
+                },
+                "owner": {
+                    "type": "string"
+                },
+                "source_document": {
+                    "type": "string"
+                },
+                "source_fragment": {
+                    "type": "string"
+                },
+                "strategic_rationale": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "Why this business concern has its assigned role for the declaring system."
+                },
+                "strategic_role": {
+                    "$ref": "#/$defs/StrategicRole",
+                    "description": "Explicit strategic assessment. Omission leaves the domain unassessed."
+                }
+            },
+            "required": [
+                "owner",
+                "source_document",
+                "id",
+                "kind"
+            ],
+            "title": "DomainAssessment",
+            "type": "object"
+        },
+        "DomainAssessmentSpecReport": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "documents": {
+                    "description": "The documented subject, serialized as a relative URI to its authored heading.",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "domain-assessment-spec-report",
+                    "description": "Serialized document type fixed by the concrete class.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "documents",
+                "type"
+            ],
+            "title": "DomainAssessmentSpecReport",
+            "type": "object"
+        },
         "DomainElement": {
             "additionalProperties": false,
             "description": "A source-backed semantic record. Snapshot IDs are required; authored IDs remain optional except where the source format requires them.",
@@ -1219,6 +1396,27 @@
                 "kind"
             ],
             "title": "DomainElement",
+            "type": "object"
+        },
+        "DomainSpecReport": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "documents": {
+                    "description": "The documented subject, serialized as a relative URI to its authored heading.",
+                    "type": "string"
+                },
+                "type": {
+                    "const": "domain-spec-report",
+                    "description": "Serialized document type fixed by the concrete class.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "documents",
+                "type"
+            ],
+            "title": "DomainSpecReport",
             "type": "object"
         },
         "ExternalResource": {
@@ -3017,7 +3215,7 @@
                                 "$ref": "#/$defs/SystemStakeholderRole"
                             },
                             {
-                                "$ref": "#/$defs/Subdomain"
+                                "$ref": "#/$defs/DomainAssessment"
                             },
                             {
                                 "$ref": "#/$defs/GlossaryTerm"
@@ -3042,6 +3240,9 @@
                             },
                             {
                                 "$ref": "#/$defs/System"
+                            },
+                            {
+                                "$ref": "#/$defs/Domain"
                             },
                             {
                                 "$ref": "#/$defs/Rule"
@@ -3569,6 +3770,7 @@
             "description": "Markdown frontmatter types for authored specifications. Each type has exactly one concrete Specification class.",
             "enum": [
                 "quality-attribute-spec",
+                "domain-spec",
                 "feature-spec",
                 "component-spec",
                 "system-spec",
@@ -3590,86 +3792,6 @@
             ],
             "title": "StrategicRole",
             "type": "string"
-        },
-        "Subdomain": {
-            "additionalProperties": false,
-            "description": "A named area of business activity whose strategic role is assessed by its declaring system.",
-            "properties": {
-                "authored_id": {
-                    "description": "An explicitly authored ID when present; no manufactured global identifier.",
-                    "type": "string"
-                },
-                "business_activity": {
-                    "$ref": "#/$defs/RichContent"
-                },
-                "id": {
-                    "description": "Required snapshot-local record identity; does not require a globally stable authored ID.",
-                    "pattern": "[\\s\\S]+",
-                    "type": "string"
-                },
-                "kind": {
-                    "const": "Subdomain",
-                    "description": "Concrete record type discriminator.",
-                    "type": "string"
-                },
-                "name": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Authored title or item name, if present."
-                },
-                "open_questions": {
-                    "description": "Explicitly distinguished questions, in authored order.",
-                    "items": {
-                        "$ref": "#/$defs/OpenQuestion"
-                    },
-                    "type": "array"
-                },
-                "owner": {
-                    "type": "string"
-                },
-                "source_document": {
-                    "type": "string"
-                },
-                "source_fragment": {
-                    "type": "string"
-                },
-                "strategic_rationale": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "Why this business concern has its assigned role for the declaring system."
-                },
-                "strategic_role": {
-                    "$ref": "#/$defs/StrategicRole",
-                    "description": "Explicit strategic assessment. Omission leaves the subdomain unassessed."
-                }
-            },
-            "required": [
-                "owner",
-                "source_document",
-                "id",
-                "kind"
-            ],
-            "title": "Subdomain",
-            "type": "object"
-        },
-        "SubdomainSpecReport": {
-            "additionalProperties": false,
-            "description": "",
-            "properties": {
-                "documents": {
-                    "description": "The documented subject, serialized as a relative URI to its authored heading.",
-                    "type": "string"
-                },
-                "type": {
-                    "const": "subdomain-spec-report",
-                    "description": "Serialized document type fixed by the concrete class.",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "documents",
-                "type"
-            ],
-            "title": "SubdomainSpecReport",
-            "type": "object"
         },
         "SubjectReport": {
             "additionalProperties": false,
@@ -3828,10 +3950,6 @@
                     "$ref": "#/$defs/RichContent",
                     "description": "Externally imposed limits on the solutions available for this system. The narrative can identify the source of a limit and link to the Requirement or Rule that states it authoritatively."
                 },
-                "contributes_to_subdomains_content": {
-                    "$ref": "#/$defs/RichContent",
-                    "description": "The author's explanation of this subject's contributions."
-                },
                 "derived_from_content": {
                     "$ref": "#/$defs/RichContent",
                     "description": "Authored Markdown qualifying the derived from relationship."
@@ -3839,6 +3957,17 @@
                 "description": {
                     "$ref": "#/$defs/RichContent",
                     "description": "What this system is."
+                },
+                "domain_responsibilities_content": {
+                    "$ref": "#/$defs/RichContent",
+                    "description": "The author's explanation of this subject's contributions."
+                },
+                "domain_strategy": {
+                    "description": "Business concerns assessed from this system's strategic perspective.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
                 },
                 "enclosing_system": {
                     "description": "Nearest discovered enclosing system document; not a declared part-of relationship.",
@@ -3979,13 +4108,6 @@
                 },
                 "stakeholder_roles": {
                     "description": "Stakeholder roles declared by this system, in authored order.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "subdomains": {
-                    "description": "Business concerns assessed from this system's strategic perspective.",
                     "items": {
                         "type": "string"
                     },
@@ -4764,7 +4886,7 @@
                         "$ref": "#/$defs/SystemStakeholderRole"
                     },
                     {
-                        "$ref": "#/$defs/Subdomain"
+                        "$ref": "#/$defs/DomainAssessment"
                     },
                     {
                         "$ref": "#/$defs/GlossaryTerm"
@@ -4789,6 +4911,9 @@
                     },
                     {
                         "$ref": "#/$defs/System"
+                    },
+                    {
+                        "$ref": "#/$defs/Domain"
                     },
                     {
                         "$ref": "#/$defs/Rule"

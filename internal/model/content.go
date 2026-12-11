@@ -44,7 +44,7 @@ func extractMarkdown(locator string, md *specfile.Markdown, domain bool) *Parsed
 			if h, ok := n.(*ast.Heading); entering && ok {
 				if anchor, ok := h.AttributeString("id"); ok {
 					start, end := e.bounds(h)
-					p.Fragments = append(p.Fragments, Record{"id": fmt.Sprintf("fragment:%s:%d", key, len(p.Fragments)), "kind": "SourceFragment", "source": p.Source["id"], "generated_anchor": string(anchor.([]byte)), "anchor_rule": "goldmark-auto-heading/1", "span": e.sourceSpan(start, end)})
+					p.Fragments = append(p.Fragments, Record{"id": fmt.Sprintf("fragment:%s:%d", key, len(p.Fragments)), "kind": "SourceFragment", "source": p.Source["id"], "generated_anchor": string(anchor.([]byte)), "anchor_rule": headingAnchorRule(h, "goldmark-auto-heading/1"), "span": e.sourceSpan(start, end)})
 				}
 			}
 			return ast.WalkContinue, nil
@@ -439,7 +439,7 @@ func (e *contentExtractor) markdown(n ast.Node) string {
 		r["decoded_text"] = e.inlineText(x)
 		if anchor, ok := x.AttributeString("id"); ok {
 			if value, ok := anchor.([]byte); ok {
-				e.fragment(id, string(value), "goldmark/1.8.7 auto-heading-id")
+				e.fragment(id, string(value), headingAnchorRule(x, "goldmark/1.8.7 auto-heading-id"))
 			}
 		}
 	case *ast.List:
@@ -547,6 +547,13 @@ func (e *contentExtractor) markdown(n ast.Node) string {
 	}
 	return id
 }
+func headingAnchorRule(h *ast.Heading, fallback string) string {
+	if _, rendered := h.AttributeString("dotspec-rendered-id"); rendered {
+		return "rendered-heading/1"
+	}
+	return fallback
+}
+
 func (e *contentExtractor) fragment(node, anchor, rule string) {
 	r := Record{"id": fmt.Sprintf("fragment:%s:%d", e.key, len(e.p.Fragments)), "kind": "SourceFragment", "source": e.p.Source["id"], "content_node": node, "span": e.p.NodeByID[node]["span"], "generated_anchor": anchor, "anchor_rule": rule}
 	e.p.Fragments = append(e.p.Fragments, r)

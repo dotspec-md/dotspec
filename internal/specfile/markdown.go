@@ -73,6 +73,9 @@ func NewMarkdown(data []byte) *Markdown {
 	md := goldmark.New(goldmark.WithExtensions(extension.GFM, footnotes), goldmark.WithParserOptions(parser.WithAutoHeadingID()))
 	tree := md.Parser().Parse(text.NewReader(mdSource.Body))
 	footnotes.restore(tree)
+	if bytes.Contains(mdSource.Body, []byte("Domain strategy")) {
+		domainHeadingAnchors(tree, mdSource.Body)
+	}
 	mdSource.Tree = tree
 	return mdSource
 }

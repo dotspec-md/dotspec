@@ -49,6 +49,7 @@ func prepareExample(t *testing.T, command string) {
 		writeFixture(t, "tests/acceptance.py", "def check():\n    pass\n")
 		writeFixture(t, "specs/requirements/acceptance.requirement.spec.md", "---\ntype: requirement-spec\nverification:\n  - {name: Acceptance check, source: ../../tests/acceptance.py#check}\n---\n# Acceptance\n## Statement\nCheck the recorded outcome.\n")
 	}
+	writeFixture(t, "specs/domains/routing.domain.spec.md", "---\ntype: domain-spec\n---\n# Routing\n")
 	writeFixture(t, "specs/features/resume-work.feature.spec.md", "---\ntype: feature-spec\n---\n# Resume work\n")
 	writeFixture(t, "specs/jobs/develop-requirements.job.spec.md", jobFixture)
 	writeFixture(t, "specs/use-cases/check-specifications.use-case.spec.md", usecase.Template)

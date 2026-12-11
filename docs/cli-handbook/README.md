@@ -27,6 +27,12 @@ Establish which promises the system makes and which conditions it relies on. Run
 - [Systems](specifications/systems.md) (Specification)
 - [What belongs in a specification?](explanations/what-belongs-in-a-specification.md) (Explanation)
 
+### Domains
+
+Define a shared area of business activity and its vocabulary. Run `dotspec docs domain`.
+
+- [Domains](specifications/domains.md) (Specification)
+
 ### Components
 
 Identify the part responsible for a behavior, its parent and its contracts. Run `dotspec docs component`.

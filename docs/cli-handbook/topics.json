@@ -30,9 +30,9 @@
           "assumption.applicability": "describe-a-system",
           "assumption.basis": "describe-a-system",
           "interface.contract": "describe-a-system",
-          "subdomain.strategic-role": "assess-a-business-subdomain",
-          "subdomain.target": "assess-a-business-subdomain",
-          "subdomain.rationale": "assess-a-business-subdomain"
+          "domain.strategic-role": "assess-a-business-domain",
+          "domain.target": "assess-a-business-domain",
+          "domain.rationale": "assess-a-business-domain"
         }
       },
       {
@@ -40,6 +40,17 @@
       }
     ],
     "authoring_section": "describe-a-system"
+  },
+  {
+    "topic": "domain",
+    "title": "Domains",
+    "description": "Define a shared area of business activity and its vocabulary.",
+    "pages": [
+      {
+        "page": "docs/cli-handbook/specifications/domains.md"
+      }
+    ],
+    "authoring_section": "define-a-domain"
   },
   {
     "topic": "component",

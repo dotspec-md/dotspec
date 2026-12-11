@@ -56,7 +56,9 @@ type heading struct {
 	owner                               *subject
 	detailEntry                         *heading // root of a passage collected on a detail page
 	relocatedContribution               bool
-	unassessedSubdomain                 bool
+	assessmentRole                      string
+	roleLine                            []replacement
+	assessedDomain                      string
 	qualityAttribute                    bool
 	inGlossary                          bool
 	subjectKind                         string
@@ -70,7 +72,7 @@ type subject struct {
 	navigationParent    *subject
 	contributionBlocks  map[*heading][]*contributionBlock
 	foldedContributions map[*heading]string       // source heading to its new home
-	subdomainLinks      map[string]string         // resolved subdomain ID to its first authored target
+	domainLinks         map[string]string         // resolved domain ID to its first authored target
 	catalogFragments    map[string]string         // authored declaration and generated section keys to visible Markdown heading IDs
 	declarations        map[string][]model.Record // keyed by the collection each native source defines
 	indexes             map[string]*collectionIndex
@@ -96,9 +98,11 @@ type planner struct {
 	targets           map[string]string // snapshot record, source, or fragment to canonical project-relative URL
 	governing         *subject
 
-	glossaryTargets map[string]map[string]string // scoped routes for terms shared between systems
-	routes          map[string][]route
-	contributors    map[string][]*contributionBlock // subdomain name node to authored passages
+	glossaryTargets    map[string]map[string]string // scoped routes for terms shared between systems
+	routes             map[string][]route
+	domainDescriptions map[string]string
+	domainStrategy     map[string]map[string]model.Record // system and domain IDs to their assessment
+	contributors       map[string][]*contributionBlock    // domain name node to authored passages
 }
 
 type entry struct {
@@ -106,13 +110,13 @@ type entry struct {
 	declaration            model.Record // native row on its declaring report; target is already page-relative
 	title, target, preview string
 	note                   string  // italic aside after the preview
-	contributions          []entry // direct subdomains on an architecture row, with page-relative links
+	contributions          []entry // direct domains on an architecture row, with page-relative links
 	children               []entry // nested under this entry in a directory list
 	childLabel             string  // italic label introducing the children
 }
 
 var families = map[string]string{
-	"SystemQualityAttribute": "quality", "System": "systems", "Component": "components", "Feature": "features",
+	"SystemQualityAttribute": "quality", "System": "systems", "Component": "components", "Feature": "features", "Domain": "domains",
 	"ConceptUse": "concept-uses", "Interface": "interfaces", "Synchronization": "synchronizations",
 	"QualityModel": "quality-models", "Requirement": "requirements", "Rule": "rules",
 	"Job": "jobs", "UseCase": "use-cases", "Concept": "concepts",
@@ -241,13 +245,32 @@ func (p *planner) read() error {
 			return cmp.Compare(position(b, "end"), position(a, "end"))
 		})
 	}
+	rolePositions := map[string]int{}
+	for _, n := range p.snapshot.ContentNodes {
+		if attr(n, "field_path") == "strategic_role" {
+			rolePositions[attr(n, "field_owner")] = position(n, "start")
+		}
+	}
 	for _, r := range p.snapshot.Elements {
 		p.elements[id(r)] = r
 		sf := p.sources[attr(r, "source_document")]
 		h := headingByNode[nameNode(r)]
 		if h != nil {
 			h.subjectKind = attr(r, "kind")
-			h.unassessedSubdomain = h.subjectKind == "Subdomain" && attr(r, "strategic_role") == ""
+			if h.subjectKind == "DomainAssessment" {
+				h.assessmentRole = strategicRole(r)
+				h.assessedDomain = attr(r, "assessed_domain")
+				if pos, found := rolePositions[id(r)]; found {
+					start := strings.LastIndexByte(sf.data[:pos], '\n') + 1
+					end := strings.IndexByte(sf.data[pos:], '\n')
+					if end < 0 {
+						end = len(sf.data)
+					} else {
+						end += pos
+					}
+					h.roleLine = []replacement{{start, end, ""}}
+				}
+			}
 			h.qualityAttribute = h.subjectKind == "QualityModelAttribute" || h.subjectKind == "SystemQualityAttribute"
 		}
 		if sf == nil || families[attr(r, "kind")] == "" || h == nil {
@@ -336,7 +359,7 @@ func (p *planner) place() error {
 		}
 	}
 	if len(p.subjects) == 0 {
-		return fmt.Errorf("no root system or quality model found in this project")
+		return fmt.Errorf("no root system, domain or quality model found in this project")
 	}
 	// A project can author a specification for a system in another project.
 	// Keep its report reachable at project level without enrolling it locally.
@@ -362,7 +385,7 @@ func (p *planner) place() error {
 		if s == p.governing {
 			continue
 		}
-		if s.kind() == "QualityModel" || s.externalSystem || slices.Contains(roots, s) {
+		if s.kind() == "QualityModel" || s.kind() == "Domain" || s.externalSystem || slices.Contains(roots, s) {
 			s.navigationParent = p.governing
 			continue
 		}
@@ -555,6 +578,12 @@ func (p *planner) indexTargets() {
 			p.planCollectionHomes(s)
 		}
 	}
+	rolePositions := map[string]int{}
+	for _, n := range p.snapshot.ContentNodes {
+		if attr(n, "field_path") == "strategic_role" {
+			rolePositions[attr(n, "field_owner")] = position(n, "start")
+		}
+	}
 	for _, r := range p.snapshot.Elements {
 		if dest := p.targets[nameNode(r)]; dest != "" {
 			p.targets[id(r)] = dest
@@ -576,6 +605,12 @@ func (p *planner) indexTargets() {
 		node := attr(f, "content_node")
 		dest := p.targets[node]
 		if dest == "" {
+			rolePositions := map[string]int{}
+			for _, n := range p.snapshot.ContentNodes {
+				if attr(n, "field_path") == "strategic_role" {
+					rolePositions[attr(n, "field_owner")] = position(n, "start")
+				}
+			}
 			for _, r := range p.snapshot.Elements {
 				if attr(r, "source_fragment") == id(f) {
 					dest = p.targets[id(r)]

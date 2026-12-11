@@ -20,9 +20,9 @@ Start with two cases a stakeholder cares about. For the task list, restarting th
 3. Under **Assumptions**, give each premise a named heading. For the restart promise, record why the same database should be available under **Basis** and when that premise holds under **Applicability**. For a provided or required interface, link its governing contract under **Contracts**.
 4. From the project root, run `dotspec check`. Ask the owner to predict what happens in both cases using only the declaration. [Worked system boundary](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/personal-task-list.system.spec.md#scope>)
 
-## Assess a business subdomain
+## Assess a business domain
 
-Under **Subdomains**, give each area of business activity a level-three heading. Describe the work in the language of the people who do it. To assess it from this product’s perspective, write a separate line such as `**Strategic role:** Core` and explain the judgment in the following paragraph. Link a goal, job or strategy source where it helps readers understand the decision. Omit the role while the team is assessing it.
+Under **Domain strategy**, link each level-three heading to a [domain specification](</specifications/domains>). Write `**Strategic role:** Core` on its own line and explain the judgment in this system’s terms. Link to a goal, job or strategy source when it explains the choice. Omit the role while the assessment is open.
 
 | Role | When to choose it |
 | --- | --- |
@@ -30,9 +30,9 @@ Under **Subdomains**, give each area of business activity a level-three heading.
 | Supporting | The product needs a particular way of doing this work, and its advantage lies elsewhere. |
 | Generic | An established solution adequately serves this business need. |
 
-For Personal task list, choosing which waiting errand to chase is a reason to choose the product. The system assesses **Commitment follow-up** as core. Task service contributes one part of that work. Under **Contributes to subdomains**, link a sentence about the work the system performs. The Waiting view shows which replies are due. Task service records the expected reply and follow-up day. The system report brings those distinct contributions together below the role and rationale. Give each distinct responsibility its own paragraph. A passage that explains several subdomains together can link to each. [System declaration](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/personal-task-list.system.spec.md#commitment-follow-up>) · [Task service contribution](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/specs/task-service.component.spec.md#contributes-to-subdomains>)
+For Personal task list, choosing which waiting errand to chase is a reason to choose the product. The system assesses **Commitment follow-up** as core. Task service contributes one part of that work. Under **Domain responsibilities**, link a sentence about the work the system performs. The Waiting view shows which replies are due. Task service records the expected reply and follow-up day. The system report brings those distinct contributions together below the role and rationale. Give each distinct responsibility its own paragraph. A passage that explains several domains together can link to each. [System declaration](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/personal-task-list.system.spec.md#domain-strategy>) · [Task service contribution](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/specs/task-service.component.spec.md#domain-responsibilities>)
 
-The vocabulary follows strategic domain-driven design. Context Mapper similarly classifies a subdomain and lets bounded contexts reference it. In dotspec the declaring system supplies the strategic perspective and any system or component can contribute, including one in a sibling subsystem or another project. Each contributor declares its own responsibility. [Microsoft’s domain analysis](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis) · [Context Mapper subdomains](https://contextmapper.org/docs/subdomain/)
+The vocabulary follows strategic domain-driven design. Context Mapper similarly classifies a subdomain and lets bounded contexts reference it. In dotspec each assessing system supplies its own strategic perspective and any system or component can contribute, including one in a sibling subsystem or another project. Each contributor declares its own responsibility. [Microsoft’s domain analysis](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis) · [Context Mapper subdomains](https://contextmapper.org/docs/subdomain/)
 
 ## Format reference
 
@@ -43,7 +43,7 @@ The vocabulary follows strategic domain-driven design. Context Mapper similarly 
 | Optional frontmatter keys | `glossary_sources`, `id`, `specifications`, `verification` |
 | Title | One nonempty level-one heading before the sections |
 | Level-two headings from `dotspec new system` | `Description`, `Purpose`, `Scope`, `Part of` |
-| Other recognized level-two headings | `Adopts`, `Assumptions`, `Authority`, `Concept uses`, `Constraints`, `Contributes to subdomains`, `Derived from`, `Environment`, `Evidence`, `Glossary`, `Goals`, `Interacts with`, `Open questions`, `Out of scope`, `Overview`, `Project references`, `Provided interfaces`, `Related specifications`, `Relies on`, `Required interfaces`, `Stakeholders`, `Subdomains`, `Supports`, `Synchronizations` |
+| Other recognized level-two headings | `Adopts`, `Assumptions`, `Authority`, `Concept uses`, `Constraints`, `Derived from`, `Domain responsibilities`, `Domain strategy`, `Environment`, `Evidence`, `Glossary`, `Goals`, `Interacts with`, `Open questions`, `Out of scope`, `Overview`, `Project references`, `Provided interfaces`, `Related specifications`, `Relies on`, `Required interfaces`, `Stakeholders`, `Supports`, `Synchronizations` |
 | Required for parsing | `Purpose` |
 
 Run `dotspec check` for advice about missing content.

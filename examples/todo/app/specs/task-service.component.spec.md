@@ -23,9 +23,9 @@ A browser tab can still show Open after the owner has moved an errand to Waiting
 
 The service supplies the current local day when it prepares the Waiting view. [Acknowledge after commit](requirements/acknowledge-after-commit.requirement.spec.md) governs when it may report a successful change.
 
-## Contributes to subdomains
+## Domain responsibilities
 
-The service records [which reply is expected and when to follow up](../../specs/personal-task-list.system.spec.md#commitment-follow-up).
+The service records [which reply is expected and when to follow up](../../specs/domains/commitment-follow-up.domain.spec.md).
 
 ## Contracts
 

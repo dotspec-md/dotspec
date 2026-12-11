@@ -63,6 +63,8 @@ func kinds() []kind {
 				return system.InitComponent(dir, name, parent)
 			},
 			members: componentEntries, tree: componentTree, listShort: "List components by Part of"},
+		collection(system.DomainLayout, "Define an area of business activity", "domains", "Describe the business activity and any domain-specific vocabulary.", system.InitDomain,
+			heading(system.ReadDomain, func(s *system.Domain) string { return s.Name })),
 		collection(system.FeatureLayout, "Group stakeholder-visible behavior", "features", "", system.InitFeature,
 			heading(system.ReadFeature, func(s *system.Feature) string { return s.Name })),
 		collection(job.Layout, "Define jobs to be done (JTBDs)", "jobs",

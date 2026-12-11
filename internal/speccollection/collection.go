@@ -24,6 +24,9 @@ func (c Collection[T]) readMember(path string) (*T, *system.System, error) {
 	if err != nil {
 		return nil, nil, err
 	}
+	if c.SetSystem == nil {
+		return member, nil, nil
+	}
 	dir := c.Layout.ContextDir(path)
 	owner, err := system.Associated(dir, path)
 	if err != nil {
@@ -100,7 +103,9 @@ func Members(path string, layout specfile.Layout, plural string, name func(path 
 			}
 			return &Member{Name: heading, Path: file}, nil
 		},
-		SetSystem: func(m *Member, owner *system.System) { m.System = owner },
+	}
+	if layout.Kind != system.DomainLayout.Kind {
+		c.SetSystem = func(m *Member, owner *system.System) { m.System = owner }
 	}
 	groups, err := List(path, c, func(_ *system.System, members []*Member) []*Member { return members })
 	if err != nil {

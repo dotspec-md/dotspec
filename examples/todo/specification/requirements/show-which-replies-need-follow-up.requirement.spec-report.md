@@ -9,7 +9,7 @@ source: "../../specs/requirements/follow-up.requirement.spec.md#show-which-repli
 
 ## Statement
 
-Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded follow-up date and whether follow-up is due under the [follow-up policy](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>).
+Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded [follow-up date](<../domains/commitment-follow-up.domain.spec-report.md#follow-up-day>) and whether follow-up is due under the [follow-up policy](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>).
 
 ## Applies to
 

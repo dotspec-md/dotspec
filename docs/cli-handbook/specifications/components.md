@@ -14,9 +14,9 @@ Choose a promise a caller depends on. For the task service, a successful save me
 2. Open the file the command prints. Follow **Part of** to confirm the parent. Under **Responsibilities**, describe what the caller relies on. Under **Boundary**, explain where another part takes over.
 3. Link any governing interface contract under **Contracts**. Give a commitment that needs its own criterion a requirement in the component’s directory. Run `dotspec check` from the project root and trace that requirement back to the component. [Task service](../../../examples/todo/app/specs/task-service.component.spec.md#responsibilities) · [Acknowledge after commit](../../../examples/todo/app/specs/requirements/acknowledge-after-commit.requirement.spec.md#statement)
 
-## Describe a contribution to a subdomain
+## Describe work in a business domain
 
-Under **Contributes to subdomains**, link the words that describe what the component decides, records or delivers to the relevant subdomain heading. Task service records which reply is expected and when to follow up. A contribution can cross a subsystem or project boundary. For example, a scheduler that chooses a route using another system’s traffic forecast contributes to routing. It also contributes to forecasting if it revises the forecast from observed delays. Describe the service dependency under **Interacts with**. [Task service](../../../examples/todo/app/specs/task-service.component.spec.md#contributes-to-subdomains) · [Assess a business subdomain](systems.md#assess-a-business-subdomain)
+Under **Domain responsibilities**, link the words that describe what the component decides, records or delivers to the domain specification. Task service records which reply is expected and when to follow up. A contribution can cross a subsystem or project boundary. For example, a scheduler that chooses a route using another system’s traffic forecast contributes to routing. It also contributes to forecasting if it revises the forecast from observed delays. Describe the service dependency under **Interacts with**. [Task service](../../../examples/todo/app/specs/task-service.component.spec.md#domain-responsibilities) · [Assess a business domain](systems.md#assess-a-business-domain)
 
 ## Format reference
 
@@ -27,7 +27,7 @@ Under **Contributes to subdomains**, link the words that describe what the compo
 | Optional frontmatter keys | `id`, `specifications`, `verification` |
 | Title | One nonempty level-one heading before the sections |
 | Level-two headings from `dotspec new component` | `Description`, `Part of` |
-| Other recognized level-two headings | `Adopts`, `Architecture`, `Authority`, `Boundary`, `Concept uses`, `Contracts`, `Contributes to subdomains`, `Derived from`, `Evidence`, `Implementation`, `Interacts with`, `Open questions`, `Out of scope`, `Overview`, `Provided interfaces`, `Purpose`, `Related specifications`, `Relies on`, `Required interfaces`, `Responsibilities`, `Supports`, `Synchronizations` |
+| Other recognized level-two headings | `Adopts`, `Architecture`, `Authority`, `Boundary`, `Concept uses`, `Contracts`, `Derived from`, `Domain responsibilities`, `Evidence`, `Implementation`, `Interacts with`, `Open questions`, `Out of scope`, `Overview`, `Provided interfaces`, `Purpose`, `Related specifications`, `Relies on`, `Required interfaces`, `Responsibilities`, `Supports`, `Synchronizations` |
 | Required for parsing | `Part of` |
 
 Run `dotspec check` for advice about missing content.

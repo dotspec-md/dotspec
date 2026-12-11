@@ -1,0 +1,224 @@
+env HOME=$WORK/home
+env XDG_CACHE_HOME=$WORK/home/cache
+exec git init -q
+cd project
+status 0 dotspec build
+status 0 dotspec check
+stdout 'domain.rationale'
+grep '^### \[Routing\].* · Core$' specification/dispatch.system.spec-report.md
+grep '^Customers choose us for routing\.$' specification/dispatch.system.spec-report.md
+grep '^### \[Exception handling\].* · Unassessed$' specification/dispatch.system.spec-report.md
+grep '^A standard lookup serves customers\.$' specification/dispatch.system.spec-report.md
+! grep '^## Domain responsibilities$' specification/dispatch.system.spec-report.md
+grep -count=1 'Use Routing to plan a delivery and ' specification/dispatch.system.spec-report.md
+grep '^- \*\*Dispatch\*\* — See \[Routing\]\(<#domain.routing>\)' specification/dispatch.system.spec-report.md
+grep '\[Scheduler\]\(<components/scheduler/scheduler.component.spec-report.md#domain-responsibilities>\) — Schedule Routing and Driver allocation\.' specification/dispatch.system.spec-report.md
+grep '^- \[Scheduler\].*\n  Domains: \[Driver allocation\].* · Supporting, \[Routing\].* · Core, \[Traffic prediction\].*partner/specs/domains/traffic-prediction.domain.spec.md>\) · Unassessed$' specification/dispatch.system.spec-report.md
+grep '^- \[Fleet\].*\n  Domains: \[Address lookup\].* · Generic, \[Vehicle availability\].* · Unassessed$' specification/dispatch.system.spec-report.md
+grep '^- \[Tracker\].*\n  Domains: \[Exception handling\].* · Unassessed, \[Routing\].* · Unassessed$' specification/systems/fleet/fleet.system.spec-report.md
+grep '^#### Maintenance check$' specification/systems/fleet/fleet.system.spec-report.md
+grep '^- Inspect the \[repair log\].* before releasing a vehicle\.' specification/systems/fleet/fleet.system.spec-report.md
+grep -count=1 'Record which vehicles are ready\.' specification/systems/fleet/fleet.system.spec-report.md
+grep '\[dispatch responsibilities\]\(<../../dispatch.system.spec-report.md#domain.routing>\)' specification/systems/fleet/fleet.system.spec-report.md
+status 0 dotspec snapshot export
+cp stdout snapshot.json
+status 0 dotspec snapshot validate snapshot.json
+
+# The second product makes a different assessment of exactly the same domain.
+cd ../partner
+status 0 dotspec build
+status 0 dotspec check
+grep '^### \[Routing\].*project/specs/domains/routing.domain.spec.md>\) · Generic$' specification/route-planner.system.spec-report.md
+grep '^Plan a route\.$' specification/route-planner.system.spec-report.md
+! grep 'Customers choose us for routing' specification/route-planner.system.spec-report.md
+
+# Shared definitions can also be published independently of any system.
+cd ../catalog
+status 0 dotspec build
+status 0 dotspec check
+grep 'Parcel movement' specification/domains/parcel-movement.domain.spec-report.md
+status 0 dotspec list domain --json
+stdout 'Parcel movement'
+stdout '"system": null'
+
+cd ../project
+cp ../wrong.component.spec.md app/specs/scheduler.component.spec.md
+status 1 dotspec check app/specs/scheduler.component.spec.md
+stdout 'domain.target'
+cp ../invalid.system.spec.md specs/dispatch.system.spec.md
+status 1 dotspec check specs/dispatch.system.spec.md
+stdout 'domain.strategic-role'
+cp ../duplicate.system.spec.md specs/dispatch.system.spec.md
+status 1 dotspec check specs/dispatch.system.spec.md
+stdout 'Assess each domain once'
+
+-- project/dotspec.yaml --
+name: dispatch
+-- project/specs/dispatch.system.spec.md --
+---
+type: system-spec
+---
+# Dispatch
+## Purpose
+Arrange deliveries.
+## Domain strategy
+### [Routing](domains/routing.domain.spec.md)
+**Strategic role:** CORE
+Customers choose us for routing.
+### [Driver allocation](domains/driver-allocation.domain.spec.md)
+
+**Strategic role:** Supporting
+
+### [Exception handling](domains/exception-handling.domain.spec.md)
+### [Address lookup](domains/address-lookup.domain.spec.md)
+
+**Strategic role:** Generic
+
+A standard lookup serves customers.
+## Domain responsibilities
+Use [Routing](domains/routing.domain.spec.md) to plan a delivery and [Address lookup](domains/address-lookup.domain.spec.md) to locate its destination.
+
+> #### Driver allocation
+> Assign the vehicle after its driver accepts the shift.
+-- project/app/specs/scheduler.component.spec.md --
+---
+type: component-spec
+---
+# Scheduler
+## Part of
+[Dispatch](../../specs/dispatch.system.spec.md)
+## Domain responsibilities
+Schedule [Routing](../../specs/domains/routing.domain.spec.md) and [Driver allocation](../../specs/domains/driver-allocation.domain.spec.md).
+
+The scheduler revises [Traffic prediction](../../../partner/specs/domains/traffic-prediction.domain.spec.md) using observed delays.
+
+The scheduler updates [Routing](../../specs/domains/routing.domain.spec.md) when an estimate changes.
+-- project/fleet/specs/fleet.system.spec.md --
+---
+type: system-spec
+---
+# Fleet
+## Purpose
+Coordinate vehicles. See [dispatch responsibilities](../../specs/dispatch.system.spec.md#domain-responsibilities).
+## Domain strategy
+### [Vehicle availability](../../specs/domains/vehicle-availability.domain.spec.md)
+## Part of
+[Dispatch](../../specs/dispatch.system.spec.md)
+## Domain responsibilities
+Record [which vehicles are ready][available].
+
+Vehicles in maintenance stay unavailable.
+
+Verify depots for [Address lookup](../../specs/domains/address-lookup.domain.spec.md).
+
+### Maintenance check
+- Inspect the [repair log](../../specs/domains/vehicle-availability.domain.spec.md) before releasing a vehicle.
+- Check the inspection date.
+
+[available]: ../../specs/domains/vehicle-availability.domain.spec.md
+-- project/fleet/tracker/specs/tracker.component.spec.md --
+---
+type: component-spec
+---
+# Tracker
+## Description
+Report interrupted journeys.
+## Part of
+[Fleet](../../specs/fleet.system.spec.md)
+## Domain responsibilities
+Report lost vehicles for [Exception handling](../../../specs/domains/exception-handling.domain.spec.md).
+
+Record detours for [Routing](../../../specs/domains/routing.domain.spec.md).
+-- partner/dotspec.yaml --
+name: partner
+-- partner/specs/route-planner.system.spec.md --
+---
+type: system-spec
+---
+# Route planner
+## Purpose
+Plan journeys.
+## Domain strategy
+### [Routing](../../project/specs/domains/routing.domain.spec.md)
+**Strategic role:** Generic
+
+Standard route selection meets our needs.
+
+### [Traffic prediction](domains/traffic-prediction.domain.spec.md)
+
+**Strategic role:** Core
+
+Customers value our early detection of traffic jams.
+-- wrong.component.spec.md --
+---
+type: component-spec
+---
+# Scheduler
+## Part of
+[Dispatch](../../specs/dispatch.system.spec.md)
+## Domain responsibilities
+[Purpose](../../specs/dispatch.system.spec.md#purpose)
+-- invalid.system.spec.md --
+---
+type: system-spec
+---
+# Dispatch
+## Purpose
+Arrange deliveries.
+## Domain strategy
+### [Routing](domains/routing.domain.spec.md)
+**Strategic role:** critical
+-- project/specs/domains/routing.domain.spec.md --
+---
+type: domain-spec
+---
+# Routing
+Plan a route.
+-- project/specs/domains/driver-allocation.domain.spec.md --
+---
+type: domain-spec
+---
+# Driver allocation
+Match a driver to a shift.
+-- project/specs/domains/exception-handling.domain.spec.md --
+---
+type: domain-spec
+---
+# Exception handling
+Handle a delivery that cannot be completed.
+-- project/specs/domains/address-lookup.domain.spec.md --
+---
+type: domain-spec
+---
+# Address lookup
+Look up an address.
+-- project/specs/domains/vehicle-availability.domain.spec.md --
+---
+type: domain-spec
+---
+# Vehicle availability
+Identify vehicles ready for a journey.
+-- partner/specs/domains/traffic-prediction.domain.spec.md --
+---
+type: domain-spec
+---
+# Traffic prediction
+Estimate changing travel times.
+-- duplicate.system.spec.md --
+---
+type: system-spec
+---
+# Dispatch
+## Purpose
+Arrange deliveries.
+## Domain strategy
+### [Routing](domains/routing.domain.spec.md)
+### [Routes](domains/./routing.domain.spec.md)
+-- catalog/dotspec.yaml --
+name: shared-vocabulary
+-- catalog/specs/domains/parcel-movement.domain.spec.md --
+---
+type: domain-spec
+---
+# Parcel movement
+Track parcels between depots.

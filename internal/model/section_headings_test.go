@@ -27,6 +27,7 @@ var headingHosts = []struct {
 	{"Component", "component", componentPart, 2},
 	{"Concept", "concept", "", 2},
 	{"Feature", "feature", "", 2},
+	{"Domain", "domain", "", 2},
 	{"Job", "job", "", 2},
 	{"SystemQualityAttribute", "quality-attribute", "", 2},
 	{"QualityModel", "quality-model", "", 2},
@@ -115,6 +116,8 @@ func documentType(kind string) string {
 func headingBody(title string, level int) string {
 	entry := strings.Repeat("#", level) + " Entry\n\n"
 	switch {
+	case title == "Domain strategy":
+		return strings.Repeat("#", level) + " [Entry](domains/entry.domain.spec.md)\n"
 	case title == "Adopts":
 		detail := strings.Repeat("#", level+1)
 		return entry + "[Provision](https://example.com/spec#clause)\n\n" + detail + " Edition\n\nevolving\n\n" + detail + " Applicability\n\nAlways.\n"

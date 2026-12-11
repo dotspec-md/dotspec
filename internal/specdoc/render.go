@@ -280,6 +280,9 @@ func (p *planner) renderPassage(w *writer, s *subject, headings []*heading, offs
 		if h == s.name && s.kind() == "Feature" {
 			renderIndexMembers(w, "Use cases", p.featureGoals(s))
 		}
+		if h.assessedDomain != "" {
+			w.text(p.domainDescriptions[h.assessedDomain])
+		}
 		if blocks := s.contributionBlocks[h]; len(blocks) > 0 {
 			for _, b := range blocks {
 				if b.home == "" {
@@ -289,10 +292,8 @@ func (p *planner) renderPassage(w *writer, s *subject, headings []*heading, offs
 		} else {
 			p.body(w, s.source, h)
 		}
-		if h.unassessedSubdomain {
-			w.text("**Strategic role:** Unassessed")
-		}
-		if h.subjectKind == "Subdomain" {
+
+		if h.subjectKind == "DomainAssessment" || h.subjectKind == "Domain" {
 			p.renderContributors(w, h)
 		}
 		if h.level == s.name.level+1 && (h.title == "Extensions" || h.title == "Actions" || h.title == "Quality attributes") && !s.isOverview() {
@@ -417,6 +418,9 @@ func (p *planner) appendSourceFootnotes(w *writer, sf *sourceFile, onPage func(i
 	}
 }
 func (h *heading) reportTitle() string {
+	if h.assessmentRole != "" {
+		return h.title + " · " + h.assessmentRole
+	}
 	if h.owner != nil && h.owner.kind() == "ConceptUse" && h.level == h.owner.name.level+1 && h.title == "Definition" {
 		return relations["definition"].forward.label
 	}
@@ -424,9 +428,15 @@ func (h *heading) reportTitle() string {
 }
 
 func (p *planner) headingMarkdown(w *writer, source *sourceFile, h *heading) string {
+	if h.assessmentRole != "" {
+		return p.sourceHeadingMarkdown(w, source, h) + " · " + h.assessmentRole
+	}
 	if title := h.reportTitle(); title != h.title {
 		return title
 	}
+	return p.sourceHeadingMarkdown(w, source, h)
+}
+func (p *planner) sourceHeadingMarkdown(w *writer, source *sourceFile, h *heading) string {
 	raw := p.rebasedText(w, source, h.start, h.end)
 	if strings.HasPrefix(raw, "#") {
 		// CommonMark permits a closing run of hashes preceded by whitespace.
@@ -472,7 +482,7 @@ func sentenceCase(s string) string {
 }
 
 func (p *planner) body(w *writer, sf *sourceFile, h *heading) {
-	var breaks []replacement
+	breaks := h.roleLine
 	if h.qualityAttribute {
 		breaks = attributeFieldBreaks(sf.data, h.end, h.bodyEnd)
 	}
@@ -569,7 +579,7 @@ func (sf *sourceFile) editedText(start, end int, edits []replacement) string {
 	return strings.TrimSpace(strings.ReplaceAll(out.String(), "\r\n", "\n"))
 }
 func sourceProse(sf *sourceFile, h *heading, edits ...replacement) string {
-	return sf.passageMarkdown(h.end, h.bodyEnd, edits...)
+	return sf.passageMarkdown(h.end, h.bodyEnd, append(slices.Clone(h.roleLine), edits...)...)
 }
 
 func (sf *sourceFile) passageMarkdown(from, to int, edits ...replacement) string {
@@ -660,7 +670,7 @@ func (p *planner) relationships(w *writer, h *heading, showHeading bool) {
 	}
 	byLabel := map[string][]string{}
 	for _, r := range p.routes[h.node] {
-		if h.subjectKind == "Subdomain" && r.label == "Contributors" {
+		if h.subjectKind == "Domain" && r.label == "Systems and components" {
 			continue
 		}
 		if (r.target == w.file && r.label != "Referenced by") || (r.forward && authored[labeledLink{r.label, relative(w.file, r.target)}]) {

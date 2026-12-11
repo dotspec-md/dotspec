@@ -12,7 +12,7 @@ A personal checklist for errands I want to remember and work I have already fini
 <summary>On this page</summary>
 
 **Intent**\
-[Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Subdomains](<#subdomains>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)
+[Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Domains](<#domains>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)
 
 **Context**\
 [Scope](<#scope>) · [Environment](<#environment>) · [Assumptions](<#assumptions>) · [Rules](<#rules>)
@@ -36,6 +36,7 @@ A personal checklist for errands I want to remember and work I have already fini
 <details>
 <summary>Browse specifications</summary>
 
+- [Domains](<domains.md>)
 - [Specifications](<specifications.md>)
 
 </details>
@@ -56,22 +57,22 @@ Sometimes the next action belongs to someone else. The [follow-up example](<feat
 
 - [Resume unfinished work](<goals.md#resume-unfinished-work>) — Reduce the effort of working out what still needs attention.
 
-## Subdomains
+## Domains
 
-### Commitment follow-up
+<a id="domain.commitment-follow-up"></a>
 
-<!-- dotspec-doc {"type":"subdomain-spec-report","documents":"../specs/personal-task-list.system.spec.md#commitment-follow-up"} -->
+### [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>) · Core
+
+<!-- dotspec-doc {"type":"domain-assessment-spec-report","documents":"../specs/personal-task-list.system.spec.md#commitment-follow-up"} -->
 
 The owner decides which outstanding replies need attention today.
 
-**Strategic role:** Core
-
 We want people to choose this list because it helps them resume a commitment after someone else has had the next action. [Resume unfinished work](<goals.md#resume-unfinished-work>).
 
-**Contributors**
+**Systems and components**
 
 - **Personal task list** — The Waiting view shows which replies are due when the owner returns to the list.
-- [Task service](<components/task-service/task-service.component.spec-report.md#contributes-to-subdomains>) — The service records which reply is expected and when to follow up.
+- [Task service](<components/task-service/task-service.component.spec-report.md#domain-responsibilities>) — The service records which reply is expected and when to follow up.
 
 ## Stakeholders
 
@@ -164,7 +165,7 @@ flowchart LR
 ### Components
 
 - [Task service](<components/task-service/task-service.component.spec-report.md>) — Checks whether a submitted action still applies to the selected entry and records accepted changes.\
-  Contributes to [Commitment follow-up](<#commitment-follow-up>) · Core
+  Domains: [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>) · Core
 
 ### Interfaces
 

@@ -67,7 +67,7 @@ func (s *Snapshot) Product(selector string) (*ProductSpecification, error) {
 	for _, r := range s.Elements {
 		id := String(r, "id")
 		source := String(r, "source_document")
-		if r["kind"] == "QualityModel" && selected[source] {
+		if (r["kind"] == "QualityModel" || r["kind"] == "Domain") && selected[source] {
 			view.ReferenceCatalog = append(view.ReferenceCatalog, Record{"id": id, "source": index[source]["locator"]})
 		}
 		if r["kind"] != "System" || (project != "" && String(Object(index[source]["project"]), "root") != project) {
@@ -89,7 +89,7 @@ func (s *Snapshot) Product(selector string) (*ProductSpecification, error) {
 	if len(matches) == 0 && selector == "" && len(choices) == 0 {
 		for _, r := range s.Elements {
 			source := String(r, "source_document")
-			if selected[source] && designKind(String(r, "kind"), "Specification") {
+			if selected[source] && r["kind"] != "Domain" && designKind(String(r, "kind"), "Specification") {
 				view.Complete = false
 				view.Diagnostics = append(view.Diagnostics, Record{"source": index[source]["locator"], "record": r["id"], "message": "No root system selected in the inspected scope."})
 			}
@@ -126,7 +126,7 @@ func (s *Snapshot) Product(selector string) (*ProductSpecification, error) {
 		src := String(doc, "source")
 		for _, id := range Strings(doc["elements"]) {
 			r := index[id]
-			if !designKind(String(r, "kind"), "Specification") || (!selected[src] && id != view.System) {
+			if r["kind"] == "Domain" || !designKind(String(r, "kind"), "Specification") || (!selected[src] && id != view.System) {
 				continue
 			}
 			system, basis := String(r, "specification_system"), specificationSystemOrigin(r)

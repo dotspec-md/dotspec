@@ -19,7 +19,7 @@ build:
   enabled: false
 ```
 
-For one root system, the entry point is its system report. For several independent systems, the landing page links to a systems index. Use **Part of** when a system really is a subsystem. A project containing only reusable quality models publishes their reference catalog. [Describe a system](../cli-handbook/specifications/systems.md#describe-a-system) · [Separate specification projects](workspaces.md).
+For one root system, the entry point is its system report. For several independent systems, the landing page links to a systems index. Use **Part of** when a system really is a subsystem. A project can also publish a shared domain or quality-model catalog independently. [Describe a system](../cli-handbook/specifications/systems.md#describe-a-system) · [Separate specification projects](workspaces.md).
 
 Explicit specification-system selections and directory defaults place subjects in their system. Standalone quality models are reusable reference material. Each `*.quality-model.md` source has a `*.quality-model-report.md` reference page. Links into other projects retain their original targets. A locally authored specification that selects another project’s system is reachable from the project landing page through the index for its type, such as **Requirements for other systems**.
 
@@ -69,8 +69,8 @@ Expand **On this page** to jump to a section in reading order. On a system repor
 | Purpose | The system’s authored purpose |
 | Overview | The authors’ explanation of what the system is and how its parts fit together |
 | Goals | Authored goals. Select a named goal to read its full statement and see which specifications support it. |
-| Subdomains | Each business activity in source order, with its strategic role, rationale and what each contributor does. The declaring system’s own contribution appears here. Other contributors link to their authored explanations. Links from other reports open the declaration at its heading here. |
-| Contributes to subdomains | Contributions to subdomains declared elsewhere, with the declaring system’s assessment beside the first link. This section follows Responsibilities on a component report. |
+| Domains | The system’s assessments in source order. Each linked domain heading gives the strategic role. The business activity, rationale and responsibilities appear together. |
+| Domain responsibilities | Authored work in domains. On systems, passages about locally assessed domains appear alongside the assessment. On components this section follows Responsibilities. |
 | Stakeholders | Named stakeholder roles in source order, each with its description and a heading that jobs and use cases can link to |
 | Jobs | Linked jobs with their authored job statements |
 | Scope | The work, people and situations the system serves, followed by agreed exclusions under **Out of scope** |
@@ -95,7 +95,7 @@ Each specification directory lists titles alphabetically within one type. Select
 
 The system directory includes specifications declared in the system and its nested components. A component directory covers that component and its descendants. A separately specified subsystem has its own directories. Explicit applicability can bring a specification into scope. A specification reached several ways appears once. Two specifications with the same title keep their own entries and destinations.
 
-The **Architecture** diagram shows immediate parts inside the boundary and declared external interaction partners outside it. When both are present, separate structure and context diagrams show decomposition and interactions. Select a component to read its responsibilities or an interface to see which subject provides or requires it. Under **Components** and **Subsystems**, a part with a declared contribution has a **Contributes to** line beneath its description. Follow a subdomain link to read the rationale for its role. Open a subsystem’s report to see what its own parts contribute. On a component report, an authored **Architecture** passage leads the view.
+The **Architecture** diagram shows immediate parts inside the boundary and declared external interaction partners outside it. When both are present, separate structure and context diagrams show decomposition and interactions. Select a component to read its responsibilities or an interface to see which subject provides or requires it. Under **Components** and **Subsystems**, a part with a declared contribution has a **Domains** line beneath its description. The role comes from the reporting system. Follow the domain link for the definition and its vocabulary. Open a subsystem’s report to see what its own parts contribute. On a component report, an authored **Architecture** passage leads the view.
 
 On the component report, under **Concepts**, select a definition for its state and actions, or a use nested beneath it for how this component applies it. A use awaiting a definition appears in the list by its own title, marked *(no definition)*. A use can also link to a definition in another project.
 

@@ -60,7 +60,10 @@ func addSourceContracts(p *planner) error {
 					passagePage.SectionDocs[fragment] = doc
 				}
 			}
-			if h.subjectKind == "Subdomain" {
+			if h.assessedDomain != "" {
+				passagePage.RequiredSectionContent[fragment] = append(passagePage.RequiredSectionContent[fragment], p.domainDescriptions[h.assessedDomain])
+			}
+			if h.subjectKind == "DomainAssessment" || h.subjectKind == "Domain" {
 				p.requireContributors(passagePage, h, fragment)
 			}
 			if blocks := s.contributionBlocks[h]; len(blocks) > 0 {
@@ -72,7 +75,7 @@ func addSourceContracts(p *planner) error {
 					passagePage.RequiredSectionContent[home] = append(passagePage.RequiredSectionContent[home], b.markdown())
 					omit := ""
 					if b.home != "" {
-						omit = relative(file, p.targets[b.home])
+						omit = p.documentLink(file, s.source.path, s.domainLinks[b.domains[0]])
 					}
 					p.requirePassageLinks(passagePage, s.source, file, b.start, b.end, home, omit)
 				}
@@ -90,11 +93,14 @@ func addSourceContracts(p *planner) error {
 		// Membership and section ownership are checked against the independent
 		// source inventory above. Page sequence follows its reader-facing outline.
 		for _, h := range readingOrder(s) {
-			if h.owner != s || h.end >= h.bodyEnd {
+			if h.owner != s {
 				continue
 			}
 			file, _, _ := strings.Cut(p.targets[h.node], "#")
 			destination := p.plan.Pages[file]
+			if h.subjectKind == "DomainAssessment" {
+				destination.RequiredContent = append(destination.RequiredContent, h.reportTitle())
+			}
 			if blocks := s.contributionBlocks[h]; len(blocks) > 0 {
 				for _, b := range blocks {
 					if b.home == "" {
@@ -104,7 +110,7 @@ func addSourceContracts(p *planner) error {
 			} else {
 				destination.RequiredContent = append(destination.RequiredContent, sourceProse(s.source, h))
 			}
-			if h.subjectKind == "Subdomain" {
+			if h.subjectKind == "DomainAssessment" {
 				for _, b := range p.contributors[h.node] {
 					if b.home == h.node {
 						destination.RequiredContent = append(destination.RequiredContent, b.markdown())
@@ -198,8 +204,8 @@ func addSourceContracts(p *planner) error {
 	for _, a := range p.snapshot.Relationships() {
 		projection := attr(a, "projection_path")
 		rel, ok := reportRelation(projection)
-		// Contributions are checked at the authored passage and at the subdomain.
-		if !ok || rel.reverse.label == "Contributors" {
+		// Contributions are checked at the authored passage and at the domain.
+		if !ok || rel.reverse.label == "Systems and components" {
 			continue
 		}
 		left, right := attr(a, "subject"), attr(a, "object")
@@ -262,7 +268,7 @@ func (p *planner) requirePassageLinks(page *Page, sf *sourceFile, file string, s
 	}
 }
 
-// A directory row starts with the member's title link and can also link to its subdomains.
+// A directory row starts with the member's title link and can also link to its domains.
 type directoryRow struct {
 	title, destination, text string
 	contributionTargets      []string // ordered destinations after the leading title link
@@ -307,7 +313,7 @@ func requireDirectory(page *Page, file, anchor, title string, members []entry, w
 					domains = append(domains, domain.title+" · "+domain.note)
 					row.contributionTargets = append(row.contributionTargets, string(util.URLEscape([]byte(domain.target), true)))
 				}
-				row.text += " Contributes to " + strings.Join(domains, ", ")
+				row.text += " Domains: " + strings.Join(domains, ", ")
 			}
 			contract.rows = append(contract.rows, row)
 			requireRoute(page, dest, inlineText(member.title))

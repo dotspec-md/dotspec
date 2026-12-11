@@ -34,6 +34,7 @@ type formatPage struct {
 var formatPages = map[string]formatPage{
 	string(system.Form):          {"systems", system.Form.FrontmatterFields},
 	string(system.ComponentForm): {"components", system.ComponentForm.FrontmatterFields},
+	string(system.DomainForm):    {"domains", system.DomainForm.FrontmatterFields},
 	string(system.FeatureForm):   {"features", system.FeatureForm.FrontmatterFields},
 	string(system.AttributeForm): {"system-quality-attributes", system.AttributeForm.FrontmatterFields},
 	string(job.Form):             {"jobs-to-be-done", job.Form.FrontmatterFields},

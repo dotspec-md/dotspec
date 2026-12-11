@@ -69,17 +69,17 @@ func (p *planner) indexEntryReferences() {
 	entries := map[string]*heading{}
 	containingEntry := map[*heading]*heading{}
 	for _, src := range p.sources {
-		var subdomain *heading
+		var assessment *heading
 		for _, h := range src.headings {
-			if subdomain != nil && h.level <= subdomain.level {
-				subdomain = nil
+			if assessment != nil && h.level <= assessment.level {
+				assessment = nil
 			}
-			if h.subjectKind == "Subdomain" {
-				subdomain = h
+			if h.subjectKind == "DomainAssessment" {
+				assessment = h
 			}
 			root := h.detailEntry
-			if subdomain != nil {
-				root = subdomain
+			if assessment != nil {
+				root = assessment
 			}
 			if root != nil {
 				containingEntry[h] = root

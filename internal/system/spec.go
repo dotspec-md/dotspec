@@ -50,32 +50,32 @@ type StakeholderRole struct {
 type System struct {
 	Description string `json:"description,omitempty"`
 
-	OutOfScope              string                      `json:"out_of_scope,omitempty"`
-	InteractsWith           string                      `json:"interacts_with,omitempty"`
-	RequiredInterfaces      string                      `json:"required_interfaces,omitempty"`
-	ProvidedInterfaces      string                      `json:"provided_interfaces,omitempty"`
-	ProjectReferences       string                      `json:"project_references,omitempty"`
-	ID                      string                      `json:"id,omitempty"`
-	PartOf                  string                      `json:"part_of,omitempty"`
-	ConceptUses             string                      `json:"concept_uses,omitempty"`
-	Synchronizations        string                      `json:"synchronizations,omitempty"`
-	References              *specfile.ReferenceDocument `json:"-"`
-	Name                    string                      `json:"name"`
-	Purpose                 string                      `json:"purpose"`
-	Overview                string                      `json:"overview,omitempty"`
-	Scope                   string                      `json:"scope"`
-	Goals                   string                      `json:"goals,omitempty"`
-	Environment             string                      `json:"environment,omitempty"`
-	StakeholderRoles        []StakeholderRole           `json:"stakeholder_roles,omitempty"`
-	Subdomains              []Subdomain                 `json:"subdomains,omitempty"`
-	ContributesToSubdomains string                      `json:"contributes_to_subdomains,omitempty"`
-	Assumptions             string                      `json:"assumptions,omitempty"`
-	Constraints             string                      `json:"constraints,omitempty"`
-	GlossarySources         []string                    `json:"glossary_sources,omitempty"`
-	Glossary                string                      `json:"glossary,omitempty"`
-	Path                    string                      `json:"path"`
-	QualityAttributes       []Attribute                 `json:"quality_attributes"`
-	advice                  []diagnostic.Diagnostic
+	OutOfScope             string                      `json:"out_of_scope,omitempty"`
+	InteractsWith          string                      `json:"interacts_with,omitempty"`
+	RequiredInterfaces     string                      `json:"required_interfaces,omitempty"`
+	ProvidedInterfaces     string                      `json:"provided_interfaces,omitempty"`
+	ProjectReferences      string                      `json:"project_references,omitempty"`
+	ID                     string                      `json:"id,omitempty"`
+	PartOf                 string                      `json:"part_of,omitempty"`
+	ConceptUses            string                      `json:"concept_uses,omitempty"`
+	Synchronizations       string                      `json:"synchronizations,omitempty"`
+	References             *specfile.ReferenceDocument `json:"-"`
+	Name                   string                      `json:"name"`
+	Purpose                string                      `json:"purpose"`
+	Overview               string                      `json:"overview,omitempty"`
+	Scope                  string                      `json:"scope"`
+	Goals                  string                      `json:"goals,omitempty"`
+	Environment            string                      `json:"environment,omitempty"`
+	StakeholderRoles       []StakeholderRole           `json:"stakeholder_roles,omitempty"`
+	DomainStrategy         []DomainAssessment          `json:"domain_strategy,omitempty"`
+	DomainResponsibilities string                      `json:"domain_responsibilities,omitempty"`
+	Assumptions            string                      `json:"assumptions,omitempty"`
+	Constraints            string                      `json:"constraints,omitempty"`
+	GlossarySources        []string                    `json:"glossary_sources,omitempty"`
+	Glossary               string                      `json:"glossary,omitempty"`
+	Path                   string                      `json:"path"`
+	QualityAttributes      []Attribute                 `json:"quality_attributes"`
+	advice                 []diagnostic.Diagnostic
 }
 
 func Read(path string) (*System, error) {
@@ -120,7 +120,7 @@ func ParseMarkdown(input *specfile.Markdown) (*System, error) {
 		return nil, err
 	}
 	spec := &System{Name: doc.Name, ID: meta.ID, GlossarySources: meta.GlossarySources}
-	fields := map[string]*string{"Description": &spec.Description, "Out of scope": &spec.OutOfScope, "Interacts with": &spec.InteractsWith, "Required interfaces": &spec.RequiredInterfaces, "Provided interfaces": &spec.ProvidedInterfaces, "Project references": &spec.ProjectReferences, "Part of": &spec.PartOf, "Purpose": &spec.Purpose, "Overview": &spec.Overview, "Scope": &spec.Scope, "Goals": &spec.Goals, "Contributes to subdomains": &spec.ContributesToSubdomains, "Environment": &spec.Environment, "Assumptions": &spec.Assumptions, "Constraints": &spec.Constraints, "Glossary": &spec.Glossary, "Concept uses": &spec.ConceptUses, "Synchronizations": &spec.Synchronizations}
+	fields := map[string]*string{"Description": &spec.Description, "Out of scope": &spec.OutOfScope, "Interacts with": &spec.InteractsWith, "Required interfaces": &spec.RequiredInterfaces, "Provided interfaces": &spec.ProvidedInterfaces, "Project references": &spec.ProjectReferences, "Part of": &spec.PartOf, "Purpose": &spec.Purpose, "Overview": &spec.Overview, "Scope": &spec.Scope, "Goals": &spec.Goals, "Domain responsibilities": &spec.DomainResponsibilities, "Environment": &spec.Environment, "Assumptions": &spec.Assumptions, "Constraints": &spec.Constraints, "Glossary": &spec.Glossary, "Concept uses": &spec.ConceptUses, "Synchronizations": &spec.Synchronizations}
 	locations := make(map[string]diagnostic.Location)
 	var ids specfile.Identifiers
 	if err := ids.Register(meta.ID, "system", input.MetadataLocation("id")); err != nil {
@@ -131,7 +131,7 @@ func ParseMarkdown(input *specfile.Markdown) (*System, error) {
 	}
 	for _, section := range doc.Sections {
 		target, known := fields[section.Title]
-		if !known && section.Title != "Stakeholders" && section.Title != "Subdomains" {
+		if !known && section.Title != "Stakeholders" && section.Title != "Domain strategy" {
 			continue
 		}
 		location := doc.Location(section.Start, section.Title)
@@ -143,8 +143,8 @@ func ParseMarkdown(input *specfile.Markdown) (*System, error) {
 			*target = doc.Body(section)
 			continue
 		}
-		if section.Title == "Subdomains" {
-			if err := spec.readSubdomains(doc, section); err != nil {
+		if section.Title == "Domain strategy" {
+			if err := spec.readDomainStrategy(doc, section); err != nil {
 				return nil, err
 			}
 			continue

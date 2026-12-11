@@ -32,7 +32,7 @@ var sectionSlots = setOf(
 	"sources", "edition", "basis", "supporting_content", "configuration", "dependencies", "counterpart",
 	"when", "where", "then", "semantics", "inputs", "outputs", "initiation", "effects", "rejections",
 	"guards", "caller_assumptions", "condition", "handling",
-	"subdomains", "contributes_to_subdomains", "goals", "assumptions", "outcomes", "actions", "required_interfaces", "provided_interfaces",
+	"domain_strategy", "domain_responsibilities", "goals", "assumptions", "outcomes", "actions", "required_interfaces", "provided_interfaces",
 	"glossary", "extensions", "concept_uses", "synchronizations",
 )
 
@@ -112,7 +112,7 @@ const verificationProcedureAdvice = "List each verification procedure under veri
 
 var collectionKinds = map[string]string{
 	"Adopts": "AdoptedProvision", "Stakeholders": "SystemStakeholderRole",
-	"Subdomains": "Subdomain", "Goals": "Goal", "Assumptions": "Assumption", "Steps": "JobStep", "Outcomes": "DesiredOutcome",
+	"Domain strategy": "DomainAssessment", "Goals": "Goal", "Assumptions": "Assumption", "Steps": "JobStep", "Outcomes": "DesiredOutcome",
 	"Actions": "ConceptAction", "Required interfaces": "Interface", "Provided interfaces": "Interface",
 	"Quality attributes": "QualityModelAttribute", "Glossary": "GlossaryTerm",
 	"Extensions": "UseCaseExtension", "Concept uses": "ConceptUse", "Synchronizations": "Synchronization",
@@ -144,6 +144,7 @@ var documentRootClasses = map[string]string{
 	"component":         "Component",
 	"concept":           "Concept",
 	"feature":           "Feature",
+	"domain":            "Domain",
 	"job":               "Job",
 	"quality-attribute": "SystemQualityAttribute",
 	"quality-model":     "QualityModel",

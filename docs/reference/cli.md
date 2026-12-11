@@ -231,6 +231,8 @@ Kinds:
                       dotspec docs system
   component           Describe a part of a system and its responsibilities
                       dotspec docs component
+  domain              Define an area of business activity
+                      dotspec docs domain
   feature             Group stakeholder-visible behavior
                       dotspec docs feature
   job                 Define jobs to be done (JTBDs)
@@ -292,6 +294,27 @@ dotspec list concept
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for concept |
+| `--json` | `false` | emit the result as JSON |
+
+## dotspec list domain
+
+List domains by system
+
+```sh
+dotspec list domain [flags]
+```
+
+List domains by system. Define an area of business activity.
+
+Learn more: dotspec docs domain
+
+```sh
+dotspec list domain
+```
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `-h, --help` | `false` | help for domain |
 | `--json` | `false` | emit the result as JSON |
 
 ## dotspec list feature
@@ -477,6 +500,8 @@ Kinds:
                       dotspec docs system
   component           Describe a part of a system and its responsibilities
                       dotspec docs component
+  domain              Define an area of business activity
+                      dotspec docs domain
   feature             Group stakeholder-visible behavior
                       dotspec docs feature
   job                 Define jobs to be done (JTBDs)
@@ -539,6 +564,27 @@ dotspec new concept job-map
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for concept |
+| `--json` | `false` | emit the result as JSON |
+
+## dotspec new domain
+
+Create a domain specification
+
+```sh
+dotspec new domain <slug> [flags]
+```
+
+Define an area of business activity. Writes `specs/domains/<slug>.domain.spec.md` below the working directory.
+
+Learn more: dotspec docs domain
+
+```sh
+dotspec new domain commitment-follow-up
+```
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `-h, --help` | `false` | help for domain |
 | `--json` | `false` | emit the result as JSON |
 
 ## dotspec new feature

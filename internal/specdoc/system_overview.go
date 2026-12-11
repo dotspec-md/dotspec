@@ -93,13 +93,14 @@ func (section overviewSection) merges(i int) bool {
 	if section.level == 0 {
 		return h.title == "Description" && i == 1
 	}
-	return i == 0 && (h.title == section.title || (section.title == "Interactions" && h.title == "Interacts with"))
+	return i == 0 && (h.title == section.title || (h.title == "Domain strategy" && section.title == "Domains") || (section.title == "Interactions" && h.title == "Interacts with"))
 }
 
 func (p *planner) indexOverviewHeadings(s *subject) {
 	ids := specfile.RenderedHeadingIDs{}
+	domainIDs := specfile.RenderedHeadingIDs{}
 	explicit := slices.ContainsFunc(s.source.headings, func(h *heading) bool {
-		return h.owner == s && h.detailEntry == nil && needsHeadingAnchor(s, h)
+		return h.owner == s && h.detailEntry == nil && h.assessmentRole == "" && needsHeadingAnchor(s, h)
 	})
 	titleID := ids.Next(s.name.title)
 	if explicit {
@@ -122,7 +123,10 @@ func (p *planner) indexOverviewHeadings(s *subject) {
 				anchor := section.anchor
 				if h != s.name && s.foldedContributions[h] == "" && (k != 0 || !section.merges(j)) {
 					anchor = ids.Next(h.reportTitle())
-					if explicit || anchor == "" {
+					if h.assessmentRole != "" {
+						h.explicitAnchor = "domain." + domainIDs.Next(h.title)
+						anchor = h.explicitAnchor
+					} else if explicit || anchor == "" {
 						h.explicitAnchor = "passage." + h.anchor
 						anchor = h.explicitAnchor
 					}

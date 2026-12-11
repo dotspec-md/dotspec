@@ -226,7 +226,7 @@ func contentText(md string) string {
 }
 
 // A directory item starts with a title link. Its preview can be followed by an
-// italic note or a line of subdomain links. A nested list holds its own members.
+// italic note or a line of domain links. A nested list holds its own members.
 // Keep malformed items in the count for diagnostics.
 func parseDirectoryRows(list *ast.List, body []byte) []directoryRow {
 	return appendDirectoryRows(nil, list, body, 0)

@@ -35,19 +35,17 @@ Sometimes the next action belongs to someone else. The [follow-up example](featu
 
 Reduce the effort of working out what still needs attention.
 
-## Subdomains
+## Domain strategy
 
-### Commitment follow-up
-
-The owner decides which outstanding replies need attention today.
+### [Commitment follow-up](domains/commitment-follow-up.domain.spec.md)
 
 **Strategic role:** Core
 
 We want people to choose this list because it helps them resume a commitment after someone else has had the next action. [Resume unfinished work](#resume-unfinished-work).
 
-## Contributes to subdomains
+## Domain responsibilities
 
-The Waiting view shows [which replies are due](#commitment-follow-up) when the owner returns to the list.
+The Waiting view shows [which replies are due](domains/commitment-follow-up.domain.spec.md) when the owner returns to the list.
 
 ## Stakeholders
 

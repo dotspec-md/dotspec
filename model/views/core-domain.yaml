@@ -29,8 +29,10 @@ types:
   SystemStakeholderRole:
   - owner
   - description
-  Subdomain:
-  - business_activity
+  Domain:
+  - glossary
+  DomainAssessment:
+  - assessed_domain
   - strategic_role
   - strategic_rationale
   Assumption:
@@ -38,8 +40,8 @@ types:
   - basis
   - applicability
   System:
-  - subdomains
-  - contributes_to_subdomains
+  - domain_strategy
+  - domain_responsibilities
   - purpose
   - overview
   - scope
@@ -171,7 +173,7 @@ types:
   - measure
   - target
   Component:
-  - contributes_to_subdomains
+  - domain_responsibilities
   - purpose
   - overview
   - responsibilities
@@ -239,10 +241,10 @@ diagrams:
   - Component.required_interfaces
   - Component.provided_interfaces
   inheritance: false
-- title: Strategic subdomains
-  description: A system names business concerns and can assess their strategic role. Systems and components explicitly identify the concerns they contribute to.
-  nodes: [System, Component, Subdomain]
-  paths: [System.subdomains, System.contributes_to_subdomains, Component.contributes_to_subdomains]
+- title: Domain strategy
+  description: A system assesses a shared domain. Systems and components describe their responsibilities in that domain.
+  nodes: [System, Component, DomainAssessment, Domain]
+  paths: [System.domain_strategy, DomainAssessment.assessed_domain, System.domain_responsibilities, Component.domain_responsibilities]
   inheritance: false
 - title: Specification system association
   direction: TB

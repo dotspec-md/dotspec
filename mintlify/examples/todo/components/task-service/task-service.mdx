@@ -10,7 +10,7 @@ Checks whether a submitted action still applies to the selected entry and record
 <summary>On this page</summary>
 
 - [Responsibilities](<#responsibilities>)
-- [Contributes to subdomains](<#contributes-to-subdomains>)
+- [Domain responsibilities](<#domain-responsibilities>)
 - [Architecture](<#architecture>)
 - [Contracts](<#contracts>)
 - [Implementation](<#implementation>)
@@ -32,9 +32,9 @@ A browser tab can still show Open after the owner has moved an errand to Waiting
 
 The service supplies the current local day when it prepares the Waiting view. [Acknowledge after commit](</examples/todo/components/task-service/requirements/acknowledge-after-commit>) governs when it may report a successful change.
 
-## Contributes to subdomains
+## Domain responsibilities
 
-The service records [which reply is expected and when to follow up](</examples/todo/personal-task-list#commitment-follow-up>) *(Commitment follow-up · Core for Personal task list)*.
+The service records [which reply is expected and when to follow up](</examples/todo/domains/commitment-follow-up>).
 
 ## Architecture
 

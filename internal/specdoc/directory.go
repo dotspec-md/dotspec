@@ -259,7 +259,7 @@ func writeIndexEntries(w *writer, title string, entries []entry, indent string) 
 				w.requireLink(domain.target)
 				domains = append(domains, link(inlineText(domain.title), domain.target)+" · "+inlineText(domain.note))
 			}
-			line += "\\\n" + indent + "  Contributes to " + strings.Join(domains, ", ")
+			line += "\\\n" + indent + "  Domains: " + strings.Join(domains, ", ")
 		}
 		fmt.Fprintln(&w.out, line)
 		writeIndexEntries(w, title, e.children, indent+"  ")

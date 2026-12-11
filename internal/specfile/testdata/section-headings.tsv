@@ -14,9 +14,9 @@ Component	Authority
 Component	Boundary
 Component	Concept uses
 Component	Contracts
-Component	Contributes to subdomains
 Component	Derived from
 Component	Description
+Component	Domain responsibilities
 Component	Evidence
 Component	Implementation
 Component	Interacts with
@@ -73,6 +73,16 @@ DesiredOutcome	Open questions
 DesiredOutcome	Relies on
 DesiredOutcome	Supporting content
 DesiredOutcome	Supports
+Domain	Adopts
+Domain	Authority
+Domain	Derived from
+Domain	Evidence
+Domain	Glossary
+Domain	Open questions
+Domain	Related specifications
+Domain	Relies on
+Domain	Supports
+DomainAssessment	Open questions
 DomainElement	Open questions
 Feature	Adopts
 Feature	Authority
@@ -173,7 +183,6 @@ Specification	Related specifications
 Specification	Relies on
 Specification	Supports
 SpecificationReference	Open questions
-Subdomain	Open questions
 Synchronization	Derived from
 Synchronization	Open questions
 Synchronization	Relies on
@@ -187,9 +196,10 @@ System	Assumptions
 System	Authority
 System	Concept uses
 System	Constraints
-System	Contributes to subdomains
 System	Derived from
 System	Description
+System	Domain responsibilities
+System	Domain strategy
 System	Environment
 System	Evidence
 System	Glossary
@@ -207,7 +217,6 @@ System	Relies on
 System	Required interfaces
 System	Scope
 System	Stakeholders
-System	Subdomains
 System	Supports
 System	Synchronizations
 SystemContextSpecification	Adopts

@@ -5,7 +5,7 @@ type: requirement-spec
 
 ## Statement
 
-Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded follow-up date and whether follow-up is due under the [follow-up policy](../rules/follow-up.rule.spec.md).
+Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded [follow-up date](../domains/commitment-follow-up.domain.spec.md#follow-up-day) and whether follow-up is due under the [follow-up policy](../rules/follow-up.rule.spec.md).
 
 ## Supports
 

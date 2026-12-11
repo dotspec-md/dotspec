@@ -219,14 +219,22 @@ classes:
         equals_string: system-stakeholder-role-spec-report
       documents:
         range: SystemStakeholderRole
-  SubdomainSpecReport:
+  DomainSpecReport:
     is_a: SubjectReport
     in_subset: [specification-documentation]
     slot_usage:
       type:
-        equals_string: subdomain-spec-report
+        equals_string: domain-spec-report
       documents:
-        range: Subdomain
+        range: Domain
+  DomainAssessmentSpecReport:
+    is_a: SubjectReport
+    in_subset: [specification-documentation]
+    slot_usage:
+      type:
+        equals_string: domain-assessment-spec-report
+      documents:
+        range: DomainAssessment
   GoalSpecReport:
     is_a: SubjectReport
     in_subset: [specification-documentation]
@@ -941,15 +949,15 @@ classes:
       kind:
         equals_string: System
     attributes:
-      contributes_to_subdomains:
-        range: Subdomain
+      domain_responsibilities:
+        range: Domain
         multivalued: true
-        description: Business subdomains to which this subject explicitly contributes.
+        description: Business domains in which this subject performs explicitly described work.
         annotations:
           occurrence_role: link
           relationship_category: semantic-association
-          trace_heading: Contributes to subdomains
-      contributes_to_subdomains_content:
+          trace_heading: Domain responsibilities
+      domain_responsibilities_content:
         range: RichContent
         inlined: true
         description: The author's explanation of this subject's contributions.
@@ -1018,13 +1026,13 @@ classes:
         range: RichContent
         inlined: true
         description: The work this system covers, whom it serves and the situations for which it takes responsibility.
-      subdomains:
-        range: Subdomain
+      domain_strategy:
+        range: DomainAssessment
         multivalued: true
         list_elements_ordered: true
         annotations:
           relationship_category: declaration-containment
-          relationship_inverse: Subdomain.owner
+          relationship_inverse: DomainAssessment.owner
           relationship_label: declares
         description: Business concerns assessed from this system's strategic perspective.
       goals:
@@ -1129,7 +1137,7 @@ classes:
         inlined: true
         description: Authored Markdown qualifying the part of relationship.
     annotations:
-      owned_memberships: System.subdomains or System.goals or System.stakeholder_roles or System.assumptions or System.glossary
+      owned_memberships: System.domain_strategy or System.goals or System.stakeholder_roles or System.assumptions or System.glossary
         or System.concept_uses or System.synchronizations
         or System.required_interfaces or System.provided_interfaces
   SystemStakeholderRole:
@@ -1152,26 +1160,47 @@ classes:
         range: RichContent
         inlined: true
         description: What people or organizations in this role care about, depend on, or decide.
-  Subdomain:
-    is_a: DomainElement
+  Domain:
+    is_a: Specification
     in_subset: [business-requirements]
-    description: A named area of business activity whose strategic role is assessed by its declaring system.
+    description: An independently defined area of business activity shared across systems.
     slot_usage:
       kind:
-        equals_string: Subdomain
+        equals_string: Domain
+    annotations:
+      owned_memberships: Domain.glossary
+    attributes:
+      glossary:
+        range: GlossaryTerm
+        multivalued: true
+        list_elements_ordered: true
+        annotations:
+          relationship_category: declaration-containment
+          relationship_inverse: GlossaryTerm.owner
+          relationship_label: terms
+        description: Explicitly named terms, in authored order.
+  DomainAssessment:
+    is_a: DomainElement
+    in_subset: [business-requirements]
+    description: A system’s strategic assessment of an explicitly referenced business domain.
+    slot_usage:
+      kind:
+        equals_string: DomainAssessment
     attributes:
       owner:
         range: System
         required: true
         annotations:
           relationship_category: declaration-containment
-          relationship_inverse: System.subdomains
-      business_activity:
-        range: RichContent
-        inlined: true
+          relationship_inverse: System.domain_strategy
+      assessed_domain:
+        range: Domain
+        annotations:
+          occurrence_role: link
+          relationship_category: semantic-association
       strategic_role:
         range: StrategicRole
-        description: Explicit strategic assessment. Omission leaves the subdomain unassessed.
+        description: Explicit strategic assessment. Omission leaves the domain unassessed.
       strategic_rationale:
         range: RichContent
         inlined: true
@@ -1240,12 +1269,13 @@ classes:
         range: Record
         any_of:
         - range: System
+        - range: Domain
         - range: Document
         required: true
         annotations:
           relationship_category: declaration-containment
           relationship_basis: Checked inverse of canonical membership fields.
-          relationship_inverse: System.glossary or Document.glossary_terms
+          relationship_inverse: System.glossary or Domain.glossary or Document.glossary_terms
       definition:
         range: RichContent
         inlined: true
@@ -2230,15 +2260,15 @@ classes:
       kind:
         equals_string: Component
     attributes:
-      contributes_to_subdomains:
-        range: Subdomain
+      domain_responsibilities:
+        range: Domain
         multivalued: true
-        description: Business subdomains to which this subject explicitly contributes.
+        description: Business domains in which this subject performs explicitly described work.
         annotations:
           occurrence_role: link
           relationship_category: semantic-association
-          trace_heading: Contributes to subdomains
-      contributes_to_subdomains_content:
+          trace_heading: Domain responsibilities
+      domain_responsibilities_content:
         range: RichContent
         inlined: true
         description: The author's explanation of this subject's contributions.
@@ -2593,6 +2623,8 @@ enums:
     permissible_values:
       quality-attribute-spec:
         description: Named system quality attribute.
+      domain-spec:
+        description: Independently defined business domain.
       feature-spec:
         description: Stakeholder-visible behavior grouped across specifications.
       component-spec:

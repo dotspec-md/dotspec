@@ -9,8 +9,8 @@ var (
 	purpose           = overviewSection{title: "Purpose", level: 2, sources: []string{"purpose"}}
 	overview          = overviewSection{title: "Overview", level: 2, sources: []string{"overview"}}
 	goals             = overviewSection{title: "Goals", level: 2, sources: []string{"goals"}}
-	subdomains        = overviewSection{title: "Subdomains", level: 2, sources: []string{"subdomains"}}
-	contributions     = overviewSection{title: "Contributes to subdomains", level: 2, sources: []string{"contributes_to_subdomains"}, omitEmptyPassages: true}
+	domains           = overviewSection{title: "Domains", level: 2, sources: []string{"domain_strategy"}}
+	contributions     = overviewSection{title: "Domain responsibilities", level: 2, sources: []string{"domain_responsibilities"}, omitEmptyPassages: true}
 	stakeholders      = overviewSection{title: "Stakeholders", level: 2, sources: []string{"stakeholder_roles"}}
 	features          = overviewDirectory("Feature")
 	concepts          = overviewDirectory("Concept", "concept_uses")
@@ -47,7 +47,7 @@ func navGroup(label string, sections ...overviewSection) []overviewSection {
 
 func systemOutline(architecture []overviewSection) []overviewSection {
 	sections := []overviewSection{overviewLead}
-	sections = append(sections, navGroup("Intent", purpose, overview, goals, subdomains, contributions, stakeholders, overviewDirectory("Job"))...)
+	sections = append(sections, navGroup("Intent", purpose, overview, goals, domains, contributions, stakeholders, overviewDirectory("Job"))...)
 	var context []overviewSection
 	// A top-level field travels with its subsections when the reading order changes.
 	contextFields := [][]string{

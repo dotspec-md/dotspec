@@ -60,8 +60,15 @@ func TestKindTableContracts(t *testing.T) {
 					created = &result.Entries[i]
 				}
 			}
-			if created == nil || created.Kind != k.layout.Kind || !filepath.IsAbs(created.Path) || created.System == nil || created.System.Name != "New system" {
+			if created == nil || created.Kind != k.layout.Kind || !filepath.IsAbs(created.Path) {
 				t.Fatalf("entry for %s: %+v", slug, result.Entries)
+			}
+			if k.layout.Kind == "domain" {
+				if created.System != nil {
+					t.Fatalf("shared domain has a system owner: %+v", created.System)
+				}
+			} else if created.System == nil || created.System.Name != "New system" {
+				t.Fatalf("wrong system for %s: %+v", slug, created.System)
 			}
 			code, out, errOut = invoke("list", k.layout.Kind)
 			if code != 0 || errOut != "" || !strings.Contains(out, created.Name+"  (") {

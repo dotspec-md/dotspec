@@ -13,7 +13,7 @@ Checks whether a submitted action still applies to the selected entry and record
 <summary>On this page</summary>
 
 - [Responsibilities](<#responsibilities>)
-- [Contributes to subdomains](<#contributes-to-subdomains>)
+- [Domain responsibilities](<#domain-responsibilities>)
 - [Architecture](<#architecture>)
 - [Contracts](<#contracts>)
 - [Implementation](<#implementation>)
@@ -35,9 +35,9 @@ A browser tab can still show Open after the owner has moved an errand to Waiting
 
 The service supplies the current local day when it prepares the Waiting view. [Acknowledge after commit](<requirements/acknowledge-after-commit.requirement.spec-report.md>) governs when it may report a successful change.
 
-## Contributes to subdomains
+## Domain responsibilities
 
-The service records [which reply is expected and when to follow up](<../../personal-task-list.system.spec-report.md#commitment-follow-up>) *(Commitment follow-up · Core for Personal task list)*.
+The service records [which reply is expected and when to follow up](<../../domains/commitment-follow-up.domain.spec-report.md>).
 
 ## Architecture
 

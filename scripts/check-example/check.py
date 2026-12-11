@@ -16,6 +16,7 @@ REQUIREMENT = Path("specs/requirements/restart.requirement.spec.md")
 ACCEPTANCE = Path("tests/acceptance.py")
 TYPES = {
     "system": ("", "Personal task list"),
+    "domain": ("commitment-follow-up", "Commitment follow-up"),
     "feature": ("pick-up-where-i-left-off", "Pick up where I left off"),
     "rule": ("completion", "Keep completed tasks until I remove them"),
     "job": ("personal-commitments", "See personal commitments through"),
@@ -31,10 +32,10 @@ REPORTS = [
     ("personal-task-list.system.spec-report.md",
      "[Preserve tasks across restart](<requirements/preserve-tasks-across-restart.requirement.spec-report.md>)"),
     ("personal-task-list.system.spec-report.md",
-     "## Subdomains\n\n### Commitment follow-up"),
-    ("personal-task-list.system.spec-report.md", "**Contributors**\n\n- **Personal task list** — The Waiting view shows which replies are due when the owner returns to the list."),
+     "### [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>) · Core"),
+    ("personal-task-list.system.spec-report.md", "**Systems and components**\n\n- **Personal task list** — The Waiting view shows which replies are due when the owner returns to the list."),
     ("components/task-service/task-service.component.spec-report.md",
-     "[which reply is expected and when to follow up](<../../personal-task-list.system.spec-report.md#commitment-follow-up>) *(Commitment follow-up · Core for Personal task list)*"),
+     "[which reply is expected and when to follow up](<../../domains/commitment-follow-up.domain.spec-report.md>)"),
     ("interfaces/task-list-forms.interface.spec-report.md",
      "## Adopts\n\n### Redirect after an accepted form submission"),
     ("requirements/preserve-tasks-across-restart.requirement.spec-report.md",
@@ -110,11 +111,14 @@ def check_project(cli, project, tmp):
                 and r["resolution"]["status"] == "resolved"}
 
     requirement = one("Requirement", slug="restart")
-    subdomain = one("Subdomain", strategic_role="core")
+    domain = one("Domain")
+    assessment = one("DomainAssessment", strategic_role="core")
+    assert targets(assessment, "assessed_domain") == {domain["id"]}
+    assert len(domain["glossary"]) == 2
     system = one("System")
-    assert subdomain["owner"] == system["id"] and system["subdomains"] == [subdomain["id"]]
-    assert targets(system, "contributes_to_subdomains") == {subdomain["id"]}
-    assert targets(one("Component"), "contributes_to_subdomains") == {subdomain["id"]}
+    assert assessment["owner"] == system["id"] and system["domain_strategy"] == [assessment["id"]]
+    assert targets(system, "domain_responsibilities") == {domain["id"]}
+    assert targets(one("Component"), "domain_responsibilities") == {domain["id"]}
     adoption, = [e for e in elements if e["kind"] == "AdoptedProvision"]
     provision, = [r for r in model["references"] if r["id"] == adoption["provision"]]
     assert "rfc9110" in provision["authored_target"]
@@ -135,7 +139,7 @@ def check_project(cli, project, tmp):
     sources = {s["id"]: s for s in model["sources"]}
     # This project exercises each specification type and the quality model reference type.
     root_types = {"System", "Component", "Job", "UseCase", "Concept", "Rule",
-                  "Requirement", "Feature", "QualityModel", "SystemQualityAttribute"}
+                  "Requirement", "Feature", "Domain", "QualityModel", "SystemQualityAttribute"}
     primary = {e["id"]: e for e in elements if e["kind"] in root_types}
     assert {e["kind"] for e in primary.values()} == root_types
     for doc in model["documents"]:
@@ -204,7 +208,7 @@ def spec_journey(cli, tmp):
                for _, target, _, _ in markdown_links(page))
     overview = root.read_text(encoding="utf-8")
     navigation_groups = [
-        ("Intent", ["Purpose", "Overview", "Goals", "Subdomains", "Stakeholders", "Jobs"]),
+        ("Intent", ["Purpose", "Overview", "Goals", "Domains", "Stakeholders", "Jobs"]),
         ("Context", ["Scope", "Environment", "Assumptions", "Rules"]),
         ("Behavior", ["Features", "Use cases"]),
         ("", ["Quality Attributes"]),
@@ -222,7 +226,7 @@ def spec_journey(cli, tmp):
     panels = re.findall(r"<details>\n<summary>([^<]+)</summary>\n\n(.+?)\n\n</details>", navigation, re.S)
     assert [label for label, _ in panels] == ["On this page", "Browse specifications"]
     local = panels[0][1]
-    assert panels[1][1].splitlines() == ["- [Specifications](<specifications.md>)"]
+    assert panels[1][1].splitlines() == ["- [Domains](<domains.md>)", "- [Specifications](<specifications.md>)"]
     catalog = (root.parent / "specifications.md").read_text(encoding="utf-8")
     assert "Preserve tasks across restart" in catalog
     for label, source in [
@@ -271,7 +275,7 @@ def spec_journey(cli, tmp):
         assert f"**{inverse}**\n\n- [{related}]" in detail.read_text(encoding="utf-8")
         citations = detail.read_text(encoding="utf-8").partition("**Referenced by**")[2].split("**", 1)[0].strip()
         if collection == "goals":
-            assert citations == "- [Personal task list · Commitment follow-up](<personal-task-list.system.spec-report.md#commitment-follow-up>)"
+            assert citations == "- [Personal task list · Commitment follow-up](<personal-task-list.system.spec-report.md#domain.commitment-follow-up>)"
         else:
             assert not citations
         for page in (root, follow(detail, related)):
@@ -287,15 +291,15 @@ def spec_journey(cli, tmp):
     assert diagram.count('```mermaid') == 1 and 'subgraph owner["Personal task list"]' in diagram
     assert '["Task service"]' in diagram and '(["Task list forms"])' in diagram
     assert "[Task service]" in components and "- [Task list forms]" in interfaces
-    assert components.count("  Contributes to [Commitment follow-up](<#commitment-follow-up>) · Core") == 1
-    assert "Commitment follow-up" not in diagram and "Contributes to" not in interfaces
+    assert components.count("  Domains: [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>) · Core") == 1
+    assert "Commitment follow-up" not in diagram and "Domains:" not in interfaces
     service = follow(root, "Task service").read_text(encoding="utf-8")
-    declaration = overview.split("\n### Commitment follow-up\n", 1)[1].split("\n## Stakeholders", 1)[0]
+    declaration = overview.split("\n### [Commitment follow-up]", 1)[1].split("\n## Stakeholders", 1)[0]
     assert "Core for Personal task list" not in declaration and "(<#commitment-follow-up>)" not in declaration
     assert overview.count("The Waiting view shows which replies are due") == 1
-    assert "- [Task service](<components/task-service/task-service.component.spec-report.md#contributes-to-subdomains>) — The service records which reply is expected and when to follow up." in declaration
-    contribution = service.split("\n## Contributes to subdomains\n", 1)[1].split("\n## ", 1)[0]
-    assert contribution.count("#commitment-follow-up>") == 1
+    assert "- [Task service](<components/task-service/task-service.component.spec-report.md#domain-responsibilities>) — The service records which reply is expected and when to follow up." in declaration
+    contribution = service.split("\n## Domain responsibilities\n", 1)[1].split("\n## ", 1)[0]
+    assert contribution.count("commitment-follow-up.domain.spec-report.md>") == 1
     assert "```mermaid" not in service
     concepts = overview.split("\n## Concepts\n", 1)[1].split("\n## ", 1)[0]
     assert concepts.count("- [Checklist](<concepts/checklist.concept.spec-report.md>)") == 1
@@ -452,8 +456,8 @@ def spec_journey(cli, tmp):
     cli("build", cwd=project)
     # Both anchors exist on the system report. The directory row must link to
     # the specific subdomain declared by Task service.
-    root.write_text(overview.replace("Contributes to [Commitment follow-up](<#commitment-follow-up>)",
-                                     "Contributes to [Commitment follow-up](<#subdomains>)"), encoding="utf-8")
+    root.write_text(overview.replace("Domains: [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>)",
+                                     "Domains: [Commitment follow-up](<#domains>)"), encoding="utf-8")
     report = json.loads(cli("check", "--json", cwd=project, status=1))
     assert "spec.membership" in {item["rule"] for item in report["diagnostics"]}, report
     cli("build", cwd=project)
@@ -499,6 +503,8 @@ def inspect(cli):
         entries = json.loads(cli("list " + kind, "-C", TODO, "--json"))["entries"]
         entry, = [e for e in entries if e["name"] == title]
         assert entry["kind"] == kind and Path(entry["path"]).is_absolute()
+        if kind == "domain":
+            assert not entry.get("system")
         checked = json.loads(cli("check", entry["path"], "-C", TODO, "--json"))
         assert checked["complete"] and checked["summary"]["files_checked"] >= 1
     assert "Preserve tasks across restart" in cli("list requirement", cwd=TODO / "app")

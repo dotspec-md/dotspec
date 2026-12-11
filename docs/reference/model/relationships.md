@@ -110,11 +110,11 @@ Explicit Markdown decomposition under the declared mapping profile.
 - Ordering: authored presentation order; no execution order implied. Cycles: forbidden.
 - Stored inverse: `ConceptUse.owner`; other reverse navigation is derived.
 
-### Component.contributes_to_subdomains
+### Component.domain_responsibilities
 
-[Component](index.md#component) → [Subdomain](index.md#subdomain).
+[Component](index.md#component) → [Domain](index.md#domain).
 
-Business subdomains to which this subject explicitly contributes.
+Business domains in which this subject performs explicitly described work.
 
 - Category: Semantic association. Cardinality: `0..*`.
 - Scope: Explicit acquired targets; cross-system references are permitted.
@@ -446,6 +446,54 @@ Recorded source or inspection evidence.
 - Ordering: single target. Cycles: not-applicable.
 - Stored inverse: `none`; other reverse navigation is derived.
 
+### Domain.glossary
+
+[Domain](index.md#domain) → [GlossaryTerm](index.md#glossaryterm).
+
+Explicitly named terms, in authored order.
+
+- Category: Declaration containment. Cardinality: `0..*`.
+- Scope: Exactly one declaring owner in the same source document.
+- Basis: Explicit Markdown decomposition under the declared mapping profile.
+- Ordering: authored presentation order; no execution order implied. Cycles: forbidden.
+- Stored inverse: `GlossaryTerm.owner`; other reverse navigation is derived.
+
+### DomainAssessment.assessed_domain
+
+[DomainAssessment](index.md#domainassessment) → [Domain](index.md#domain).
+
+Projection of explicit authored references; no semantic inference from prose.
+
+- Category: Semantic association. Cardinality: `0..1`.
+- Scope: Explicit acquired targets; cross-system references are permitted.
+- Basis: Projection of explicit authored references; no semantic inference from prose.
+- Ordering: single target. Cycles: permitted.
+- Stored inverse: `none`; other reverse navigation is derived.
+
+### DomainAssessment.owner
+
+[DomainAssessment](index.md#domainassessment) → [System](index.md#system).
+
+Explicit Markdown decomposition under the declared mapping profile.
+
+- Category: Declaration containment. Cardinality: `1`.
+- Scope: Exactly one declaring owner in the same source document.
+- Basis: Explicit Markdown decomposition under the declared mapping profile.
+- Ordering: single target. Cycles: forbidden.
+- Stored inverse: `System.domain_strategy`; other reverse navigation is derived.
+
+### DomainAssessmentSpecReport.documents
+
+[DomainAssessmentSpecReport](index.md#domainassessmentspecreport) → [DomainAssessment](index.md#domainassessment).
+
+The documented subject, serialized as a relative URI to its authored heading.
+
+- Category: Semantic association. Cardinality: `1`.
+- Scope: One selected subject of the concrete document's corresponding domain class.
+- Basis: Identity of the domain record mapped from the referenced heading.
+- Ordering: single target. Cycles: permitted.
+- Stored inverse: `none`; other reverse navigation is derived.
+
 ### DomainElement.source_document
 
 [DomainElement](index.md#domainelement) → [SourceDocument](index.md#sourcedocument).
@@ -468,6 +516,18 @@ Recorded source or inspection evidence.
 - Scope: Records in this snapshot; source locations retain their original document scope.
 - Basis: Recorded source or inspection evidence.
 - Ordering: single target. Cycles: not-applicable.
+- Stored inverse: `none`; other reverse navigation is derived.
+
+### DomainSpecReport.documents
+
+[DomainSpecReport](index.md#domainspecreport) → [Domain](index.md#domain).
+
+The documented subject, serialized as a relative URI to its authored heading.
+
+- Category: Semantic association. Cardinality: `1`.
+- Scope: One selected subject of the concrete document's corresponding domain class.
+- Basis: Identity of the domain record mapped from the referenced heading.
+- Ordering: single target. Cycles: permitted.
 - Stored inverse: `none`; other reverse navigation is derived.
 
 ### Feature.groups
@@ -496,7 +556,7 @@ The documented subject, serialized as a relative URI to its authored heading.
 
 ### GlossaryTerm.owner
 
-[GlossaryTerm](index.md#glossaryterm) → [System](index.md#system) or [Document](index.md#document).
+[GlossaryTerm](index.md#glossaryterm) → [System](index.md#system) or [Domain](index.md#domain) or [Document](index.md#document).
 
 Checked inverse of canonical membership fields.
 
@@ -504,7 +564,7 @@ Checked inverse of canonical membership fields.
 - Scope: Exactly one declaring owner in the same source document.
 - Basis: Checked inverse of canonical membership fields.
 - Ordering: single target. Cycles: forbidden.
-- Stored inverse: `System.glossary or Document.glossary_terms`; other reverse navigation is derived.
+- Stored inverse: `System.glossary or Domain.glossary or Document.glossary_terms`; other reverse navigation is derived.
 
 ### GlossaryTermSpecReport.documents
 
@@ -1106,30 +1166,6 @@ Explicit Markdown decomposition under the declared mapping profile.
 - Ordering: authored presentation order; no execution order implied. Cycles: forbidden.
 - Stored inverse: `VerificationProcedure.owner`; other reverse navigation is derived.
 
-### Subdomain.owner
-
-[Subdomain](index.md#subdomain) → [System](index.md#system).
-
-Explicit Markdown decomposition under the declared mapping profile.
-
-- Category: Declaration containment. Cardinality: `1`.
-- Scope: Exactly one declaring owner in the same source document.
-- Basis: Explicit Markdown decomposition under the declared mapping profile.
-- Ordering: single target. Cycles: forbidden.
-- Stored inverse: `System.subdomains`; other reverse navigation is derived.
-
-### SubdomainSpecReport.documents
-
-[SubdomainSpecReport](index.md#subdomainspecreport) → [Subdomain](index.md#subdomain).
-
-The documented subject, serialized as a relative URI to its authored heading.
-
-- Category: Semantic association. Cardinality: `1`.
-- Scope: One selected subject of the concrete document's corresponding domain class.
-- Basis: Identity of the domain record mapped from the referenced heading.
-- Ordering: single target. Cycles: permitted.
-- Stored inverse: `none`; other reverse navigation is derived.
-
 ### SubjectReport.documents
 
 [SubjectReport](index.md#subjectreport) → [DomainElement](index.md#domainelement).
@@ -1190,17 +1226,29 @@ Explicit Markdown decomposition under the declared mapping profile.
 - Ordering: authored presentation order; no execution order implied. Cycles: forbidden.
 - Stored inverse: `ConceptUse.owner`; other reverse navigation is derived.
 
-### System.contributes_to_subdomains
+### System.domain_responsibilities
 
-[System](index.md#system) → [Subdomain](index.md#subdomain).
+[System](index.md#system) → [Domain](index.md#domain).
 
-Business subdomains to which this subject explicitly contributes.
+Business domains in which this subject performs explicitly described work.
 
 - Category: Semantic association. Cardinality: `0..*`.
 - Scope: Explicit acquired targets; cross-system references are permitted.
 - Basis: Projection of explicit authored references; no semantic inference from prose.
 - Ordering: unordered. Cycles: permitted.
 - Stored inverse: `none`; other reverse navigation is derived.
+
+### System.domain_strategy
+
+[System](index.md#system) → [DomainAssessment](index.md#domainassessment).
+
+Business concerns assessed from this system's strategic perspective.
+
+- Category: Declaration containment. Cardinality: `0..*`.
+- Scope: Exactly one declaring owner in the same source document.
+- Basis: Explicit Markdown decomposition under the declared mapping profile.
+- Ordering: authored presentation order; no execution order implied. Cycles: forbidden.
+- Stored inverse: `DomainAssessment.owner`; other reverse navigation is derived.
 
 ### System.enclosing_system
 
@@ -1321,18 +1369,6 @@ Stakeholder roles declared by this system, in authored order.
 - Basis: Explicit Markdown decomposition under the declared mapping profile.
 - Ordering: authored presentation order; no execution order implied. Cycles: forbidden.
 - Stored inverse: `SystemStakeholderRole.owner`; other reverse navigation is derived.
-
-### System.subdomains
-
-[System](index.md#system) → [Subdomain](index.md#subdomain).
-
-Business concerns assessed from this system's strategic perspective.
-
-- Category: Declaration containment. Cardinality: `0..*`.
-- Scope: Exactly one declaring owner in the same source document.
-- Basis: Explicit Markdown decomposition under the declared mapping profile.
-- Ordering: authored presentation order; no execution order implied. Cycles: forbidden.
-- Stored inverse: `Subdomain.owner`; other reverse navigation is derived.
 
 ### System.synchronizations
 

@@ -8,6 +8,7 @@ generated_by: dotspec
 - [Acknowledge after commit](<components/task-service/requirements/acknowledge-after-commit.requirement.spec-report.md>) *(Requirements)*
 - [Calendar dates accepted for follow-up](<features/follow-up-when-someone-owes-me-a-reply.feature.sources.md#calendar-dates-accepted-for-follow-up>) *(Follow up when someone owes me a reply)*
 - [Checklist](<concepts/checklist.concept.spec-report.md>) *(Concepts)*
+- [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>) *(Domains)*
 - [Decide what to do about a waiting errand](<use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md>) *(Use cases)*
 - [Durability](<quality/durability/durability.quality-attribute.spec-report.md>) *(Quality attributes)*
 - [Follow up when someone owes me a reply](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>) *(Features)*
