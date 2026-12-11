@@ -23,6 +23,8 @@ details { margin-top: .5rem } summary { cursor: pointer; width: fit-content }
 details form { margin-top: .5rem }
 .wait-fields { max-width: 30rem }
 .wait-fields input { display: block; margin-bottom: .65rem; width: 100% }
+:focus-visible { outline: 3px solid #1554a0; outline-offset: 2px }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .reply { overflow-wrap: anywhere; margin: 0 0 .35rem }
 .follow-up { margin: 0 0 .65rem }
 </style>
@@ -39,10 +41,10 @@ details form { margin-top: .5rem }
 {{if and (eq .State "lists") .Names}}<nav aria-label="Filed lists">{{range .Names}}<a href="/lists?name={{.}}">{{.}}</a>{{end}}</nav>{{end}}
 {{if eq .State "today"}}
 <p><time datetime="{{.Day}}">{{.Day}}</time></p>
-{{if .CalendarConfigured}}<h2>Appointments</h2>
+{{if .CalendarConfigured}}<section aria-labelledby="appointments"><h2 id="appointments">Appointments</h2>
 {{if .CalendarUnavailable}}<p>Calendar unavailable. Check the calendar file and refresh.</p>
-{{else}}<ul>{{range .Events}}<li><time>{{.Time}}</time> · {{.Title}}</li>{{else}}<li>No appointments today.</li>{{end}}</ul>{{end}}{{end}}
-<h2>My plan</h2>
+{{else}}<ul>{{range .Events}}<li><time>{{.Time}}</time> · {{.Title}}</li>{{else}}<li>No appointments today.</li>{{end}}</ul>{{end}}</section>{{end}}
+<section aria-labelledby="plan"><h2 id="plan">My plan</h2>
 {{end}}
 {{if or (eq .State "open") (and (eq .State "lists") (eq .Title "Inbox"))}}
 <form class="add" method="post" action="/tasks">
@@ -54,9 +56,10 @@ details form { margin-top: .5rem }
 {{if and .Tasks (eq .State "waiting")}}<p>Resume a task when you have the next action. Complete it when the result you promised is settled.</p>{{end}}
 <ul>{{range .Tasks}}{{template "task" .}}{{end}}</ul>
 {{if not .Tasks}}{{if eq .State "today"}}<p>No tasks chosen for today. <a href="/lists">Choose from Inbox or a list</a>.</p>{{else if eq .State "lists"}}<p>No tasks in this list.</p>{{else}}<p>No {{.State}} tasks.</p>{{end}}{{end}}
-{{if and (eq .State "today") .Suggestions}}<h2>Suggestions</h2><ul>{{range .Suggestions}}{{template "task" .}}{{end}}</ul>{{end}}
+{{if eq .State "today"}}</section>{{end}}
+{{if and (eq .State "today") .Suggestions}}<section aria-labelledby="suggestions"><h2 id="suggestions">Suggestions</h2><ul>{{range .Suggestions}}{{template "task" .}}{{end}}</ul></section>{{end}}
 </main></body></html>
-{{define "task"}}<li>
+{{define "task"}}<li id="task-{{.ID}}">
   <p class="task">{{.Title}}</p>
   {{if and (eq .State "completed") (ne .From "/completed")}}<p>Completed</p>{{end}}
   {{if .Suggestion}}<p>{{.Suggestion}}</p>{{end}}
@@ -67,42 +70,49 @@ details form { margin-top: .5rem }
   {{end}}
   <div class="actions">
     {{if eq .State "completed"}}
-    <form method="post" action="/tasks/{{.ID}}/reopen">{{template "view" .}}<button>Reopen</button></form>
+    <form method="post" action="/tasks/{{.ID}}/reopen">{{template "view" .}}<button>Reopen{{template "task-name" .}}</button></form>
     {{else}}
     {{if eq .PlanDay .Day}}
-    <form method="post" action="/tasks/{{.ID}}/unplan">{{template "view" .}}<input type="hidden" name="day" value="{{.Day}}"><button>Remove from Today</button></form>
+    <form method="post" action="/tasks/{{.ID}}/unplan">{{template "view" .}}<input type="hidden" name="day" value="{{.Day}}"><button>Remove from Today{{template "task-name" .}}</button></form>
     {{else}}
-    <form method="post" action="/tasks/{{.ID}}/plan">{{template "view" .}}<input type="hidden" name="day" value="{{.Day}}"><button>Add to Today</button></form>
+    <form method="post" action="/tasks/{{.ID}}/plan">{{template "view" .}}<input type="hidden" name="day" value="{{.Day}}"><button>Add to Today{{template "task-name" .}}</button></form>
     {{end}}
-    {{if eq .State "waiting"}}<form method="post" action="/tasks/{{.ID}}/resume">{{template "view" .}}<button>Resume</button></form>{{end}}
-    <form method="post" action="/tasks/{{.ID}}/complete">{{template "view" .}}<button>Complete</button></form>
+    {{if eq .State "waiting"}}<form method="post" action="/tasks/{{.ID}}/resume">{{template "view" .}}<button>Resume{{template "task-name" .}}</button></form>{{end}}
+    <form method="post" action="/tasks/{{.ID}}/complete">{{template "view" .}}<button>Complete{{template "task-name" .}}</button></form>
     {{end}}
   </div>
   {{if ne .State "completed"}}
   {{$label := "Wait for reply"}}{{$action := "wait"}}
   {{if eq .State "waiting"}}{{$label = "Update follow-up"}}{{$action = "update-follow-up"}}{{end}}
-  <details><summary>{{$label}}</summary>
+  <details><summary>{{$label}}{{template "task-name" .}}</summary>
     <form class="wait-fields" method="post" action="/tasks/{{.ID}}/{{$action}}">
       {{template "view" .}}
-      <label for="reply-{{.ID}}">Expected reply</label>
+      <label for="reply-{{.ID}}">Expected reply{{template "task-name" .}}</label>
       <input id="reply-{{.ID}}" name="waiting_for" value="{{.WaitingFor}}" required>
-      <label for="follow-{{.ID}}">Follow-up date</label>
+      <label for="follow-{{.ID}}">Follow-up date{{template "task-name" .}}</label>
       <input id="follow-{{.ID}}" type="date" name="follow_up" value="{{.FollowUp}}" required>
-      <button>{{$label}}</button>
+      <button>{{$label}}{{template "task-name" .}}</button>
     </form>
   </details>
   {{end}}
-  <details><summary>Edit task</summary>
+  <details><summary>Edit task{{template "task-name" .}}</summary>
     <form method="post" action="/tasks/{{.ID}}/rename">
       {{template "view" .}}
-      <label for="name-{{.ID}}">Task name</label>
-      <div class="row"><input id="name-{{.ID}}" name="title" value="{{.Title}}" required><button>Rename</button></div>
+      <label for="name-{{.ID}}">Task name{{template "task-name" .}}</label>
+      <div class="row"><input id="name-{{.ID}}" name="title" value="{{.Title}}" required><button>Rename{{template "task-name" .}}</button></div>
     </form>
     <form method="post" action="/tasks/{{.ID}}/move">
-      {{template "view" .}}<label for="list-{{.ID}}">List name</label>
-      <div class="row"><input id="list-{{.ID}}" name="list" value="{{.ListName}}" required><button>Move to list</button></div>
+      {{template "view" .}}<label for="list-{{.ID}}">List name{{template "task-name" .}}</label>
+      <div class="row"><input id="list-{{.ID}}" name="list" value="{{.ListName}}" required><button>Move to list{{template "task-name" .}}</button></div>
     </form>
-    <form method="post" action="/tasks/{{.ID}}/delete">{{template "view" .}}<button>Delete task</button></form>
+    <form method="post" action="/tasks/{{.ID}}/delete">{{template "view" .}}<button>Delete task{{template "task-name" .}}</button></form>
   </details>
 </li>{{end}}
 {{define "view"}}<input type="hidden" name="view" value="{{.State}}"><input type="hidden" name="from" value="{{.From}}">{{end}}
+{{define "task-name"}}<span class="sr-only"> · {{.Title}}</span>{{end}}
+{{define "conflict"}}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Task changed · To-do</title></head>
+<body><main><h1>This task has changed</h1>
+<p>Your action was not applied. Review the latest state before deciding what to do.</p>
+<a href="/{{.State}}#task-{{.ID}}">Review {{.Title}} ({{.State}})</a>
+</main></body></html>{{end}}

@@ -405,7 +405,7 @@ def spec_journey(cli, tmp):
     quality_section = overview.split("\n## Quality Attributes\n", 1)[1].split("\n## ", 1)[0]
     attribute_source = project / "specs/quality/durability/durability.quality-attribute.spec.md"
     definition = attribute_source.read_text(encoding="utf-8").split("## Definition\n\n", 1)[1].split("\n\n", 1)[0].strip()
-    excerpt = quality_section.split(" — ", 1)[1].split("\n", 1)[0]
+    excerpt = next(row for row in quality_section.splitlines() if row.startswith("- [Durability]")).split(" — ", 1)[1]
     assert excerpt.endswith(" …") and definition.startswith(excerpt[:-2])
     assert definition in qualities.read_text(encoding="utf-8")
     assert "[Acknowledge after commit](" not in quality_section and "[Preserve tasks across restart](" not in quality_section
@@ -415,6 +415,16 @@ def spec_journey(cli, tmp):
                    for _, target, fragment, _ in markdown_links(page))
     assert qualities == project / "specification/quality/durability/durability.quality-attribute.spec-report.md"
     assert promise == project / "specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md"
+    for attribute, title in (("Accessibility", "Identify and change a task by keyboard"),
+                             ("Usability", "Recognize today’s commitments"),
+                             ("User error protection", "Review the current task after a stale action"),
+                             ("Fault tolerance", "Read appointments alongside the plan"),
+                             ("Responsiveness", "Capture a task and open Today promptly")):
+        quality_page = follow(root, attribute)
+        requirement_page = follow(quality_page, title)
+        assert requirement_page == follow(root, title)
+        assert follow(requirement_page, attribute) == quality_page
+        assert "## Verification" in requirement_page.read_text(encoding="utf-8")
     assert follow(qualities, "Acknowledge after commit") == acknowledgement
     assert follow(qualities, "Preserve tasks across restart") == promise
     definitions = follow(qualities, "Source definition")
@@ -465,9 +475,10 @@ def spec_journey(cli, tmp):
     assert follow(follow(root, "Saved follow-up dates across time zones"), "Saved follow-up dates across time zones") == project / ACCEPTANCE
     assert follow(qualities, "Saved follow-up dates across time zones") == project / ACCEPTANCE
     assert [re.fullmatch(r"- \[([^]]+)\]\(<[^>]+>\) — .+", row)[1] for row in requirements if " — " in row] == [
-        "Acknowledge after commit", "File a task without changing its plan", "Keep recorded work available",
-        "Keep Today an explicit choice", "Preserve tasks across restart", "Read appointments alongside the plan",
-        "Show which replies need follow-up"]
+        "Acknowledge after commit", "Capture a task and open Today promptly", "File a task without changing its plan",
+        "Identify and change a task by keyboard", "Keep recorded work available", "Keep Today an explicit choice",
+        "Preserve tasks across restart", "Read appointments alongside the plan", "Recognize today’s commitments",
+        "Review the current task after a stale action", "Show which replies need follow-up"]
     assert follow(root, "Acknowledge after commit") == acknowledgement
     assert "## Refines\n\n[Keep recorded work available]" in promise.read_text(encoding="utf-8")
     assert follow(root, "Work through a list and pick up where I stopped") == use_case
@@ -660,11 +671,11 @@ def quality_convention(cli, tmp):
     with parent.open("a", encoding="utf-8") as file:
         file.write("\nPreserve the owner's acknowledged edits.\n")
     tailored = parent.read_bytes()
-    added = json.loads(cli("new quality-attribute", "fault-tolerance", "--from", "iso-25010-2023", "--json", cwd=project))
-    assert added["added"] == ["fault-tolerance"] and parent.read_bytes() == tailored
+    added = json.loads(cli("new quality-attribute", "faultlessness", "--from", "iso-25010-2023", "--json", cwd=project))
+    assert added["added"] == ["faultlessness"] and parent.read_bytes() == tailored
     cli("build", cwd=project)
     tree = project / "specification"
-    sibling = next(tree.rglob("fault-tolerance.quality-attribute.spec-report.md"))
+    sibling = next(tree.rglob("faultlessness.quality-attribute.spec-report.md"))
     assert follow(sibling, "Reliability") == next(tree.rglob("reliability.quality-attribute.spec-report.md"))
 
     # A catalog term the system has not adopted cannot classify a requirement.

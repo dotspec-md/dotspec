@@ -36,7 +36,7 @@ At breakfast I have time for one stop around my dentist appointment. The books a
    - **Illustrates:** [Read appointments alongside the plan](../requirements/appointments.requirement.spec.md).
 2. I consider the library books in Errands and the return parcel in Inbox. The library is near the dentist, so I choose the books for today.
 3. I review my plan. It contains the books. The parcel is still open in Inbox for another day. I’m ready to get on with my morning.
-   - **Illustrates:** [Keep Today an explicit choice](../requirements/day-plan.requirement.spec.md).
+   - **Illustrates:** [Keep Today an explicit choice](../requirements/day-plan.requirement.spec.md) and [Recognize today’s commitments](../requirements/recognize-plan.requirement.spec.md).
 
 ## Extensions
 

@@ -107,11 +107,15 @@
               {
                 "group": "Requirements",
                 "pages": [
+                  "examples/todo/requirements/capture-a-task-and-open-today-promptly",
                   "examples/todo/requirements/file-a-task-without-changing-its-plan",
+                  "examples/todo/requirements/identify-and-change-a-task-by-keyboard",
                   "examples/todo/requirements/keep-today-an-explicit-choice",
                   "examples/todo/requirements/keep-recorded-work-available",
                   "examples/todo/requirements/preserve-tasks-across-restart",
                   "examples/todo/requirements/read-appointments-alongside-the-plan",
+                  "examples/todo/requirements/recognize-today-s-commitments",
+                  "examples/todo/requirements/review-the-current-task-after-a-stale-action",
                   "examples/todo/requirements/show-which-replies-need-follow-up"
                 ]
               },
@@ -144,7 +148,12 @@
               {
                 "group": "Quality attributes",
                 "pages": [
-                  "examples/todo/quality/durability/durability"
+                  "examples/todo/quality/accessibility/accessibility",
+                  "examples/todo/quality/durability/durability",
+                  "examples/todo/quality/fault-tolerance/fault-tolerance",
+                  "examples/todo/quality/responsiveness/responsiveness",
+                  "examples/todo/quality/usability/usability",
+                  "examples/todo/quality/user-error-protection/user-error-protection"
                 ]
               },
               {

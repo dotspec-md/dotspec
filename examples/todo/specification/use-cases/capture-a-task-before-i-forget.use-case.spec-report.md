@@ -56,7 +56,7 @@ User task.
 
 ## Verification
 
-- [Capture a task by title in Inbox](<../../tests/acceptance.py#L352>)
+- [Capture a task by title in Inbox](<../../tests/acceptance.py#L372>)
 
 ## Related specifications
 

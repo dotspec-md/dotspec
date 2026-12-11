@@ -105,9 +105,9 @@ I can stop after any saved change. The next time I open the list, I see that cha
 
 ## Verification
 
-- [Resume a grocery trip and correct an item](<../../tests/acceptance.py#L366>)
+- [Resume a grocery trip and correct an item](<../../tests/acceptance.py#L386>)
 - [Revisit waiting errands and record the outcome](<../../tests/acceptance.py#L152>)
-- [Recover the last saved state after a failed change](<../../tests/acceptance.py#L443>)
+- [Recover the last saved state after a failed change](<../../tests/acceptance.py#L463>)
 
 ## Related specifications
 

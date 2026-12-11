@@ -1,5 +1,6 @@
 ---
 type: requirement-spec
+quality_attributes: [usability]
 verification:
   - name: File an errand while planning the day
     source: ../../tests/acceptance.py#verify_daily_plan

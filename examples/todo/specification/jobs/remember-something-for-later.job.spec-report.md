@@ -47,7 +47,9 @@ Reduce the time between remembering a task and getting back to what I was doing.
 
 **Supported by**
 
+- [Capture a task and open Today promptly](<../requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>)
 - [File a task without changing its plan](<../requirements/file-a-task-without-changing-its-plan.requirement.spec-report.md>)
+- [Identify and change a task by keyboard](<../requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md>)
 
 ### Fewer forgotten tasks
 

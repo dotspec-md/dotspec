@@ -61,7 +61,9 @@ Reduce the time it takes to decide what to keep and what to leave for later when
 
 **Supported by**
 
+- [Capture a task and open Today promptly](<../requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>)
 - [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>)
+- [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>)
 
 #### Applies to
 

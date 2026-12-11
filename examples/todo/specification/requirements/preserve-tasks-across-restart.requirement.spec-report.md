@@ -56,7 +56,7 @@ A list that loses track of earlier decisions forces the person to reconstruct th
 ## Verification
 
 - [Restart acceptance test](<../../tests/acceptance.py#L181>)
-- [Reopen a saved plan and filed tasks](<../../tests/acceptance.py#L282>)
+- [Reopen a saved plan and filed tasks](<../../tests/acceptance.py#L295>)
 
 ## Related specifications
 

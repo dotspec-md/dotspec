@@ -27,7 +27,7 @@ At breakfast I have time for one stop around my dentist appointment. The books a
    - **Illustrates:** [Read appointments alongside the plan](<../requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>).
 2. I consider the library books in Errands and the return parcel in Inbox. The library is near the dentist, so I choose the books for today.
 3. I review my plan. It contains the books. The parcel is still open in Inbox for another day. I’m ready to get on with my morning.
-   - **Illustrates:** [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>).
+   - **Illustrates:** [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>) and [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>).
 
 ## Extensions
 
@@ -85,7 +85,7 @@ If my available time changes later, I can [adjust my plan](<adjust-my-plan-when-
 
 ## Verification
 
-- [Choose errands around an appointment](<../../tests/acceptance.py#L282>)
+- [Choose errands around an appointment](<../../tests/acceptance.py#L295>)
 
 ---
 

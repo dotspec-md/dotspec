@@ -79,7 +79,7 @@ User task.
 
 ## Verification
 
-- [Review and revise a plan after the dentist moves](<../../tests/acceptance.py#L282>)
+- [Review and revise a plan after the dentist moves](<../../tests/acceptance.py#L295>)
 
 ## Related specifications
 

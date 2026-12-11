@@ -35,9 +35,13 @@ After accepting a change through a task form, Task service redirects the browser
 
 **Applies here**
 
+- [Capture a task and open Today promptly](<../requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>)
 - [File a task without changing its plan](<../requirements/file-a-task-without-changing-its-plan.requirement.spec-report.md>)
+- [Identify and change a task by keyboard](<../requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md>)
 - [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>)
 - [Read appointments alongside the plan](<../requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>)
+- [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>)
+- [Review the current task after a stale action](<../requirements/review-the-current-task-after-a-stale-action.requirement.spec-report.md>)
 - [Show which replies need follow-up](<../requirements/show-which-replies-need-follow-up.requirement.spec-report.md>)
 
 **Provided by**

@@ -83,6 +83,7 @@ Reduce the time it takes after an interruption to identify the next outstanding 
 
 - [Keep recorded work available](<../requirements/keep-recorded-work-available.requirement.spec-report.md>)
 - [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>)
+- [Review the current task after a stale action](<../requirements/review-the-current-task-after-a-stale-action.requirement.spec-report.md>)
 
 #### Applies to
 

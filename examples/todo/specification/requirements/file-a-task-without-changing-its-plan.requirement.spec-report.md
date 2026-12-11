@@ -29,13 +29,17 @@ The owner may have time to jot down an errand before they know where to file it.
 
 ## Verification
 
-- [File an errand while planning the day](<../../tests/acceptance.py#L282>)
+- [File an errand while planning the day](<../../tests/acceptance.py#L295>)
 
 ## Related specifications
 
 **Feature**
 
 - [Today’s plan](<../features/today-s-plan.feature.spec-report.md>)
+
+**Quality attribute**
+
+- [Usability](<../quality/usability/usability.quality-attribute.spec-report.md>)
 
 ---
 

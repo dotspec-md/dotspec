@@ -21,12 +21,12 @@ The [time-zone cases](<durability.quality-attribute.sources.md#saved-follow-up-d
 
 ### Linked
 
-- [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L418>)
+- [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L438>)
 
 ## Verification
 
 - [Recover acknowledged changes after restart](<../../../tests/acceptance.py#L181>)
-- [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L418>) — [Run the acceptance suite on Unix](<../../../tests/acceptance.py#L464>)
+- [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L438>) — [Run the acceptance suite on Unix](<../../../tests/acceptance.py#L484>)
 
 ## Related specifications
 

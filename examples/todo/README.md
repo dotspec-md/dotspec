@@ -78,3 +78,5 @@ To follow the specifications with an installed CLI, run `dotspec docs job` from 
 Ask, “Tell me about the last day when you planned three things and only had time for one. How did you choose, and what happened to the other two?” Let the person describe what actually happened. Ask what changed, what they consulted and how they remembered the tasks they left for later.
 
 Then invite them to try the books, parcel and dentist example. Change the appointment time while they are planning. Ask what they would keep or drop, and where they expect to find the other task tomorrow. With their consent, record their words and where they had to stop and work something out. Compare that observation with the [proposed planning outcome](specs/jobs/plan-my-day.job.spec.md#less-time-deciding-what-still-fits). The form test checks what the app saves. The interview and exercise investigate whether the owner can make the choice more easily.
+
+For the first-time planning pilot, keyboard and screen-reader journeys, and the browser timing benchmark, see the [quality walkthroughs](tests/quality-walkthrough.md).

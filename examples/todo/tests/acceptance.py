@@ -203,8 +203,21 @@ def verify(binary, db):
         after_wait = submit(base, current, repair + "/wait", waiting_for="  Visit time from Lee  ", follow_up=visit_day)
         assert after_wait.entries() == {keys: "Collect keys"}
         # The Complete button in an earlier Open tab belongs to the old state.
-        rejected(409, base, current, repair + "/complete")
-        waiting = page(base, "/waiting")
+        try:
+            submit(base, current, repair + "/complete")
+        except HTTPError as conflict:
+            with conflict:
+                assert conflict.code == 409
+                body = conflict.read().decode()
+                assert "Your action was not applied" in body
+                recovery, = TaskPage(body).links
+        else:
+            raise AssertionError("stale Complete changed a waiting task")
+        task_id = repair.rsplit("/", 1)[1]
+        assert recovery == f"/waiting#task-{task_id}"
+        waiting = page(base, recovery)
+        assert f'id="task-{task_id}"' in waiting.body
+        expect_waiting(waiting, repair, "Visit time from Lee", visit_day, "Follow up now")
         waiting = submit(base, waiting, repair + "/rename", title="Book sink repair")
         expect_waiting(waiting, repair, "Visit time from Lee", visit_day, "Follow up now")
 
@@ -323,6 +336,13 @@ def verify_daily_plan(binary, db):
         calendar.unlink()
         current = page(base, "/")
         assert "Calendar unavailable" in current.body and current.entries() == {books: "Return library books"}
+        submit(base, inbox, parcel + "/plan")
+        assert page(base, "/").entries() == {books: "Return library books", parcel: "Mail parcel"}
+        calendar.write_text(f"date,time,title\n{west_day},16:00,Dentist\n", encoding="utf-8")
+        restored = page(base, "/")
+        assert restored.entries() == {books: "Return library books", parcel: "Mail parcel"}
+        assert "16:00</time> · Dentist" in restored.body and "Calendar unavailable" not in restored.body
+        current = submit(base, restored, parcel + "/unplan")
         submit(base, inbox, parcel + "/wait", waiting_for="Pickup time", follow_up=west_day)
         stale = current
     with running(binary, db, zone="Etc/GMT+12") as base:

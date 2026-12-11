@@ -39,8 +39,8 @@ Yesterday’s choice tells the owner what they meant to do then. Today they may 
 
 ## Verification
 
-- [Choose and revisit a day plan](<../../tests/acceptance.py#L282>)
-- [Return several days after choosing or removing a task](<../../tests/acceptance.py#L393>)
+- [Choose and revisit a day plan](<../../tests/acceptance.py#L295>)
+- [Return several days after choosing or removing a task](<../../tests/acceptance.py#L413>)
 
 ## Related specifications
 

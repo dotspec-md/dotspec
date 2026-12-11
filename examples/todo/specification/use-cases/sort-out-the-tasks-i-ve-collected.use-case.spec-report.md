@@ -90,7 +90,7 @@ User task.
 
 ## Verification
 
-- [Review captured tasks through the Inbox forms](<../../tests/acceptance.py#L352>)
+- [Review captured tasks through the Inbox forms](<../../tests/acceptance.py#L372>)
 
 ## Related specifications
 

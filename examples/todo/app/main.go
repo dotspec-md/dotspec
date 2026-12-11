@@ -286,7 +286,8 @@ func (a app) change(w http.ResponseWriter, r *http.Request) {
 	defer tx.Rollback()
 	state := "open"
 	if action != "" {
-		err := tx.QueryRowContext(ctx, "SELECT state FROM task_list WHERE id = ?", id).Scan(&state)
+		var savedTitle string
+		err := tx.QueryRowContext(ctx, "SELECT state, title FROM task_list WHERE id = ?", id).Scan(&state, &savedTitle)
 		if err == sql.ErrNoRows {
 			http.Error(w, "This entry is no longer on your list.", http.StatusNotFound)
 			return
@@ -296,7 +297,12 @@ func (a app) change(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if state != r.PostForm.Get("view") || !slices.Contains(allowedStates[action], state) {
-			http.Error(w, "This action is no longer available. Return to the list and refresh it.", http.StatusConflict)
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			w.Header().Set("Cache-Control", "no-store")
+			w.WriteHeader(http.StatusConflict)
+			if err := listPage.ExecuteTemplate(w, "conflict", task{ID: id, State: state, Title: savedTitle}); err != nil {
+				log.Print(err)
+			}
 			return
 		}
 	}
