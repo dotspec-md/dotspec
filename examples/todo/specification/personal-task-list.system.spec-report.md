@@ -12,10 +12,10 @@ A personal checklist for errands I want to remember and work I have already fini
 <summary>On this page</summary>
 
 **Intent**\
-[Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Domains](<#domains>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)
+[Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)
 
 **Context**\
-[Scope](<#scope>) · [Environment](<#environment>) · [Assumptions](<#assumptions>) · [Rules](<#rules>)
+[Scope](<#scope>) · [Domains](<#domains>) · [Environment](<#environment>) · [Assumptions](<#assumptions>) · [Rules](<#rules>)
 
 **Behavior**\
 [Features](<#features>) · [Use cases](<#use-cases>)
@@ -57,23 +57,6 @@ Sometimes the next action belongs to someone else. The [follow-up example](<feat
 
 - [Resume unfinished work](<goals.md#resume-unfinished-work>) — Reduce the effort of working out what still needs attention.
 
-## Domains
-
-<a id="domain.commitment-follow-up"></a>
-
-### [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>) · Core
-
-<!-- dotspec-doc {"type":"domain-assessment-spec-report","documents":"../specs/personal-task-list.system.spec.md#commitment-follow-up"} -->
-
-The owner decides which outstanding replies need attention today.
-
-We want people to choose this list because it helps them resume a commitment after someone else has had the next action. [Resume unfinished work](<goals.md#resume-unfinished-work>).
-
-**Systems and components**
-
-- **Personal task list** — The Waiting view shows which replies are due when the owner returns to the list.
-- [Task service](<components/task-service/task-service.component.spec-report.md#domain-responsibilities>) — The service records which reply is expected and when to follow up.
-
 ## Stakeholders
 
 ### List owner
@@ -94,6 +77,23 @@ One person records commitments on one computer and reviews them in Open, Waiting
 ### Out of scope
 
 Sending reminders, reading messages, managing delivery deadlines, sharing lists, synchronizing devices and recovering from loss of the database file.
+
+## Domains
+
+<a id="domain.commitment-follow-up"></a>
+
+### [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>) · Core
+
+<!-- dotspec-doc {"type":"domain-assessment-spec-report","documents":"../specs/personal-task-list.system.spec.md#commitment-follow-up"} -->
+
+The owner decides which outstanding replies need attention today.
+
+We want people to choose this list because it helps them resume a commitment after someone else has had the next action. [Resume unfinished work](<goals.md#resume-unfinished-work>).
+
+**Systems and components**
+
+- **Personal task list** — The Waiting view shows which replies are due when the owner returns to the list.
+- [Task service](<components/task-service/task-service.component.spec-report.md#domain-responsibilities>) — The service records which reply is expected and when to follow up.
 
 ## Environment
 

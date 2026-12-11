@@ -47,27 +47,15 @@ func navGroup(label string, sections ...overviewSection) []overviewSection {
 
 func systemOutline(architecture []overviewSection) []overviewSection {
 	sections := []overviewSection{overviewLead}
-	sections = append(sections, navGroup("Intent", purpose, overview, goals, domains, contributions, stakeholders, overviewDirectory("Job"))...)
-	var context []overviewSection
-	// A top-level field travels with its subsections when the reading order changes.
-	contextFields := [][]string{
-		{"scope", "out_of_scope"},
-		{"environment"},
-		{"assumptions"},
-		{"constraints"},
+	sections = append(sections, navGroup("Intent", purpose, overview, goals, contributions, stakeholders, overviewDirectory("Job"))...)
+	contextField := func(field string, level int) overviewSection {
+		return overviewSection{title: sentenceCase(strings.ReplaceAll(field, "_", " ")), level: level, sources: []string{field}, omitEmptyPassages: true}
 	}
-	for _, fields := range contextFields {
-		for i, field := range fields {
-			level := 2
-			if i > 0 {
-				level = 3
-			}
-			title := sentenceCase(strings.ReplaceAll(field, "_", " "))
-			context = append(context, overviewSection{title: title, level: level, sources: []string{field}, omitEmptyPassages: true})
-		}
-	}
-	context = append(context, overviewDirectory("Rule"))
-	sections = append(sections, navGroup("Context", context...)...)
+	sections = append(sections, navGroup("Context",
+		contextField("scope", 2), contextField("out_of_scope", 3), domains,
+		contextField("environment", 2), contextField("assumptions", 2), contextField("constraints", 2),
+		overviewDirectory("Rule"),
+	)...)
 	sections = append(sections, navGroup("Behavior", features, overviewDirectory("UseCase"))...)
 	sections = append(sections, qualityAttributes, overviewDirectory("Requirement"))
 	sections = append(sections, navGroup("Design", concepts, synchronizations)...)

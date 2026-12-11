@@ -69,11 +69,11 @@ Expand **On this page** to jump to a section in reading order. On a system repor
 | Purpose | The system’s authored purpose |
 | Overview | The authors’ explanation of what the system is and how its parts fit together |
 | Goals | Authored goals. Select a named goal to read its full statement and see which specifications support it. |
-| Domains | The system’s assessments in source order. Each linked domain heading gives the strategic role. The business activity, rationale and responsibilities appear together. |
 | Domain responsibilities | Authored work in domains. On systems, passages about locally assessed domains appear alongside the assessment. On components this section follows Responsibilities. |
 | Stakeholders | Named stakeholder roles in source order, each with its description and a heading that jobs and use cases can link to |
 | Jobs | Linked jobs with their authored job statements |
 | Scope | The work, people and situations the system serves, followed by agreed exclusions under **Out of scope** |
+| Domains | The system’s assessments in source order. Each linked domain heading gives the strategic role. The business activity, rationale and responsibilities appear together. |
 | Environment | Conditions in the surrounding world that help explain the requirements |
 | Assumptions | Named premises in declaration order. Follow a premise to its full statement, basis, applicability and the requirements that rely on it. |
 | Constraints | Externally imposed limits on the solutions available for this system |

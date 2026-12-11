@@ -208,8 +208,8 @@ def spec_journey(cli, tmp):
                for _, target, _, _ in markdown_links(page))
     overview = root.read_text(encoding="utf-8")
     navigation_groups = [
-        ("Intent", ["Purpose", "Overview", "Goals", "Domains", "Stakeholders", "Jobs"]),
-        ("Context", ["Scope", "Environment", "Assumptions", "Rules"]),
+        ("Intent", ["Purpose", "Overview", "Goals", "Stakeholders", "Jobs"]),
+        ("Context", ["Scope", "Domains", "Environment", "Assumptions", "Rules"]),
         ("Behavior", ["Features", "Use cases"]),
         ("", ["Quality Attributes"]),
         ("", ["Requirements"]),
@@ -294,7 +294,7 @@ def spec_journey(cli, tmp):
     assert components.count("  Domains: [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>) · Core") == 1
     assert "Commitment follow-up" not in diagram and "Domains:" not in interfaces
     service = follow(root, "Task service").read_text(encoding="utf-8")
-    declaration = overview.split("\n### [Commitment follow-up]", 1)[1].split("\n## Stakeholders", 1)[0]
+    declaration = overview.split("\n### [Commitment follow-up]", 1)[1].split("\n## ", 1)[0]
     assert "Core for Personal task list" not in declaration and "(<#commitment-follow-up>)" not in declaration
     assert overview.count("The Waiting view shows which replies are due") == 1
     assert "- [Task service](<components/task-service/task-service.component.spec-report.md#domain-responsibilities>) — The service records which reply is expected and when to follow up." in declaration
