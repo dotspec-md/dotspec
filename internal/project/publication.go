@@ -106,9 +106,9 @@ func prepare(snapshot *model.Snapshot) (*specdoc.Plan, error) {
 	if err != nil {
 		return nil, err
 	}
-	assessment, err := verification.Assess(spec, root, evidence)
+	assessment, err := verification.Assess(spec, evidence)
 	if err != nil {
 		return nil, err
 	}
-	return specdoc.Generate(snapshot, spec, assessment)
+	return specdoc.Generate(spec, assessment)
 }

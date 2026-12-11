@@ -2,6 +2,7 @@ package specdoc
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/dotspec-md/dotspec/internal/mermaid"
@@ -17,79 +18,37 @@ type architectureView struct {
 	partners               []string
 }
 
-// Ordinary Markdown links resolve to heading fragments. Only a link under
-// Contracts to the interface declaration itself belongs in this diagram.
 func (p *planner) indexInterfaceContracts() {
-	interfaces := make(map[string]string)
-	for _, s := range p.subjects {
-		if s.kind() == "Interface" {
-			interfaces[s.name.node] = id(s.r)
-			interfaces[id(s.r)] = id(s.r)
-		}
-	}
-	for _, fragment := range p.snapshot.Fragments {
-		if target := interfaces[attr(fragment, "content_node")]; target != "" {
-			interfaces[id(fragment)] = target
-		}
-	}
-	for _, ref := range p.snapshot.References {
-		if attr(ref, "context_field") != "contracts.content" {
-			continue
-		}
-		part := p.pages[attr(ref, "context_owner")]
-		target := interfaces[attr(model.Object(ref["resolution"]), "target")]
-		if part != nil && target != "" {
-			part.contractInterfaces = append(part.contractInterfaces, target)
-		}
+	for _, part := range p.subjects {
+		part.contractInterfaces = p.spec.ContractInterfaces(id(part.r))
 	}
 }
 
 func (p *planner) architecture(owner *subject) architectureView {
 	v := architectureView{owner: owner}
-	for _, s := range p.subjects {
-		if attr(s.r, "part_of") == id(owner.r) {
-			switch s.kind() {
-			case "System":
-				v.subsystems = append(v.subsystems, s)
-			case "Component":
-				v.components = append(v.components, s)
-			}
-		}
-	}
-	interfaces := func(field string) []*subject {
-		var entries []*subject
-		for _, target := range model.Strings(owner.r[field]) {
+	boundary := p.spec.Boundary(id(owner.r))
+	pages := func(ids []string) []*subject {
+		var parts []*subject
+		for _, target := range ids {
 			if s := p.pages[target]; s != nil {
-				entries = append(entries, s)
+				parts = append(parts, s)
 			}
 		}
-		return entries
+		return parts
 	}
-	v.provided = interfaces("provided_interfaces")
-	v.required = interfaces("required_interfaces")
-	for _, target := range model.Strings(owner.r["interacts_with"]) {
-		// A declared interaction with a constituent is preserved in the text.
-		// Only partners outside the structural boundary go outside the box.
-		if p.insideBoundary(target, id(owner.r)) {
-			continue
-		}
+	v.subsystems = pages(boundary.Subsystems)
+	v.components = pages(boundary.Components)
+	// Structure follows source order. Interface lists retain declaration order.
+	slices.SortFunc(v.subsystems, compareSubjects)
+	slices.SortFunc(v.components, compareSubjects)
+	v.provided = pages(boundary.Provided)
+	v.required = pages(boundary.Required)
+	for _, target := range boundary.Partners {
 		if name := attr(p.nodes[nameNode(p.elements[target])], "decoded_text"); name != "" {
 			v.partners = append(v.partners, name)
 		}
 	}
 	return v
-}
-
-func (p *planner) insideBoundary(target, owner string) bool {
-	seen := map[string]bool{}
-	for target != "" && !seen[target] {
-		if target == owner {
-			return true
-		}
-		seen[target] = true
-		target = attr(p.elements[target], "part_of")
-	}
-	return false
 }
 
 func (v architectureView) diagram(structure, boundary bool) string {

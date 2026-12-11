@@ -3,9 +3,10 @@ package specdoc
 import (
 	"slices"
 
-	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
+
+	"github.com/dotspec-md/dotspec/internal/model"
 )
 
 func isDetailCollection(title string) bool {
@@ -87,7 +88,7 @@ func (p *planner) indexEntryReferences() {
 			}
 		}
 	}
-	for _, ref := range p.snapshot.References {
+	for _, ref := range p.material.References {
 		h := entries[p.targets[attr(model.Object(ref["resolution"]), "target")]]
 		src := p.sources[attr(ref, "source_document")]
 		n := p.nodes[attr(ref, "content_node")]

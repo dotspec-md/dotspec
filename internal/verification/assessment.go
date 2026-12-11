@@ -25,12 +25,12 @@ type Observation struct {
 
 // Assess does not read files or execute checks. An observation names the
 // declaring subject as well as the procedure, since subjects may share one.
-func Assess(spec *model.Specification, root string, evidence Evidence) (Assessment, error) {
-	subjects, err := spec.VerificationSubjects(root)
+func Assess(spec *model.Specification, evidence Evidence) (Assessment, error) {
+	subjects, err := spec.VerificationSubjects()
 	if err != nil {
 		return Assessment{}, err
 	}
-	return assess(subjects, spec.WholeProject(root), evidence)
+	return assess(subjects, spec.WholeProject(), evidence)
 }
 
 func assess(subjects []model.VerificationSubject, complete bool, evidence Evidence) (Assessment, error) {

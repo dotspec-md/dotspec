@@ -13,7 +13,7 @@ Represents inspected material as a source-backed snapshot and resolves the relat
 
 ## Responsibilities
 
-Represent each [subject](../../../specs/concepts/specification-subject.concept.spec.md) and its [declared relationships](../../../specs/concepts/specification-relationship.concept.spec.md). Retain [source locations and unresolved content](../../../specs/requirements/model-source-fidelity.requirement.spec.md). Validate saved representations and identify the native sources and procedures declared for each subject.
+Represent each [subject](../../../specs/concepts/specification-subject.concept.spec.md) and its [declared relationships](../../../specs/concepts/specification-relationship.concept.spec.md). Retain [source locations and unresolved content](../../../specs/requirements/model-source-fidelity.requirement.spec.md). Distinguish the declaring owner, the selected system and the parts a requirement applies to. Resolve domain assessments from the perspective of each system. Validate saved representations and identify the native sources and procedures declared for each subject.
 
 ## Boundary
 
@@ -29,4 +29,4 @@ The [specification snapshot](../../../specs/dotspec.system.spec.md#specification
 
 ## Implementation
 
-[Export](../export.go) maps inspected sources. [Validation](../validation.go) checks saved snapshots. [Product composition](../product.go) and [source declarations](../declarations.go) supply the data used for publication.
+[Export](../export.go) maps inspected sources. [Validation](../validation.go) checks saved snapshots. The [specification](../specification.go) indexes [relationships and assessments](../relationships.go), [boundaries and applicability](../boundaries.go), [product membership](../product.go) and [source declarations](../declarations.go) from the same inspection or saved snapshot.

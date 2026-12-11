@@ -13,7 +13,7 @@ Keep the domain definition independent and show its strategic role in the contex
 
 ## Applies to
 
-**Targets:** [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+**Targets:** [Specification model](<../components/specification-model/specification-model.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
 
 ### Conditions
 
@@ -47,6 +47,7 @@ One system can differentiate itself through a capability that another treats as 
 
 ## Verification
 
+- [Check system boundaries, domain roles and contracts in live and saved specifications](<../../internal/model/boundaries_test.go#L68>)
 - [Compare two independent assessments](<../../internal/integration/testdata/domain-strategy.txtar>)
 - [Follow published routes and detect regressions](<../../scripts/check-example/check.py>)
 

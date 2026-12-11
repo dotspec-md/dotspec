@@ -4,11 +4,15 @@ import "path/filepath"
 
 // Specification indexes the decisions in one inspection or saved snapshot.
 // Keep the source snapshot immutable for the lifetime of the view. Queries
-// return values rather than exposing the index or the interchange records.
+// return values. Only Material shares the original source records.
 type Specification struct {
-	snapshot *Snapshot
-	resolver *designResolver
-	subjects map[string]Subject
+	snapshot         *Snapshot
+	resolver         *designResolver
+	subjects         map[string]Subject
+	graph            relationshipIndex
+	assessments      map[assessmentKey]DomainAssessment
+	responsibilities map[string][]Reference
+	contracts        map[string][]string
 }
 
 // Subject distinguishes the declaring source and its owner from the system
@@ -33,7 +37,20 @@ func NewSpecification(s *Snapshot) *Specification {
 		g.subjects[id] = Subject{ID: id, Name: d.name(r), Kind: String(r, "kind"), Source: String(source, "locator"),
 			Owner: owner, System: String(r, "specification_system"), Parent: String(r, "part_of"), Selected: source["selected"] == true}
 	}
+	g.indexRelationships()
 	return g
+}
+
+// SourceMaterial exposes the original read-only passages and locations for
+// faithful rendering. Semantic queries use the same acquisition.
+type SourceMaterial struct {
+	ProjectName                                                       string
+	Documents, Sources, Elements, References, Fragments, ContentNodes []Record
+}
+
+func (g *Specification) Material() SourceMaterial {
+	s := g.snapshot
+	return SourceMaterial{ProjectName: String(Object(s.Scope["project"]), "name"), Documents: s.Documents, Sources: s.Sources, Elements: s.Elements, References: s.References, Fragments: s.Fragments, ContentNodes: s.ContentNodes}
 }
 
 func (g *Specification) Subject(id string) (Subject, bool) {
@@ -52,8 +69,23 @@ func (g *Specification) Root() string {
 }
 
 // WholeProject distinguishes an unknown subject from one outside a selection.
-func (g *Specification) WholeProject(root string) bool {
+func (g *Specification) WholeProject() bool {
 	scope := g.snapshot.Scope
 	roots := Strings(scope["roots"])
-	return len(roots) == 1 && roots[0] == filepath.ToSlash(root) && scope["inspection_complete"] == true
+	project := String(Object(scope["project"]), "root")
+	return len(roots) == 1 && (project == "" || roots[0] == project) && scope["inspection_complete"] == true &&
+		len(Strings(scope["selected_spec_types"])) == len(compiledModel().catalog.Enums["SpecificationType"])
+}
+
+// Inside tests physical containment, including the boundary itself.
+func (g *Specification) Inside(target, owner string) bool {
+	seen := map[string]bool{}
+	for target != "" && !seen[target] {
+		if target == owner {
+			return true
+		}
+		seen[target] = true
+		target = g.subjects[target].Parent
+	}
+	return false
 }

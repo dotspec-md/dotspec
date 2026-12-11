@@ -7,9 +7,10 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/yuin/goldmark/util"
+
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/specfile"
-	"github.com/yuin/goldmark/util"
 )
 
 // addSourceContracts runs against the complete subject, heading, and collection
@@ -201,14 +202,14 @@ func addSourceContracts(p *planner) error {
 	}
 	// Read typed relation facts independently of the renderer's choice to
 	// present a relation inline, beside a section or in a related-items list.
-	for _, a := range p.snapshot.Relationships() {
-		projection := attr(a, "projection_path")
+	for a := range p.spec.Relationships() {
+		projection := a.Projection
 		rel, ok := reportRelation(projection)
 		// Contributions are checked at the authored passage and at the domain.
 		if !ok || rel.reverse.label == "Systems and components" {
 			continue
 		}
-		left, right := attr(a, "subject"), attr(a, "object")
+		left, right := a.Subject, a.Object
 		for i, edge := range [][2]string{{left, right}, {right, left}} {
 			from := p.ownerPage(p.elements[edge[0]])
 			source, destination := p.targets[edge[0]], p.targets[edge[1]]

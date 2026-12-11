@@ -145,11 +145,11 @@ func TestSystemNarrativeSectionsAndGoals(t *testing.T) {
 		t.Fatal("goals are a section narrative with declared members", sys["goals"])
 	}
 	projected := map[string]int{}
-	for _, a := range s.Relationships() {
-		if !slices.Contains(compiledModel().catalog.Projections, String(a, "projection_path")) {
+	for a := range NewSpecification(s).Relationships() {
+		if !slices.Contains(compiledModel().catalog.Projections, a.Projection) {
 			t.Fatal("assertions are views of declared projection paths", a)
 		}
-		projected[String(a, "projection_path")]++
+		projected[a.Projection]++
 	}
 	if projected["System.goals"] != 1 {
 		t.Fatal("every declaration membership is projected", projected)

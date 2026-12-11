@@ -82,8 +82,8 @@ func TestExplicitSemanticRelationships(t *testing.T) {
 		}
 	}
 	projections := map[string]int{}
-	for _, a := range s.Relationships() {
-		projections[String(a, "projection_path")]++
+	for a := range NewSpecification(s).Relationships() {
+		projections[a.Projection]++
 	}
 	for path, count := range map[string]int{"UseCase.subject_system": 1, "TraceableElement.supports": 2, "Rule.applies_to": 1, "Requirement.applies_to": 1} {
 		if projections[path] != count {
@@ -110,8 +110,8 @@ func TestContextualLinksDoNotAssertSemanticRelations(t *testing.T) {
 		}
 	}
 	s := conformanceExport(t, root).Snapshot
-	for _, a := range s.Relationships() {
-		if slices.Contains([]string{"UseCase.subject_system", "TraceableElement.supports", "Requirement.applies_to", "Rule.applies_to"}, String(a, "projection_path")) {
+	for a := range NewSpecification(s).Relationships() {
+		if slices.Contains([]string{"UseCase.subject_system", "TraceableElement.supports", "Requirement.applies_to", "Rule.applies_to"}, a.Projection) {
 			t.Fatal("citation inferred a domain claim", a)
 		}
 	}

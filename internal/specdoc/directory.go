@@ -125,7 +125,7 @@ func (sf *sourceFile) headingAt(pos int) *heading {
 // Each mapped question supplies its wording and owning subject. Multiple list
 // items can share the same section link and must remain separate entries.
 func (p *planner) indexOpenQuestions() {
-	for _, r := range p.snapshot.Elements {
+	for _, r := range p.material.Elements {
 		src := p.sources[attr(r, "source_document")]
 		if src == nil {
 			continue

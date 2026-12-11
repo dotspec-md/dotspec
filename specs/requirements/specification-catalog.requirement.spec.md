@@ -2,6 +2,8 @@
 type: requirement-spec
 quality_attributes: [usability]
 verification:
+  - name: Check system boundaries, domain roles and contracts in live and saved specifications
+    source: ../../internal/model/boundaries_test.go#TestSystemDomainAndContractQueries
   - name: Catalog a suite and resolve its declarations
     source: ../../internal/integration/testdata/catalog.txtar
   - name: Publish native sources under their declared categories
@@ -12,7 +14,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
+**Targets:** [Specification model](../../internal/model/specs/specification-model.component.spec.md) and [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
 
 ### Conditions
 

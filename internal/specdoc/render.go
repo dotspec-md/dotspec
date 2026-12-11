@@ -12,10 +12,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/dotspec-md/dotspec/internal/model"
-	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/text"
+
+	"github.com/dotspec-md/dotspec/internal/model"
+	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
 type writer struct {
@@ -617,13 +618,13 @@ func linkTitle(n model.Record) string {
 
 func (p *planner) indexRelationships() {
 	p.routes = map[string][]route{}
-	for _, a := range p.snapshot.Relationships() {
-		projection := attr(a, "projection_path")
+	for a := range p.spec.Relationships() {
+		projection := a.Projection
 		rel, ok := reportRelation(projection)
 		if !ok {
 			continue
 		}
-		left, right := p.elements[attr(a, "subject")], p.elements[attr(a, "object")]
+		left, right := p.elements[a.Subject], p.elements[a.Object]
 		add := func(from, to model.Record, caption relationCaption, forward bool) {
 			dest := p.targets[id(to)]
 			h := nameNode(from)

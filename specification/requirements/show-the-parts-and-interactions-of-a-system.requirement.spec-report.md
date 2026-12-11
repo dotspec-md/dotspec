@@ -13,7 +13,7 @@ Distinguish what a system contains from what its parts communicate with and whic
 
 ## Applies to
 
-**Targets:** [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+**Targets:** [Specification model](<../components/specification-model/specification-model.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
 
 ### Conditions
 
@@ -35,6 +35,7 @@ A change to a contract affects callers that a containment diagram alone cannot i
 
 ## Verification
 
+- [Check system boundaries, domain roles and contracts in live and saved specifications](<../../internal/model/boundaries_test.go#L68>)
 - [Distinguish interactions and contract edges](<../../internal/specdoc/render_test.go#L16>)
 - [Follow published routes and detect regressions](<../../scripts/check-example/check.py>)
 

@@ -13,7 +13,7 @@ Include each subject once per applicable directory, preserving distinct subjects
 
 ## Applies to
 
-**Targets:** [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+**Targets:** [Specification model](<../components/specification-model/specification-model.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
 
 ### Conditions
 
@@ -39,6 +39,7 @@ Someone changing one component needs both its local promises and the shared requ
 
 ## Verification
 
+- [Check ownership, applicability and feature links in live and saved specifications](<../../internal/model/boundaries_test.go#L9>)
 - [Inspect component and subsystem boundaries](<../../internal/cli/build_test.go#L91>)
 - [Keep definitions and named uses distinct](<../../internal/cli/build_test.go#L817>)
 - [Verify scoped links and directory membership](<../../internal/specdoc/files_test.go#L161>)

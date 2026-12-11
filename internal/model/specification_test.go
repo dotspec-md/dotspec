@@ -109,8 +109,8 @@ type: feature-spec
 	}
 	for kind, object := range map[string]Record{"System.required_interfaces": required, "System.provided_interfaces": provided} {
 		count := 0
-		for _, a := range s.Relationships() {
-			if String(a, "projection_path") == kind && a["subject"] == sys["id"] && a["object"] == object["id"] {
+		for a := range NewSpecification(s).Relationships() {
+			if a.Projection == kind && a.Subject == sys["id"] && a.Object == object["id"] {
 				count++
 			}
 		}

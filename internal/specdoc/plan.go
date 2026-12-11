@@ -91,7 +91,7 @@ type planner struct {
 	spec              *model.Specification
 	catalogReferences map[string]model.Record
 	root              string
-	snapshot          *model.Snapshot
+	material          model.SourceMaterial
 	plan              *Plan
 	sources           map[string]*sourceFile
 	nodes, elements   map[string]model.Record
@@ -103,8 +103,7 @@ type planner struct {
 	glossaryTargets    map[string]map[string]string // scoped routes for terms shared between systems
 	routes             map[string][]route
 	domainDescriptions map[string]string
-	domainStrategy     map[string]map[string]model.Record // system and domain IDs to their assessment
-	contributors       map[string][]*contributionBlock    // domain name node to authored passages
+	contributors       map[string][]*contributionBlock // domain name node to authored passages
 }
 
 type entry struct {
@@ -124,8 +123,8 @@ var families = map[string]string{
 	"Job": "jobs", "UseCase": "use-cases", "Concept": "concepts",
 }
 
-func Generate(snapshot *model.Snapshot, spec *model.Specification, assessment verification.Assessment) (*Plan, error) {
-	p := &planner{spec: spec, assessment: assessment, root: spec.Root(), snapshot: snapshot, plan: &Plan{Pages: map[string]*Page{}}, sources: map[string]*sourceFile{}, nodes: map[string]model.Record{}, elements: map[string]model.Record{}, pages: map[string]*subject{}, targets: map[string]string{}, glossaryTargets: map[string]map[string]string{}}
+func Generate(spec *model.Specification, assessment verification.Assessment) (*Plan, error) {
+	p := &planner{spec: spec, assessment: assessment, root: spec.Root(), material: spec.Material(), plan: &Plan{Pages: map[string]*Page{}}, sources: map[string]*sourceFile{}, nodes: map[string]model.Record{}, elements: map[string]model.Record{}, pages: map[string]*subject{}, targets: map[string]string{}, glossaryTargets: map[string]map[string]string{}}
 	if err := p.read(); err != nil {
 		return nil, err
 	}
@@ -151,13 +150,13 @@ func nameNode(r model.Record) string {
 }
 func (p *planner) read() error {
 	glossarySources := map[string]bool{}
-	for _, doc := range p.snapshot.Documents {
+	for _, doc := range p.material.Documents {
 		p.elements[id(doc)] = doc
 		if doc["glossary_terms"] != nil {
 			glossarySources[attr(doc, "source")] = true
 		}
 	}
-	for _, r := range p.snapshot.Sources {
+	for _, r := range p.material.Sources {
 		if selected, _ := r["selected"].(bool); !selected && !glossarySources[id(r)] {
 			continue
 		}
@@ -179,17 +178,17 @@ func (p *planner) read() error {
 	// are authored body content and must remain inside their original block.
 	top := map[string]bool{}
 	roots := map[string]bool{}
-	for _, d := range p.snapshot.Documents {
+	for _, d := range p.material.Documents {
 		roots[attr(d, "root")] = true
 	}
-	for _, n := range p.snapshot.ContentNodes {
+	for _, n := range p.material.ContentNodes {
 		if roots[id(n)] {
 			for _, c := range model.Strings(n["children"]) {
 				top[c] = true
 			}
 		}
 	}
-	for _, n := range p.snapshot.ContentNodes {
+	for _, n := range p.material.ContentNodes {
 		p.nodes[id(n)] = n
 		sf := p.sources[attr(model.Object(n["span"]), "source")]
 		if sf == nil {
@@ -210,7 +209,7 @@ func (p *planner) read() error {
 			sf.links = append(sf.links, n)
 		}
 	}
-	for _, f := range p.snapshot.Fragments {
+	for _, f := range p.material.Fragments {
 		if h := headingByNode[attr(f, "content_node")]; h != nil && attr(f, "generated_anchor") != "" {
 			h.anchor = attr(f, "generated_anchor")
 		}
@@ -241,20 +240,21 @@ func (p *planner) read() error {
 		})
 	}
 	rolePositions := map[string]int{}
-	for _, n := range p.snapshot.ContentNodes {
+	for _, n := range p.material.ContentNodes {
 		if attr(n, "field_path") == "strategic_role" {
 			rolePositions[attr(n, "field_owner")] = position(n, "start")
 		}
 	}
-	for _, r := range p.snapshot.Elements {
+	for _, r := range p.material.Elements {
 		p.elements[id(r)] = r
 		sf := p.sources[attr(r, "source_document")]
 		h := headingByNode[nameNode(r)]
 		if h != nil {
 			h.subjectKind = attr(r, "kind")
 			if h.subjectKind == "DomainAssessment" {
-				h.assessmentRole = strategicRole(r)
 				h.assessedDomain = attr(r, "assessed_domain")
+				assessment, _ := p.spec.Assessment(attr(r, "owner"), h.assessedDomain)
+				h.assessmentRole = strategicRole(assessment.Role)
 				if pos, found := rolePositions[id(r)]; found {
 					start := strings.LastIndexByte(sf.data[:pos], '\n') + 1
 					end := strings.IndexByte(sf.data[pos:], '\n')
@@ -293,13 +293,12 @@ func (p *planner) read() error {
 			return fmt.Errorf("%s: expected one standalone report for the source title, found %d", source.path, count)
 		}
 	}
-	slices.SortFunc(p.subjects, func(a, b *subject) int {
-		if n := strings.Compare(a.source.path, b.source.path); n != 0 {
-			return n
-		}
-		return cmp.Compare(a.name.start, b.name.start)
-	})
+	slices.SortFunc(p.subjects, compareSubjects)
 	return nil
+}
+
+func compareSubjects(a, b *subject) int {
+	return cmp.Or(strings.Compare(a.source.path, b.source.path), cmp.Compare(a.name.start, b.name.start))
 }
 
 func (s *subject) slug() string {
@@ -340,16 +339,19 @@ func (s *subject) collectionDir() string {
 
 func (p *planner) place() error {
 	var roots []*subject
-	members := map[string]model.ProductMember{}
+	members := map[string]string{}
 	for _, s := range p.subjects {
 		if s.kind() == "System" && p.pages[attr(s.r, "part_of")] == nil {
 			roots = append(roots, s)
-			product, err := p.snapshot.Product(id(s.r))
+			product, err := p.spec.Product(id(s.r))
 			if err != nil {
 				return err
 			}
 			for _, member := range product.Members {
-				members[member.ID] = member
+				members[member.ID] = member.System
+				for _, key := range member.Elements {
+					members[key] = member.System
+				}
 			}
 		}
 	}
@@ -370,7 +372,7 @@ func (p *planner) place() error {
 		p.governing = roots[0]
 		p.governing.placeOverview("specification")
 	} else {
-		title := attr(model.Object(p.snapshot.Scope["project"]), "name")
+		title := p.material.ProjectName
 		if title == "" {
 			title = "Specifications"
 		}
@@ -384,39 +386,17 @@ func (p *planner) place() error {
 			s.navigationParent = p.governing
 			continue
 		}
-		member, found := members[id(s.r)]
+		system, found := members[id(s.r)]
+		parent := p.pages[p.spec.Enclosing(id(s.r))]
 		if !found {
-			owner := p.elements[attr(s.r, "owner")]
-			for owner != nil {
-				if member, found = members[id(owner)]; found {
-					break
-				}
-				owner = p.elements[attr(owner, "owner")]
-			}
-		}
-		if !found {
-			if parent := p.pages[attr(s.r, "owner")]; parent != nil && parent.externalSystem {
+			if parent != nil && parent.externalSystem {
 				s.navigationParent = parent
 				continue
 			}
 			return fmt.Errorf("%s: cannot place %s in a selected system", s.source.path, s.name.title)
 		}
-		s.system = p.pages[member.System]
-		switch s.kind() {
-		case "System", "Component":
-			parent := p.pages[attr(s.r, "part_of")]
-			if parent != nil && (s.kind() == "System" || members[id(parent.r)].System == member.System) {
-				s.navigationParent = parent
-			}
-		default:
-			s.navigationParent = p.pages[attr(s.r, "owner")]
-			if s.navigationParent == nil {
-				owner := p.pages[attr(s.r, "specification_owner")]
-				if owner != nil && members[id(owner.r)].System == member.System {
-					s.navigationParent = owner
-				}
-			}
-		}
+		s.system = p.pages[system]
+		s.navigationParent = parent
 		if s.navigationParent == nil {
 			s.navigationParent = s.system
 		}
@@ -513,7 +493,7 @@ func (p *planner) indexTargets() {
 
 	for _, s := range p.subjects {
 		// Concept uses are listed under their concepts; see indexConceptDefinitions.
-		if s != p.governing && s.kind() != "ConceptUse" {
+		if s != p.governing && s.kind() != "ConceptUse" && (s.externalSystem || (s.kind() != "Requirement" && s.kind() != "Rule")) {
 			owner := s.navigationParent
 			if s.kind() == "SystemQualityAttribute" {
 				owner = s.system
@@ -526,10 +506,10 @@ func (p *planner) indexTargets() {
 	}
 	for _, s := range p.subjects {
 		if s.kind() == "Rule" || s.kind() == "Requirement" {
-			for _, target := range model.Strings(s.r["applies_to"]) {
-				if owner := p.pages[target]; owner != nil && (owner.kind() == "System" || owner.kind() == "Component") {
+			for _, target := range p.spec.ObligationScopes(id(s.r)) {
+				if owner := p.pages[target]; owner != nil {
 					e := entry{title: s.name.title, target: s.file, preview: subjectPreview(s)}
-					owner.includeMember(s.collectionType(), e)
+					owner.index(s.collectionType()).add(e)
 				}
 			}
 		}
@@ -574,12 +554,12 @@ func (p *planner) indexTargets() {
 		}
 	}
 	rolePositions := map[string]int{}
-	for _, n := range p.snapshot.ContentNodes {
+	for _, n := range p.material.ContentNodes {
 		if attr(n, "field_path") == "strategic_role" {
 			rolePositions[attr(n, "field_owner")] = position(n, "start")
 		}
 	}
-	for _, r := range p.snapshot.Elements {
+	for _, r := range p.material.Elements {
 		if dest := p.targets[nameNode(r)]; dest != "" {
 			p.targets[id(r)] = dest
 		}
@@ -596,17 +576,17 @@ func (p *planner) indexTargets() {
 		}
 	}
 	// Map source paths and their authored or generated fragments as link targets.
-	for _, f := range p.snapshot.Fragments {
+	for _, f := range p.material.Fragments {
 		node := attr(f, "content_node")
 		dest := p.targets[node]
 		if dest == "" {
 			rolePositions := map[string]int{}
-			for _, n := range p.snapshot.ContentNodes {
+			for _, n := range p.material.ContentNodes {
 				if attr(n, "field_path") == "strategic_role" {
 					rolePositions[attr(n, "field_owner")] = position(n, "start")
 				}
 			}
-			for _, r := range p.snapshot.Elements {
+			for _, r := range p.material.Elements {
 				if attr(r, "source_fragment") == id(f) {
 					dest = p.targets[id(r)]
 					break

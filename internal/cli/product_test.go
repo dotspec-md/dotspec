@@ -25,7 +25,7 @@ func productOf(t *testing.T, path, selector string) *model.ProductSpecification 
 	if err != nil {
 		t.Fatal(err)
 	}
-	view, err := result.Snapshot.Product(selector)
+	view, err := model.NewSpecification(result.Snapshot).Product(selector)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -67,8 +67,8 @@ func TestReviewModelSourceFidelityAndSemanticBoundaries(t *testing.T) {
 		t.Fatal("effects table lost")
 	}
 	assertions := map[string]int{}
-	for _, a := range s.Relationships() {
-		assertions[String(a, "projection_path")]++
+	for a := range NewSpecification(s).Relationships() {
+		assertions[a.Projection]++
 	}
 	if assertions["ScenarioStep.illustrates"] != 2 || assertions["System.interacts_with"] != 1 {
 		t.Fatal(assertions)

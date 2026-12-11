@@ -24,7 +24,7 @@ type ProductSpecification struct {
 	Scope             Record          `json:"scope"`
 	Complete          bool            `json:"complete"`
 	Members           []ProductMember `json:"members"`
-	Relationships     []Record        `json:"relationships,omitempty"`
+	Relationships     []Relationship  `json:"relationships,omitempty"`
 	References        []Record        `json:"references,omitempty"`
 	ReferenceCatalog  []Record        `json:"reference_catalog,omitempty"`
 	Adoptions         []Record        `json:"adoptions,omitempty"`
@@ -34,9 +34,8 @@ type ProductSpecification struct {
 
 // Product selects by system record ID, authored ID, or source basename.
 // Acquiring a direct target supplies context without enrolling it in a product.
-func (s *Snapshot) Product(selector string) (*ProductSpecification, error) {
-	s = s.navigation()
-	resolver := newDesignResolver(s)
+func (g *Specification) Product(selector string) (*ProductSpecification, error) {
+	s, resolver := g.snapshot, g.resolver
 	index := resolver.index
 	selected := map[string]bool{}
 	project := String(Object(s.Scope["project"]), "root")
@@ -44,9 +43,9 @@ func (s *Snapshot) Product(selector string) (*ProductSpecification, error) {
 		key := String(src, "id")
 		selected[key] = src["selected"] == true && (project == "" || String(Object(src["project"]), "root") == project)
 	}
-	roots := Strings(s.Scope["roots"])
+
 	view := &ProductSpecification{Scope: s.Scope, Members: []ProductMember{}}
-	view.Complete = s.Scope["inspection_complete"] == true && len(roots) == 1 && roots[0] == project && len(Strings(s.Scope["selected_spec_types"])) == len(compiledModel().catalog.Enums["SpecificationType"])
+	view.Complete = project != "" && g.WholeProject()
 	for _, diagnostic := range s.Diagnostics {
 		finding := maps.Clone(diagnostic)
 		if source := index[String(diagnostic, "source")]; source != nil {
@@ -155,8 +154,8 @@ func (s *Snapshot) Product(selector string) (*ProductSpecification, error) {
 		}
 	}
 	slices.SortFunc(view.Members, func(a, b ProductMember) int { return strings.Compare(a.Source, b.Source) })
-	for _, edge := range s.Relationships() {
-		if memberIDs[String(edge, "subject")] {
+	for edge := range g.Relationships() {
+		if memberIDs[edge.Subject] {
 			view.Relationships = append(view.Relationships, edge)
 		}
 	}

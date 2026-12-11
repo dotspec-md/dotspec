@@ -13,7 +13,7 @@ Let readers follow a declared relationship to its destination and return to the 
 
 ## Applies to
 
-**Targets:** [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+**Targets:** [Specification model](<../components/specification-model/specification-model.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
 
 ### Conditions
 
@@ -47,6 +47,7 @@ An implementer can work forward from a goal and a reviewer can trace a changed r
 
 ## Verification
 
+- [Check ownership, applicability and feature links in live and saved specifications](<../../internal/model/boundaries_test.go#L9>)
 - [Preserve scoped links and named entries](<../../internal/cli/build_test.go#L604>)
 - [Check the published connections](<../../internal/specdoc/files_test.go#L161>)
 - [Follow a promise from feature and system indexes](<../../scripts/check-example/check.py>)

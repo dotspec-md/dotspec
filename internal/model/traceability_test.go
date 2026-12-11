@@ -58,8 +58,8 @@ func TestLayeredTraceability(t *testing.T) {
 		t.Fatal("rationale lost")
 	}
 	kinds := map[string]bool{}
-	for _, a := range s.Relationships() {
-		kinds[String(a, "projection_path")] = true
+	for a := range NewSpecification(s).Relationships() {
+		kinds[a.Projection] = true
 	}
 	for _, kind := range []string{"TraceableElement.supports", "TraceableElement.derived_from", "Requirement.refines", "TraceableElement.relies_on", "UseCase.involves", "Requirement.applies_to"} {
 		if !kinds[kind] {
@@ -127,8 +127,8 @@ func TestRefinementCycleRetainsSourceWithoutCyclicClaim(t *testing.T) {
 				t.Fatal("cyclic edge exported", e)
 			}
 		}
-		for _, a := range r.Snapshot.Relationships() {
-			if String(a, "projection_path") == "Requirement.refines" {
+		for a := range NewSpecification(r.Snapshot).Relationships() {
+			if a.Projection == "Requirement.refines" {
 				t.Fatal("cyclic assertion exported")
 			}
 		}

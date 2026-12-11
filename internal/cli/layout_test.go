@@ -100,15 +100,15 @@ func TestMoveRequirementAcrossSourceLayouts(t *testing.T) {
 			return ""
 		}
 		var targets, attributes []string
-		for _, edge := range snapshot.Relationships() {
-			if edge["subject"] != req["id"] {
+		for edge := range model.NewSpecification(&snapshot).Relationships() {
+			if edge.Subject != req["id"] {
 				continue
 			}
-			switch edge["projection_path"] {
+			switch edge.Projection {
 			case "Requirement.applies_to":
-				targets = append(targets, model.String(edge, "object"))
+				targets = append(targets, edge.Object)
 			case "Requirement.quality_attributes":
-				attributes = append(attributes, model.String(edge, "object"))
+				attributes = append(attributes, edge.Object)
 			}
 		}
 		if name(records[model.String(req, "specification_owner")]) != stage.owner || len(targets) != 1 || name(records[targets[0]]) != "Product" || len(attributes) != 1 || name(records[attributes[0]]) != "Durable" {

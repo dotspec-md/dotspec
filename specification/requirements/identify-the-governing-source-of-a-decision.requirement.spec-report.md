@@ -13,7 +13,7 @@ Readers must be able to reach the decision from the declaring subject and from t
 
 ## Applies to
 
-**Targets:** [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+**Targets:** [Specification model](<../components/specification-model/specification-model.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
 
 ### Conditions
 
@@ -47,6 +47,7 @@ The booking rule can change in one place while several features continue to rely
 
 ## Verification
 
+- [Check system boundaries, domain roles and contracts in live and saved specifications](<../../internal/model/boundaries_test.go#L68>)
 - [Catalog a suite and resolve its declarations](<../../internal/integration/testdata/catalog.txtar>)
 - [Publish native sources under their declared categories](<../../internal/specdoc/catalog_test.go#L18>)
 

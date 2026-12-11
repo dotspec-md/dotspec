@@ -2,6 +2,8 @@
 type: requirement-spec
 quality_attributes: [usability]
 verification:
+  - name: Check ownership, applicability and feature links in live and saved specifications
+    source: ../../internal/model/boundaries_test.go#TestObligationScopesAndTraceability
   - name: Preserve scoped links and named entries
     source: ../../internal/cli/build_test.go#TestNamedOverviewEntriesKeepScopedDetailAndLinks
   - name: Check the published connections
@@ -14,7 +16,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
+**Targets:** [Specification model](../../internal/model/specs/specification-model.component.spec.md) and [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
 
 ### Conditions
 

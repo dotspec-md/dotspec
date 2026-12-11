@@ -55,7 +55,11 @@ func (g *Specification) GoverningSources(id string) []Declaration {
 
 // VerificationSubjects translates document-relative sources to the project
 // addresses used by evidence producers. It works without Markdown syntax nodes.
-func (g *Specification) VerificationSubjects(root string) ([]VerificationSubject, error) {
+func (g *Specification) VerificationSubjects() ([]VerificationSubject, error) {
+	root := String(Object(g.snapshot.Scope["project"]), "root")
+	if root == "" {
+		root = g.Root()
+	}
 	var out []VerificationSubject
 	for _, r := range g.snapshot.Elements {
 		sub := g.subjects[String(r, "id")]

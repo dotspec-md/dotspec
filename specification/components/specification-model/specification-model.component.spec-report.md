@@ -29,7 +29,7 @@ Represents inspected material as a source-backed snapshot and resolves the relat
 
 ## Responsibilities
 
-Represent each [subject](<../../concepts/specification-subject.concept.spec-report.md>) and its [declared relationships](<../../concepts/specification-relationship.concept.spec-report.md>). Retain [source locations and unresolved content](<../../requirements/model-source-fidelity.requirement.spec-report.md>). Validate saved representations and identify the native sources and procedures declared for each subject.
+Represent each [subject](<../../concepts/specification-subject.concept.spec-report.md>) and its [declared relationships](<../../concepts/specification-relationship.concept.spec-report.md>). Retain [source locations and unresolved content](<../../requirements/model-source-fidelity.requirement.spec-report.md>). Distinguish the declaring owner, the selected system and the parts a requirement applies to. Resolve domain assessments from the perspective of each system. Validate saved representations and identify the native sources and procedures declared for each subject.
 
 ## Scope
 
@@ -61,7 +61,7 @@ The [specification snapshot](<../../interfaces/specification-snapshot.interface.
 
 ## Implementation
 
-[Export](<../../../internal/model/export.go>) maps inspected sources. [Validation](<../../../internal/model/validation.go>) checks saved snapshots. [Product composition](<../../../internal/model/product.go>) and [source declarations](<../../../internal/model/declarations.go>) supply the data used for publication.
+[Export](<../../../internal/model/export.go>) maps inspected sources. [Validation](<../../../internal/model/validation.go>) checks saved snapshots. The [specification](<../../../internal/model/specification.go>) indexes [relationships and assessments](<../../../internal/model/relationships.go>), [boundaries and applicability](<../../../internal/model/boundaries.go>), [product membership](<../../../internal/model/product.go>) and [source declarations](<../../../internal/model/declarations.go>) from the same inspection or saved snapshot.
 
 ---
 

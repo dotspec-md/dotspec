@@ -10,17 +10,18 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/dotspec-md/dotspec/internal/model"
-	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/text"
+
+	"github.com/dotspec-md/dotspec/internal/model"
+	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
 // Index declarations beside Markdown specifications. A catalog entry leads to
 // the owning subject, where its native source and verification can be read together.
 func (p *planner) indexSpecifications() {
 	p.catalogReferences = map[string]model.Record{}
-	for _, ref := range p.snapshot.References {
+	for _, ref := range p.material.References {
 		p.catalogReferences[id(ref)] = ref
 		resolution := model.Object(ref["resolution"])
 		if resolution["rule"] == "native-definition/1" && resolution["status"] == "resolved" {
@@ -49,14 +50,15 @@ func (p *planner) indexSpecifications() {
 		system.index("Specifications").add(entry{title: s.name.title, target: s.file, note: s.collectionType()})
 		ids := specfile.RenderedHeadingIDs{}
 		ids.Next("Linked specifications")
-		for _, key := range model.Strings(s.r["specifications"]) {
+		for _, declaration := range p.spec.GoverningSources(id(s.r)) {
+			key := declaration.ID
 			r := p.elements[key]
 			title := attr(p.nodes[nameNode(r)], "decoded_text")
 			anchor := attr(r, "anchor")
 			dest := s.declarationFile() + "#" + ids.Next(title)
 			p.targets[key] = dest
 			p.targets[sourceKey(s.source.path, anchor)] = dest
-			category := sentenceCase(strings.ReplaceAll(attr(r, "defines"), "-", " "))
+			category := sentenceCase(strings.ReplaceAll(declaration.Defines, "-", " "))
 			if s.declarations == nil {
 				s.declarations = map[string][]model.Record{}
 			}
@@ -205,16 +207,16 @@ func (s *subject) declarationFile() string {
 }
 
 func (p *planner) renderDeclarationIndex(s *subject) {
-	keys := model.Strings(s.r["specifications"])
-	if len(keys) == 0 {
+	declarations := p.spec.GoverningSources(id(s.r))
+	if len(declarations) == 0 {
 		return
 	}
 	w := p.newPage(s.declarationFile(), Document{}, "Linked specifications")
 	w.setBreadcrumb(s, nil)
-	for _, key := range keys {
-		r := p.elements[key]
+	for _, declaration := range declarations {
+		r := p.elements[declaration.ID]
 		w.heading(p.catalogLink(s, r))
-		category := sentenceCase(strings.ReplaceAll(attr(r, "defines"), "-", " "))
+		category := sentenceCase(strings.ReplaceAll(declaration.Defines, "-", " "))
 		w.text(w.link(s.name.title+" · "+category, s.file+"#"+s.catalogFragments["linked."+category]))
 	}
 	w.finish()

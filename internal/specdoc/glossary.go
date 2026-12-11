@@ -8,10 +8,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/text"
+
+	"github.com/dotspec-md/dotspec/internal/model"
 )
 
 type glossaryPassage struct {
@@ -149,20 +150,20 @@ func (p *planner) glossaryBacklinks(s *subject, file string) {
 		}
 	}
 	fragments := map[string]*glossaryPassage{}
-	for _, fragment := range p.snapshot.Fragments {
+	for _, fragment := range p.material.Fragments {
 		if term := headings[attr(fragment, "content_node")]; term != nil {
 			fragments[id(fragment)] = term
 		}
 	}
 	targets := map[string]*glossaryPassage{}
-	for _, occurrence := range p.snapshot.References {
+	for _, occurrence := range p.material.References {
 		resolution := model.Object(occurrence["resolution"])
 		if target := fragments[attr(resolution, "target")]; target != nil {
 			targets[id(occurrence)] = target
 		}
 	}
 	links := map[string]model.Record{}
-	for _, ref := range p.snapshot.References {
+	for _, ref := range p.material.References {
 		if targets[id(ref)] != nil {
 			links[id(ref)] = p.nodes[attr(ref, "content_node")]
 		}

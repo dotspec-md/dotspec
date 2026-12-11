@@ -23,7 +23,7 @@ func (p *planner) indexConceptDefinitions() {
 			member = entry{title: def.name.title, target: def.file, preview: subjectPreview(def)}
 		default:
 			r := p.elements[key]
-			for _, src := range p.snapshot.Sources {
+			for _, src := range p.material.Sources {
 				if id(src) != attr(r, "source_document") {
 					continue
 				}

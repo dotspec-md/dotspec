@@ -344,23 +344,6 @@ func (b *snapshotBuilder) resolveLabels() {
 	}
 }
 
-// Relationships derives navigation from the resolved domain fields.
-func (s *Snapshot) Relationships() []Record {
-	s = s.navigation()
-	var relationships []Record
-	for _, projection := range compiledModel().catalog.Projections {
-		parent, field, _ := strings.Cut(projection, ".")
-		for _, element := range s.Elements {
-			if designKind(String(element, "kind"), parent) {
-				for _, target := range valuesAt(element, field) {
-					relationships = append(relationships, Record{"projection_path": projection, "subject": element["id"], "object": target})
-				}
-			}
-		}
-	}
-	return relationships
-}
-
 // Observe acquired documents only. The fingerprint concerns the entire cited
 // source, so a change prompts review even when the clause locator still resolves.
 func (b *snapshotBuilder) observeAdoptions() {

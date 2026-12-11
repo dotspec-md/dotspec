@@ -8,8 +8,8 @@ import (
 	"github.com/dotspec-md/dotspec/internal/model"
 )
 
-func strategicRole(assessment model.Record) string {
-	if role := attr(assessment, "strategic_role"); role != "" {
+func strategicRole(role string) string {
+	if role != "" {
 		return sentenceCase(role)
 	}
 	return "Unassessed"
@@ -30,11 +30,10 @@ func (p *planner) indexContributions() {
 	p.contributors = map[string][]*contributionBlock{}
 	p.domainDescriptions = map[string]string{}
 	sourceText := map[string]string{}
-	for _, source := range p.snapshot.Sources {
+	for _, source := range p.material.Sources {
 		sourceText[id(source)] = attr(source, "markdown")
 	}
-	p.domainStrategy = map[string]map[string]model.Record{}
-	for _, r := range p.snapshot.Elements {
+	for _, r := range p.material.Elements {
 		if attr(r, "kind") == "Domain" {
 			for _, key := range model.Strings(model.Object(r["preamble"])["content_nodes"]) {
 				n := p.nodes[key]
@@ -46,42 +45,29 @@ func (p *planner) indexContributions() {
 				}
 			}
 		}
-		if attr(r, "kind") != "DomainAssessment" || attr(r, "assessed_domain") == "" {
-			continue
-		}
-		system := attr(r, "owner")
-		if p.domainStrategy[system] == nil {
-			p.domainStrategy[system] = map[string]model.Record{}
-		}
-		p.domainStrategy[system][attr(r, "assessed_domain")] = r
 	}
-	refs := map[*subject][]model.Record{}
-	for _, ref := range p.snapshot.References {
-		if attr(ref, "role") != "domain_responsibilities" {
-			continue
+	for _, part := range p.subjects {
+		if occurrences := p.spec.Responsibilities(id(part.r)); len(occurrences) > 0 {
+			p.indexSubjectContributions(part, occurrences)
 		}
-		part := p.pages[attr(ref, "context_owner")]
-		key := attr(model.Object(ref["resolution"]), "target")
-		if part == nil || attr(p.elements[key], "kind") != "Domain" {
-			continue
-		}
-		refs[part] = append(refs[part], ref)
-	}
-	for part, occurrences := range refs {
-		p.indexSubjectContributions(part, occurrences)
 	}
 }
 
-func (p *planner) indexSubjectContributions(part *subject, occurrences []model.Record) {
-	slices.SortStableFunc(occurrences, func(a, b model.Record) int { return cmp.Compare(position(a, "start"), position(b, "start")) })
+func (p *planner) assessmentHeading(part *subject, domain string) string {
+	assessment, _ := p.spec.Assessment(id(part.r), domain)
+	return nameNode(p.elements[assessment.ID])
+}
+
+func (p *planner) indexSubjectContributions(part *subject, occurrences []model.Reference) {
+	slices.SortStableFunc(occurrences, func(a, b model.Reference) int { return cmp.Compare(a.Start, b.Start) })
 	part.domainLinks = map[string]string{}
 	part.contributionBlocks = map[*heading][]*contributionBlock{}
 	// Keep an authored block (including a list or quotation) intact when
 	// its links describe one responsibility spanning several domains.
 	nodes := model.Strings(model.Object(part.r["domain_responsibilities_content"])["content_nodes"])
 	for _, ref := range occurrences {
-		key := attr(model.Object(ref["resolution"]), "target")
-		pos := position(ref, "start")
+		key := ref.Target
+		pos := ref.Start
 		h := part.source.headingAt(pos)
 		if h == nil {
 			continue
@@ -98,19 +84,18 @@ func (p *planner) indexSubjectContributions(part *subject, occurrences []model.R
 			part.contributionBlocks[h] = blocks
 		}
 		block := blocks[len(blocks)-1]
-		block.end = position(ref, "end")
+		block.end = ref.End
 		domain := p.elements[key]
 		if !slices.Contains(block.domains, key) {
 			block.domains = append(block.domains, key)
 			block.previews[nameNode(domain)] = excerpt
 			p.contributors[nameNode(domain)] = append(p.contributors[nameNode(domain)], block)
-			if assessment := p.domainStrategy[id(part.r)][key]; assessment != nil {
-				node := nameNode(assessment)
+			if node := p.assessmentHeading(part, key); node != "" {
 				p.contributors[node] = append(p.contributors[node], block)
 			}
 		}
 		if _, seen := part.domainLinks[key]; !seen {
-			part.domainLinks[key] = attr(ref, "authored_target")
+			part.domainLinks[key] = ref.Authored
 		}
 	}
 	for h, blocks := range part.contributionBlocks {
@@ -119,8 +104,8 @@ func (p *planner) indexSubjectContributions(part *subject, occurrences []model.R
 			if i+1 < len(blocks) {
 				b.end = blocks[i+1].start
 			}
-			if !slices.ContainsFunc(b.domains, func(k string) bool { return p.domainStrategy[id(part.r)][k] == nil }) {
-				b.home = nameNode(p.domainStrategy[id(part.r)][b.domains[0]])
+			if !slices.ContainsFunc(b.domains, func(k string) bool { return p.assessmentHeading(part, k) == "" }) {
+				b.home = p.assessmentHeading(part, b.domains[0])
 			}
 		}
 	}
@@ -188,7 +173,8 @@ func (p *planner) domainEntries(file string, part *subject, perspective string) 
 	var domains []entry
 	for key, target := range part.domainLinks {
 		domain := p.elements[key]
-		role := strategicRole(p.domainStrategy[perspective][key])
+		assessment, _ := p.spec.Assessment(perspective, key)
+		role := strategicRole(assessment.Role)
 		domains = append(domains, entry{
 			title:  attr(p.nodes[nameNode(domain)], "decoded_text"),
 			target: p.documentLink(file, part.source.path, target),

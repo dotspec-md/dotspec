@@ -28,7 +28,7 @@ func TestProductSourceOwnershipAndOfflineMembership(t *testing.T) {
 		if result.ExitCode != 0 {
 			t.Fatal(result.Snapshot.Diagnostics)
 		}
-		view, err := result.Snapshot.Product("shop")
+		view, err := NewSpecification(result.Snapshot).Product("shop")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -38,7 +38,7 @@ func TestProductSourceOwnershipAndOfflineMembership(t *testing.T) {
 	if !view.Complete || len(view.Members) != 5 || len(view.Adoptions) != 1 || len(view.ReferenceCatalog) != 1 {
 		t.Fatal(view)
 	}
-	if _, err := s.Product(""); err == nil {
+	if _, err := NewSpecification(s).Product(""); err == nil {
 		t.Fatal("independent systems require a selection")
 	}
 	for _, m := range view.Members {
@@ -55,7 +55,7 @@ func TestProductSourceOwnershipAndOfflineMembership(t *testing.T) {
 	if len(citing) != 2 || len(view.ReferencedSources) != 1 || !strings.HasSuffix(String(view.ReferencedSources[0], "locator"), "partner/contract.md") {
 		t.Fatal(citing, view.ReferencedSources)
 	}
-	offline, err := cloneSnapshot(t, s).Product("shop")
+	offline, err := NewSpecification(cloneSnapshot(t, s)).Product("shop")
 	if err != nil || !reflect.DeepEqual(view.Members, offline.Members) {
 		t.Fatal(err, offline)
 	}
@@ -94,12 +94,12 @@ func TestProductSourceOwnershipAndOfflineMembership(t *testing.T) {
 	requireFinding(t, broken, "document.elements")
 	put("specs/requirements/broken.requirement.spec.md", "invalid")
 	incomplete := conformanceExport(t, root)
-	v, err := incomplete.Snapshot.Product("shop")
+	v, err := NewSpecification(incomplete.Snapshot).Product("shop")
 	if err != nil || v.Complete || len(v.Diagnostics) == 0 || len(v.Members) != 5 {
 		t.Fatal(err, v)
 	}
 	scoped := conformanceExport(t, filepath.Join(root, "specs", "requirements"))
-	if partial, err := scoped.Snapshot.Product("shop"); err != nil || partial.Complete {
+	if partial, err := NewSpecification(scoped.Snapshot).Product("shop"); err != nil || partial.Complete {
 		t.Fatal(err, partial)
 	}
 }
