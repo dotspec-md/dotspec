@@ -136,8 +136,10 @@ jobs:
         with:
           ref: ${{ needs.source.outputs.sha }}
           persist-credentials: false
-      - uses: jdx/mise-action@v4
-      - run: mise run test
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
 
   smoke:
     needs: [source, package, native, fuzz]
