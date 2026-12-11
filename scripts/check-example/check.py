@@ -16,7 +16,7 @@ REQUIREMENT = Path("specs/requirements/restart.requirement.spec.md")
 ACCEPTANCE = Path("tests/acceptance.py")
 TYPES = {
     "system": ("", "Personal task list"),
-    "domain": ("commitment-follow-up", "Commitment follow-up"),
+    "domain": ("daily-planning", "Daily planning"),
     "feature": ("pick-up-where-i-left-off", "Pick up where I left off"),
     "rule": ("completion", "Keep completed tasks until I remove them"),
     "job": ("personal-commitments", "See personal commitments through"),
@@ -32,10 +32,10 @@ REPORTS = [
     ("personal-task-list.system.spec-report.md",
      "[Preserve tasks across restart](<requirements/preserve-tasks-across-restart.requirement.spec-report.md>)"),
     ("personal-task-list.system.spec-report.md",
-     "### [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>) · Core"),
-    ("personal-task-list.system.spec-report.md", "**Systems and components**\n\n- **Personal task list** — The Waiting view shows which replies are due when the owner returns to the list."),
+     "### [Daily planning](<domains/daily-planning.domain.spec-report.md>) · Core"),
+    ("personal-task-list.system.spec-report.md", "Today shows the tasks the owner chose alongside appointments and offers unfinished work for reconsideration."),
     ("components/task-service/task-service.component.spec-report.md",
-     "[which reply is expected and when to follow up](<../../domains/commitment-follow-up.domain.spec-report.md>)"),
+     "[remembers the tasks chosen for each day](<../../domains/daily-planning.domain.spec-report.md>)"),
     ("interfaces/task-list-forms.interface.spec-report.md",
      "## Adopts\n\n### Redirect after an accepted form submission"),
     ("requirements/preserve-tasks-across-restart.requirement.spec-report.md",
@@ -111,14 +111,20 @@ def check_project(cli, project, tmp):
                 and r["resolution"]["status"] == "resolved"}
 
     requirement = one("Requirement", slug="restart")
-    domain = one("Domain")
+    domain = one("Domain", slug="daily-planning")
+    calendar = one("Domain", slug="calendaring")
+    generic = one("DomainAssessment", strategic_role="generic")
+    assert targets(generic, "assessed_domain") == {calendar["id"]}
+    lists = one("Domain", slug="task-lists")
+    supporting = one("DomainAssessment", strategic_role="supporting")
+    assert targets(supporting, "assessed_domain") == {lists["id"]}
     assessment = one("DomainAssessment", strategic_role="core")
     assert targets(assessment, "assessed_domain") == {domain["id"]}
     assert len(domain["glossary"]) == 2
     system = one("System")
-    assert assessment["owner"] == system["id"] and system["domain_strategy"] == [assessment["id"]]
+    assert assessment["owner"] == system["id"] and system["domain_strategy"] == [assessment["id"], supporting["id"], generic["id"]]
     assert targets(system, "domain_responsibilities") == {domain["id"]}
-    assert targets(one("Component"), "domain_responsibilities") == {domain["id"]}
+    assert targets(one("Component"), "domain_responsibilities") == {domain["id"], lists["id"], calendar["id"]}
     adoption, = [e for e in elements if e["kind"] == "AdoptedProvision"]
     provision, = [r for r in model["references"] if r["id"] == adoption["provision"]]
     assert "rfc9110" in provision["authored_target"]
@@ -275,7 +281,7 @@ def spec_journey(cli, tmp):
         assert f"**{inverse}**\n\n- [{related}]" in detail.read_text(encoding="utf-8")
         citations = detail.read_text(encoding="utf-8").partition("**Referenced by**")[2].split("**", 1)[0].strip()
         if collection == "goals":
-            assert citations == "- [Personal task list · Commitment follow-up](<personal-task-list.system.spec-report.md#domain.commitment-follow-up>)"
+            assert citations == "- [Personal task list · Daily planning](<personal-task-list.system.spec-report.md#daily-planning--core>)"
         else:
             assert not citations
         for page in (root, follow(detail, related)):
@@ -291,15 +297,18 @@ def spec_journey(cli, tmp):
     assert diagram.count('```mermaid') == 1 and 'subgraph owner["Personal task list"]' in diagram
     assert '["Task service"]' in diagram and '(["Task list forms"])' in diagram
     assert "[Task service]" in components and "- [Task list forms]" in interfaces
-    assert components.count("  Domains: [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>) · Core") == 1
-    assert "Commitment follow-up" not in diagram and "Domains:" not in interfaces
+    assert components.count("  Domains: [Calendaring](<domains/calendaring.domain.spec-report.md>) · Generic, [Daily planning](<domains/daily-planning.domain.spec-report.md>) · Core, [Task lists](<domains/task-lists.domain.spec-report.md>) · Supporting") == 1
+    assert "Daily planning" not in diagram and "Domains:" not in interfaces
     service = follow(root, "Task service").read_text(encoding="utf-8")
-    declaration = overview.split("\n### [Commitment follow-up]", 1)[1].split("\n## ", 1)[0]
-    assert "Core for Personal task list" not in declaration and "(<#commitment-follow-up>)" not in declaration
-    assert overview.count("The Waiting view shows which replies are due") == 1
-    assert "- [Task service](<components/task-service/task-service.component.spec-report.md#domain-responsibilities>) — The service records which reply is expected and when to follow up." in declaration
+    declaration = overview.split("\n### [Daily planning]", 1)[1].split("\n## ", 1)[0]
+    assert "Core for Personal task list" not in declaration and "(<#daily-planning>)" not in declaration
+    assert overview.count("Today shows the tasks the owner chose") == 1
+    assert "Systems and components" not in declaration and "[Task service]" not in declaration
+    assert '<a id="domain.' not in overview
+    assert "### [Calendaring](<domains/calendaring.domain.spec-report.md>) · Generic" in overview
+    assert "### [Task lists](<domains/task-lists.domain.spec-report.md>) · Supporting" in overview
     contribution = service.split("\n## Domain responsibilities\n", 1)[1].split("\n## ", 1)[0]
-    assert contribution.count("commitment-follow-up.domain.spec-report.md>") == 1
+    assert contribution.count("daily-planning.domain.spec-report.md>") == 1
     assert "```mermaid" not in service
     concepts = overview.split("\n## Concepts\n", 1)[1].split("\n## ", 1)[0]
     assert concepts.count("- [Checklist](<concepts/checklist.concept.spec-report.md>)") == 1
@@ -443,21 +452,22 @@ def spec_journey(cli, tmp):
     assert follow(follow(root, "Saved follow-up dates across time zones"), "Saved follow-up dates across time zones") == project / ACCEPTANCE
     assert follow(qualities, "Saved follow-up dates across time zones") == project / ACCEPTANCE
     assert [re.fullmatch(r"- \[([^]]+)\]\(<[^>]+>\) — .+", row)[1] for row in requirements if " — " in row] == [
-        "Acknowledge after commit", "Keep recorded work available", "Preserve tasks across restart",
+        "Acknowledge after commit", "File a task without changing its plan", "Keep recorded work available",
+        "Keep Today an explicit choice", "Preserve tasks across restart", "Read appointments alongside the plan",
         "Show which replies need follow-up"]
     assert follow(root, "Acknowledge after commit") == acknowledgement
     assert "## Refines\n\n[Keep recorded work available]" in promise.read_text(encoding="utf-8")
     assert follow(root, "Decide what to do about a waiting errand") == use_case
     assert not (component.parent / "use-cases.md").exists()
-    root.write_text(overview.replace(" — The service records which reply is expected and when to follow up.",
-                                     " — The service sends reminder emails."), encoding="utf-8")
+    root.write_text(overview.replace("Today shows the tasks the owner chose",
+                                     "Today records all calendar events as tasks"), encoding="utf-8")
     report = json.loads(cli("check", "--json", cwd=project, status=1))
     assert "spec.content" in {item["rule"] for item in report["diagnostics"]}, report
     cli("build", cwd=project)
     # Both anchors exist on the system report. The directory row must link to
     # the specific subdomain declared by Task service.
-    root.write_text(overview.replace("Domains: [Commitment follow-up](<domains/commitment-follow-up.domain.spec-report.md>)",
-                                     "Domains: [Commitment follow-up](<#domains>)"), encoding="utf-8")
+    root.write_text(overview.replace("Generic, [Daily planning](<domains/daily-planning.domain.spec-report.md>)",
+                                     "Generic, [Daily planning](<#domains>)"), encoding="utf-8")
     report = json.loads(cli("check", "--json", cwd=project, status=1))
     assert "spec.membership" in {item["rule"] for item in report["diagnostics"]}, report
     cli("build", cwd=project)
@@ -710,8 +720,8 @@ def linked_specification_kinds(cli, tmp):
 def regressions(cli, tmp):
     for name, path, old, new, reason in [
         ("relationship", REQUIREMENT, "## Refines", "## Related specifications", "missing restart refinement"),
-        ("test-link", REQUIREMENT, "source: ../../tests/acceptance.py#verify",
-         "source: ../../tests/acceptance.py#verify_follow_up_calendar", "restart requirement must list the acceptance procedure"),
+        ("test-link", REQUIREMENT, "source: ../../tests/acceptance.py#verify\n",
+         "source: ../../tests/acceptance.py#verify_follow_up_calendar\n", "restart requirement must list the acceptance procedure"),
         ("persistence", Path("app/main.go"), 'sql.Open("sqlite3", file)',
          'sql.Open("sqlite3", ":memory:")', "restart lost or changed open tasks"),
     ]:

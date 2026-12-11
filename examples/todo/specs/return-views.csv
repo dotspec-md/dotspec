@@ -1,4 +1,7 @@
 submitting_view,redirect_location
-Open,/
+Today,/
+Inbox,/lists
+Named list,/lists?name={encoded name}
+Open,/open
 Waiting,/waiting
 Completed,/completed

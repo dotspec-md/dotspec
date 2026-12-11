@@ -6,8 +6,6 @@ import (
 	"strings"
 
 	"github.com/dotspec-md/dotspec/internal/model"
-	"github.com/yuin/goldmark/ast"
-	"github.com/yuin/goldmark/text"
 )
 
 func strategicRole(assessment model.Record) string {
@@ -72,30 +70,6 @@ func (p *planner) indexContributions() {
 	for part, occurrences := range refs {
 		p.indexSubjectContributions(part, occurrences)
 	}
-	for system, assessments := range p.domainStrategy {
-		for domain, assessment := range assessments {
-			key := nameNode(p.elements[domain])
-			dest := nameNode(assessment)
-			for _, b := range p.contributors[key] {
-				if !p.withinSystem(b.part, system) {
-					continue
-				}
-				b.previews[dest] = b.previews[key]
-				p.contributors[dest] = append(p.contributors[dest], b)
-			}
-		}
-	}
-}
-
-// Use structural membership only to scope a system report. The canonical
-// domain lists every explicitly linked responsibility in the selected project.
-func (p *planner) withinSystem(part *subject, system string) bool {
-	for s := part; s != nil; s = s.navigationParent {
-		if id(s.r) == system {
-			return true
-		}
-	}
-	return false
 }
 
 func (p *planner) indexSubjectContributions(part *subject, occurrences []model.Record) {
@@ -130,6 +104,10 @@ func (p *planner) indexSubjectContributions(part *subject, occurrences []model.R
 			block.domains = append(block.domains, key)
 			block.previews[nameNode(domain)] = excerpt
 			p.contributors[nameNode(domain)] = append(p.contributors[nameNode(domain)], block)
+			if assessment := p.domainStrategy[id(part.r)][key]; assessment != nil {
+				node := nameNode(assessment)
+				p.contributors[node] = append(p.contributors[node], block)
+			}
 		}
 		if _, seen := part.domainLinks[key]; !seen {
 			part.domainLinks[key] = attr(ref, "authored_target")
@@ -221,7 +199,7 @@ func (p *planner) domainEntries(file string, part *subject, perspective string) 
 	return domains
 }
 
-// Move local prose into the contributor list. Named subsections retain their
+// Move local prose into the domain assessment. Named subsections retain their
 // own headings and anchors, including when they move below a declaration.
 func (p *planner) placeLocalContributions(s *subject, groups map[string][][]*heading) {
 	const field = "domain_responsibilities"
@@ -340,45 +318,36 @@ func (s *subject) contributionSubtreeHome(subtree []*heading, previous string) s
 }
 
 func (p *planner) renderContributors(w *writer, h *heading) {
-	byPart := map[*subject][]*contributionBlock{}
-	var parts []*subject
-	for _, b := range p.contributors[h.node] {
-		if _, ok := byPart[b.part]; !ok {
-			parts = append(parts, b.part)
-		}
-		byPart[b.part] = append(byPart[b.part], b)
-	}
-	if len(parts) == 0 {
+	blocks := p.contributors[h.node]
+	if len(blocks) == 0 {
 		return
 	}
+	if h.subjectKind == "DomainAssessment" {
+		w.text(p.localResponsibilities(w, h, blocks))
+		return
+	}
+	// The independent domain report links back to each contributor once.
+	first := map[*subject]*contributionBlock{}
+	var parts []*subject
+	for _, block := range blocks {
+		if first[block.part] == nil {
+			first[block.part] = block
+			parts = append(parts, block.part)
+		}
+	}
 	slices.SortFunc(parts, func(a, b *subject) int {
-		if a == b {
-			return 0
-		}
-		if a == h.owner {
-			return -1
-		}
-		if b == h.owner {
-			return 1
-		}
 		return cmp.Or(strings.Compare(a.name.title, b.name.title), strings.Compare(a.file, b.file))
 	})
 	var lines []string
 	for _, part := range parts {
-		blocks := byPart[part]
-		label := inlineText(part.name.title)
-		first := blocks[0]
-		if part != h.owner {
-			lines = append(lines, "- "+w.link(label, p.targets[first.destinationNode()])+" — "+inlineText(first.previews[h.node]))
-			continue
-		}
-		lines = append(lines, p.localContributor(w, h, blocks, label))
+		b := first[part]
+		lines = append(lines, "- "+w.link(inlineText(part.name.title), p.targets[b.destinationNode()])+" — "+inlineText(b.previews[h.node]))
 	}
 	w.text("**Systems and components**")
 	w.text(strings.Join(lines, "\n"))
 }
 
-func (p *planner) localContributor(w *writer, h *heading, blocks []*contributionBlock, label string) string {
+func (p *planner) localResponsibilities(w *writer, h *heading, blocks []*contributionBlock) string {
 	var passages []string
 	linked := map[string]bool{}
 	for _, b := range blocks {
@@ -398,18 +367,7 @@ func (p *planner) localContributor(w *writer, h *heading, blocks []*contribution
 			passages = append(passages, "See "+w.link(inlineText(b.heading.title), p.targets[b.heading.node])+".")
 		}
 	}
-	body := strings.Join(passages, "\n\n")
-	separator := " — "
-	if first := markdownParser.Parse(text.NewReader([]byte(body))).FirstChild(); first != nil && first.Kind() != ast.KindParagraph {
-		separator = "\n\n  "
-	}
-	lines := strings.Split(body, "\n")
-	for i := 1; i < len(lines); i++ {
-		if lines[i] != "" {
-			lines[i] = "  " + lines[i]
-		}
-	}
-	return "- **" + label + "**" + separator + strings.Join(lines, "\n")
+	return strings.Join(passages, "\n\n")
 }
 
 func (b *contributionBlock) destinationNode() string {

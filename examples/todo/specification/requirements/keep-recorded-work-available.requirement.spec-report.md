@@ -37,7 +37,7 @@ The [form acceptance test](<../../tests/acceptance.py>) returns to Open, Waiting
 
 ## Verification
 
-- [Review errands after a break and distinguish a failed read](<../../tests/acceptance.py#L148>)
+- [Review errands after a break and distinguish a failed read](<../../tests/acceptance.py#L152>)
 - [Exercise the forms across list views](<../../README.md#run-the-app>)
 
 ## Related specifications

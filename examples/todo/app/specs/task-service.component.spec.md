@@ -17,7 +17,7 @@ Checks whether a submitted action still applies to the selected entry and record
 
 ## Responsibilities
 
-A browser tab can still show Open after the owner has moved an errand to Waiting in another tab. When the service receives the old form, it compares the submitting view with the entry’s current state. A mismatch leaves the entry as it was and the browser receives a conflict. [Checklist action effects](../../specs/concepts/checklist.concept.spec.md#effects-table).
+A browser tab can still show Open after the owner has moved an errand to Waiting in another tab. When the service receives the old form, it compares the state shown on the form with the entry’s current state. A mismatch leaves the entry as it was and the browser receives a conflict. [Checklist action effects](../../specs/concepts/checklist.concept.spec.md#effects-table).
 
 [Preserve tasks across restart](../../specs/requirements/restart.requirement.spec.md) defines what the service retains between runs.
 
@@ -25,7 +25,11 @@ The service supplies the current local day when it prepares the Waiting view. [A
 
 ## Domain responsibilities
 
-The service records [which reply is expected and when to follow up](../../specs/domains/commitment-follow-up.domain.spec.md).
+The service [remembers the tasks chosen for each day](../../specs/domains/daily-planning.domain.spec.md) and suggests unfinished selections and replies due for follow-up.
+
+The service [files each task and records its status](../../specs/domains/task-lists.domain.spec.md), including an expected reply while it is waiting.
+
+The service [reads the current appointment schedule](../../specs/domains/calendaring.domain.spec.md) when preparing Today.
 
 ## Contracts
 
@@ -33,4 +37,4 @@ The service records [which reply is expected and when to follow up](../../specs/
 
 ## Implementation
 
-The [Go server](../main.go) owns form handling and storage.
+The [Go server](../main.go) owns form handling and storage. Its [calendar reader](../calendar.go) reads an optional local CSV with the header `date,time,title`, ISO local dates and 24-hour times (HH:MM).

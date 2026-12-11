@@ -98,7 +98,6 @@ func (section overviewSection) merges(i int) bool {
 
 func (p *planner) indexOverviewHeadings(s *subject) {
 	ids := specfile.RenderedHeadingIDs{}
-	domainIDs := specfile.RenderedHeadingIDs{}
 	explicit := slices.ContainsFunc(s.source.headings, func(h *heading) bool {
 		return h.owner == s && h.detailEntry == nil && h.assessmentRole == "" && needsHeadingAnchor(s, h)
 	})
@@ -123,10 +122,7 @@ func (p *planner) indexOverviewHeadings(s *subject) {
 				anchor := section.anchor
 				if h != s.name && s.foldedContributions[h] == "" && (k != 0 || !section.merges(j)) {
 					anchor = ids.Next(h.reportTitle())
-					if h.assessmentRole != "" {
-						h.explicitAnchor = "domain." + domainIDs.Next(h.title)
-						anchor = h.explicitAnchor
-					} else if explicit || anchor == "" {
+					if h.assessmentRole == "" && (explicit || anchor == "") {
 						h.explicitAnchor = "passage." + h.anchor
 						anchor = h.explicitAnchor
 					}

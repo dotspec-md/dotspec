@@ -9,7 +9,7 @@ title: "Preserve tasks across restart"
 <div className="spec-statement">
 
 After the service acknowledges a change, stopping and restarting it on the same
-database must preserve each surviving entry’s identity, title and state. For a waiting entry, the expected reply and follow-up date must also survive. Deleted entries must stay absent.
+database must preserve each surviving entry’s identity, title and state. Its filed list and most recent selected day must also survive. Today is evaluated against the current local day when the owner returns. For a waiting entry, the expected reply and follow-up date must also survive. Deleted entries must stay absent.
 
 </div>
 
@@ -26,13 +26,13 @@ before the process stops.
 
 ### Measure
 
-Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. The cue for the saved date is assessed on the day of return under [Show which replies need follow-up](</examples/todo/requirements/show-which-replies-need-follow-up>).
+Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. Compare the home list and selected day separately. A task can appear both in its home list and in Today. The cue for the saved date is assessed on the day of return under [Show which replies need follow-up](</examples/todo/requirements/show-which-replies-need-follow-up>).
 
 ### Target
 
 <div className="spec-target">
 
-Zero discrepancies across Open, Waiting and Completed.
+Zero discrepancies across Open, Waiting and Completed, in list membership and in the saved selection day.
 
 </div>
 
@@ -72,7 +72,8 @@ A list that loses track of earlier decisions forces the person to reconstruct th
 
 <div className="spec-verification">
 
-- [Restart acceptance test](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L177>)
+- [Restart acceptance test](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L181>)
+- [Reopen a saved plan and filed tasks](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L282>)
 
 </div>
 

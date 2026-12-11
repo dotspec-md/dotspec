@@ -1,6 +1,6 @@
 # To-do
 
-At breakfast you remember the library books and a parcel you need to mail. You get to the library this afternoon. Tomorrow, when you have time to go out again, what is left? Start with the [job of taking care of an errand that has to wait](specs/jobs/errands.job.spec.md).
+You have library books to return, a parcel to mail, and a dentist appointment at 14:00. Which errands fit today? The [day-planning scenario](specs/use-cases/plan-today.use-case.spec.md) follows that choice across two mornings.
 
 ## Run the app
 
@@ -11,15 +11,18 @@ mise trust
 mise install
 cd examples/todo/app
 todo_dir=$(mktemp -d)
-mise exec -- go run . -port 0 -db "$todo_dir/list.sqlite"
+printf 'date,time,title\n%s,14:00,Dentist\n' "$(date +%F)" > "$todo_dir/calendar.csv"
+mise exec -- go run . -port 0 -db "$todo_dir/list.sqlite" -calendar "$todo_dir/calendar.csv"
 ```
 
-Open the address printed in the terminal.
+Open the address printed in the terminal. **Today** shows the dentist appointment and an empty plan. The calendar file is optional.
 
-1. Add **Return the library books** and **Mail the parcel** in Open. A title is enough.
-2. After the library visit, choose **Complete** for the books. Open now shows just the parcel.
-3. Stop the service, run the same command again and open the new address. The parcel is still open. The books are in Completed.
-4. You find one more library book in your bag. Choose **Reopen** in Completed and find both errands in Open again.
+1. In **Inbox**, add **Return the library books** and **Mail the parcel**. Each takes just a title.
+2. Choose **Add to Today** for the books. Under **Edit task**, move them to **Errands**. Today still shows the books. Inbox holds the parcel.
+3. Change the time in the calendar file to 15:30 and refresh Today. The appointment moves and the chosen errand stays. **Remove from Today** leaves the books open in Errands.
+4. Add the books to Today again. Stop the service and rerun the same command. The books are still selected that day. On a later day, unfinished books appear in **Suggestions** until you choose them again. Completing the books removes them from Today and puts them in **Completed**.
+
+The [system’s domain strategy](specs/personal-task-list.system.spec.md#domain-strategy) explains why the product invests in Daily planning, tailors Task lists to remember waiting work, and reads appointments from an existing calendar.
 
 ## Would clearing completed tasks overnight work?
 

@@ -21,7 +21,7 @@ The generated specification presents the relationships the authored specificatio
 
 | Report | What to look for |
 | --- | --- |
-| [Domain strategy](specification/personal-task-list.system.spec-report.md#domains) | Commitment follow-up is core for Personal task list. Follow its assessment to Task service and read the contribution beside its responsibilities. |
+| [Domain strategy](specification/personal-task-list.system.spec-report.md#domains) | Daily planning is Core for Personal task list. Task lists is Supporting and Calendaring is Generic. Follow a domain heading to see which parts do the work. |
 | [System architecture](specification/personal-task-list.system.spec-report.md#interfaces) | The system provides Task list forms. |
 | [System rules](specification/personal-task-list.system.spec-report.md#rules) | The follow-up policy says who still owns a result when the chosen day passes. |
 | [Job steps](specification/jobs/see-personal-commitments-through.job.spec-report.md#steps) | The steps appear in authored order. Recall outstanding work lists Less reconstruction under **Applies here**. |
@@ -39,8 +39,8 @@ Each case changes one fact from the walkthrough. The answers come from the autho
 | --- | --- | --- |
 | `quickstart` | The booking desk starts offering another room when it declines a request. Where do you record that decision, and where can a teammate read it? | Edit the requirement’s criterion, rebuild, and open the requirement report printed by the CLI. [Build your first specification](../../docs/cli-handbook/guides/build-your-first-specification.md#change-the-promise) |
 | `job` | A neighbor agrees to collect a parcel. Have I finished the job of getting it to my guest? | Only if the guest has received it or somebody has accepted responsibility for the remaining result. I might establish that by phone even if I never open the list. [Job endpoint](specs/jobs/personal-commitments.job.spec.md#settle-the-commitment) |
-| `system` | The courier emails a delivery receipt. Does the entry move? | The owner reads the message elsewhere and decides what to record. The list has no inbox. [Scope](specs/personal-task-list.system.spec.md#scope) |
-| `domain` | The shop promises a reply on Saturday. Can the owner choose Thursday for a follow-up? | Yes. Follow-up day records when the owner plans to check. [Domain glossary](specs/domains/commitment-follow-up.domain.spec.md#follow-up-day) |
+| `system` | The courier emails a delivery receipt. Does the entry move? | The owner reads the message elsewhere and decides what to record. The task Inbox accepts errands entered by the owner. [Scope](specs/personal-task-list.system.spec.md#scope) |
+| `domain` | The shop promises a reply on Saturday. Can the owner choose Thursday for a follow-up? | Yes. Follow-up day records when the owner plans to check. [Domain glossary](specs/domains/daily-planning.domain.spec.md#follow-up-day) |
 | `feature` | I closed my laptop while waiting on three shops. Which behavior helps me pick one to chase? | I can see which replies I’m still waiting for and which are due for follow-up. [Feature scope](specs/features/follow-up.feature.spec.md#groups) |
 | `rule` | I owe delivery on Saturday and planned to chase on Thursday. Where does the errand belong on Friday morning? | Still waiting, with follow-up due. Saturday is the promise to the recipient. Thursday is my decision about when to act on silence. [Follow-up rule](specs/rules/follow-up.rule.spec.md#statement) |
 | `use-case` | Two couriers reply. One asks for the door code. The other confirms delivery, which I verify. | Resume the first errand to supply the code. Complete the second. Receiving a message alone settles neither decision. [Return paths](specs/use-cases/resume-list.use-case.spec.md#main-success-scenario) |

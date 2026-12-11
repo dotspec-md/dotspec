@@ -23,6 +23,7 @@ from urllib.request import urlopen
 class TaskPage(HTMLParser):
     def __init__(self, body):
         super().__init__()
+        self.body = body
         self.forms = {}
         self.links = set()
         self.form = None
@@ -75,12 +76,15 @@ class TaskPage(HTMLParser):
 
 
 @contextmanager
-def running(binary, db, *, zone=None):
+def running(binary, db, *, zone=None, calendar=None):
     env = os.environ.copy()
     if zone:
         env["TZ"] = zone
     with tempfile.TemporaryFile() as errors, (db.parent / "address").open("wb") as address:
-        process = subprocess.Popen([binary, "-port", "0", "-db", db], stdout=address, stderr=errors, env=env)
+        args = [binary, "-port", "0", "-db", db]
+        if calendar:
+            args.extend(["-calendar", calendar])
+        process = subprocess.Popen(args, stdout=address, stderr=errors, env=env)
         try:
             deadline = time.monotonic() + 30
             while time.monotonic() < deadline:
@@ -99,7 +103,7 @@ def running(binary, db, *, zone=None):
             process.wait(timeout=10)
 
 
-def page(base, path="/", data=None):
+def page(base, path="/open", data=None):
     with urlopen(base + path, data, timeout=10) as response:
         return TaskPage(response.read().decode())
 
@@ -159,7 +163,7 @@ def verify_errands(binary, db):
         assert page(base).entries() == {books: "Return the library books", parcel: "Mail the parcel"}
         for entry in (books, parcel):
             submit(base, page(base), entry + "/complete")
-        with urlopen(base, timeout=10) as response:
+        with urlopen(base + "/open", timeout=10) as response:
             assert "No open tasks." in response.read().decode()
         with closing(sqlite3.connect(db)) as connection:
             connection.execute("DROP VIEW task_list")
@@ -232,7 +236,7 @@ def verify(binary, db):
         # A return while the service runs, including a follow-up to a settled errand.
         completed = page(base, "/completed")
         finished = {errand: "Call Pat & Lee <today>"}
-        assert completed.entries() == finished and "/" in completed.links
+        assert completed.entries() == finished and "/open" in completed.links
         assert submit(base, completed, errand + "/reopen").entries() == {}
         assert page(base).entries() == {keys: "Collect keys"} | finished
         submit(base, page(base), errand + "/complete")
@@ -256,7 +260,7 @@ def verify(binary, db):
 
         # Two replies: Lee needs a photo, but the receipt establishes delivery.
         after_resume = submit(base, waiting, repair + "/resume")
-        assert after_resume.entries() == {parts: waiting_entries[parts]} and "/" in after_resume.links
+        assert after_resume.entries() == {parts: waiting_entries[parts]} and "/open" in after_resume.links
         open_page = page(base)
         assert open_page.entries() == open_entries | {repair: waiting_entries[repair]}
         assert "Visit time from Lee" not in open_page.text_for(repair) and visit_day not in open_page.text_for(repair)
@@ -273,6 +277,65 @@ def verify(binary, db):
         assert open_page.entries() == open_entries | waiting_entries
         wait_form = open_page.forms[parts + "/wait"]
         assert wait_form["waiting_for"] == wait_form["follow_up"] == ""
+
+
+def verify_daily_plan(binary, db):
+    calendar = db.with_suffix(".csv")
+    west_day = datetime.now(timezone(timedelta(hours=-12))).date().isoformat()
+    calendar.write_text(
+        f"date,time,title\n{west_day},14:00,Dentist\n{west_day},09:30,School visit\n2000-01-01,12:00,Old lunch\n",
+        encoding="utf-8",
+    )
+    with running(binary, db, zone="Etc/GMT+12", calendar=calendar) as base:
+        inbox = submit(base, page(base, "/lists"), "/tasks", title="Return library books")
+        books, = inbox.entries()
+        inbox = submit(base, inbox, "/tasks", title="Mail parcel")
+        parcel, = inbox.entries().keys() - {books}
+        today = page(base, "/")
+        assert today.entries() == {} and today.forms == {}
+        assert today.body.index("09:30</time> · School visit") < today.body.index("14:00</time> · Dentist")
+        assert "Old lunch" not in today.body
+        inbox = submit(base, inbox, books + "/plan")
+        inbox = submit(base, inbox, books + "/move", list="Errands & calls")
+        assert inbox.entries() == {parcel: "Mail parcel"}
+        named, = [url for url in inbox.links if url.startswith("/lists?")]
+        assert page(base, named).entries() == {books: "Return library books"}
+        current = page(base, "/")
+        assert current.entries() == {books: "Return library books"}
+        calendar.write_text(f"date,time,title\n{west_day},15:30,Dentist\n", encoding="utf-8")
+        current = page(base, "/")
+        assert "15:30</time> · Dentist" in current.body and "14:00" not in current.body
+        assert submit(base, current, books + "/unplan").entries() == {}
+        assert page(base, named).entries() == {books: "Return library books"}
+        submit(base, page(base, named), books + "/plan")
+        calendar.write_text("date,time,title\n", encoding="utf-8")
+        assert "No appointments today." in page(base, "/").body
+        calendar.write_text(f"date,time,title\n{west_day},25:00,Dentist\n", encoding="utf-8")
+        assert "Calendar unavailable" in page(base, "/").body
+        calendar.unlink()
+        current = page(base, "/")
+        assert "Calendar unavailable" in current.body and current.entries() == {books: "Return library books"}
+        submit(base, inbox, parcel + "/wait", waiting_for="Pickup time", follow_up=west_day)
+        stale = current
+    with running(binary, db, zone="Etc/GMT+12") as base:
+        current = page(base, "/")
+        assert books + "/unplan" in current.forms and parcel + "/plan" in current.forms
+        assert page(base, named).entries() == {books: "Return library books"}
+    with running(binary, db, zone="Etc/GMT-14") as base:
+        current = page(base, "/")
+        assert "No tasks chosen for today." in current.body
+        assert "Unfinished from an earlier plan" in current.text_for(books)
+        assert "Follow-up due" in current.text_for(parcel)
+        rejected(409, base, stale, books + "/unplan")
+        current = submit(base, current, books + "/plan")
+        assert books + "/unplan" in current.forms
+        current = submit(base, current, books + "/complete")
+        assert books not in current.entries()
+        submit(base, page(base, "/completed"), books + "/reopen")
+        assert books not in page(base, "/").entries()
+        current = submit(base, current, parcel + "/plan")
+        submit(base, current, parcel + "/delete")
+        assert page(base, "/").entries() == {} and page(base, "/waiting").entries() == {}
 
 
 def verify_changed_day(binary, db):
@@ -334,6 +397,7 @@ def run(app):
         # Resume fails at its only write, the removal of the waiting details.
         verify_failed_save(binary, Path(tmp) / "failed-resume.sqlite", "resume", "DELETE ON pending_replies")
         if os.name == "posix":  # Go on Unix reads the process's TZ setting.
+            verify_daily_plan(binary, Path(tmp) / "plan.sqlite")
             verify_changed_day(binary, Path(tmp) / "calendar.sqlite")
 
 

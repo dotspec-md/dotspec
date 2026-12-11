@@ -15,15 +15,15 @@ specifications:
 
 ## Description
 
-A personal checklist for errands I want to remember and work I have already finished.
+A local task list for choosing today’s errands around appointments and keeping the rest for later.
 
 ## Purpose
 
-Give one person a place to put a task down now and find out what is left when they return.
+Help one person choose what they can realistically do today and pick up unfinished work when they return.
 
 ## Overview
 
-At breakfast I remember to return the library books and mail a parcel. I write both down. That afternoon I return the books and cross them off. The next morning the parcel is still in Open. If I find another library book in my bag, I can reopen the same task. [Take care of an errand I have to leave for later](jobs/errands.job.spec.md).
+At breakfast I capture two tasks in Inbox. I see a dentist appointment at 14:00 and choose to return the library books on the way. I file the books in Errands. Today still shows the books, and the parcel can wait. If I miss the library, tomorrow I can choose the books again. [Choose errands for today](use-cases/plan-today.use-case.spec.md).
 
 The [library and parcel scenario](return-to-errands.feature) gives the expected list at each visit, including after a restart. When I reopen the books from Completed, the books move to Open while my browser stays in Completed. The [return destinations](return-views.csv) give the address for each view.
 
@@ -31,21 +31,37 @@ Sometimes the next action belongs to someone else. The [follow-up example](featu
 
 ## Goals
 
+### Choose what to do today
+
+Help the owner make a fresh choice about unfinished tasks in the time available.
+
 ### Resume unfinished work
 
 Reduce the effort of working out what still needs attention.
 
 ## Domain strategy
 
-### [Commitment follow-up](domains/commitment-follow-up.domain.spec.md)
+### [Daily planning](domains/daily-planning.domain.spec.md)
 
 **Strategic role:** Core
 
-We want people to choose this list because it helps them resume a commitment after someone else has had the next action. [Resume unfinished work](#resume-unfinished-work).
+We want people to choose this tool because it helps them make a realistic plan each morning and reconsider unfinished work the next day. [Choose what to do today](#choose-what-to-do-today) · [Resume unfinished work](#resume-unfinished-work).
+
+### [Task lists](domains/task-lists.domain.spec.md)
+
+**Strategic role:** Supporting
+
+The planner needs our distinction between an open errand and one waiting for a particular reply. It also needs a permanent place to find either errand after its day in Today ends.
+
+### [Calendaring](domains/calendaring.domain.spec.md)
+
+**Strategic role:** Generic
+
+The owner already keeps appointments in a calendar. Reading that schedule supplies the time commitments needed for planning.
 
 ## Domain responsibilities
 
-The Waiting view shows [which replies are due](domains/commitment-follow-up.domain.spec.md) when the owner returns to the list.
+Today shows [the tasks the owner chose](domains/daily-planning.domain.spec.md) alongside appointments and offers unfinished work for reconsideration.
 
 ## Stakeholders
 
@@ -55,11 +71,11 @@ The person who keeps the list relies on it to pick up unfinished errands after a
 
 ## Scope
 
-One person records commitments on one computer and reviews them in Open, Waiting and Completed. They choose what reply to watch for and the day to check back. They receive the reply and judge the result outside the list.
+One person records commitments on one computer, files them in lists and chooses a day plan. Today can display appointments from an external calendar. Open, Waiting and Completed show each task’s current state. They choose what reply to watch for and the day to check back. They receive the reply and judge the result outside the list.
 
 ## Out of scope
 
-Sending reminders, reading messages, managing delivery deadlines, sharing lists, synchronizing devices and recovering from loss of the database file.
+Sending reminders, editing appointments, reading messages, managing delivery deadlines, sharing lists, synchronizing devices and recovering from loss of the database file.
 
 ## Environment
 
@@ -101,7 +117,7 @@ I can cross off one errand, leave another open and put a task back if there is m
 
 The forms the list owner uses to review and update commitments.
 
-Open offers work the owner can advance. Waiting shows the expected reply and when to chase it. Completed holds settled errands the owner may reopen. After an accepted change the browser returns to the view where the person submitted it.
+Inbox accepts a title. Named lists keep tasks together across days. Today presents appointments, chosen tasks and suggestions. Open offers work the owner can advance. Waiting shows the expected reply and when to chase it. Completed holds settled errands the owner may reopen. After an accepted change the browser returns to the view where the person submitted it.
 
 #### Contracts
 

@@ -6,7 +6,7 @@ import (
 	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
-var DomainLayout = specfile.Layout{Kind: "domain", Collection: "domains", Suffix: ".domain.spec.md", SlugExample: "commitment-follow-up"}
+var DomainLayout = specfile.Layout{Kind: "domain", Collection: "domains", Suffix: ".domain.spec.md", SlugExample: "daily-planning"}
 
 var DomainForm = specfile.Form[*metadata](DomainLayout.Kind)
 

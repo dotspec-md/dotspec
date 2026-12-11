@@ -80,6 +80,7 @@
               {
                 "group": "Use cases",
                 "pages": [
+                  "examples/todo/use-cases/choose-errands-for-today",
                   "examples/todo/use-cases/decide-what-to-do-about-a-waiting-errand",
                   "examples/todo/use-cases/save-an-errand-for-later",
                   "examples/todo/use-cases/see-what-is-left-to-do"
@@ -88,21 +89,27 @@
               {
                 "group": "Domains",
                 "pages": [
-                  "examples/todo/domains/commitment-follow-up"
+                  "examples/todo/domains/calendaring",
+                  "examples/todo/domains/daily-planning",
+                  "examples/todo/domains/task-lists"
                 ]
               },
               {
                 "group": "Features",
                 "pages": [
                   "examples/todo/features/follow-up-when-someone-owes-me-a-reply",
-                  "examples/todo/features/pick-up-where-i-left-off"
+                  "examples/todo/features/pick-up-where-i-left-off",
+                  "examples/todo/features/plan-my-day"
                 ]
               },
               {
                 "group": "Requirements",
                 "pages": [
+                  "examples/todo/requirements/file-a-task-without-changing-its-plan",
+                  "examples/todo/requirements/keep-today-an-explicit-choice",
                   "examples/todo/requirements/keep-recorded-work-available",
                   "examples/todo/requirements/preserve-tasks-across-restart",
+                  "examples/todo/requirements/read-appointments-alongside-the-plan",
                   "examples/todo/requirements/show-which-replies-need-follow-up"
                 ]
               },

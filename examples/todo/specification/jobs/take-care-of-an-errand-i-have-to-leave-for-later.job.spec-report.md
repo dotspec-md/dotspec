@@ -21,7 +21,7 @@ At breakfast I remember the library books and a parcel I need to mail. I can get
 
 ## Supports
 
-[Resume unfinished work](<../goals.md#resume-unfinished-work>).
+[Choose what to do today](<../goals.md#choose-what-to-do-today>) and [Resume unfinished work](<../goals.md#resume-unfinished-work>).
 
 ## Steps
 
@@ -75,6 +75,7 @@ This is a fictional occasion. Ask someone about the last errand they postponed. 
 
 **Supported by**
 
+- [Choose errands for today](<../use-cases/choose-errands-for-today.use-case.spec-report.md>)
 - [My checklist](<../concept-uses/my-checklist.concept-use.spec-report.md>)
 - [Save an errand for later](<../use-cases/save-an-errand-for-later.use-case.spec-report.md>)
 - [See what is left to do](<../use-cases/see-what-is-left-to-do.use-case.spec-report.md>)

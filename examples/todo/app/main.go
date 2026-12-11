@@ -10,6 +10,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"net/url"
 	"slices"
 	"strconv"
 	"strings"
@@ -29,15 +30,30 @@ type task struct {
 	WaitingFor  string
 	FollowUp    string
 	FollowUpNow bool
+	State       string
+	ListName    string
+	Day         string
+	From        string
+	PlanDay     string
+	Suggestion  string
 }
 
 type list struct {
-	State string
-	Title string
-	Tasks []task
+	State               string
+	Title               string
+	Tasks               []task
+	Suggestions         []task
+	Day                 string
+	Names               []string
+	CalendarConfigured  bool
+	CalendarUnavailable bool
+	Events              []appointment
 }
 
-type app struct{ db *sql.DB }
+type app struct {
+	db       *sql.DB
+	calendar string
+}
 
 // A pending reply belongs to one unfinished task. Its presence distinguishes
 // waiting commitments from errands the person can act on now.
@@ -51,6 +67,14 @@ CREATE TABLE IF NOT EXISTS pending_replies (
     waiting_for TEXT NOT NULL,
     follow_up TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS task_filing (
+    task_id INTEGER PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE,
+    name TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS task_plan (
+    task_id INTEGER PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE,
+    day TEXT NOT NULL
+);
 CREATE VIEW IF NOT EXISTS task_list AS
     SELECT id, title, waiting_for, follow_up,
         CASE WHEN completed THEN 'completed'
@@ -61,6 +85,9 @@ CREATE VIEW IF NOT EXISTS task_list AS
 var listTitles = map[string]string{"open": "Open", "waiting": "Waiting", "completed": "Completed"}
 
 var allowedStates = map[string][]string{
+	"plan":             {"open", "waiting"},
+	"unplan":           {"open", "waiting"},
+	"move":             {"open", "waiting", "completed"},
 	"wait":             {"open"},
 	"resume":           {"waiting"},
 	"update-follow-up": {"waiting"},
@@ -95,26 +122,29 @@ func onOrBefore(day, other string) bool {
 func main() {
 	file := flag.String("db", "todo.sqlite", "SQLite database file")
 	port := flag.Int("port", 8080, "loopback port (0 selects an available port)")
+	calendar := flag.String("calendar", "", "optional local appointments CSV (date,time,title)")
 	flag.Parse()
-	if err := serve(*file, *port); err != nil {
+	if err := serve(*file, *port, *calendar); err != nil {
 		log.Fatal(err)
 	}
 }
 
-func serve(file string, port int) error {
+func serve(file string, port int, calendar string) error {
 	db, err := sql.Open("sqlite3", file)
 	if err != nil {
 		return err
 	}
 	defer db.Close()
 	db.SetMaxOpenConns(1)
-	_, err = db.Exec(schema)
+	_, err = db.Exec("PRAGMA foreign_keys = ON;" + schema)
 	if err != nil {
 		return err
 	}
-	a := app{db}
+	a := app{db: db, calendar: calendar}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", a.show)
+	mux.HandleFunc("GET /open", a.show)
+	mux.HandleFunc("GET /lists", a.show)
 	mux.HandleFunc("GET /waiting", a.show)
 	mux.HandleFunc("GET /completed", a.show)
 	mux.HandleFunc("POST /tasks", a.change)
@@ -138,35 +168,92 @@ func serve(file string, port int) error {
 
 func (a app) show(w http.ResponseWriter, r *http.Request) {
 	state := strings.TrimPrefix(r.URL.Path, "/")
-	if state == "" {
-		state = "open"
-	}
-	view := list{State: state, Title: listTitles[state]}
 	today := time.Now().Format(time.DateOnly)
-	rows, err := a.db.QueryContext(r.Context(), `SELECT id, title, coalesce(waiting_for, ''), coalesce(follow_up, '')
-        FROM task_list WHERE state = ? ORDER BY id`, state)
+	view := list{State: state, Title: listTitles[state], Day: today}
+	from := r.URL.Path
+	switch state {
+	case "":
+		view.State, view.Title = "today", "Today"
+		if a.calendar != "" {
+			view.CalendarConfigured = true
+			events, err := appointments(a.calendar, today)
+			if err != nil {
+				log.Print(err)
+				view.CalendarUnavailable = true
+			}
+			view.Events = events
+		}
+	case "lists":
+		view.Title = r.URL.Query().Get("name")
+		if view.Title == "" {
+			view.Title = "Inbox"
+		}
+		from = listLocation(view.Title)
+	}
+	rows, err := a.db.QueryContext(r.Context(), `SELECT id, title, state, coalesce(waiting_for, ''), coalesce(follow_up, ''),
+		coalesce(name, 'Inbox'), coalesce(day, '') FROM task_list
+		LEFT JOIN task_filing f ON f.task_id = id LEFT JOIN task_plan p ON p.task_id = id
+		WHERE ? IN ('today', 'lists') OR state = ? ORDER BY id`, view.State, view.State)
 	if err != nil {
 		storageError(w, err)
 		return
 	}
 	defer rows.Close()
+	names := map[string]bool{}
 	for rows.Next() {
 		var item task
-		if err := rows.Scan(&item.ID, &item.Title, &item.WaitingFor, &item.FollowUp); err != nil {
+		if err := rows.Scan(&item.ID, &item.Title, &item.State, &item.WaitingFor, &item.FollowUp, &item.ListName, &item.PlanDay); err != nil {
 			storageError(w, err)
 			return
 		}
-		item.FollowUpNow = state == "waiting" && onOrBefore(item.FollowUp, today)
+		item.Day, item.From = today, from
+		item.FollowUpNow = item.State == "waiting" && onOrBefore(item.FollowUp, today)
+		switch view.State {
+		case "lists":
+			if item.ListName != "Inbox" {
+				names[item.ListName] = true
+			}
+			if item.ListName != view.Title {
+				continue
+			}
+		case "today":
+			if item.State == "completed" {
+				continue
+			}
+			if item.PlanDay != today {
+				switch {
+				case item.FollowUpNow:
+					item.Suggestion = "Follow-up due"
+				case item.PlanDay != "" && item.PlanDay < today:
+					item.Suggestion = "Unfinished from an earlier plan"
+				default:
+					continue
+				}
+				view.Suggestions = append(view.Suggestions, item)
+				continue
+			}
+		}
 		view.Tasks = append(view.Tasks, item)
 	}
 	if err := rows.Err(); err != nil {
 		storageError(w, err)
 		return
 	}
+	for name := range names {
+		view.Names = append(view.Names, name)
+	}
+	slices.Sort(view.Names)
 	w.Header().Set("Cache-Control", "no-store")
 	if err := listPage.Execute(w, view); err != nil {
 		log.Print(err)
 	}
+}
+
+func listLocation(name string) string {
+	if name == "Inbox" {
+		return "/lists"
+	}
+	return "/lists?name=" + url.QueryEscape(name)
 }
 
 func storageError(w http.ResponseWriter, err error) {
@@ -226,6 +313,17 @@ func (a app) change(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	day := time.Now().Format(time.DateOnly)
+	if (action == "plan" || action == "unplan") && day != r.PostForm.Get("day") {
+		http.Error(w, "The day has changed. Refresh your plan.", http.StatusConflict)
+		return
+	}
+	if action == "complete" {
+		if _, err := tx.ExecContext(ctx, "DELETE FROM task_plan WHERE task_id = ?", id); err != nil {
+			storageError(w, err)
+			return
+		}
+	}
 	// Leaving Waiting discards the old reply details in the same commit.
 	if state == "waiting" && (action == "complete" || action == "resume" || action == "delete") {
 		if _, err := tx.ExecContext(ctx, "DELETE FROM pending_replies WHERE task_id = ?", id); err != nil {
@@ -236,6 +334,19 @@ func (a app) change(w http.ResponseWriter, r *http.Request) {
 	switch action {
 	case "":
 		_, err = tx.ExecContext(ctx, "INSERT INTO tasks (title) VALUES (?)", title)
+	case "plan":
+		_, err = tx.ExecContext(ctx, `INSERT INTO task_plan(task_id, day) VALUES (?, ?)
+			ON CONFLICT(task_id) DO UPDATE SET day = excluded.day`, id, day)
+	case "unplan":
+		_, err = tx.ExecContext(ctx, "DELETE FROM task_plan WHERE task_id = ? AND day = ?", id, day)
+	case "move":
+		name := strings.TrimSpace(r.PostForm.Get("list"))
+		if name == "" {
+			http.Error(w, "Enter a list name.", http.StatusBadRequest)
+			return
+		}
+		_, err = tx.ExecContext(ctx, `INSERT INTO task_filing(task_id, name) VALUES (?, ?)
+			ON CONFLICT(task_id) DO UPDATE SET name = excluded.name`, id, name)
 	case "rename":
 		_, err = tx.ExecContext(ctx, "UPDATE tasks SET title = ? WHERE id = ?", title, id)
 	case "complete", "reopen":
@@ -257,9 +368,17 @@ func (a app) change(w http.ResponseWriter, r *http.Request) {
 		storageError(w, err)
 		return
 	}
-	dest := "/"
-	if state != "open" {
-		dest += state
+	dest := "/" + state
+	from := r.PostForm.Get("from")
+	switch from {
+	case "/", "/open", "/waiting", "/completed", "/lists":
+		dest = from
+	default:
+		if strings.HasPrefix(from, "/lists?name=") {
+			if name, err := url.QueryUnescape(strings.TrimPrefix(from, "/lists?name=")); err == nil {
+				dest = listLocation(name)
+			}
+		}
 	}
 	http.Redirect(w, r, dest, http.StatusSeeOther)
 }

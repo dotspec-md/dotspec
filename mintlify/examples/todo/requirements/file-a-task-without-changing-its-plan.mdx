@@ -1,0 +1,47 @@
+---
+title: "File a task without changing its plan"
+---
+
+{/* Generated from examples/todo/specification/requirements/file-a-task-without-changing-its-plan.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+A title must suffice to capture an open task in [Inbox](</examples/todo/domains/task-lists#inbox>). Moving it to a named list must preserve its identity, status and membership in Today.
+
+</div>
+
+## Applies to
+
+**Targets:** [Task list forms](</examples/todo/interfaces/task-list-forms>).
+
+## Criterion
+
+File the selected library task in Errands. It disappears from Inbox, remains selected in Today, and appears under the same identity in Errands. The unselected parcel stays in Inbox.
+
+## Rationale
+
+The owner may have time to jot down an errand before they know where to file it. Tidying the Inbox later should preserve the decision they already made about today.
+
+## Verification
+
+<div className="spec-verification">
+
+- [File an errand while planning the day](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L282>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Plan my day](</examples/todo/features/plan-my-day>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/filing.requirement.spec.md#file-a-task-without-changing-its-plan>)

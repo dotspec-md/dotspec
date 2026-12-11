@@ -17,7 +17,7 @@ At breakfast I remember the library books and a parcel I need to mail. I can get
 
 ## Supports
 
-[Resume unfinished work](../personal-task-list.system.spec.md#resume-unfinished-work).
+[Choose what to do today](../personal-task-list.system.spec.md#choose-what-to-do-today) and [Resume unfinished work](../personal-task-list.system.spec.md#resume-unfinished-work).
 
 ## Steps
 

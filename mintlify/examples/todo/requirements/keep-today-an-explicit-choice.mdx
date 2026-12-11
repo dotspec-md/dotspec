@@ -1,0 +1,47 @@
+---
+title: "Keep Today an explicit choice"
+---
+
+{/* Generated from examples/todo/specification/requirements/keep-today-an-explicit-choice.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Today must show the unfinished tasks the owner chose for the current local day. Removing a task from Today keeps it in its list and preserves its status. Completing or deleting it removes it from the plan. Reopening a completed task leaves it available to choose again.
+
+</div>
+
+## Applies to
+
+**Targets:** [Task list forms](</examples/todo/interfaces/task-list-forms>).
+
+## Criterion
+
+Choose the library books and leave the parcel in Inbox. Only the books appear in the [day plan](</examples/todo/domains/daily-planning#day-plan>), even after restarting on the same database. On the next local day, the unfinished books appear as a suggestion. A waiting task whose follow-up day has arrived is also suggested. The owner can choose either, both or neither. A plan form left open from the previous day asks the owner to refresh before changing today's selections.
+
+## Rationale
+
+Yesterday’s choice tells the owner what they meant to do then. Today they may have different appointments and less time.
+
+## Verification
+
+<div className="spec-verification">
+
+- [Choose and revisit a day plan](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L282>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Plan my day](</examples/todo/features/plan-my-day>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/day-plan.requirement.spec.md#keep-today-an-explicit-choice>)
