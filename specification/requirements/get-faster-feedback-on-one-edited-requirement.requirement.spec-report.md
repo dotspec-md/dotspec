@@ -13,7 +13,7 @@ A contributor must receive a completed focused check of the task search requirem
 
 ## Applies to
 
-**Targets:** [Command line adapter](<../components/command-line-adapter/command-line-adapter.component.spec-report.md>).
+**Targets:** [Command line](<../components/command-line/command-line.component.spec-report.md>).
 
 ### Conditions
 

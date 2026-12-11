@@ -47,6 +47,7 @@ One system can differentiate itself through a capability that another treats as 
 
 ## Verification
 
+- [Follow the strategic role of each dotspec domain to its responsible component](<../../scripts/check-specification/reader.py>)
 - [Check system boundaries, domain roles and contracts in live and saved specifications](<../../internal/model/boundaries_test.go#L68>)
 - [Compare two independent assessments](<../../internal/integration/testdata/domain-strategy.txtar>)
 - [Follow published routes and detect regressions](<../../scripts/check-example/check.py>)

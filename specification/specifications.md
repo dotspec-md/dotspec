@@ -12,14 +12,15 @@ generated_by: dotspec
 - [Advice permits a successful check](<requirements/advice-permits-success.requirement.spec-report.md>) *(Requirements)*
 - [Agree on what a change should do](<jobs/develop-requirements.job.spec-report.md>) *(Jobs)*
 - [Associate verification procedures with a promise](<requirements/associate-verification-procedures-with-a-promise.requirement.spec-report.md>) *(Requirements)*
+- [Authoring](<components/authoring/authoring.component.spec-report.md>) *(Components)*
 - [Authoring handbook](<features/authoring-handbook.feature.spec-report.md>) *(Features)*
-- [Authoring tools](<components/authoring-tools/authoring-tools.component.spec-report.md>) *(Components)*
 - [Booking desk first run](<requirements/open-a-worked-requirement-on-first-run.requirement.sources.md#booking-desk-first-run>) *(Open a worked requirement on first run)*
 - [Build the generated specification](<use-cases/build-generated-specification.use-case.spec-report.md>) *(Use cases)*
 - [Change a product without losing existing commitments](<jobs/manage-requirements.job.spec-report.md>) *(Jobs)*
 - [Check specifications before committing](<use-cases/check-specifications.use-case.spec-report.md>) *(Use cases)*
 - [Command invocation](<concepts/cli-interaction.concept.spec-report.md>) *(Concepts)*
-- [Command line adapter](<components/command-line-adapter/command-line-adapter.component.spec-report.md>) *(Components)*
+- [Command line](<components/command-line/command-line.component.spec-report.md>) *(Components)*
+- [Command-line interaction](<domains/command-line-interaction.domain.spec-report.md>) *(Domains)*
 - [Connect requirements to system qualities](<requirements/connect-requirements-to-system-qualities.requirement.spec-report.md>) *(Requirements)*
 - [Continue checking after a structural error](<requirements/continue-after-invalid-spec.requirement.spec-report.md>) *(Requirements)*
 - [Create a specification draft](<use-cases/create-specification.use-case.spec-report.md>) *(Use cases)*
@@ -71,6 +72,7 @@ generated_by: dotspec
 - [Preserve source and represented content in specification snapshots](<requirements/model-source-fidelity.requirement.spec-report.md>) *(Requirements)*
 - [Preserve the meaning of a published requirement](<requirements/preserve-the-meaning-of-a-published-requirement.requirement.spec-report.md>) *(Requirements)*
 - [Preview, bundled and local models, and a term with two parents](<use-cases/adopt-quality-attribute.use-case.sources.md#preview-bundled-and-local-models-and-a-term-with-two-parents>) *(Adopt a quality attribute for a system)*
+- [Project management](<domains/project-management.domain.spec-report.md>) *(Domains)*
 - [Project operations](<components/project-operations/project-operations.component.spec-report.md>) *(Components)*
 - [Quality models](<features/quality-models.feature.spec-report.md>) *(Features)*
 - [Reject initialization at an existing target](<requirements/reject-existing-target.requirement.spec-report.md>) *(Requirements)*
@@ -79,7 +81,9 @@ generated_by: dotspec
 - [Repeated inspections produce equivalent reports](<requirements/repeatable-inspection.requirement.spec-report.md>) *(Requirements)*
 - [Report publisher](<components/report-publisher/report-publisher.component.spec-report.md>) *(Components)*
 - [Repository discovery](<use-cases/check-specifications.use-case.sources.md#repository-discovery>) *(Check specifications before committing)*
+- [Requirements specification](<domains/requirements-specification.domain.spec-report.md>) *(Domains)*
 - [Requirements traceability](<features/requirements-traceability.feature.spec-report.md>) *(Features)*
+- [Requirements verification](<domains/requirements-verification.domain.spec-report.md>) *(Domains)*
 - [Resolve references to files and definitions](<requirements/resolve-references-to-files-and-definitions.requirement.spec-report.md>) *(Requirements)*
 - [Resolve specification problems](<use-cases/resolve-findings.use-case.spec-report.md>) *(Use cases)*
 - [Responsiveness](<quality/performance/responsiveness/responsiveness.quality-attribute.spec-report.md>) *(Quality attributes)*
@@ -91,9 +95,12 @@ generated_by: dotspec
 - [Source fidelity](<quality/reliability/source-fidelity/source-fidelity.quality-attribute.spec-report.md>) *(Quality attributes)*
 - [Source inspection](<components/source-inspection/source-inspection.component.spec-report.md>) *(Components)*
 - [Source inventory and incoming declarations](<use-cases/discover-specification-sources.use-case.sources.md#source-inventory-and-incoming-declarations>) *(Discover specification sources)*
+- [Source management](<domains/source-management.domain.spec-report.md>) *(Domains)*
 - [Source preservation](<quality/reliability/source-preservation/source-preservation.quality-attribute.spec-report.md>) *(Quality attributes)*
+- [Specification authoring](<domains/specification-authoring.domain.spec-report.md>) *(Domains)*
 - [Specification catalog](<features/specification-catalog.feature.spec-report.md>) *(Features)*
 - [Specification checks](<features/specification-checks.feature.spec-report.md>) *(Features)*
+- [Specification communication](<domains/specification-communication.domain.spec-report.md>) *(Domains)*
 - [Specification inspection](<concepts/specification-inspection.concept.spec-report.md>) *(Concepts)*
 - [Specification model](<components/specification-model/specification-model.component.spec-report.md>) *(Components)*
 - [Specification project](<concepts/specification-project.concept.spec-report.md>) *(Concepts)*

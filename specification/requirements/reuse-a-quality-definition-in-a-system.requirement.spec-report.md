@@ -13,7 +13,7 @@ Create a local declaration that cites the chosen term and includes its definitio
 
 ## Applies to
 
-**Targets:** [Project operations](<../components/project-operations/project-operations.component.spec-report.md>) and [Authoring tools](<../components/authoring-tools/authoring-tools.component.spec-report.md>).
+**Targets:** [Project operations](<../components/project-operations/project-operations.component.spec-report.md>) and [Authoring](<../components/authoring/authoring.component.spec-report.md>).
 
 ### Conditions
 

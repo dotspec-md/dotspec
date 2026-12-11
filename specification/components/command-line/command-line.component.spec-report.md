@@ -1,11 +1,11 @@
 ---
 generated_by: dotspec
 type: component-spec-report
-source: "../../../internal/cli/specs/command-line-adapter.component.spec.md#command-line-adapter"
+source: "../../../internal/cli/specs/command-line.component.spec.md#command-line"
 ---
 [dotspec](<../../dotspec.system.spec-report.md>) › [Components](<../../dotspec.system.spec-report.md#components>)
 
-# Command line adapter
+# Command line
 
 Translates requests from people and scripts into operations and presents findings, output and exit status.
 
@@ -13,6 +13,7 @@ Translates requests from people and scripts into operations and presents finding
 <summary>On this page</summary>
 
 - [Responsibilities](<#responsibilities>)
+- [Domain responsibilities](<#domain-responsibilities>)
 - [Scope](<#scope>)
 - [Architecture](<#architecture>)
 - [Contracts](<#contracts>)
@@ -31,6 +32,10 @@ Translates requests from people and scripts into operations and presents finding
 
 Parse commands and options, establish the working directory, and present text or structured output. Distinguish findings from an interrupted operation. Expose the installed handbook, diagnostic guidance and command help.
 
+## Domain responsibilities
+
+Translate [arguments and flags into requests](<../../domains/command-line-interaction.domain.spec-report.md>) and return readable output, structured results and the appropriate exit status.
+
 ## Scope
 
 ### Boundary
@@ -47,18 +52,21 @@ A caller decides whether a result is sufficient to proceed. [Command invocation]
 
 ```mermaid
 flowchart LR
-    owner["Command line adapter"]
+    owner["Command line"]
     owner ---|interacts with| n1["Project operations"]
-    owner ---|interacts with| n2["Authoring tools"]
+    owner ---|interacts with| n2["Authoring"]
+    owner ---|interacts with| n3["Specification model"]
 ```
 
 ### Interactions
 
-Delegate the selected workflow to [Project operations](<../project-operations/project-operations.component.spec-report.md>). Expose the draft options and handbook offered by [Authoring tools](<../authoring-tools/authoring-tools.component.spec-report.md>).
+Delegate the selected workflow to [Project operations](<../project-operations/project-operations.component.spec-report.md>). Present the draft options and handbook offered by [Authoring](<../authoring/authoring.component.spec-report.md>).
+
+Validate a saved snapshot with the [Specification model](<../specification-model/specification-model.component.spec-report.md>) without rediscovering a project.
 
 ## Contracts
 
-The [command line](<../../interfaces/command-line.interface.spec-report.md>) defines how people and tools request operations.
+The [commands and results](<../../interfaces/commands-and-results.interface.spec-report.md>) specify what a person or script can request and how to interpret the response.
 
 ## Implementation
 
@@ -66,4 +74,4 @@ The [command line](<../../interfaces/command-line.interface.spec-report.md>) def
 
 ---
 
-[View source](<../../../internal/cli/specs/command-line-adapter.component.spec.md#command-line-adapter>)
+[View source](<../../../internal/cli/specs/command-line.component.spec.md#command-line>)

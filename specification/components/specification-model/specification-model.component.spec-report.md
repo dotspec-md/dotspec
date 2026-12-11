@@ -13,6 +13,7 @@ Represents inspected material as a source-backed snapshot and resolves the relat
 <summary>On this page</summary>
 
 - [Responsibilities](<#responsibilities>)
+- [Domain responsibilities](<#domain-responsibilities>)
 - [Scope](<#scope>)
 - [Architecture](<#architecture>)
 - [Contracts](<#contracts>)
@@ -30,6 +31,10 @@ Represents inspected material as a source-backed snapshot and resolves the relat
 ## Responsibilities
 
 Represent each [subject](<../../concepts/specification-subject.concept.spec-report.md>) and its [declared relationships](<../../concepts/specification-relationship.concept.spec-report.md>). Retain [source locations and unresolved content](<../../requirements/model-source-fidelity.requirement.spec-report.md>). Distinguish the declaring owner, the selected system and the parts a requirement applies to. Resolve domain assessments from the perspective of each system. Validate saved representations and identify the native sources and procedures declared for each subject.
+
+## Domain responsibilities
+
+Identify [which decision governs each part](<../../domains/requirements-specification.domain.spec-report.md>), keeping the original source, the scope of the decision and the reasons for it distinct.
 
 ## Scope
 

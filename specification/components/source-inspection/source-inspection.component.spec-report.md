@@ -13,8 +13,10 @@ Finds specifications in scope, checks their structure and records where each dir
 <summary>On this page</summary>
 
 - [Responsibilities](<#responsibilities>)
+- [Domain responsibilities](<#domain-responsibilities>)
 - [Scope](<#scope>)
 - [Architecture](<#architecture>)
+- [Contracts](<#contracts>)
 - [Implementation](<#implementation>)
 
 </details>
@@ -30,6 +32,10 @@ Finds specifications in scope, checks their structure and records where each dir
 
 Respect [project boundaries](<../../requirements/isolate-specification-projects-in-a-workspace.requirement.spec-report.md>). Distinguish selected sources from context. Distinguish a [governing source](<../../concepts/governing-source.concept.spec-report.md>) from a check or a citation. Record findings with their locations and report whether the [inspection](<../../concepts/specification-inspection.concept.spec-report.md>) finished.
 
+## Domain responsibilities
+
+Identify [the files and passages examined](<../../domains/source-management.domain.spec-report.md>), preserve the version read and locate each problem at its source.
+
 ## Scope
 
 ### Boundary
@@ -41,6 +47,10 @@ Inspection can establish whether a supported reference resolves. The product tea
 ### Part of
 
 [dotspec](<../../dotspec.system.spec-report.md>).
+
+## Contracts
+
+The [inspection report](<../../../internal/check/check.go>) records scope, findings and completion. The [source inventory](<../../../internal/check/sources.go>) gives consumers the selected documents, their direct context and the material already read.
 
 ## Implementation
 

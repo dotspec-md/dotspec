@@ -1,7 +1,7 @@
 ---
 type: component-spec
 ---
-# Command line adapter
+# Command line
 
 ## Description
 
@@ -15,17 +15,23 @@ Translates requests from people and scripts into operations and presents finding
 
 Parse commands and options, establish the working directory, and present text or structured output. Distinguish findings from an interrupted operation. Expose the installed handbook, diagnostic guidance and command help.
 
+## Domain responsibilities
+
+Translate [arguments and flags into requests](../../../specs/domains/command-line-interaction.domain.spec.md) and return readable output, structured results and the appropriate exit status.
+
 ## Boundary
 
 A caller decides whether a result is sufficient to proceed. [Command invocation](../../integration/specs/concepts/cli-interaction.concept.spec.md) describes what a script can observe.
 
 ## Interacts with
 
-Delegate the selected workflow to [Project operations](../../project/specs/project-operations.component.spec.md). Expose the draft options and handbook offered by [Authoring tools](../../guide/specs/authoring-tools.component.spec.md).
+Delegate the selected workflow to [Project operations](../../project/specs/project-operations.component.spec.md). Present the draft options and handbook offered by [Authoring](../../guide/specs/authoring.component.spec.md).
+
+Validate a saved snapshot with the [Specification model](../../model/specs/specification-model.component.spec.md) without rediscovering a project.
 
 ## Contracts
 
-The [command line](../../../specs/dotspec.system.spec.md#command-line) defines how people and tools request operations.
+The [commands and results](../../../specs/dotspec.system.spec.md#commands-and-results) specify what a person or script can request and how to interpret the response.
 
 ## Implementation
 

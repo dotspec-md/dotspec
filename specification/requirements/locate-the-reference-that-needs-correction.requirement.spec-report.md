@@ -13,7 +13,7 @@ The finding must identify the referring location and the address that failed so 
 
 ## Applies to
 
-**Targets:** [Source inspection](<../components/source-inspection/source-inspection.component.spec-report.md>) and [Command line adapter](<../components/command-line-adapter/command-line-adapter.component.spec-report.md>).
+**Targets:** [Source inspection](<../components/source-inspection/source-inspection.component.spec-report.md>) and [Command line](<../components/command-line/command-line.component.spec-report.md>).
 
 ### Conditions
 

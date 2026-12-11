@@ -13,7 +13,7 @@ A contributor must be able to reach the relevant versioned guidance from a speci
 
 ## Applies to
 
-**Targets:** [Authoring tools](<../components/authoring-tools/authoring-tools.component.spec-report.md>).
+**Targets:** [Authoring](<../components/authoring/authoring.component.spec-report.md>).
 
 ### Conditions
 

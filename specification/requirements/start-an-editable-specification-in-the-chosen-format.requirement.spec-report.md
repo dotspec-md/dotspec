@@ -13,7 +13,7 @@ Create a Markdown draft for that kind and report its path and installed authorin
 
 ## Applies to
 
-**Targets:** [Authoring tools](<../components/authoring-tools/authoring-tools.component.spec-report.md>).
+**Targets:** [Authoring](<../components/authoring/authoring.component.spec-report.md>).
 
 ### Conditions
 

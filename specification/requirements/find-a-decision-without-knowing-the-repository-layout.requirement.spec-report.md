@@ -37,7 +37,7 @@ The automated route check verifies the link destinations and visible text. The [
 
 ## Verification
 
-- [Follow the published decision and evidence links](<../../scripts/check-specification/reader.py#L18>)
+- [Follow the published decision and evidence links](<../../scripts/check-specification/reader.py#L21>)
 - [Review a booking promise from the report](<../../docs/maintainers/reader-exercise.md#review-a-booking-promise>)
 
 ## Related specifications

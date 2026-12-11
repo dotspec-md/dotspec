@@ -2,6 +2,8 @@
 type: requirement-spec
 quality_attributes: [usability]
 verification:
+  - name: Find the same promise through assessment and publication
+    source: ../../scripts/check-specification/reader.py
   - name: Check system boundaries, domain roles and contracts in live and saved specifications
     source: ../../internal/model/boundaries_test.go#TestSystemDomainAndContractQueries
   - name: Distinguish interactions and contract edges

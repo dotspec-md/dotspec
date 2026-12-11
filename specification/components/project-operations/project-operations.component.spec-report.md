@@ -13,8 +13,10 @@ Selects the project, coordinates checks and exports, and publishes an edition fr
 <summary>On this page</summary>
 
 - [Responsibilities](<#responsibilities>)
+- [Domain responsibilities](<#domain-responsibilities>)
 - [Scope](<#scope>)
 - [Architecture](<#architecture>)
+- [Contracts](<#contracts>)
 - [Implementation](<#implementation>)
 
 </details>
@@ -29,6 +31,10 @@ Selects the project, coordinates checks and exports, and publishes an edition fr
 ## Responsibilities
 
 Use the [project boundary](<../../concepts/specification-project.concept.spec-report.md>) to distinguish a file, a subtree and a whole project. Inspect each project in a workspace independently. Keep a previous publication in place if source errors block a new one. A check compares the edition without installing it.
+
+## Domain responsibilities
+
+Select [the project and scope for each operation](<../../domains/project-management.domain.spec-report.md>), and coordinate inspection, assessment and publication for that selection.
 
 ## Scope
 
@@ -47,7 +53,7 @@ The caller chooses an operation and presents its outcome. The project coordinate
 ```mermaid
 flowchart LR
     owner["Project operations"]
-    owner ---|interacts with| n1["Authoring tools"]
+    owner ---|interacts with| n1["Authoring"]
     owner ---|interacts with| n2["Source inspection"]
     owner ---|interacts with| n3["Specification model"]
     owner ---|interacts with| n4["Verification assessment"]
@@ -56,7 +62,11 @@ flowchart LR
 
 ### Interactions
 
-Start a project with [Authoring tools](<../authoring-tools/authoring-tools.component.spec-report.md>). Ask [Source inspection](<../source-inspection/source-inspection.component.spec-report.md>) for the inventory. Pass it to the [Specification model](<../specification-model/specification-model.component.spec-report.md>) so publication uses the same source revisions. Supply the declared checks and observations to [Verification assessment](<../verification-assessment/verification-assessment.component.spec-report.md>). Ask the [Report publisher](<../report-publisher/report-publisher.component.spec-report.md>) to plan one edition, then compare or install it.
+Start a project with [Authoring](<../authoring/authoring.component.spec-report.md>). Ask [Source inspection](<../source-inspection/source-inspection.component.spec-report.md>) for the inventory. Pass it to the [Specification model](<../specification-model/specification-model.component.spec-report.md>) so publication uses the same source revisions. Supply the declared checks and observations to [Verification assessment](<../verification-assessment/verification-assessment.component.spec-report.md>). Ask the [Report publisher](<../report-publisher/report-publisher.component.spec-report.md>) to plan one edition, then compare or install it.
+
+## Contracts
+
+The [inspection operations](<../../../internal/project/inspection.go>) report findings for the selected scope. A [publication](<../../../internal/project/publication.go>) returns the entry point and changed files on success. A blocked publication returns the findings that prevented installation.
 
 ## Implementation
 

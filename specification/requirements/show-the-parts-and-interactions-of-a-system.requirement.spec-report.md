@@ -35,6 +35,7 @@ A change to a contract affects callers that a containment diagram alone cannot i
 
 ## Verification
 
+- [Find the same promise through assessment and publication](<../../scripts/check-specification/reader.py>)
 - [Check system boundaries, domain roles and contracts in live and saved specifications](<../../internal/model/boundaries_test.go#L68>)
 - [Distinguish interactions and contract edges](<../../internal/specdoc/render_test.go#L16>)
 - [Follow published routes and detect regressions](<../../scripts/check-example/check.py>)

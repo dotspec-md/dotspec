@@ -13,6 +13,7 @@ Compares observations with the requested revision and conditions for each proced
 <summary>On this page</summary>
 
 - [Responsibilities](<#responsibilities>)
+- [Domain responsibilities](<#domain-responsibilities>)
 - [Scope](<#scope>)
 - [Architecture](<#architecture>)
 - [Contracts](<#contracts>)
@@ -30,6 +31,10 @@ Compares observations with the requested revision and conditions for each proced
 ## Responsibilities
 
 Identify which observations [apply to the selected revision](<../../requirements/distinguish-applicable-verification-results.requirement.spec-report.md>). Keep every result available, even when two runs disagree. Indicate a missing result for each declared procedure with no match in the selected assessment. A check of the reply to the second guest cannot establish what happened to the first reservation.
+
+## Domain responsibilities
+
+Match observations to [the promise and procedure they actually checked](<../../domains/requirements-verification.domain.spec-report.md>). Preserve disagreements and show which procedures still lack a result.
 
 ## Scope
 

@@ -14,7 +14,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Project operations](../../internal/project/specs/project-operations.component.spec.md) and [Authoring tools](../../internal/guide/specs/authoring-tools.component.spec.md).
+**Targets:** [Project operations](../../internal/project/specs/project-operations.component.spec.md) and [Authoring](../../internal/guide/specs/authoring.component.spec.md).
 
 ### Conditions
 

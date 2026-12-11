@@ -11,7 +11,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Source inspection](../../../../internal/check/specs/source-inspection.component.spec.md) and [Command line adapter](../../../../internal/cli/specs/command-line-adapter.component.spec.md).
+**Targets:** [Source inspection](../../../../internal/check/specs/source-inspection.component.spec.md) and [Command line](../../../../internal/cli/specs/command-line.component.spec.md).
 
 ### Conditions
 

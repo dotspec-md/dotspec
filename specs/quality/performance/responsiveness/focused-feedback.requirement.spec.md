@@ -9,7 +9,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Command line adapter](../../../../internal/cli/specs/command-line-adapter.component.spec.md).
+**Targets:** [Command line](../../../../internal/cli/specs/command-line.component.spec.md).
 
 ### Conditions
 

@@ -1,7 +1,7 @@
 ---
 generated_by: dotspec
 ---
-[dotspec](<../../dotspec.system.spec-report.md>) › [Command line adapter](<command-line-adapter.component.spec-report.md>)
+[dotspec](<../../dotspec.system.spec-report.md>) › [Command line](<command-line.component.spec-report.md>)
 
 # Requirements
 

@@ -60,36 +60,34 @@ Use the [documentation map](docs/README.md) to find other topics. The [handbook 
 
 ## Architecture
 
-- `main.go` owns process exit. `internal/cli` defines Cobra commands and handles
-  presentation, JSON encoding, Fang terminal help, Lip Gloss errors, and status mapping.
-- `internal/check` scans explicitly supplied type integrations and produces typed
-  reports and the source inventory. Both operations share discovery, context, and
-  reference resolution. It owns report accounting and context deduplication, without importing
-  the concrete specification types. Checks do not print or exit.
-- `internal/qualitymodel`, `internal/rule`, `internal/system`, `internal/job`, `internal/usecase`, `internal/concept`
-  and `internal/requirement` own type-specific parsing and validation,
-  metadata schemas, layouts, templates, and repository operations. Their `CheckType`
-  functions supply inspection behavior; the CLI registers the supported types.
-  Parsing functions accept bytes without I/O.
-- `internal/specfile` owns common frontmatter, Goldmark outlines, source locations,
-  document-local identifiers, reference extraction, and shared filesystem/discovery
-  behavior. All specification types use the same Markdown extraction path.
-  It decodes `dotspec.yaml` strictly, without parsing any domain content.
-- `internal/speccollection` implements owner-scoped lookup, subtree listing and the check type for rules, concepts, jobs, requirements and use cases. Each family supplies its layout, reader, writing advice, group result and any enrichment, such as classifying a requirement against its associated system. Reusable quality models live in `internal/qualitymodel`, which also embeds the bundled ISO/IEC 25010 model.
-- `internal/diagnostic` owns the finding representation and source locations. The checker or parser that detects a condition supplies its diagnostic ID and message.
-- `model/metamodel.yaml` owns the experimental specification metamodel. Generated
-  JSON Schema and the inherited range catalog are embedded by the `model` Go
-  package. [Model maintenance](model/README.md) describes the pinned toolchain.
-- `internal/model` records normalized Markdown and ordered document content, maps
-  named domain fields, resolves bounded references, and validates snapshots.
-  Schema-backed tagged records preserve subtype fields. The
-  [Markdown mapping profile](model/markdown-mapping.md) defines deterministic
-  extraction; generated catalog ranges own relationship endpoint restrictions.
+Start with the [system report](specification/dotspec.system.spec-report.md#architecture). It names seven components. The [domain assessments](specification/dotspec.system.spec-report.md#domains) explain why dotspec invests in each area. A domain describes work, a component takes responsibility for some of it, and a Go package groups related code. A package can support more than one component.
 
-Keep CLI dependencies out of the parser and checker. Preserve authored Markdown
-and locations; semantic validation must not silently rewrite files. Test a new
-specification construct with valid, invalid, and source-location examples. Preserve
-unknown prose and distinguish draft omissions from structural errors.
+| Component | Where to change it | What it hands to the next step |
+| --- | --- | --- |
+| Command line | `main.go` owns process exit. [Command setup](internal/cli/cli.go) owns Cobra, terminal help, argument checking, result formatting and exit codes. | An operation, its arguments and the effective working directory. |
+| Project operations | [Project selection](internal/project/scope.go), [inspection](internal/project/inspection.go) and [publication](internal/project/publication.go) coordinate work without a command parser. | A scoped result. A whole-project check compares the edition that a build would install. |
+| Authoring | The [kind registry](internal/speckinds/speckinds.go) pairs each layout and inspection type with its writer, listing policy and metadata fields. [Quality adoption](internal/qualitymodel/apply/apply.go) can produce several declarations. [Handbook lookup](internal/guide/guide.go) supplies the installed guidance. | An editable source, a list of declarations or decisions about adopting terms. |
+| Source inspection | [Project checks](internal/check/check.go) and [focused checks](internal/check/focused.go) accept type integrations. [Source inventory](internal/check/sources.go) retains selected files and the direct context read for them. | Located diagnostics, completion status and the acquired material. |
+| Specification model | [Export](internal/model/export.go) maps the acquired material. [Specification](internal/model/specification.go) indexes decisions for review. [Validation](internal/model/validation.go) checks saved snapshots. | A source-backed snapshot and typed queries about subjects, relationships, scope and procedures. |
+| Verification assessment | [Evidence input](internal/verification/evidence.go) reads observations. [Assessment](internal/verification/assessment.go) compares them with each declared procedure, revision and set of conditions. | Matching and other observations, including competing results and gaps. |
+| Report publisher | [Planning](internal/specdoc/plan.go) places subjects and anchors. [Rendering](internal/specdoc/render.go) produces Markdown. [Source contracts](internal/specdoc/contracts.go) specify what must survive. [File operations](internal/specdoc/files.go) compare or install an edition. | Pages with source links and a record of differences or changes. |
+
+### Follow one inspection through publication
+
+1. Project operations select the enclosing project. A file or subtree can be checked separately. Only a whole project can supply a complete edition. A workspace check processes its projects independently.
+2. `check.InspectSources` acquires the material once. `model.ExportInspection` consumes that inventory. Keep source text, locations, unresolved passages and selection status together. A file reached by a direct link is context unless independently selected.
+3. `model.NewSpecification` builds the same navigation from a live inspection or saved snapshot. Use [product membership](internal/model/product.go) for a system and its subsystems. Use [obligation scopes](internal/model/boundaries.go) for a part’s requirements and rules. These stop at a separately specified system and include explicit applicability. Grouping a requirement under a feature leaves its owner unchanged.
+4. `verification.Assess` matches observations to project-relative addresses from [the declarations](internal/model/declarations.go). A passing check of the second guest’s reply cannot fill a gap in the check of the first reservation. External tools execute procedures. A reviewer judges whether the checks suffice.
+5. `specdoc.Generate` consumes the specification and assessment. It uses the original Markdown for passages, order and locations. `specdoc.Check` compares the delivered edition with the plan. `specdoc.Write` installs it after checking destinations. A source error blocks replacement of the last good edition.
+
+### Shared formats and dependencies
+
+- [The metamodel](model/metamodel.yaml) governs the interchange format and the allowed relationship endpoints. The [Markdown mapping profile](model/markdown-mapping.md) defines extraction. Follow [model maintenance](model/README.md) to regenerate the JSON Schema and range catalog.
+- `internal/specfile` supplies frontmatter, Goldmark outlines, references, document-local identifiers, project discovery and the source cache. `internal/diagnostic` describes findings. The producer supplies each rule ID and message.
+- The packages for systems, quality models, rules, jobs, use cases, concepts and requirements own their parsing, validation and templates. `internal/speccollection` supplies common collection lookup and listing. Add a built-in form to the registry and give it a starting page in [the handbook catalog](docs/cli-handbook/topics.json). The [format generator](scripts/generate/format.go) exercises the draft and reader for that form.
+- Keep command dependencies in the adapter. Keep inspection independent of the registered kinds, assessment independent of presentation, and filesystem changes outside report planning. [The dependency test](internal/integration/architecture_test.go) checks production imports. The [reader exercise](docs/maintainers/reader-exercise.md) checks whether people can follow the decisions.
+
+Test a new construct with valid, invalid and source-location examples. Preserve unknown prose, distinguish draft omissions from structural errors and leave the author’s source unchanged during inspection.
 
 ### Where to change a behavior
 
@@ -108,7 +106,7 @@ The **Illustrates** field in the To-do use case links a scenario step to the ava
 
 1. `check.InspectSources` discovers the selected layouts, acquires the Markdown in a `specfile.SourceSet`, and runs the use-case inspector. The shared Markdown parser preserves source positions. The use-case parser interprets the scenario structure. The checker follows direct references within the repository and records the target file in its inventory.
 2. `model.ExportInspection` takes that inventory, including the type registrations used during discovery. The mapper associates the link occurrence and its source span with the scenario step. Resolution identifies the target, and the generated slot contract determines whether the step may illustrate it. A saved snapshot carries the authored evidence for offline validation.
-3. `specdoc.Generate` plans pages and fragment destinations from the snapshot. `internal/specdoc/relationship_layout.go` supplies reader-facing labels and placement for each direction. `specdoc.Write` reconciles generated files, and `specdoc.Check` inspects the delivered Markdown, including its links and attribution.
+3. `model.NewSpecification` indexes the declared relationship. `specdoc.Generate` plans pages and fragment destinations from the specification and its verification assessment. `internal/specdoc/relationship_layout.go` supplies reader-facing labels and placement for each direction. `specdoc.Write` reconciles generated files, and `specdoc.Check` inspects the delivered Markdown, including its links and attribution.
 4. The To-do example reads exported JSON and follows links in the built reports. Keep the expected target, heading order and source links in the example expressed in the project's own terms. Its acceptance procedure exercises the running app across a restart. [Example verification](scripts/check-example/check.py) · [App acceptance procedure](examples/todo/tests/acceptance.py).
 
 When a context provider reads Markdown during inspection, pass the inspection’s source set through to the type reader. This keeps context checks and export on the same observed file revision. A new inspection acquires subsequent edits. Check records each source’s context resolution in `Inventory.Contexts`, and export maps those results rather than calling the provider again, so both apply one selection rule.

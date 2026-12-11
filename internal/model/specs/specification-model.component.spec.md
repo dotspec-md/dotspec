@@ -15,6 +15,10 @@ Represents inspected material as a source-backed snapshot and resolves the relat
 
 Represent each [subject](../../../specs/concepts/specification-subject.concept.spec.md) and its [declared relationships](../../../specs/concepts/specification-relationship.concept.spec.md). Retain [source locations and unresolved content](../../../specs/requirements/model-source-fidelity.requirement.spec.md). Distinguish the declaring owner, the selected system and the parts a requirement applies to. Resolve domain assessments from the perspective of each system. Validate saved representations and identify the native sources and procedures declared for each subject.
 
+## Domain responsibilities
+
+Identify [which decision governs each part](../../../specs/domains/requirements-specification.domain.spec.md), keeping the original source, the scope of the decision and the reasons for it distinct.
+
 ## Boundary
 
 A snapshot describes the selected material. A reviewer still has to decide whether the promises make sense and the evidence is sufficient.

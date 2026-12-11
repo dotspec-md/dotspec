@@ -1,7 +1,7 @@
 ---
 generated_by: dotspec
 ---
-[dotspec](<../../dotspec.system.spec-report.md>) › [Authoring tools](<authoring-tools.component.spec-report.md>)
+[dotspec](<../../dotspec.system.spec-report.md>) › [Authoring](<authoring.component.spec-report.md>)
 
 # Requirements
 

@@ -15,7 +15,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Authoring tools](../../internal/guide/specs/authoring-tools.component.spec.md).
+**Targets:** [Authoring](../../internal/guide/specs/authoring.component.spec.md).
 
 ### Conditions
 

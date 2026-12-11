@@ -15,7 +15,7 @@ dotspec is a requirements framework and command-line tool for teams that keep th
 [Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)
 
 **Context**\
-[Scope](<#scope>) · [Environment](<#environment>)
+[Scope](<#scope>) · [Domains](<#domains>) · [Environment](<#environment>)
 
 **Behavior**\
 [Features](<#features>) · [Use cases](<#use-cases>)
@@ -32,6 +32,7 @@ dotspec is a requirements framework and command-line tool for teams that keep th
 <details>
 <summary>Browse specifications</summary>
 
+- [Domains](<domains.md>)
 - [Glossary](<glossary.md>)
 - [Specifications](<specifications.md>)
 
@@ -111,6 +112,64 @@ dotspec covers the authoring framework, the Markdown declarations teams maintain
 ### Out of scope
 
 The team decides what to promise and whether to release a change. External tools run tests and evaluate models. A link to a contract establishes where to look. Reading it and deciding whether the implementation conforms require separate work.
+
+## Domains
+
+### [Requirements specification](<domains/requirements-specification.domain.spec-report.md>) · Core
+
+<!-- dotspec-doc {"type":"domain-assessment-spec-report","documents":"../specs/dotspec.system.spec.md#requirements-specification"} -->
+
+Deciding what a product must do, under which conditions, and which source governs each decision. A promise can apply to several parts of a product even when one team maintains it.
+
+A team replacing its booking software needs to know that the first reservation must survive a second request. Keeping that promise connected to the right conditions and sources is how dotspec helps [preserve commitments through change](<goals.md#preserve-commitments-through-change>).
+
+### [Requirements verification](<domains/requirements-verification.domain.spec-report.md>) · Core
+
+<!-- dotspec-doc {"type":"domain-assessment-spec-report","documents":"../specs/dotspec.system.spec.md#requirements-verification"} -->
+
+Determining what a check establishes about a requirement. Its result depends on what was checked, the revision examined and the conditions of the run.
+
+A successful check of the second guest’s reply leaves the first guest’s reservation in doubt. Showing the difference helps reviewers [know what the evidence establishes](<goals.md#know-what-the-evidence-establishes>).
+
+### [Specification communication](<domains/specification-communication.domain.spec-report.md>) · Core
+
+<!-- dotspec-doc {"type":"domain-assessment-spec-report","documents":"../specs/dotspec.system.spec.md#specification-communication"} -->
+
+Explaining a product decision to the people who need to act on it. A reviewer might start with a feature, an implementer with a component, and a stakeholder with a particular situation.
+
+A clerk reading about a refused booking and an engineer changing room allocation need to find the same rule. Dotspec can [make the agreed behavior easy to find](<goals.md#make-the-agreed-behavior-easy-to-find>) without asking either reader to understand the source tree.
+
+### [Specification authoring](<domains/specification-authoring.domain.spec-report.md>) · Core
+
+<!-- dotspec-doc {"type":"domain-assessment-spec-report","documents":"../specs/dotspec.system.spec.md#specification-authoring"} -->
+
+Helping people turn an expectation into a decision others can review. Authors choose a useful form, describe a situation and its required outcome, and identify what remains open.
+
+A prompt to describe the state after the second request can expose a missing guarantee while it is still cheap to change. Guidance and examples help teams [catch misunderstandings before building](<goals.md#catch-misunderstandings-before-building>).
+
+### [Source management](<domains/source-management.domain.spec-report.md>) · Supporting
+
+<!-- dotspec-doc {"type":"domain-assessment-spec-report","documents":"../specs/dotspec.system.spec.md#source-management"} -->
+
+Locating the material needed for a review, recording what was read and following references to the passages they identify. A reader needs to know when part of that material was unavailable.
+
+A trustworthy report depends on knowing which files were inspected and which were consulted for context. Dotspec needs its own rules for direct references, incomplete drafts and missing targets.
+
+### [Project management](<domains/project-management.domain.spec-report.md>) · Supporting
+
+<!-- dotspec-doc {"type":"domain-assessment-spec-report","documents":"../specs/dotspec.system.spec.md#project-management"} -->
+
+Organizing the specifications that a team maintains and publishes together. One repository may contain several projects with independent boundaries and publication settings.
+
+A team must be able to check one change quickly and publish a complete edition without including a neighboring project. Dotspec coordinates those operations around each project’s declared boundary.
+
+### [Command-line interaction](<domains/command-line-interaction.domain.spec-report.md>) · Generic
+
+<!-- dotspec-doc {"type":"domain-assessment-spec-report","documents":"../specs/dotspec.system.spec.md#command-line-interaction"} -->
+
+Requesting an operation from a terminal or script and interpreting its result through output, diagnostics and process status.
+
+People and build tools already rely on familiar conventions for arguments, help, standard streams and exit status. Established command libraries provide those conventions.
 
 ## Environment
 
@@ -237,18 +296,20 @@ People read generated Markdown in their repository or editor. A build pipeline c
 flowchart LR
     subgraph owner["dotspec"]
         n1["Source inspection"]
-        n2["Command line adapter"]
-        n3["Authoring tools"]
+        n2["Command line"]
+        n3["Authoring"]
         n4["Specification model"]
         n5["Project operations"]
         n6["Report publisher"]
         n7["Verification assessment"]
-        n8(["Command line"])
+        n8(["Commands and results"])
         n9(["Specification snapshot"])
         n10(["Verification observations"])
         n2 ---|interacts with| n5
         n2 ---|interacts with| n3
+        n2 ---|interacts with| n4
         n2 ---|contract| n8
+        n3 ---|interacts with| n4
         n4 ---|interacts with| n1
         n4 ---|contract| n9
         n5 ---|interacts with| n3
@@ -265,17 +326,24 @@ flowchart LR
 
 ### Components
 
-- [Authoring tools](<components/authoring-tools/authoring-tools.component.spec-report.md>) — Provides editable starting points, adopted quality definitions and guidance from the installed version.
-- [Command line adapter](<components/command-line-adapter/command-line-adapter.component.spec-report.md>) — Translates requests from people and scripts into operations and presents findings, output and exit status.
-- [Project operations](<components/project-operations/project-operations.component.spec-report.md>) — Selects the project, coordinates checks and exports, and publishes an edition from the same inputs a project check would compare.
-- [Report publisher](<components/report-publisher/report-publisher.component.spec-report.md>) — Builds linked Markdown reports and checks the published pages against the expected edition.
-- [Source inspection](<components/source-inspection/source-inspection.component.spec-report.md>) — Finds specifications in scope, checks their structure and records where each direct reference leads.
-- [Specification model](<components/specification-model/specification-model.component.spec-report.md>) — Represents inspected material as a source-backed snapshot and resolves the relationships needed for review.
-- [Verification assessment](<components/verification-assessment/verification-assessment.component.spec-report.md>) — Compares observations with the requested revision and conditions for each procedure that checks a promise.
+- [Authoring](<components/authoring/authoring.component.spec-report.md>) — Provides editable starting points, adopted quality definitions and guidance from the installed version.\
+  Domains: [Specification authoring](<domains/specification-authoring.domain.spec-report.md>) · Core
+- [Command line](<components/command-line/command-line.component.spec-report.md>) — Translates requests from people and scripts into operations and presents findings, output and exit status.\
+  Domains: [Command-line interaction](<domains/command-line-interaction.domain.spec-report.md>) · Generic
+- [Project operations](<components/project-operations/project-operations.component.spec-report.md>) — Selects the project, coordinates checks and exports, and publishes an edition from the same inputs a project check would compare.\
+  Domains: [Project management](<domains/project-management.domain.spec-report.md>) · Supporting
+- [Report publisher](<components/report-publisher/report-publisher.component.spec-report.md>) — Builds linked Markdown reports and checks the published pages against the expected edition.\
+  Domains: [Specification communication](<domains/specification-communication.domain.spec-report.md>) · Core
+- [Source inspection](<components/source-inspection/source-inspection.component.spec-report.md>) — Finds specifications in scope, checks their structure and records where each direct reference leads.\
+  Domains: [Source management](<domains/source-management.domain.spec-report.md>) · Supporting
+- [Specification model](<components/specification-model/specification-model.component.spec-report.md>) — Represents inspected material as a source-backed snapshot and resolves the relationships needed for review.\
+  Domains: [Requirements specification](<domains/requirements-specification.domain.spec-report.md>) · Core
+- [Verification assessment](<components/verification-assessment/verification-assessment.component.spec-report.md>) — Compares observations with the requested revision and conditions for each procedure that checks a promise.\
+  Domains: [Requirements verification](<domains/requirements-verification.domain.spec-report.md>) · Core
 
 ### Interfaces
 
-- [Command line](<interfaces/command-line.interface.spec-report.md>) — People and scripts select a project and operation, then read the output, diagnostics and exit status. …
+- [Commands and results](<interfaces/commands-and-results.interface.spec-report.md>) — People and scripts select a project and operation, then read the output, diagnostics and exit status. …
 - [Specification snapshot](<interfaces/specification-snapshot.interface.spec-report.md>) — Tools can read a structured account of the selected sources, their relationships and any gaps in the inspection.
 - [Verification observations](<interfaces/verification-observations.interface.spec-report.md>) — An evidence producer can supply a selection and the outcomes of individual procedures for a build. …
 

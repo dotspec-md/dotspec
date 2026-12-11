@@ -1,11 +1,11 @@
 ---
 generated_by: dotspec
 type: interface-spec-report
-source: "../../specs/dotspec.system.spec.md#command-line"
+source: "../../specs/dotspec.system.spec.md#commands-and-results"
 ---
 [dotspec](<../dotspec.system.spec-report.md>) › [Interfaces](<../dotspec.system.spec-report.md#interfaces>)
 
-# Command line
+# Commands and results
 
 People and scripts select a project and operation, then read the output, diagnostics and exit status. A caller can distinguish findings from an interrupted inspection.
 
@@ -21,4 +21,4 @@ The [command reference](<../../docs/reference/cli.md>) defines the operations. [
 
 ---
 
-[View source](<../../specs/dotspec.system.spec.md#command-line>)
+[View source](<../../specs/dotspec.system.spec.md#commands-and-results>)

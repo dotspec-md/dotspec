@@ -76,6 +76,50 @@ dotspec covers the authoring framework, the Markdown declarations teams maintain
 
 The team decides what to promise and whether to release a change. External tools run tests and evaluate models. A link to a contract establishes where to look. Reading it and deciding whether the implementation conforms require separate work.
 
+## Domain strategy
+
+### [Requirements specification](domains/requirements-specification.domain.spec.md)
+
+**Strategic role:** Core
+
+A team replacing its booking software needs to know that the first reservation must survive a second request. Keeping that promise connected to the right conditions and sources is how dotspec helps [preserve commitments through change](#preserve-commitments-through-change).
+
+### [Requirements verification](domains/requirements-verification.domain.spec.md)
+
+**Strategic role:** Core
+
+A successful check of the second guest’s reply leaves the first guest’s reservation in doubt. Showing the difference helps reviewers [know what the evidence establishes](#know-what-the-evidence-establishes).
+
+### [Specification communication](domains/specification-communication.domain.spec.md)
+
+**Strategic role:** Core
+
+A clerk reading about a refused booking and an engineer changing room allocation need to find the same rule. Dotspec can [make the agreed behavior easy to find](#make-the-agreed-behavior-easy-to-find) without asking either reader to understand the source tree.
+
+### [Specification authoring](domains/specification-authoring.domain.spec.md)
+
+**Strategic role:** Core
+
+A prompt to describe the state after the second request can expose a missing guarantee while it is still cheap to change. Guidance and examples help teams [catch misunderstandings before building](#catch-misunderstandings-before-building).
+
+### [Source management](domains/source-management.domain.spec.md)
+
+**Strategic role:** Supporting
+
+A trustworthy report depends on knowing which files were inspected and which were consulted for context. Dotspec needs its own rules for direct references, incomplete drafts and missing targets.
+
+### [Project management](domains/project-management.domain.spec.md)
+
+**Strategic role:** Supporting
+
+A team must be able to check one change quickly and publish a complete edition without including a neighboring project. Dotspec coordinates those operations around each project’s declared boundary.
+
+### [Command-line interaction](domains/command-line-interaction.domain.spec.md)
+
+**Strategic role:** Generic
+
+People and build tools already rely on familiar conventions for arguments, help, standard streams and exit status. Established command libraries provide those conventions.
+
 ## Environment
 
 Contributors edit Markdown in ordinary text editors. Git repositories provide
@@ -86,7 +130,7 @@ People read generated Markdown in their repository or editor. A build pipeline c
 
 ## Provided interfaces
 
-### Command line
+### Commands and results
 
 People and scripts select a project and operation, then read the output, diagnostics and exit status. A caller can distinguish findings from an interrupted inspection.
 

@@ -2,6 +2,8 @@
 type: requirement-spec
 quality_attributes: [source-fidelity]
 verification:
+  - name: Follow the strategic role of each dotspec domain to its responsible component
+    source: ../../scripts/check-specification/reader.py
   - name: Check system boundaries, domain roles and contracts in live and saved specifications
     source: ../../internal/model/boundaries_test.go#TestSystemDomainAndContractQueries
   - name: Compare two independent assessments

@@ -16,10 +16,10 @@ the inspection type and its layout, frontmatter fields, description, plural,
 draft writer and listing policy. The handbook generator reads this registry
 and the starting pages in [topics.json](../cli-handbook/topics.json).
 [Command setup](../../internal/cli/kinds.go) supplies operands, examples, flags
-and tree presentation for kinds that need them. Leaf Shorts come from the table ("Create a requirement specification",
-"List requirements by system"), and `new --help`, `list --help` and the error for
-a missing kind list every kind with its description and `dotspec docs <kind>`
-route. A kind-specific flag, such as `--part-of`, `--template`, `--attribute` or
+and tree presentation for kinds that need them. Short descriptions such as
+"Create a requirement specification" come from those definitions. The help for
+`new` and `list` and the error for a missing kind list every kind with its
+description and `dotspec docs <kind>` route. A kind-specific flag, such as `--part-of`, `--template`, `--attribute` or
 `--from`, lives on that kind's subcommand, never on a generic verb. Named subjects
 (`system`, `component`) take a `<name>` that becomes the heading, collection kinds
 take a `<slug>`, and quality attributes take catalog `<id>...`; Part of is always

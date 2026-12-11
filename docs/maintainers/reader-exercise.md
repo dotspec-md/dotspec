@@ -20,4 +20,6 @@ Give the reader the [dotspec system report](../../specification/dotspec.system.s
 
 The reader should reach **Verification results**, open **Identify missing results for the selected assessment** and reach the booking review procedure. The earlier pass remains visible. The original-reservation check lacks a matching result for the replacement.
 
+Then ask which part of dotspec decides that a result is missing and which part displays it. In **Domains**, **Requirements verification** leads to the responsibilities of **Verification assessment**. Its requirements directory and the **Report publisher** directory both lead to the same missing-result requirement. The **Verification assessment** concept describes the decision itself.
+
 Record completion and interpretation separately for each reader. If someone gets stuck, note the heading or decision that caused the problem. Compare the route with the [automated check](../../scripts/check-specification/reader.py). A working link and an understandable label are separate observations.

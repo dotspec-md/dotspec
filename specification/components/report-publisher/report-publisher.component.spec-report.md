@@ -13,8 +13,10 @@ Builds linked Markdown reports and checks the published pages against the expect
 <summary>On this page</summary>
 
 - [Responsibilities](<#responsibilities>)
+- [Domain responsibilities](<#domain-responsibilities>)
 - [Scope](<#scope>)
 - [Architecture](<#architecture>)
+- [Contracts](<#contracts>)
 - [Implementation](<#implementation>)
 
 </details>
@@ -29,6 +31,10 @@ Builds linked Markdown reports and checks the published pages against the expect
 ## Responsibilities
 
 Plan the [generated specification](<../../concepts/generated-specification.concept.spec-report.md>), [preserve qualifications](<../../requirements/preserve-the-meaning-of-a-published-requirement.requirement.spec-report.md>) and lead readers back to the source. Place evidence beside its procedure. Compare or write the resulting pages and managed instruction blocks according to the requested operation.
+
+## Domain responsibilities
+
+Give each reader [a route from a question to the original decision](<../../domains/specification-communication.domain.spec-report.md>), including the conditions, exceptions and evidence needed to interpret it.
 
 ## Scope
 
@@ -55,9 +61,13 @@ flowchart LR
 
 Use the [Specification model](<../specification-model/specification-model.component.spec-report.md>) to select subjects and resolve links. Present the results of [Verification assessment](<../verification-assessment/verification-assessment.component.spec-report.md>) beside their procedures.
 
+## Contracts
+
+The [publication plan](<../../../internal/specdoc/plan.go>) identifies the entry point, the pages to deliver and the links and passages that must survive rendering. Both comparison and installation use that plan.
+
 ## Implementation
 
-[Planning](<../../../internal/specdoc/plan.go>) determines the pages. [Rendering](<../../../internal/specdoc/render.go>) and [verification entries](<../../../internal/specdoc/verification.go>) present them. [File operations](<../../../internal/specdoc/files.go>) and [inspection](<../../../internal/specdoc/verify.go>) update and check the published edition.
+[Source checks](<../../../internal/specdoc/contracts.go>) derive the content and links each page must retain. [Rendering](<../../../internal/specdoc/render.go>) and [verification entries](<../../../internal/specdoc/verification.go>) present them. [File operations](<../../../internal/specdoc/files.go>) and [inspection](<../../../internal/specdoc/verify.go>) update and check the published edition.
 
 ---
 
