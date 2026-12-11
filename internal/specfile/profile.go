@@ -139,26 +139,28 @@ var schemaCatalog = sync.OnceValue(func() authoringCatalog {
 // EnumValues returns the vocabulary declared by the model for an authored field.
 func EnumValues(name string) []string { return slices.Clone(schemaCatalog().Enums[name]) }
 
-var documentRootClasses = map[string]string{
-	"rule":              "Rule",
-	"component":         "Component",
-	"concept":           "Concept",
-	"feature":           "Feature",
-	"domain":            "Domain",
-	"job":               "Job",
-	"quality-attribute": "SystemQualityAttribute",
-	"quality-model":     "QualityModel",
-	"requirement":       "Requirement",
-	"system":            "System",
-	"use-case":          "UseCase",
-}
+// The authored forms come from the model. A quality attribute is always
+// system-specific, while the reusable quality model has a distinct file type.
+var documentRootClasses = sync.OnceValue(func() map[string]string {
+	roots := map[string]string{"quality-model": "QualityModel", "quality-attribute": "SystemQualityAttribute"}
+	for _, tag := range EnumValues("SpecificationType") {
+		kind := strings.TrimSuffix(tag, "-spec")
+		if roots[kind] != "" {
+			continue
+		}
+		for word := range strings.SplitSeq(kind, "-") {
+			roots[kind] += strings.ToUpper(word[:1]) + word[1:]
+		}
+	}
+	return roots
+})
 
 // DocumentRootClass identifies the primary subject of a built-in authoring form.
-func DocumentRootClass(kind string) string { return documentRootClasses[kind] }
+func DocumentRootClass(kind string) string { return documentRootClasses()[kind] }
 
 // RootKind names the built-in authoring form whose primary subject is class.
 func RootKind(class string) (string, bool) {
-	for kind, root := range documentRootClasses {
+	for kind, root := range documentRootClasses() {
 		if root == class {
 			return kind, true
 		}

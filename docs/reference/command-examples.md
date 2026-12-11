@@ -96,7 +96,7 @@ dotspec new use-case check-specifications
 
 ````text
 Created specs/use-cases/check-specifications.use-case.spec.md
-Edit the actor goal and system boundary; add success criteria, scenarios, and extensions as they become known.
+Edit the actor goal and system boundary. Add success criteria, scenarios, and extensions as they become known.
 Authoring guide: dotspec docs specifications/use-cases#write-a-use-case
 ````
 
@@ -108,7 +108,7 @@ dotspec new use-case review-change --template expanded
 
 ````text
 Created specs/use-cases/review-change.use-case.spec.md
-Edit the actor goal and system boundary; add success criteria, scenarios, and extensions as they become known.
+Edit the actor goal and system boundary. Add success criteria, scenarios, and extensions as they become known.
 Authoring guide: dotspec docs specifications/use-cases#write-a-use-case
 ````
 

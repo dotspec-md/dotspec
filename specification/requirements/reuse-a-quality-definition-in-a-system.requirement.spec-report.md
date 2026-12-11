@@ -13,7 +13,7 @@ Create a local declaration that cites the chosen term and includes its definitio
 
 ## Applies to
 
-**Targets:** [Authoring tools](<../components/authoring-tools/authoring-tools.component.spec-report.md>).
+**Targets:** [Project operations](<../components/project-operations/project-operations.component.spec-report.md>) and [Authoring tools](<../components/authoring-tools/authoring-tools.component.spec-report.md>).
 
 ### Conditions
 
@@ -33,6 +33,7 @@ A team can explain what a quality means locally and still identify the common de
 
 ## Verification
 
+- [Resolve a system from a nested working directory before adoption](<../../internal/project/project_test.go#L90>)
 - [Preview and adopt a term with two parents](<../../internal/integration/testdata/quality-models.txtar>)
 - [Reuse an existing parent](<../../internal/integration/testdata/quality-convention.txtar>)
 

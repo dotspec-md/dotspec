@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 	"testing/fstest"
+
+	"github.com/dotspec-md/dotspec/internal/qualitymodel/apply"
 )
 
 // The same edition must be planned by inspection and publication, including
@@ -82,5 +84,31 @@ func TestFailedExampleInstallation(t *testing.T) {
 	}
 	if _, err := os.Stat(dir); err != nil {
 		t.Fatal("existing directory removed", err)
+	}
+}
+
+func TestAdoptionFromComponentDirectory(t *testing.T) {
+	root := t.TempDir()
+	created, err := Start(root, "Library", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := filepath.Join(root, "lending")
+	if err := os.Mkdir(dir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	preview, err := AdoptAttributes(dir, "", apply.Options{Attributes: []string{"speed"}, DryRun: true})
+	if err != nil || preview.Target != created.System || len(preview.Entries) != 1 {
+		t.Fatal(preview, created, err)
+	}
+	if _, err := os.Stat(preview.Entries[0].Path); !os.IsNotExist(err) {
+		t.Fatal("preview wrote the attribute", err)
+	}
+	actual, err := AdoptAttributes(dir, "", apply.Options{Attributes: []string{"speed"}})
+	if err != nil || len(actual.Entries) != 1 || actual.Entries[0].Path != preview.Entries[0].Path {
+		t.Fatal(actual, err)
+	}
+	if _, err := os.Stat(actual.Entries[0].Path); err != nil {
+		t.Fatal(err)
 	}
 }

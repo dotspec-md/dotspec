@@ -8,7 +8,7 @@ import (
 )
 
 func TestRootKindInvertsDocumentRootClass(t *testing.T) {
-	for kind, class := range documentRootClasses {
+	for kind, class := range documentRootClasses() {
 		if got, ok := RootKind(class); !ok || got != kind {
 			t.Errorf("RootKind(%s) = %q, %v; want %q", class, got, ok, kind)
 		}

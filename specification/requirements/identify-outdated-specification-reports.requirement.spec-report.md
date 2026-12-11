@@ -35,7 +35,7 @@ A reviewer who reads an earlier rule could accept a change the team has since ru
 
 ## Verification
 
-- [Compare project publication with focused inspection](<../../internal/project/project_test.go#L12>)
+- [Compare project publication with focused inspection](<../../internal/project/project_test.go#L14>)
 - [Detect missing and misdirected content](<../../internal/specdoc/files_test.go#L50>)
 - [Preserve authored documents](<../../internal/specdoc/files_test.go#L85>)
 - [State exactly which checks ran](<../../internal/cli/check_test.go#L79>)

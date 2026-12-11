@@ -9,12 +9,13 @@ import (
 
 	"github.com/dotspec-md/dotspec/internal/project"
 	"github.com/dotspec-md/dotspec/internal/specfile"
+	"github.com/dotspec-md/dotspec/internal/speckinds"
 )
 
 // listResult is the one list envelope every kind shares.
 type listResult struct {
-	SchemaVersion int         `json:"schema_version"`
-	Entries       []listEntry `json:"entries"`
+	SchemaVersion int               `json:"schema_version"`
+	Entries       []speckinds.Entry `json:"entries"`
 }
 
 func newListCommand() *cobra.Command {
@@ -23,16 +24,16 @@ func newListCommand() *cobra.Command {
 	for _, k := range kinds() {
 		short := k.listShort
 		if short == "" {
-			short = "List " + k.plural + " by system"
+			short = "List " + k.Plural + " by system"
 		}
-		cmd := &cobra.Command{Use: k.layout.Kind, Short: short, Long: short + ". " + k.short + ".\n\nLearn more: dotspec docs " + k.layout.Kind,
-			Example: "dotspec list " + k.layout.Kind, Args: operands(0, 0),
+		cmd := &cobra.Command{Use: k.Layout.Kind, Short: short, Long: short + ". " + k.Description + ".\n\nLearn more: dotspec docs " + k.Layout.Kind,
+			Example: "dotspec list " + k.Layout.Kind, Args: operands(0, 0),
 			RunE: func(cmd *cobra.Command, _ []string) error {
 				dir, err := project.Enclosing.Directory("")
 				if err != nil {
 					return err
 				}
-				entries, err := k.members(dir)
+				entries, err := k.Members(dir)
 				if err != nil {
 					return err
 				}
@@ -44,12 +45,12 @@ func newListCommand() *cobra.Command {
 	return root
 }
 
-func writeList(out io.Writer, asJSON bool, k kind, entries []listEntry) error {
+func writeList(out io.Writer, asJSON bool, k kind, entries []speckinds.Entry) error {
 	if asJSON {
 		return writeJSON(out, listResult{schemaVersion, entries})
 	}
 	if len(entries) == 0 {
-		_, err := fmt.Fprintf(out, "No %s found in the enclosing project.\n", k.plural)
+		_, err := fmt.Fprintf(out, "No %s found in the enclosing project.\n", k.Plural)
 		return err
 	}
 	if k.tree != nil {
@@ -57,7 +58,7 @@ func writeList(out io.Writer, asJSON bool, k kind, entries []listEntry) error {
 		return err
 	}
 	var text strings.Builder
-	text.WriteString(strings.ToUpper(k.plural[:1]) + k.plural[1:] + "\n")
+	text.WriteString(strings.ToUpper(k.Plural[:1]) + k.Plural[1:] + "\n")
 	for i, e := range entries {
 		if i == 0 || !sameSystem(entries[i-1].System, e.System) {
 			if e.System == nil {
@@ -72,7 +73,7 @@ func writeList(out io.Writer, asJSON bool, k kind, entries []listEntry) error {
 	return err
 }
 
-func sameSystem(a, b *systemRef) bool {
+func sameSystem(a, b *speckinds.SystemRef) bool {
 	if a == nil || b == nil {
 		return a == b
 	}

@@ -13,14 +13,15 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/spf13/cobra"
+	"github.com/spf13/pflag"
+
 	"github.com/dotspec-md/dotspec/internal/concept"
 	"github.com/dotspec-md/dotspec/internal/qualitymodel"
 	"github.com/dotspec-md/dotspec/internal/requirement"
 	"github.com/dotspec-md/dotspec/internal/rule"
 	"github.com/dotspec-md/dotspec/internal/system"
 	"github.com/dotspec-md/dotspec/internal/usecase"
-	"github.com/spf13/cobra"
-	"github.com/spf13/pflag"
 )
 
 func prepareExample(t *testing.T, command string) {
@@ -113,7 +114,7 @@ func TestStructuredReadContracts(t *testing.T) {
 		assertResultContract(t, args, out)
 	}
 	for _, k := range kinds() {
-		args := []string{"list", k.layout.Kind}
+		args := []string{"list", k.Layout.Kind}
 		code, out, errOut := invoke(append(args, "--json")...)
 		if code != 0 || errOut != "" {
 			t.Fatalf("%v: %d %s", args, code, errOut)
@@ -124,11 +125,11 @@ func TestStructuredReadContracts(t *testing.T) {
 			t.Fatal(err)
 		}
 		for _, e := range result.Entries {
-			if e.Kind != k.layout.Kind || !filepath.IsAbs(e.Path) || e.Name == "" || e.System != nil && !filepath.IsAbs(e.System.Path) {
+			if e.Kind != k.Layout.Kind || !filepath.IsAbs(e.Path) || e.Name == "" || e.System != nil && !filepath.IsAbs(e.System.Path) {
 				t.Errorf("%v: entry %+v", args, e)
 			}
 		}
-		if k.layout.Kind != "component" && k.layout.Kind != "quality-attribute" && len(result.Entries) == 0 {
+		if k.Layout.Kind != "component" && k.Layout.Kind != "quality-attribute" && len(result.Entries) == 0 {
 			t.Errorf("%v: no entries", args)
 		}
 	}
@@ -227,7 +228,7 @@ func TestOutputFailuresAcrossCommands(t *testing.T) {
 		{"check"}, {"check", "--json"},
 	}
 	for _, k := range kinds() {
-		commands = append(commands, []string{"list", k.layout.Kind}, []string{"list", k.layout.Kind, "--json"})
+		commands = append(commands, []string{"list", k.Layout.Kind}, []string{"list", k.Layout.Kind, "--json"})
 	}
 	for _, args := range commands {
 		var stderr bytes.Buffer

@@ -45,6 +45,7 @@ An author needs to know where to record a capability’s purpose and where to li
 
 ## Verification
 
+- [Create and list each registered draft and reject overwrites](<../../internal/cli/kinds_test.go#L16>)
 - [Create a feature and find its guide](<../../internal/integration/testdata/workflow.txtar>)
 - [Choose a use case template](<../../internal/integration/testdata/use-cases.txtar>)
 

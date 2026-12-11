@@ -52,7 +52,7 @@ Checks for this requirement include [discovery tests](<../../internal/specfile/w
 
 ## Verification
 
-- [Compare project publication with focused inspection](<../../internal/project/project_test.go#L12>)
+- [Compare project publication with focused inspection](<../../internal/project/project_test.go#L14>)
 - [Select a workspace and check projects independently](<../../internal/cli/workspace_test.go#L35>)
 
 ## Related specifications

@@ -48,8 +48,8 @@ func TestMissingKindListsKinds(t *testing.T) {
 			t.Fatalf("%s: %d %q %q", verb, code, out, errOut)
 		}
 		for _, k := range kinds() {
-			if !strings.Contains(errOut, "  "+k.layout.Kind+" ") || !strings.Contains(errOut, k.short+"\n") || !strings.Contains(errOut, "dotspec docs "+k.layout.Kind+"\n") {
-				t.Errorf("%s: kind %s is not listed with its description and route: %q", verb, k.layout.Kind, errOut)
+			if !strings.Contains(errOut, "  "+k.Layout.Kind+" ") || !strings.Contains(errOut, k.Description+"\n") || !strings.Contains(errOut, "dotspec docs "+k.Layout.Kind+"\n") {
+				t.Errorf("%s: kind %s is not listed with its description and route: %q", verb, k.Layout.Kind, errOut)
 			}
 		}
 	}

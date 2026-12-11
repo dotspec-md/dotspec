@@ -21,4 +21,4 @@ The author supplies the actual product decision. For example, the [job map](../.
 
 ## Implementation
 
-The [kind table](../../cli/kinds.go) selects a writer such as the [feature writer](../../system/feature.go). [Quality adoption](../../qualitymodel/apply/apply.go) plans the declarations. [Handbook lookup](../guide.go) provides installed guidance.
+The [kind registry](../../speckinds/speckinds.go) selects a writer such as the [feature writer](../../system/feature.go) and the [listing policy](../../speckinds/members.go). The same registration identifies the reader used during inspection and the fields shown in the handbook. [Quality adoption](../../qualitymodel/apply/apply.go) plans the declarations. [Handbook lookup](../guide.go) provides installed guidance.

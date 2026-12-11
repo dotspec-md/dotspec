@@ -69,11 +69,11 @@ func collectionTitle(kind string) string {
 	case "ConceptUse":
 		return "Concepts"
 	}
-	family := families[kind]
-	if family == "" {
+	dir := family(kind)
+	if dir == "" {
 		panic("specdoc: no report family for " + kind)
 	}
-	return sentenceCase(strings.ReplaceAll(family, "-", " "))
+	return sentenceCase(strings.ReplaceAll(dir, "-", " "))
 }
 
 // Give the owner and its enclosing components the same canonical entry.

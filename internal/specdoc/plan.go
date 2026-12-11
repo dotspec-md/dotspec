@@ -116,11 +116,19 @@ type entry struct {
 	childLabel             string  // italic label introducing the children
 }
 
-var families = map[string]string{
-	"SystemQualityAttribute": "quality", "System": "systems", "Component": "components", "Feature": "features", "Domain": "domains",
-	"ConceptUse": "concept-uses", "Interface": "interfaces", "Synchronization": "synchronizations",
-	"QualityModel": "quality-models", "Requirement": "requirements", "Rule": "rules",
-	"Job": "jobs", "UseCase": "use-cases", "Concept": "concepts",
+// Embedded declarations have their own report homes. Independent
+// specifications otherwise use the plural of their authored kind.
+func family(class string) string {
+	switch class {
+	case "SystemQualityAttribute":
+		return "quality"
+	case "ConceptUse", "Interface", "Synchronization":
+		return kindName(class) + "s"
+	}
+	if name, ok := specfile.RootKind(class); ok {
+		return name + "s"
+	}
+	return ""
 }
 
 func Generate(spec *model.Specification, assessment verification.Assessment) (*Plan, error) {
@@ -268,7 +276,7 @@ func (p *planner) read() error {
 			}
 			h.qualityAttribute = h.subjectKind == "QualityModelAttribute" || h.subjectKind == "SystemQualityAttribute"
 		}
-		if sf == nil || families[attr(r, "kind")] == "" || h == nil {
+		if sf == nil || family(attr(r, "kind")) == "" || h == nil {
 			continue
 		}
 		s := &subject{r: r, source: sf, name: h}
@@ -334,7 +342,7 @@ func (s *subject) collectionDir() string {
 	if s.kind() == "System" {
 		return path.Join(s.navigationParent.dir, "systems")
 	}
-	return path.Join(s.navigationParent.dir, families[s.kind()])
+	return path.Join(s.navigationParent.dir, family(s.kind()))
 }
 
 func (p *planner) place() error {
@@ -403,7 +411,7 @@ func (p *planner) place() error {
 	}
 	// Disambiguate siblings by stable project-relative source and authored heading.
 	names := map[string]int{}
-	key := func(s *subject) string { return id(s.navigationParent.r) + "/" + families[s.kind()] + "/" + s.slug() }
+	key := func(s *subject) string { return id(s.navigationParent.r) + "/" + family(s.kind()) + "/" + s.slug() }
 	for _, s := range p.subjects {
 		if s != p.governing {
 			names[key(s)]++

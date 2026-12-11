@@ -60,7 +60,7 @@ Start a project with [Authoring tools](<../authoring-tools/authoring-tools.compo
 
 ## Implementation
 
-[Project selection](<../../../internal/project/scope.go>) and [initialization](<../../../internal/project/start.go>) establish the boundary. [Inspection](<../../../internal/project/inspection.go>) selects the appropriate scan or export. [Publication](<../../../internal/project/publication.go>) shares planning between build and check.
+[Project selection](<../../../internal/project/scope.go>) and [initialization](<../../../internal/project/start.go>) establish the boundary. [Attribute adoption](<../../../internal/project/adoption.go>) locates the system and any source model. [Inspection](<../../../internal/project/inspection.go>) selects the appropriate scan or export. [Publication](<../../../internal/project/publication.go>) shares planning between build and check.
 
 ---
 

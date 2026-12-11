@@ -2,6 +2,8 @@
 type: requirement-spec
 quality_attributes: [usability]
 verification:
+  - name: Create and list each registered draft and reject overwrites
+    source: ../../internal/cli/kinds_test.go#TestKindTableContracts
   - name: Create a feature and find its guide
     source: ../../internal/integration/testdata/workflow.txtar
   - name: Choose a use case template

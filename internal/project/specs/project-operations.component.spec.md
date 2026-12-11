@@ -25,4 +25,4 @@ Start a project with [Authoring tools](../../guide/specs/authoring-tools.compone
 
 ## Implementation
 
-[Project selection](../scope.go) and [initialization](../start.go) establish the boundary. [Inspection](../inspection.go) selects the appropriate scan or export. [Publication](../publication.go) shares planning between build and check.
+[Project selection](../scope.go) and [initialization](../start.go) establish the boundary. [Attribute adoption](../adoption.go) locates the system and any source model. [Inspection](../inspection.go) selects the appropriate scan or export. [Publication](../publication.go) shares planning between build and check.

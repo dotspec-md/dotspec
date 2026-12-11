@@ -11,39 +11,14 @@ import (
 
 	"github.com/dotspec-md/dotspec/internal/check"
 	"github.com/dotspec-md/dotspec/internal/cli"
-	"github.com/dotspec-md/dotspec/internal/concept"
 	"github.com/dotspec-md/dotspec/internal/diagnostic"
-	"github.com/dotspec-md/dotspec/internal/job"
-	"github.com/dotspec-md/dotspec/internal/qualitymodel"
-	"github.com/dotspec-md/dotspec/internal/requirement"
-	"github.com/dotspec-md/dotspec/internal/rule"
+	"github.com/dotspec-md/dotspec/internal/guide"
 	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/dotspec-md/dotspec/internal/speckinds"
 	"github.com/dotspec-md/dotspec/internal/system"
-	"github.com/dotspec-md/dotspec/internal/usecase"
 )
 
 const formatHeading = "\n## Format reference\n"
-
-type formatPage struct {
-	name        string
-	frontmatter func() []string
-}
-
-// Each entry uses the same typed declaration that reads the author's Markdown.
-var formatPages = map[string]formatPage{
-	string(system.Form):          {"systems", system.Form.FrontmatterFields},
-	string(system.ComponentForm): {"components", system.ComponentForm.FrontmatterFields},
-	string(system.DomainForm):    {"domains", system.DomainForm.FrontmatterFields},
-	string(system.FeatureForm):   {"features", system.FeatureForm.FrontmatterFields},
-	string(system.AttributeForm): {"system-quality-attributes", system.AttributeForm.FrontmatterFields},
-	string(job.Form):             {"jobs-to-be-done", job.Form.FrontmatterFields},
-	string(concept.Form):         {"concepts", concept.Form.FrontmatterFields},
-	string(rule.Form):            {"rules", rule.Form.FrontmatterFields},
-	string(usecase.Form):         {"use-cases", usecase.Form.FrontmatterFields},
-	string(requirement.Form):     {"requirements", requirement.Form.FrontmatterFields},
-	string(qualitymodel.Form):    {"quality-models", qualitymodel.Form.FrontmatterFields},
-}
 
 func formatReferences() (pages []generatedFile, err error) {
 	temp, err := os.MkdirTemp("", "dotspec-formats-")
@@ -59,16 +34,22 @@ func formatReferences() (pages []generatedFile, err error) {
 	if err != nil {
 		return nil, err
 	}
-	for _, kind := range speckinds.All() {
-		form, ok := formatPages[kind.Layout.Kind]
+	pagesByKind := map[string]string{}
+	for _, topic := range guide.Topics() {
+		if len(topic.Pages) > 0 && topic.Pages[0].Form() == "Specification" {
+			pagesByKind[topic.Name], _, _ = strings.Cut(topic.Pages[0].Page, "#")
+		}
+	}
+	for _, kind := range speckinds.Definitions() {
+		page, ok := pagesByKind[kind.Layout.Kind]
 		if !ok {
 			return nil, fmt.Errorf("no format reference page for %s", kind.Layout.Kind)
 		}
-		table, err := draftReference(root, parent, kind, form.frontmatter())
+		table, err := draftReference(root, parent, kind.Type, kind.FrontmatterFields())
 		if err != nil {
 			return nil, fmt.Errorf("%s format reference: %w", kind.Layout.Kind, err)
 		}
-		page := handbookDir + "specifications/" + form.name + ".md"
+
 		source, err := os.ReadFile(page)
 		if err != nil {
 			return nil, err

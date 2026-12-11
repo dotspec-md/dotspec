@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/dotspec-md/dotspec/internal/speckinds"
 )
 
 // Every kind in the table is created with new and found by list through one
@@ -18,66 +20,66 @@ func TestKindTableContracts(t *testing.T) {
 		"quality-attribute": {"durability"},
 	}
 	for _, k := range kinds() {
-		t.Run(k.layout.Kind, func(t *testing.T) {
+		t.Run(k.Layout.Kind, func(t *testing.T) {
 			prepareExample(t, "dotspec new")
 			if err := os.Mkdir("billing", 0o755); err != nil {
 				t.Fatal(err)
 			}
-			args, ok := operands[k.layout.Kind]
+			args, ok := operands[k.Layout.Kind]
 			if !ok {
 				args = []string{"work"}
 			}
-			if k.layout.Kind != "system" {
-				code, out, errOut := invoke("list", k.layout.Kind)
-				if code != 0 || out != "No "+k.plural+" found in the enclosing project.\n" || errOut != "" {
+			if k.Layout.Kind != "system" {
+				code, out, errOut := invoke("list", k.Layout.Kind)
+				if code != 0 || out != "No "+k.Plural+" found in the enclosing project.\n" || errOut != "" {
 					t.Fatalf("empty list: %d %q %q", code, out, errOut)
 				}
 			}
-			code, out, errOut := invoke(append([]string{"new", k.layout.Kind}, args...)...)
-			if code != 0 || errOut != "" || !strings.HasPrefix(out, "Created ") || !strings.Contains(out, "Authoring guide: "+authoringPage(k.layout.Kind)) {
+			code, out, errOut := invoke(append([]string{"new", k.Layout.Kind}, args...)...)
+			if code != 0 || errOut != "" || !strings.HasPrefix(out, "Created ") || !strings.Contains(out, "Authoring guide: "+authoringPage(k.Layout.Kind)) {
 				t.Fatalf("new: %d %q %q", code, out, errOut)
 			}
-			if code, out, errOut := invoke(append([]string{"new", k.layout.Kind}, args...)...); code != 2 || out != "" || !strings.Contains(errOut, "refusing to overwrite") {
+			if code, out, errOut := invoke(append([]string{"new", k.Layout.Kind}, args...)...); code != 2 || out != "" || !strings.Contains(errOut, "refusing to overwrite") {
 				t.Fatalf("existing target: %d %q %q", code, out, errOut)
 			}
 			missing := strings.TrimSuffix(k.operand, "...")
-			if code, out, errOut := invoke("new", k.layout.Kind); code != 2 || out != "" || !strings.Contains(errOut, "missing "+missing) {
+			if code, out, errOut := invoke("new", k.Layout.Kind); code != 2 || out != "" || !strings.Contains(errOut, "missing "+missing) {
 				t.Fatalf("missing operand: %d %q %q", code, out, errOut)
 			}
-			code, out, errOut = invoke("list", k.layout.Kind, "--json")
+			code, out, errOut = invoke("list", k.Layout.Kind, "--json")
 			if code != 0 || errOut != "" {
 				t.Fatalf("list: %d %q %q", code, out, errOut)
 			}
-			assertResultContract(t, []string{"list", k.layout.Kind}, out)
+			assertResultContract(t, []string{"list", k.Layout.Kind}, out)
 			var result listResult
 			if err := json.Unmarshal([]byte(out), &result); err != nil {
 				t.Fatal(err)
 			}
 			slug := strings.ToLower(args[0])
-			var created *listEntry
+			var created *speckinds.Entry
 			for i, e := range result.Entries {
 				if e.Slug == slug {
 					created = &result.Entries[i]
 				}
 			}
-			if created == nil || created.Kind != k.layout.Kind || !filepath.IsAbs(created.Path) {
+			if created == nil || created.Kind != k.Layout.Kind || !filepath.IsAbs(created.Path) {
 				t.Fatalf("entry for %s: %+v", slug, result.Entries)
 			}
-			if k.layout.Kind == "domain" {
+			if k.Layout.Kind == "domain" {
 				if created.System != nil {
 					t.Fatalf("shared domain has a system owner: %+v", created.System)
 				}
 			} else if created.System == nil || created.System.Name != "New system" {
 				t.Fatalf("wrong system for %s: %+v", slug, created.System)
 			}
-			code, out, errOut = invoke("list", k.layout.Kind)
+			code, out, errOut = invoke("list", k.Layout.Kind)
 			if code != 0 || errOut != "" || !strings.Contains(out, created.Name+"  (") {
 				t.Fatalf("list text: %d %q %q", code, out, errOut)
 			}
 			if err := os.WriteFile(created.Path, []byte("broken"), 0o644); err != nil {
 				t.Fatal(err)
 			}
-			if code, out, errOut := invoke("list", k.layout.Kind); code != 1 || out != "" || !strings.Contains(errOut, "metadata.frontmatter") {
+			if code, out, errOut := invoke("list", k.Layout.Kind); code != 1 || out != "" || !strings.Contains(errOut, "metadata.frontmatter") {
 				t.Fatalf("malformed: %d %q %q", code, out, errOut)
 			}
 		})

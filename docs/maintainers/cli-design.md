@@ -11,10 +11,12 @@ Write a Long description in one shape: what the command does in domain terms; fo
 Keep the grammar verb-first. The verbs are the same for every kind, so `new` and
 `list` take the kind as a subcommand, as in `dotspec new requirement fast-save` and
 `dotspec list use-case`, the way `kubectl create <type>` does. Both are generated
-from the kind table in `internal/cli/kinds.go`, keyed by `specfile.Layout`: each
-entry supplies the kind's domain description, plural, `new` operand, kind-specific
-flags, creation and listing. Adding a kind adds one table entry and no command
-wiring. Leaf Shorts come from the table ("Create a requirement specification",
+from the [kind registry](../../internal/speckinds/speckinds.go). Each entry supplies
+the inspection type and its layout, frontmatter fields, description, plural,
+draft writer and listing policy. The handbook generator reads this registry
+and the starting pages in [topics.json](../cli-handbook/topics.json).
+[Command setup](../../internal/cli/kinds.go) supplies operands, examples, flags
+and tree presentation for kinds that need them. Leaf Shorts come from the table ("Create a requirement specification",
 "List requirements by system"), and `new --help`, `list --help` and the error for
 a missing kind list every kind with its description and `dotspec docs <kind>`
 route. A kind-specific flag, such as `--part-of`, `--template`, `--attribute` or
@@ -39,9 +41,10 @@ Each leaf operation validates its arguments before filesystem access. The global
 effective working directory. Reads default to the enclosing project; `check`,
 `sources` and `snapshot export` narrow it with one optional `[<path>]` operand,
 never a flag. `--all` means only "every discovered project" and exists only on
-`check`. Declare where a command starts as a typed `scope` when the command is
-built (`internal/cli/workspace.go`); never choose it by matching the command's
-name. Flags may precede or follow positional arguments. `--` ends flag parsing.
+`check`. Choose [working or enclosing scope](../../internal/project/scope.go)
+explicitly. The command handles the global directory change. Project operations
+choose the scan and determine whether to compare the generated specification.
+Flags may precede or follow positional arguments. `--` ends flag parsing.
 Commands must work without interactive prompts.
 
 `--json` is the only output switch. Give each command that returns a result a local `--json` flag with `addJSON`; never make it persistent, and leave it off `docs`, `help`, `completion` and `man`, which have no result to encode, and off `build`, which writes files. The [contract test](../../internal/cli/contracts_test.go) enforces both. For a command that already returns an artifact, such as `snapshot export`, write that artifact directly so a caller can redirect it to a file.

@@ -44,7 +44,7 @@ The author supplies the actual product decision. For example, the [job map](<../
 
 ## Implementation
 
-The [kind table](<../../../internal/cli/kinds.go>) selects a writer such as the [feature writer](<../../../internal/system/feature.go>). [Quality adoption](<../../../internal/qualitymodel/apply/apply.go>) plans the declarations. [Handbook lookup](<../../../internal/guide/guide.go>) provides installed guidance.
+The [kind registry](<../../../internal/speckinds/speckinds.go>) selects a writer such as the [feature writer](<../../../internal/system/feature.go>) and the [listing policy](<../../../internal/speckinds/members.go>). The same registration identifies the reader used during inspection and the fields shown in the handbook. [Quality adoption](<../../../internal/qualitymodel/apply/apply.go>) plans the declarations. [Handbook lookup](<../../../internal/guide/guide.go>) provides installed guidance.
 
 ---
 

@@ -2,6 +2,8 @@
 type: requirement-spec
 quality_attributes: [source-preservation]
 verification:
+  - name: Resolve a system from a nested working directory before adoption
+    source: ../../internal/project/project_test.go#TestAdoptionFromComponentDirectory
   - name: Preview and adopt a term with two parents
     source: ../../internal/integration/testdata/quality-models.txtar
   - name: Reuse an existing parent
@@ -12,7 +14,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Authoring tools](../../internal/guide/specs/authoring-tools.component.spec.md).
+**Targets:** [Project operations](../../internal/project/specs/project-operations.component.spec.md) and [Authoring tools](../../internal/guide/specs/authoring-tools.component.spec.md).
 
 ### Conditions
 
