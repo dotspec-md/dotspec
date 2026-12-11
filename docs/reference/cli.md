@@ -226,29 +226,28 @@ dotspec list <kind> [flags]
 
 List the specification files of one kind in the enclosing project, grouped by the system each belongs to. list system prints systems by directory, and list component prints components by their Part of links.
 
-Kinds:
-  system              Describe a system's purpose, scope, and context
-                      dotspec docs system
-  component           Describe a part of a system and its responsibilities
-                      dotspec docs component
-  domain              Define an area of business activity
-                      dotspec docs domain
-  feature             Group stakeholder-visible behavior
-                      dotspec docs feature
-  job                 Define jobs to be done (JTBDs)
-                      dotspec docs job
-  use-case            Describe actor goals and interactions with a system
-                      dotspec docs use-case
-  concept             Describe purposeful product behavior through state and actions
-                      dotspec docs concept
-  rule                State what governs a decision independently of its enforcement
-                      dotspec docs rule
-  requirement         Specify required results, rules, properties, and restrictions
-                      dotspec docs requirement
-  quality-attribute   Adopt a quality attribute for a system, blank or from a quality model
-                      dotspec docs quality-attribute
-  quality-model       Define reusable quality attributes for systems to adopt
-                      dotspec docs quality-model
+### Context
+
+- [`dotspec list system`](#dotspec-list-system) — Describe a system's purpose, scope, and context. See `dotspec docs system`.
+- [`dotspec list domain`](#dotspec-list-domain) — Define an area of business activity. See `dotspec docs domain`.
+- [`dotspec list job`](#dotspec-list-job) — Define jobs to be done (JTBDs). See `dotspec docs job`.
+- [`dotspec list rule`](#dotspec-list-rule) — State what governs a decision independently of its enforcement. See `dotspec docs rule`.
+
+### Functionality
+
+- [`dotspec list feature`](#dotspec-list-feature) — Describe what a feature enables and why it matters. See `dotspec docs feature`.
+- [`dotspec list use-case`](#dotspec-list-use-case) — Describe actor goals and interactions with a system. See `dotspec docs use-case`.
+
+### Requirements
+
+- [`dotspec list requirement`](#dotspec-list-requirement) — Specify required results, rules, properties, and restrictions. See `dotspec docs requirement`.
+- [`dotspec list quality-attribute`](#dotspec-list-quality-attribute) — Adopt a quality attribute for a system, blank or from a quality model. See `dotspec docs quality-attribute`.
+- [`dotspec list quality-model`](#dotspec-list-quality-model) — Define reusable quality attributes for systems to adopt. See `dotspec docs quality-model`.
+
+### Design
+
+- [`dotspec list concept`](#dotspec-list-concept) — Describe purposeful product behavior through state and actions. See `dotspec docs concept`.
+- [`dotspec list component`](#dotspec-list-component) — Describe a part of a system and its responsibilities. See `dotspec docs component`.
 
 | Flag | Default | Description |
 | --- | --- | --- |
@@ -325,7 +324,7 @@ List features by system
 dotspec list feature [flags]
 ```
 
-List features by system. Group stakeholder-visible behavior.
+List features by system. Describe what a feature enables and why it matters.
 
 Learn more: dotspec docs feature
 
@@ -495,29 +494,28 @@ dotspec new <kind> [flags]
 
 Create a specification draft of one kind below the working directory and report its path with the authoring guide to read next. New never overwrites: when the target already exists, it changes nothing and exits 2.
 
-Kinds:
-  system              Describe a system's purpose, scope, and context
-                      dotspec docs system
-  component           Describe a part of a system and its responsibilities
-                      dotspec docs component
-  domain              Define an area of business activity
-                      dotspec docs domain
-  feature             Group stakeholder-visible behavior
-                      dotspec docs feature
-  job                 Define jobs to be done (JTBDs)
-                      dotspec docs job
-  use-case            Describe actor goals and interactions with a system
-                      dotspec docs use-case
-  concept             Describe purposeful product behavior through state and actions
-                      dotspec docs concept
-  rule                State what governs a decision independently of its enforcement
-                      dotspec docs rule
-  requirement         Specify required results, rules, properties, and restrictions
-                      dotspec docs requirement
-  quality-attribute   Adopt a quality attribute for a system, blank or from a quality model
-                      dotspec docs quality-attribute
-  quality-model       Define reusable quality attributes for systems to adopt
-                      dotspec docs quality-model
+### Context
+
+- [`dotspec new system`](#dotspec-new-system) — Describe a system's purpose, scope, and context. See `dotspec docs system`.
+- [`dotspec new domain`](#dotspec-new-domain) — Define an area of business activity. See `dotspec docs domain`.
+- [`dotspec new job`](#dotspec-new-job) — Define jobs to be done (JTBDs). See `dotspec docs job`.
+- [`dotspec new rule`](#dotspec-new-rule) — State what governs a decision independently of its enforcement. See `dotspec docs rule`.
+
+### Functionality
+
+- [`dotspec new feature`](#dotspec-new-feature) — Describe what a feature enables and why it matters. See `dotspec docs feature`.
+- [`dotspec new use-case`](#dotspec-new-use-case) — Describe actor goals and interactions with a system. See `dotspec docs use-case`.
+
+### Requirements
+
+- [`dotspec new requirement`](#dotspec-new-requirement) — Specify required results, rules, properties, and restrictions. See `dotspec docs requirement`.
+- [`dotspec new quality-attribute`](#dotspec-new-quality-attribute) — Adopt a quality attribute for a system, blank or from a quality model. See `dotspec docs quality-attribute`.
+- [`dotspec new quality-model`](#dotspec-new-quality-model) — Define reusable quality attributes for systems to adopt. See `dotspec docs quality-model`.
+
+### Design
+
+- [`dotspec new concept`](#dotspec-new-concept) — Describe purposeful product behavior through state and actions. See `dotspec docs concept`.
+- [`dotspec new component`](#dotspec-new-component) — Describe a part of a system and its responsibilities. See `dotspec docs component`.
 
 | Flag | Default | Description |
 | --- | --- | --- |
@@ -595,7 +593,7 @@ Create a feature specification
 dotspec new feature <slug> [flags]
 ```
 
-Group stakeholder-visible behavior. Writes `specs/features/<slug>.feature.spec.md` below the working directory.
+Describe what a feature enables and why it matters. Writes `specs/features/<slug>.feature.spec.md` below the working directory.
 
 Learn more: dotspec docs feature
 

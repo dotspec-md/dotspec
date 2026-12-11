@@ -30,6 +30,9 @@ func TestGeneratedArtifactsAndReadOnlyDriftCheck(t *testing.T) {
 				continue
 			}
 			body := "# Test guide\n\n[Related](../guides/catalog-a-specification.md#choose-the-source) · [Map](../README.md) · [Source](../../../examples/todo/specs/personal-task-list.system.spec.md)\n\n`[Example](example.md)`\n"
+			if strings.HasPrefix(destination.Page, "docs/reference/") {
+				body = "# Reference\n"
+			}
 			if strings.Contains(destination.Page, "/specifications/") {
 				body += formatHeading
 			}
@@ -40,6 +43,12 @@ func TestGeneratedArtifactsAndReadOnlyDriftCheck(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
+	}
+	if err := os.Mkdir(filepath.Join(dir, "specification"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "specification", "dotspec.system.spec-report.md"), []byte("# dotspec\n"), 0644); err != nil {
+		t.Fatal(err)
 	}
 	if err := os.CopyFS(filepath.Join(dir, "mintlify"), os.DirFS("../../mintlify")); err != nil {
 		t.Fatal(err)

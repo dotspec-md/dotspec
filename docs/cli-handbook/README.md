@@ -1,14 +1,12 @@
 # The dotspec handbook
 
-New to dotspec? [Build your first specification](guides/build-your-first-specification.md) or read the [dotspec overview](explanations/overview.md).
+[Build your first specification](guides/build-your-first-specification.md) or [explore a worked example](guides/todo-tour.md). Run `dotspec docs` from any directory to browse these topics offline.
 
 ## What am I trying to specify?
 
-Choose the subject you want to write about. Each specification page explains the decisions it owns, walks you through writing a draft, and ends with its format reference. Choose a separate guide for tasks such as reviewing a set of requirements.
+[Choose a specification type](guides/choose-a-specification-type.md) to decide where to record a new decision. Each type has one page with an explanation, an authoring guide and the file format.
 
-For the distinction between a specification, one of its parts, and supporting material, read [What belongs in a specification?](explanations/what-belongs-in-a-specification.md).
-
-Run `dotspec docs` from any directory to browse the topics offline.
+If you already have a specification, [find a requirement](guides/find-a-requirement.md), [assess a change](guides/identify-affected-requirements.md) or [review the evidence](guides/interpret-results.md).
 
 <!-- Generated topic navigation -->
 
@@ -17,12 +15,73 @@ Run `dotspec docs` from any directory to browse the topics offline.
 Build a worked specification, change a requirement, and see how the specifications fit together. Run `dotspec docs quickstart`.
 
 - [Build your first specification](guides/build-your-first-specification.md) (How-to)
-- [dotspec overview](explanations/overview.md) (Explanation)
+- [What is dotspec?](explanations/overview.md) (Explanation)
 - [Write a booking requirement from scratch](guides/write-a-booking-requirement.md) (How-to)
+- [Choosing a specification type](guides/choose-a-specification-type.md) (How-to)
+
+### How dotspec works
+
+Follow a decision from a stakeholder need to its governing source, implementation and evidence. Run `dotspec docs foundations`.
+
+- [Product intent](explanations/product-intent.md) (Explanation)
+- [What belongs in a specification?](explanations/what-belongs-in-a-specification.md) (Explanation)
+- [How specifications fit together](explanations/how-specifications-fit-together.md) (Explanation)
+- [Governing sources](explanations/specification-sources.md) (Explanation)
+- [Traceability](explanations/traceability.md) (Explanation)
+- [Verification and validation](explanations/verification-and-validation.md) (Explanation)
+- [Generated specifications](explanations/generated-specifications.md) (Explanation)
+
+### Define requirements
+
+Turn a stakeholder need into features, scenarios, rules and measurable requirements. Run `dotspec docs define`.
+
+- [Understand stakeholder needs](guides/understand-stakeholder-needs.md) (How-to)
+- [Define system scope and context](guides/define-system-scope.md) (How-to)
+- [Describe a feature](guides/describe-a-feature.md) (How-to)
+- [Specify user interactions](guides/specify-user-interactions.md) (How-to)
+- [Write effective requirements](guides/write-effective-requirements.md) (How-to)
+- [Specify business rules](guides/specify-business-rules.md) (How-to)
+- [Specify measurable quality requirements](guides/specify-quality-requirements.md) (How-to)
+- [Review a set of requirements](guides/review-a-set-of-requirements.md) (How-to)
+
+### Design and implement
+
+Find the behavior to build, model responsibilities and resolve open decisions. Run `dotspec docs implementation`.
+
+- [Find a requirement](guides/find-a-requirement.md) (How-to)
+- [Identify unresolved decisions](guides/identify-unresolved-decisions.md) (How-to)
+- [Model domains and strategic roles](guides/model-domains.md) (How-to)
+- [Describe architecture and components](guides/describe-architecture.md) (How-to)
+- [Specify interfaces and contracts](guides/specify-interfaces.md) (How-to)
+- [Design with concepts](guides/design-with-concepts.md) (How-to)
+- [Work with coding agents](guides/work-with-coding-agents.md) (How-to)
+
+### Manage change
+
+Trace dependencies and review changes to an existing specification. Run `dotspec docs change`.
+
+- [Identify affected requirements](guides/identify-affected-requirements.md) (How-to)
+- [Trace dependencies](guides/trace-dependencies.md) (How-to)
+- [Revise a requirement](guides/revise-a-requirement.md) (How-to)
+- [Review a proposed change](guides/review-a-proposed-change.md) (How-to)
+- [Maintain specifications](guides/maintain-specifications.md) (How-to)
+
+### Verify requirements
+
+Set acceptance criteria, connect procedures and evaluate recorded observations. Run `dotspec docs verification`.
+
+- [Define acceptance criteria](guides/define-acceptance-criteria.md) (How-to)
+- [Associate verification procedures](guides/associate-verification-procedures.md) (How-to)
+- [Use executable specifications](guides/use-executable-specifications.md) (How-to)
+- [Record verification results](guides/record-verification-results.md) (How-to)
+- [Interpret verification results](guides/interpret-results.md) (How-to)
+- [Review an implementation](guides/review-an-implementation.md) (How-to)
+
+## Context
 
 ### Systems
 
-Establish which promises the system makes and which conditions it relies on. Run `dotspec docs system`.
+Define the system boundary, goals, responsibilities and operating conditions. Run `dotspec docs system`.
 
 - [Systems](specifications/systems.md) (Specification)
 - [What belongs in a specification?](explanations/what-belongs-in-a-specification.md) (Explanation)
@@ -33,12 +92,6 @@ Define a shared area of business activity and its vocabulary. Run `dotspec docs 
 
 - [Domains](specifications/domains.md) (Specification)
 
-### Components
-
-Identify the part responsible for a behavior, its parent and its contracts. Run `dotspec docs component`.
-
-- [Components](specifications/components.md) (Specification)
-
 ### Jobs to be done
 
 Map a functional job and its success criteria, investigate switching, and connect user needs to product behavior. Run `dotspec docs job`.
@@ -48,45 +101,37 @@ Map a functional job and its success criteria, investigate switching, and connec
 - [Remember something for later](../../examples/todo/specs/jobs/remember-for-later.job.spec.md) (Example)
 - [Pick up where I left off](../../examples/todo/specs/jobs/pick-up-work.job.spec.md) (Example)
 
-### Features
-
-Name a capability stakeholders recognize, explain its value and group the behaviors that deliver it. Run `dotspec docs feature`.
-
-- [Features](specifications/features.md) (Specification)
-- [Task search](../../examples/todo/specs/features/find.feature.spec.md) (Example)
-
 ### Rules
 
 State what governs a decision, identify its authority, and test its scope with concrete cases. Run `dotspec docs rule`.
 
 - [Rules](specifications/rules.md) (Specification)
 
+## Functionality
+
+### Features
+
+Name a feature people recognize, explain its value and group the use cases and requirements that deliver it. Run `dotspec docs feature`.
+
+- [Features](specifications/features.md) (Specification)
+- [Task search](../../examples/todo/specs/features/find.feature.spec.md) (Example)
+
 ### Use cases
 
-Describe the paths an actor can take toward a goal and what the system promises at each ending. Run `dotspec docs use-case`.
+Describe how an actor reaches a goal and what must hold at each ending. Run `dotspec docs use-case`.
 
 - [Use cases](specifications/use-cases.md) (Specification)
 
-### Concepts
+## Requirements
 
-Explain how a concept’s actions serve its purpose and how a system uses that behavior. Run `dotspec docs concept`.
+### Individual requirements
 
-- [Concepts](specifications/concepts.md) (Specification)
-
-### Requirements
-
-Write a promise a reader can assess and review whether related requirements can serve a stakeholder goal together. Run `dotspec docs requirement`.
+State what must happen, when it applies and how a reviewer can judge the result. Run `dotspec docs requirement`.
 
 - [Requirements](specifications/requirements.md) (Specification)
 - [Review a set of requirements](guides/review-a-set-of-requirements.md) (How-to)
 - [Generated specification is stale (spec.stale)](guides/repair-a-stale-specification.md) (How-to)
 - [What survives a restart?](guides/check-what-survives-a-restart.md) (How-to)
-
-### Quality models
-
-Choose a shared vocabulary for the qualities that matter across systems. Run `dotspec docs quality-model`.
-
-- [Quality models](specifications/quality-models.md) (Specification)
 
 ### System quality attributes
 
@@ -94,9 +139,77 @@ Define a quality for one system and connect it to requirements with assessable c
 
 - [System quality attributes](specifications/system-quality-attributes.md) (Specification)
 
+### Quality models
+
+Choose a shared vocabulary for the qualities that matter across systems. Run `dotspec docs quality-model`.
+
+- [Quality models](specifications/quality-models.md) (Specification)
+
+## Design
+
+### Concepts
+
+Explain how a concept’s actions serve its purpose and how a system uses that behavior. Run `dotspec docs concept`.
+
+- [Concepts](specifications/concepts.md) (Specification)
+
+### Components
+
+Identify the part responsible for a behavior, its parent and its contracts. Run `dotspec docs component`.
+
+- [Components](specifications/components.md) (Specification)
+
+## More resources
+
 ### Specification sources
 
-Name the source that governs a set of decisions and associate verification procedures with the promise they assess. Run `dotspec docs catalog`.
+Identify the sources that define behavior and the procedures that verify it. Run `dotspec docs catalog`.
 
 - [Catalog a specification](guides/catalog-a-specification.md) (How-to)
-- [Where does a product decision live?](explanations/specification-sources.md) (Explanation)
+- [Governing sources](explanations/specification-sources.md) (Explanation)
+
+### Worked examples
+
+Explore Booking desk, To-do and the specification of dotspec itself. Run `dotspec docs examples`.
+
+- [Explore Booking desk](guides/booking-desk-tour.md) (How-to)
+- [Explore the To-do app](guides/todo-tour.md) (How-to)
+- [Trace a feature](guides/trace-a-feature.md) (How-to)
+- [Change a business rule](guides/change-a-business-rule.md) (How-to)
+- [What survives a restart?](guides/check-what-survives-a-restart.md) (How-to)
+- [How dotspec specifies itself](guides/dotspec-tour.md) (How-to)
+
+### Using the CLI
+
+Configure projects, inspect sources, generate reports and export snapshots. Run `dotspec docs operations`.
+
+- [Configure a project](guides/project-configuration.md) (How-to)
+- [Create and list specifications](guides/create-and-list.md) (How-to)
+- [Check specifications](guides/check-specifications.md) (How-to)
+- [Generate specification reports](guides/generate-reports.md) (How-to)
+- [Find sources and incoming references](guides/discover-sources.md) (How-to)
+- [Work with multiple projects](guides/multiple-projects.md) (How-to)
+- [Check specifications in CI](guides/continuous-integration.md) (How-to)
+- [Link agent instructions to the report](guides/agent-instructions.md) (How-to)
+- [Export a specification snapshot](guides/export-snapshots.md) (How-to)
+
+### Troubleshooting
+
+Locate errors, repair references and refresh stale reports. Run `dotspec docs troubleshooting`.
+
+- [Resolve check errors](guides/resolve-errors.md) (How-to)
+- [Repair broken references](guides/repair-links.md) (How-to)
+- [Generated specification is stale (spec.stale)](guides/repair-a-stale-specification.md) (How-to)
+
+### Technical reference
+
+Look up file formats, relationships, inspection output and terminology. Run `dotspec docs reference`.
+
+- [Specification layout](../reference/layout.md) (Reference)
+- [Relationships](../reference/relationships.md) (Reference)
+- [Generate a requirements specification](../reference/generated-specification.md) (Reference)
+- [Separate specification projects in one repository](../reference/workspaces.md) (Reference)
+- [Checking and discovering specifications](../reference/inspection.md) (Reference)
+- [Verification results format](../reference/verification-results.md) (Reference)
+- [Specification model](../reference/specification-model.md) (Reference)
+- [Glossary](explanations/glossary.md) (Explanation)

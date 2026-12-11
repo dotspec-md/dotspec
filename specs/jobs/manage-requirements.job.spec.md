@@ -66,4 +66,4 @@ Reduce the chance that someone implements or reviews the change using an agreeme
 
 ## Evidence
 
-The [proposed offer](../../docs/cli-handbook/guides/build-your-first-specification.md#change-the-promise) is a worked example. The risk of releasing a reservation is hypothetical. Ask a maintainer about the last change that surprised another team. Which earlier decision mattered, and how did they find it?
+The [proposed offer](../../docs/cli-handbook/guides/build-your-first-specification.md#change-the-criterion) is a worked example. The risk of releasing a reservation is hypothetical. Ask a maintainer about the last change that surprised another team. Which earlier decision mattered, and how did they find it?

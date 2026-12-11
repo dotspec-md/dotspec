@@ -5,5 +5,6 @@ import "embed"
 
 // The spec prefix also matches the authored specs directory during a clean rebuild.
 //
+//go:embed booking-desk/spec*
 //go:embed todo/README.md todo/dotspec.yaml todo/[Ss][Pp][Ee][Cc]* todo/tests/*.py todo/tests/quality-walkthrough.md
 var Files embed.FS

@@ -18,6 +18,22 @@ func TestRootKindInvertsDocumentRootClass(t *testing.T) {
 	}
 }
 
+func TestReadingGroupsCoverAllAuthoringKindsOnce(t *testing.T) {
+	wanted := documentRootClasses()
+	seen := map[string]bool{}
+	for _, group := range SpecificationGroups() {
+		for i, kind := range group.Kinds() {
+			if seen[kind] || wanted[kind] != group.Members[i] {
+				t.Fatalf("unexpected placement of %q in %s", kind, group.Title)
+			}
+			seen[kind] = true
+		}
+	}
+	if len(seen) != len(wanted) {
+		t.Errorf("grouped kinds %v do not cover %v", seen, wanted)
+	}
+}
+
 func TestReportTypeReadsTheCatalog(t *testing.T) {
 	for kind, want := range map[string]string{
 		"System":                 "system-spec-report",

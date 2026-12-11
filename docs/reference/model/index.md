@@ -14,6 +14,25 @@ Read the [model glossary](glossary.md) for definitions of domain terms. See the 
 
 The validator checks record identity, source range bounds and ownership, declaration membership, typed endpoints, resolution status, classification scope and relationship cycles.
 
+## Specification groups
+
+Each concrete [authored document root](#authoreddocumentroot) has one place in the handbook. A type can still belong to several semantic subsets. The group is metadata on the class and adds no field to a document.
+
+```mermaid
+flowchart LR
+  context["Context"] --> contextTypes["System<br/>Domain<br/>Job<br/>Rule"]
+  functionality["Functionality"] --> functionalityTypes["Feature<br/>UseCase"]
+  requirements["Requirements"] --> requirementsTypes["Requirement<br/>SystemQualityAttribute<br/>QualityModel"]
+  design["Design"] --> designTypes["Concept<br/>Component"]
+```
+
+| Group | Reader’s question | Document types |
+| --- | --- | --- |
+| Context | What problem are we solving, for whom and under what conditions? | [System](#system), [Domain](#domain), [Job](#job), [Rule](#rule) |
+| Functionality | What can people do with the system? | [Feature](#feature), [UseCase](#usecase) |
+| Requirements | What must the system do and how well must it work? | [Requirement](#requirement), [SystemQualityAttribute](#systemqualityattribute), [QualityModel](#qualitymodel) |
+| Design | How does the solution work and which parts are responsible? | [Concept](#concept), [Component](#component) |
+
 ## Subsets and classifications
 
 Classification describes each subset’s role in dotspec. Membership is explicit and may overlap; it does not classify individual authored requirements or change inheritance.
@@ -197,6 +216,10 @@ Concrete; inherits [SystemContextSpecification](#systemcontextspecification).
 
 **owned_memberships:** Component.concept_uses or Component.synchronizations or Component.required_interfaces or Component.provided_interfaces
 
+**specification_group:** design
+
+**specification_order:** 2
+
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
 | `adopts` | [AdoptedProvision](#adoptedprovision) | optional, ordered list, record ID |  |
@@ -266,6 +289,10 @@ Subsets: `software-requirements`.
 Concrete; inherits [SystemContextSpecification](#systemcontextspecification).
 
 **owned_memberships:** Concept.actions
+
+**specification_group:** design
+
+**specification_order:** 1
 
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
@@ -546,6 +573,10 @@ Concrete; inherits [Specification](#specification).
 
 **owned_memberships:** Domain.glossary
 
+**specification_group:** context
+
+**specification_order:** 2
+
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
 | `adopts` | [AdoptedProvision](#adoptedprovision) | optional, ordered list, record ID |  |
@@ -659,6 +690,10 @@ A product capability or characteristic that stakeholders recognize and value. A 
 Subsets: `software-requirements`.
 
 Concrete; inherits [SystemContextSpecification](#systemcontextspecification).
+
+**specification_group:** functionality
+
+**specification_order:** 1
 
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
@@ -849,6 +884,10 @@ Concrete; inherits [SystemContextSpecification](#systemcontextspecification).
 
 **owned_memberships:** Job.steps or Job.outcomes
 
+**specification_group:** context
+
+**specification_order:** 3
+
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
 | `adopts` | [AdoptedProvision](#adoptedprovision) | optional, ordered list, record ID |  |
@@ -1002,6 +1041,10 @@ Concrete; inherits [AuthoredDocumentRoot](#authoreddocumentroot).
 
 **owned_memberships:** QualityModel.quality_attributes
 
+**specification_group:** requirements
+
+**specification_order:** 3
+
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
 | `authored_id` | `string` | optional | An explicitly authored ID when present; no manufactured global identifier. |
@@ -1103,6 +1146,10 @@ Subsets: `software-requirements`.
 
 Concrete; inherits [SystemContextSpecification](#systemcontextspecification).
 
+**specification_group:** requirements
+
+**specification_order:** 1
+
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
 | `adopts` | [AdoptedProvision](#adoptedprovision) | optional, ordered list, record ID |  |
@@ -1202,6 +1249,10 @@ A decision about what counts, what is allowed, or what must happen, independent 
 Subsets: `business-requirements`.
 
 Concrete; inherits [SystemContextSpecification](#systemcontextspecification).
+
+**specification_group:** context
+
+**specification_order:** 4
 
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
@@ -1595,6 +1646,10 @@ Concrete; inherits [Specification](#specification).
 
 **owned_memberships:** System.domain_strategy or System.goals or System.stakeholder_roles or System.assumptions or System.glossary or System.concept_uses or System.synchronizations or System.required_interfaces or System.provided_interfaces
 
+**specification_group:** context
+
+**specification_order:** 1
+
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
 | `adopts` | [AdoptedProvision](#adoptedprovision) | optional, ordered list, record ID |  |
@@ -1689,6 +1744,10 @@ A system's named quality attribute, authored in a standalone quality attribute s
 Subsets: `software-requirements`.
 
 Concrete; mixins [Specification](#specification); inherits [QualityAttribute](#qualityattribute).
+
+**specification_group:** requirements
+
+**specification_order:** 2
 
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
@@ -1809,6 +1868,10 @@ Subsets: `software-requirements`.
 Concrete; inherits [SystemContextSpecification](#systemcontextspecification).
 
 **owned_memberships:** UseCase.main_success_scenario or UseCase.extensions
+
+**specification_group:** functionality
+
+**specification_order:** 2
 
 | Field | Range | Shape | Meaning |
 | --- | --- | --- | --- |
@@ -2071,6 +2134,17 @@ The kind of product intent governed by a named source.
 | `requirements` |  |
 | `quality-attributes` |  |
 | `contracts` |  |
+
+### SpecificationGroup
+
+Reading order for independently authored document types in guidance and reports.
+
+| Value | Meaning |
+| --- | --- |
+| `context` | What problem are we solving, for whom and under what conditions? |
+| `functionality` | What can people do with the system? |
+| `requirements` | What must the system do and how well must it work? |
+| `design` | How does the solution work and which parts are responsible? |
 
 ### SpecificationType
 

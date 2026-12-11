@@ -1,0 +1,70 @@
+---
+title: "Show each system’s assessment of a domain"
+---
+
+{/* Generated from specification/requirements/show-each-system-s-assessment-of-a-domain.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Keep the domain definition independent and show its strategic role in the context of each assessing system.
+
+</div>
+
+## Applies to
+
+**Targets:** [Specification model](</examples/dotspec/components/specification-model/specification-model>) and [Report publisher](</examples/dotspec/components/report-publisher/report-publisher>).
+
+### Conditions
+
+Reports that include domain assessments, responsibilities or terms.
+
+## Criterion
+
+Present assessments in source order. Each heading links to the domain and gives its role for that system, including Unassessed when omitted. Use the heading’s native Markdown fragment for assessment links. Show the activity, rationale and the assessing system’s own responsibilities in prose. A shared responsibility has one full-text home with links from the other assessments.
+
+The domain page includes its optional glossary and links to the systems and components doing the work across the selected project. Citing a domain or term alone creates no responsibility.
+
+## Rationale
+
+One system can differentiate itself through a capability that another treats as routine.
+
+## Supports
+
+<div className="spec-relation">
+
+[Fewer accidental constraints](</examples/dotspec/jobs/work-out-which-behavior-to-implement#fewer-accidental-constraints>).
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+[Architecture](</examples/dotspec/requirements/show-the-parts-and-interactions-of-a-system>) shows the responsibilities of each immediate part.
+
+**Feature**
+
+- [Specification reports](</examples/dotspec/features/specification-reports>)
+
+**Quality attribute**
+
+- [Source fidelity](</examples/dotspec/quality/reliability/source-fidelity/source-fidelity>)
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Follow the strategic role of each dotspec domain to its responsible component](<https://github.com/dotspec-md/dotspec/blob/main/scripts/check-specification/reader.py>)
+- [Check system boundaries, domain roles and contracts in live and saved specifications](<https://github.com/dotspec-md/dotspec/blob/main/internal/model/boundaries_test.go#L68>)
+- [Compare two independent assessments](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/domain-strategy.txtar>)
+- [Follow published routes and detect regressions](<https://github.com/dotspec-md/dotspec/blob/main/scripts/check-example/check.py>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/domain-views.requirement.spec.md#show-each-systems-assessment-of-a-domain>)

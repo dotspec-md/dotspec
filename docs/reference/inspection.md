@@ -167,8 +167,8 @@ required. For example, a module's concept can contain:
 
 These scripts specify required outcomes for the illustrated command inputs:
 
-- [Create and inspect specifications](../../testdata/workflow.txtar)
-- [Discovery behavior](../../testdata/discovery.txtar)
+- [Create and inspect specifications (dotspec checkout)](../../internal/integration/testdata/workflow.txtar)
+- [Discovery behavior (dotspec checkout)](../../internal/integration/testdata/discovery.txtar)
 ```
 
 A declaration reports its name, the referring specification's location and its authored source. A governing source also reports its category. The [restart requirement](../../examples/todo/specs/requirements/restart.requirement.spec.md#evidence) declares a verification procedure and cites its Python file in Evidence. The source inventory shows both occurrences beside the same file.
@@ -207,8 +207,7 @@ To check coverage, compare the source files your project expects with `files[].p
 
 To save a snapshot for other tools and validate it, see [Export and validate a snapshot](specification-model.md#export-and-validate-a-snapshot). Offline, run `dotspec snapshot schema` to print the snapshot format; the [mapping reference](../../model/markdown-mapping.md) explains how authored Markdown becomes its fields.
 
-A command that returns a result accepts a local `--json` flag, listed with its other
-flags in the [CLI reference](cli.md); without it the result is text. `docs`, `help`,
+A command that returns a result lists `--json` in its help. Without the flag the result is text. `docs`, `help`,
 `completion` and `man` have no result to encode, and `build` writes the generated
 specification instead; none of them accepts `--json`. The snapshot artifacts, `snapshot export`
 and `snapshot schema`, always write JSON. The snapshot is the integration contract for tools
@@ -237,7 +236,7 @@ Markdown remain authored content. In a snapshot, each job step carries only the 
 Use `dotspec --version` for build metadata and `dotspec completion bash|zsh|fish|powershell`
 for shell completion scripts. Each release archive includes the manual page
 `man/man1/dotspec.1`.
-See the generated [CLI reference](cli.md) for flags and examples.
+Run `dotspec check --help` for check flags and examples.
 
 ## References
 
@@ -280,7 +279,7 @@ satisfaction.
 
 For explicit boundary, job-support and applicability links, see
 [the Markdown relationship contract](../../model/markdown-mapping.md#relationship-contract).
-The generated [relationship reference](model/relationships.md)
+The generated [relationship reference (dotspec checkout)](model/relationships.md)
 documents the metamodel's edge categories, cardinalities, scope and projections.
 
 ## Check the generated requirements specification

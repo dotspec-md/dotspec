@@ -1,6 +1,5 @@
 ---
 title: "Components"
-sidebarTitle: "Component"
 ---
 
 {/* Generated from docs/cli-handbook/specifications/components.md by mise run generate. */}
@@ -13,7 +12,7 @@ Meyer's *Handbook of Requirements and Business Analysis* distinguishes the parts
 
 ## Specify a component
 
-Choose a promise a caller depends on. For the task application, a successful save means the change has reached storage. Identify the system or component responsible for delivering that promise.
+Start with a result the caller depends on. For the task application, a successful save means the change has reached storage. Identify the system or component responsible for that result.
 
 1. From the project root, create a directory for the component. With an existing parent at `specs/personal-task-list.system.spec.md` and an empty `app/` directory, run `dotspec -C app new component "Task application" --part-of ../specs/personal-task-list.system.spec.md`. Substitute your component name and paths.
 2. Open the file the command prints. Follow **Part of** to confirm the parent. Under **Responsibilities**, describe what the caller relies on. Under **Boundary**, explain where another part takes over.

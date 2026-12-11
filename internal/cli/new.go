@@ -74,8 +74,11 @@ func newLong(k kind) string {
 func kindGroup(verb, short, long string) *cobra.Command {
 	var list strings.Builder
 	list.WriteString("Kinds:")
-	for _, k := range kinds() {
-		fmt.Fprintf(&list, "\n  %-19s %s\n  %-19s dotspec docs %s", k.Layout.Kind, k.Description, "", k.Layout.Kind)
+	for _, group := range speckinds.AuthoringGroups() {
+		fmt.Fprintf(&list, "\n\n%s", group.Title)
+		for _, def := range group.Definitions {
+			fmt.Fprintf(&list, "\n  %-19s %s\n  %-19s dotspec docs %s", def.Layout.Kind, def.Description, "", def.Layout.Kind)
+		}
 	}
 	return &cobra.Command{Use: verb + " <kind>", Short: short, Long: long + "\n\n" + list.String(),
 		Args: subcommands,

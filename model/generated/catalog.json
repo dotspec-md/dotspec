@@ -1067,7 +1067,9 @@
         "Record"
       ],
       "annotations": {
-        "owned_memberships": "Component.concept_uses or Component.synchronizations or Component.required_interfaces or Component.provided_interfaces"
+        "owned_memberships": "Component.concept_uses or Component.synchronizations or Component.required_interfaces or Component.provided_interfaces",
+        "specification_group": "design",
+        "specification_order": "2"
       },
       "description": "A named part of a system with a described responsibility and boundary. Neither its declaration nor code location establishes structural parentage.",
       "is_a": "SystemContextSpecification",
@@ -2028,7 +2030,9 @@
         "Record"
       ],
       "annotations": {
-        "owned_memberships": "Concept.actions"
+        "owned_memberships": "Concept.actions",
+        "specification_group": "design",
+        "specification_order": "1"
       },
       "description": "A behavior-bearing concept described by purpose, abstract state, actions and an operational principle.",
       "is_a": "SystemContextSpecification",
@@ -4817,7 +4821,9 @@
         "Record"
       ],
       "annotations": {
-        "owned_memberships": "Domain.glossary"
+        "owned_memberships": "Domain.glossary",
+        "specification_group": "context",
+        "specification_order": "2"
       },
       "description": "An independently defined area of business activity shared across systems.",
       "is_a": "Specification",
@@ -5836,7 +5842,10 @@
         "DomainElement",
         "Record"
       ],
-      "annotations": {},
+      "annotations": {
+        "specification_group": "functionality",
+        "specification_order": "1"
+      },
       "description": "A product capability or characteristic that stakeholders recognize and value. A feature groups the specifications that describe its behavior independently of component structure. Grouping does not transfer ownership or duplicate the specifications.",
       "is_a": "SystemContextSpecification",
       "mixins": [],
@@ -7699,7 +7708,9 @@
         "Record"
       ],
       "annotations": {
-        "owned_memberships": "Job.steps or Job.outcomes"
+        "owned_memberships": "Job.steps or Job.outcomes",
+        "specification_group": "context",
+        "specification_order": "3"
       },
       "description": "What a performer seeks to accomplish or change in particular circumstances, independent of the chosen solution. Functional maps and job-story phrasing are optional complementary perspectives.",
       "is_a": "SystemContextSpecification",
@@ -9236,7 +9247,9 @@
         "Record"
       ],
       "annotations": {
-        "owned_memberships": "QualityModel.quality_attributes"
+        "owned_memberships": "QualityModel.quality_attributes",
+        "specification_group": "requirements",
+        "specification_order": "3"
       },
       "description": "A reference vocabulary of reusable quality attribute definitions. Copying creates independent system declarations; no live inheritance or synchronization.",
       "is_a": "AuthoredDocumentRoot",
@@ -9956,7 +9969,10 @@
         "DomainElement",
         "Record"
       ],
-      "annotations": {},
+      "annotations": {
+        "specification_group": "requirements",
+        "specification_order": "1"
+      },
       "description": "One required property or behavior, declared in its own requirement specification. Functional and quality requirements share this type. Either can reference a system quality attribute.",
       "is_a": "SystemContextSpecification",
       "mixins": [],
@@ -10945,7 +10961,10 @@
         "DomainElement",
         "Record"
       ],
-      "annotations": {},
+      "annotations": {
+        "specification_group": "context",
+        "specification_order": "4"
+      },
       "description": "A decision about what counts, what is allowed, or what must happen, independent of the software or process that enforces it.",
       "is_a": "SystemContextSpecification",
       "mixins": [],
@@ -14502,7 +14521,9 @@
         "Record"
       ],
       "annotations": {
-        "owned_memberships": "System.domain_strategy or System.goals or System.stakeholder_roles or System.assumptions or System.glossary or System.concept_uses or System.synchronizations or System.required_interfaces or System.provided_interfaces"
+        "owned_memberships": "System.domain_strategy or System.goals or System.stakeholder_roles or System.assumptions or System.glossary or System.concept_uses or System.synchronizations or System.required_interfaces or System.provided_interfaces",
+        "specification_group": "context",
+        "specification_order": "1"
       },
       "description": "The system described by a system document; subordinate systems retain their own boundaries and quality attributes.",
       "is_a": "Specification",
@@ -16028,7 +16049,10 @@
         "TraceableElement",
         "AuthoredDocumentRoot"
       ],
-      "annotations": {},
+      "annotations": {
+        "specification_group": "requirements",
+        "specification_order": "2"
+      },
       "description": "A system's named quality attribute, authored in a standalone quality attribute specification.",
       "is_a": "QualityAttribute",
       "mixins": [
@@ -17168,7 +17192,9 @@
         "Record"
       ],
       "annotations": {
-        "owned_memberships": "UseCase.main_success_scenario or UseCase.extensions"
+        "owned_memberships": "UseCase.main_success_scenario or UseCase.extensions",
+        "specification_group": "functionality",
+        "specification_order": "2"
       },
       "description": "An actor goal and its interactions at a stated system boundary, with alternative paths and protections.",
       "is_a": "SystemContextSpecification",
@@ -18613,6 +18639,12 @@
       "quality-attributes",
       "contracts"
     ],
+    "SpecificationGroup": [
+      "context",
+      "functionality",
+      "requirements",
+      "design"
+    ],
     "SpecificationType": [
       "quality-attribute-spec",
       "domain-spec",
@@ -18759,7 +18791,48 @@
   },
   "representation_version": "0.4.0",
   "schema_id": "https://github.com/dotspec-md/dotspec/model/metamodel.yaml",
-  "source_sha256": "b38b2d218d824f8d6b68e4e1331c30ee630e790b6ebd232cd64e70babd75e248",
+  "source_sha256": "4a699578c1d1fc3344b9ee406d5af5d7c4f5da4eff064d83b06dc86a41803cf3",
+  "specification_groups": [
+    {
+      "description": "What problem are we solving, for whom and under what conditions?",
+      "members": [
+        "System",
+        "Domain",
+        "Job",
+        "Rule"
+      ],
+      "name": "context",
+      "title": "Context"
+    },
+    {
+      "description": "What can people do with the system?",
+      "members": [
+        "Feature",
+        "UseCase"
+      ],
+      "name": "functionality",
+      "title": "Functionality"
+    },
+    {
+      "description": "What must the system do and how well must it work?",
+      "members": [
+        "Requirement",
+        "SystemQualityAttribute",
+        "QualityModel"
+      ],
+      "name": "requirements",
+      "title": "Requirements"
+    },
+    {
+      "description": "How does the solution work and which parts are responsible?",
+      "members": [
+        "Concept",
+        "Component"
+      ],
+      "name": "design",
+      "title": "Design"
+    }
+  ],
   "subsets": {
     "business-requirements": {
       "classification": "core",

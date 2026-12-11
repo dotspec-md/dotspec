@@ -38,7 +38,16 @@ Each case changes one fact from the walkthrough. The answers come from the autho
 
 | Kind | Case | Answer and source |
 | --- | --- | --- |
-| `quickstart` | The booking desk starts offering another room when it declines a request. Where do you record that decision, and where can a teammate read it? | Edit the requirement’s criterion, rebuild, and open the requirement report printed by the CLI. [Build your first specification](../../docs/cli-handbook/guides/build-your-first-specification.md#change-the-promise) |
+| `quickstart` | The booking desk starts offering another room when it declines a request. Where do you record that decision, and where can a teammate read it? | Edit the requirement’s statement and criterion, rebuild, and open the requirement report printed by the CLI. [Build your first specification](../../docs/cli-handbook/guides/build-your-first-specification.md#change-the-criterion) |
+| `foundations` | Which file decides when follow-up is due? | The [decision table](specs/rules/follow-up.csv) named by the rule. |
+| `define` | How do I tell two parcel tasks apart? | [Search](specs/requirements/search.requirement.spec.md) identifies each match by home and progress. |
+| `implementation` | Who selects the reason for a suggestion? | The [Daily planner](app/internal/planning/specs/daily-planner.component.spec.md#responsibilities). |
+| `change` | Does restoring Thursday’s screen on Friday work? | [Review the change](../../docs/cli-handbook/guides/review-a-proposed-change.md) against the new day. |
+| `verification` | Does a pass on yesterday’s build cover today’s change? | [Interpret results](../../docs/cli-handbook/guides/interpret-results.md) against the selected revision. |
+| `examples` | Should the books reappear on Tuesday? | [Try changing the rule](../../docs/cli-handbook/guides/change-a-business-rule.md) in the temporary copy. |
+| `operations` | Can I check To-do without checking dotspec? | [Select the child project](../../docs/cli-handbook/guides/multiple-projects.md) with `-C`. |
+| `troubleshooting` | A requirement moved. Which links need repair? | [Check references](../../docs/cli-handbook/guides/repair-links.md) at both paths. |
+| `reference` | Which path identifies a result for a check? | Use the [project-relative procedure address](../../docs/reference/verification-results.md) including its fragment. |
 | `job` | The dentist moves my appointment and only one errand still fits. Have I finished planning before I go out? | Yes, once I have decided what to keep and what can wait. [Planning job](specs/jobs/plan-my-day.job.spec.md#job) |
 | `system` | The courier emails a delivery receipt. Does the entry move? | The owner reads the message elsewhere and decides what to record. The task Inbox accepts errands entered by the owner. [Scope](specs/personal-task-list.system.spec.md#scope) |
 | `domain` | The shop promises a reply on Saturday. Can the owner choose Thursday for a follow-up? | Yes. Follow-up day records when the owner plans to check. [Domain glossary](specs/domains/task-lists.domain.spec.md#follow-up-day) |

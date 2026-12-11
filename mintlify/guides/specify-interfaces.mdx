@@ -1,0 +1,26 @@
+---
+title: "Specify interfaces and contracts"
+---
+
+{/* Generated from docs/cli-handbook/guides/specify-interfaces.md by mise run generate. */}
+
+Describe what crosses a boundary from the perspective of the system you’re specifying. A required interface tells a supplier what the system needs. A provided interface tells a caller what it can use.
+
+## Name the exchange
+
+The task list requires an [Appointment schedule](</examples/todo/interfaces/appointment-schedule>). Its interface says when the app reads the schedule and what happens if there is no calendar configured.
+
+The [calendar export contract](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/calendar.md>) settles details that a supplier and reader must agree on.
+
+```csv
+date,start,end,title
+2026-12-09,09:30,10:00,"Call Lee, plumber"
+```
+
+Here the comma in the title matters. The contract also defines the time format, record order and invalid input.
+
+## Connect the contract
+
+In the [system source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/personal-task-list.system.spec.md#appointment-schedule>), follow **Contracts** to the named specification. If the contract already exists, [catalog the original](</guides/catalog-a-specification>) and link it from the interface.
+
+Test the distinction between an empty file with a valid header and a missing configured file. Someone implementing either side should be able to explain why the first means no appointments and the second means the schedule is unavailable.

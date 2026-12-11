@@ -12,12 +12,13 @@ Compares observations with the requested revision and conditions for each proced
 <details>
 <summary>On this page</summary>
 
-- [Responsibilities](<#responsibilities>)
-- [Domain responsibilities](<#domain-responsibilities>)
-- [Scope](<#scope>)
-- [Architecture](<#architecture>)
-- [Contracts](<#contracts>)
-- [Implementation](<#implementation>)
+**Context**\
+[Responsibilities](<#responsibilities>) · [Domain responsibilities](<#domain-responsibilities>) · [Scope](<#scope>)
+
+**Design**\
+[Architecture](<#architecture>) · [Contracts](<#contracts>)
+
+[Implementation](<#implementation>)
 
 </details>
 

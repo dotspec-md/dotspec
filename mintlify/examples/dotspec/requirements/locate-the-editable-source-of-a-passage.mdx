@@ -1,0 +1,68 @@
+---
+title: "Locate the editable source of a passage"
+---
+
+{/* Generated from specification/requirements/locate-the-editable-source-of-a-passage.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Let a reader open the authored source at the heading responsible for the text they are reading.
+
+</div>
+
+## Applies to
+
+**Targets:** [Report publisher](</examples/dotspec/components/report-publisher/report-publisher>).
+
+### Conditions
+
+Published subject reports and collections that bring together material from one or more authored files.
+
+## Criterion
+
+Identify the subject’s source file and heading once in the report’s YAML `source` field as a URI relative to that report. End the report with one **View source** link to that heading. Its attribution covers all embedded declarations and passages from that file. Record each embedded declaration’s exact heading in the report metadata.
+
+On reports and indexes, the first full passage from each additional authored file introduces one visible source link. Other headings from that file share it. Linked previews open the subject report. Check for duplicate page claims and missing or misdirected source metadata.
+
+## Rationale
+
+The person correcting a decision needs to edit the source that will survive the next build.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time finding the governing source](</examples/dotspec/jobs/work-out-which-behavior-to-implement#less-time-finding-the-governing-source>) and [Less work based on superseded decisions](</examples/dotspec/jobs/manage-requirements#less-work-based-on-superseded-decisions>).
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Check rendered source attribution and routes](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/files_test.go#L50>)
+- [Identify both owners of a duplicate report](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/files_test.go#L269>)
+- [Follow a promise from feature and system indexes](<https://github.com/dotspec-md/dotspec/blob/main/scripts/check-example/check.py>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Specification reports](</examples/dotspec/features/specification-reports>)
+
+**Quality attribute**
+
+- [Source fidelity](</examples/dotspec/quality/reliability/source-fidelity/source-fidelity>)
+- [Usability](</examples/dotspec/quality/usability/usability>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/editable-sources.requirement.spec.md#locate-the-editable-source-of-a-passage>)

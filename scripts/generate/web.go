@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"net/url"
 	"os"
 	"path"
@@ -15,10 +16,12 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/dotspec-md/dotspec/docs"
 	"github.com/dotspec-md/dotspec/internal/guide"
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/spf13/cobra"
+	"go.yaml.in/yaml/v3"
 )
 
 const handbookDir = "docs/cli-handbook/"
@@ -27,31 +30,44 @@ const githubSource = "https://github.com/dotspec-md/dotspec/blob/main/"
 const generatedMarker = " by mise run generate. */}"
 
 // Each example project's generated specification becomes a sidebar group of the same name.
-var exampleProjects = []struct{ dir, group string }{
-	{"examples/booking-desk", "Booking desk"},
-	{"examples/todo", "Personal task list"},
+var exampleProjects = []struct{ dir, slug, group string }{
+	{"examples/booking-desk", "booking-desk", "Booking desk specification"},
+	{"examples/todo", "todo", "To-do specification"},
+	{".", "dotspec", "dotspec specification"},
 }
 
-// Sidebar order and labels for an example's specification folders.
-var exampleKinds = []struct{ dir, label string }{
-	{"jobs", "Jobs"},
-	{"use-cases", "Use cases"},
-	{"domains", "Domains"},
-	{"features", "Features"},
-	{"requirements", "Requirements"},
-	{"rules", "Rules"},
-	{"concepts", "Concepts"},
-	{"concept-uses", "Concept uses"},
-	{"synchronizations", "Synchronizations"},
-	{"interfaces", "Interfaces"},
-	{"quality", "Quality attributes"},
-	{"quality-models", "Quality models"},
-	{"components", "Components"},
+// The model orders independently authored types. The additional report
+// families below place inline subjects beside the type that defines them.
+var inlineFamilies = map[string][]string{
+	"System":    {"Goal", "SystemStakeholderRole", "Assumption"},
+	"Concept":   {"ConceptUse", "Synchronization"},
+	"Component": {"Interface"},
+}
+
+var exampleFamilies = map[string]struct{ index, label string }{
+	"System":                 {"systems", "Systems"},
+	"Goal":                   {"goals", "Goals"},
+	"SystemStakeholderRole":  {"stakeholders", "Stakeholders"},
+	"Assumption":             {"assumptions", "Assumptions"},
+	"Domain":                 {"domains", "Domains"},
+	"Job":                    {"jobs", "Jobs"},
+	"Rule":                   {"rules", "Rules"},
+	"Feature":                {"features", "Features"},
+	"UseCase":                {"use-cases", "Use cases"},
+	"Requirement":            {"requirements", "Individual requirements"},
+	"SystemQualityAttribute": {"quality", "Quality attributes"},
+	"QualityModel":           {"quality-models", "Quality models"},
+	"Concept":                {"concepts", "Concepts"},
+	"ConceptUse":             {"concept-uses", "Concept uses"},
+	"Synchronization":        {"synchronizations", "Synchronizations"},
+	"Component":              {"components", "Components"},
+	"Interface":              {"interfaces", "Interfaces"},
 }
 
 // A Markdown document republished as a web page.
 type webDoc struct {
 	file, route, title, body string
+	reportType               string
 	report                   bool
 	// Heading anchors as GitHub renders them, mapped to the site's anchor ("" when it has none).
 	anchors map[string]string
@@ -93,8 +109,6 @@ Copy the block for your terminal. The installer prints the version when it is re
 [Other install methods](/get-started/install) · [Preview the finished report](/examples/booking-desk/requirements/prevent-a-second-reservation)
 
 %s`, strings.TrimPrefix(tag, "v"), strings.TrimSpace(body))
-		case "get-started/overview":
-			body = overviewTabs(body)
 		case "troubleshooting/spec-stale":
 			body += "\n\n[See an actual failure and successful recheck](/cli/check#check-an-edited-project)."
 		}
@@ -114,7 +128,7 @@ Copy the block for your terminal. The installer prints the version when it is re
 	visit = func(cmd *cobra.Command) any {
 		route := commandRoute(cmd)
 		var body strings.Builder
-		writeCommandBody(&body, cmd)
+		menu := writeCommandBody(&body, cmd, true)
 		switch route {
 		case "cli/check":
 			body.WriteString(walkthrough)
@@ -125,15 +139,25 @@ Copy the block for your terminal. The installer prints the version when it is re
 			body.WriteString("See [global flags](/cli/overview) for options available to every command.\n")
 		}
 		var children []any
-		for _, child := range cmd.Commands() {
-			if child.Hidden {
-				continue
+		if len(menu) > 0 {
+			for _, group := range menu {
+				var routes []any
+				for _, child := range group.commands {
+					routes = append(routes, visit(child))
+				}
+				children = append(children, map[string]any{"group": group.title, "pages": routes})
 			}
-			if len(children) == 0 {
-				body.WriteString("\n## Choose a command\n\n")
+		} else {
+			for _, child := range cmd.Commands() {
+				if child.Hidden {
+					continue
+				}
+				if len(children) == 0 {
+					body.WriteString("\n## Choose a command\n\n")
+				}
+				fmt.Fprintf(&body, "- [%s](/%s) — %s\n", child.CommandPath(), commandRoute(child), child.Short)
+				children = append(children, visit(child))
 			}
-			fmt.Fprintf(&body, "- [%s](/%s) — %s\n", child.CommandPath(), commandRoute(child), child.Short)
-			children = append(children, visit(child))
 		}
 		pages = append(pages, webPage(route, cmd.CommandPath(), "Cobra command tree", body.String()))
 		if len(children) == 0 {
@@ -147,15 +171,15 @@ Copy the block for your terminal. The installer prints the version when it is re
 	}
 	cli := visit(commands).(map[string]any)
 	cli["expanded"] = false
-	groups := map[string]any{"CLI reference": cli, "Guides": site.authoringGroup()}
+	groups := map[string]any{"CLI reference": cli}
 	for _, project := range exampleProjects {
-		group, err := site.exampleGroup(project.dir, project.group)
+		group, err := site.exampleGroup(project.slug, project.group)
 		if err != nil {
 			return nil, err
 		}
 		groups[project.group] = group
 	}
-	config, err := navigationConfig(groups)
+	config, err := navigationConfig(groups, handbookGroups())
 	if err != nil {
 		return nil, err
 	}
@@ -178,6 +202,13 @@ func loadWebSite(overrides map[string]string) (*webSite, error) {
 		doc := &webDoc{file: file, route: route, report: report, anchors: siteAnchors(file, data)}
 		text := string(data)
 		if front, rest, ok := strings.Cut(text, "\n---\n"); ok && strings.HasPrefix(front, "---\n") {
+			if report {
+				var meta struct{ Type string }
+				if err := yaml.Unmarshal([]byte(front), &meta); err != nil {
+					return fmt.Errorf("read report type in %s: %w", file, err)
+				}
+				doc.reportType = meta.Type
+			}
 			text = rest
 		}
 		// Reports open with a breadcrumb; the sidebar already places the page.
@@ -226,8 +257,18 @@ func loadWebSite(overrides map[string]string) (*webSite, error) {
 			}
 		}
 	}
+	// Publish the same technical references as the installed handbook.
+	references, err := fs.Glob(docs.DiagnosticFiles, "reference/*.md")
+	if err != nil {
+		return nil, err
+	}
+	for _, file := range references {
+		if err := add("docs/"+file, strings.TrimSuffix(file, ".md"), false); err != nil {
+			return nil, err
+		}
+	}
 	for _, project := range exampleProjects {
-		root := project.dir + "/specification"
+		root := path.Join(project.dir, "specification")
 		err := filepath.WalkDir(root, func(file string, entry fs.DirEntry, err error) error {
 			if err != nil || entry.IsDir() || !strings.HasSuffix(file, ".md") {
 				return err
@@ -239,7 +280,7 @@ func loadWebSite(overrides map[string]string) (*webSite, error) {
 			if strings.HasSuffix(rest, ".sources.md") {
 				name += "-sources"
 			}
-			route := path.Join("examples", path.Base(project.dir), path.Dir(rel), name)
+			route := path.Join("examples", project.slug, path.Dir(rel), name)
 			return add(file, route, true)
 		})
 		if err != nil {
@@ -258,10 +299,10 @@ func commandRoute(cmd *cobra.Command) string {
 
 // These handbook pages have a dedicated place in the website navigation.
 var handbookWebPages = map[string]struct{ route, label, description string }{
-	"explanations/overview":                 {"get-started/overview", "Overview", "Read a product specification and follow a feature to the use cases and requirements that deliver it."},
-	"guides/build-your-first-specification": {"get-started/first-requirement", "Quickstart", "Generate a worked specification, read the booking guarantee, and change it."},
-	"guides/write-a-booking-requirement":    {"get-started/write-a-requirement", "Write your own", "Start an empty project, write a promise about double booking, and check the generated report."},
-	"guides/repair-a-stale-specification":   {"troubleshooting/spec-stale", "Stale specification", "Rebuild a report after changing a specification and confirm CI will see the same result."},
+	"explanations/overview":                 {"get-started/overview", "What is dotspec?", "Write requirements with your code and follow them through implementation and review."},
+	"guides/build-your-first-specification": {"get-started/first-requirement", "Build your first specification", "Change a booking requirement and confirm the generated report reflects the change."},
+	"guides/write-a-booking-requirement":    {"get-started/write-a-requirement", "Start a project from scratch", "Create a project, define what happens to a second reservation request and check the report."},
+	"guides/repair-a-stale-specification":   {"troubleshooting/spec-stale", "Repair outdated reports", "Rebuild a report after changing a specification and confirm CI will see the same result."},
 	"guides/check-what-survives-a-restart":  {"examples/restart", "", "Follow two everyday errands from a durability requirement to the test that checks it."},
 }
 
@@ -269,16 +310,12 @@ var handbookWebPages = map[string]struct{ route, label, description string }{
 var sidebarTitles = map[string]string{
 	"handbook":                                 "Handbook index",
 	"cli/overview":                             "Overview",
-	"specifications/systems":                   "System",
-	"specifications/components":                "Component",
-	"specifications/jobs-to-be-done":           "Job to be done",
-	"specifications/domains":                   "Domain",
-	"specifications/features":                  "Feature",
-	"specifications/rules":                     "Rule",
-	"specifications/use-cases":                 "Use case",
-	"specifications/concepts":                  "Concept",
-	"specifications/requirements":              "Requirement",
-	"specifications/system-quality-attributes": "Quality attribute",
+	"examples/restart":                         "Verify behavior across a restart",
+	"reference/layout":                         "File formats and naming",
+	"reference/inspection":                     "Diagnostics and output",
+	"reference/generated-specification":        "Generated files",
+	"reference/workspaces":                     "Workspace boundaries",
+	"specifications/system-quality-attributes": "Quality attributes",
 }
 
 func webPage(route, title, source, body string) generatedFile {
@@ -343,6 +380,10 @@ func (s *webSite) rewriteLinks(source string, data []byte) (string, error) {
 		if title := model.String(node, "title"); title != "" {
 			suffix += " " + specfile.FormatTitle(title)
 		}
+		// A report that needs a checkout in the offline handbook is local on the site.
+		if kind == "link" && s.byFile[file] != nil && strings.HasSuffix(string(data[start:bracket]), docs.CheckoutSuffix) {
+			replacements = append(replacements, replacement{bracket - len(docs.CheckoutSuffix), bracket, ""})
+		}
 		replacements = append(replacements, replacement{bracket + 1, end, suffix + ")"})
 	}
 	slices.SortFunc(replacements, func(a, b replacement) int { return a.start - b.start })
@@ -365,19 +406,33 @@ func siteAnchors(file string, data []byte) map[string]string {
 	anchors := map[string]string{}
 	seen := map[string]int{}
 	parsed := model.ParseContent(file, data)
+	rendered := specfile.RenderedHeadingIDs{}
 	for _, fragment := range parsed.Fragments {
 		anchor := model.String(fragment, "generated_anchor")
-		site := anchor
-		if match := duplicateAnchor.FindStringSubmatch(anchor); match != nil && strconv.Itoa(seen[match[1]]) == match[2] {
+		node := parsed.NodeByID[model.String(fragment, "content_node")]
+		if model.Number(node["heading_level"]) == 0 {
+			continue
+		}
+		// Report links use visible text, even when a heading contains a link.
+		title := model.String(node, "decoded_text")
+		visible := rendered.Next(title)
+		site := visible
+		if match := duplicateAnchor.FindStringSubmatch(visible); match != nil && strconv.Itoa(seen[match[1]]) == match[2] {
 			site = fmt.Sprintf("%s-%d", match[1], seen[match[1]]+1)
 			seen[match[1]]++
 		} else {
-			seen[anchor] = 1
+			seen[visible] = 1
 		}
-		if model.Number(parsed.NodeByID[model.String(fragment, "content_node")]["heading_level"]) >= 5 {
+		// The role in a domain heading is separated by a middle dot.
+		// GitHub drops it, while Mintlify keeps it in the heading ID.
+		if strings.Contains(title, " · ") {
+			site = strings.Replace(site, "--", "-·-", 1)
+		}
+		if level := model.Number(node["heading_level"]); level == 1 || level >= 5 {
 			site = ""
 		}
 		anchors[anchor] = site
+		anchors[visible] = site
 	}
 	return anchors
 }
@@ -398,6 +453,7 @@ var reportPanels = map[string]string{
 func decorateReport(body string) string {
 	var out []string
 	open, fenced := 0, false
+	disclosure := false
 	closePanel := func() {
 		if open > 0 {
 			for len(out) > 0 && out[len(out)-1] == "" {
@@ -412,6 +468,22 @@ func decorateReport(body string) string {
 			fenced = !fenced
 		}
 		if !fenced {
+			// Mintlify drops raw details elements. Convert the report's
+			// collapsed navigation without touching fenced Markdown examples.
+			if len(out) > 0 && out[len(out)-1] == "<details>" {
+				switch line {
+				case "<summary>On this page</summary>", "<summary>Browse specifications</summary>", "<summary>Browse quality attributes</summary>":
+					title := strings.TrimSuffix(strings.TrimPrefix(line, "<summary>"), "</summary>")
+					out[len(out)-1] = `<Accordion title="` + title + `">`
+					disclosure = true
+					continue
+				}
+			}
+			if disclosure && line == "</details>" {
+				out = append(out, "</Accordion>")
+				disclosure = false
+				continue
+			}
 			level := len(line) - len(strings.TrimLeft(line, "#"))
 			heading := level > 0 && strings.HasPrefix(line[level:], " ")
 			if (heading && level <= open) || line == "---" {
@@ -429,36 +501,25 @@ func decorateReport(body string) string {
 	return strings.Join(out, "\n")
 }
 
-// List authoring guides in handbook topic order.
-func (s *webSite) authoringGroup() any {
-	pages := []any{"handbook"}
-	seen := map[string]bool{}
-	place := func(doc *webDoc) {
-		if doc == nil || seen[doc.file] || !strings.HasPrefix(doc.route, "guides/") {
-			return
+func handbookGroups() []any {
+	groups := []any{map[string]any{"group": "Authoring handbook", "pages": []string{"guides/choose-a-specification-type", "handbook"}}}
+	for _, section := range guide.AuthoringTopics() {
+		var pages []string
+		for _, topic := range section.Topics {
+			pages = append(pages, topic.Pages[0].ID())
 		}
-		seen[doc.file] = true
-		pages = append(pages, doc.route)
+		groups = append(groups, map[string]any{"group": section.Title, "pages": pages})
 	}
-	for _, topic := range guide.Topics() {
-		for _, destination := range topic.Pages {
-			place(s.byFile[filepath.ToSlash(destination.Page)])
-		}
-	}
-	for _, doc := range s.docs {
-		place(doc)
-	}
-	return map[string]any{"group": "Guides", "pages": pages}
+	return append(groups, map[string]any{"group": "Other sources", "pages": []string{"guides/catalog-a-specification"}})
 }
 
-// The system report is the group's landing page. Each specification folder becomes
-// a nested group; index pages at the top level follow. Linked-source pages and
-// nested indexes stay reachable through report links only.
+// The system report opens the project. Each family with its own index uses
+// that index as its landing page. Linked sources remain reachable by report links.
 func (s *webSite) exampleGroup(project, label string) (any, error) {
 	prefix := "examples/" + path.Base(project) + "/"
 	root := ""
-	folders := map[string][]*webDoc{}
-	var indexes []*webDoc
+	reports := map[string][]*webDoc{}
+	indexes := map[string]*webDoc{}
 	for _, doc := range s.docs {
 		rel, ok := strings.CutPrefix(doc.route, prefix)
 		if !ok || strings.HasSuffix(doc.route, "-sources") {
@@ -469,9 +530,11 @@ func (s *webSite) exampleGroup(project, label string) (any, error) {
 		case !nested && strings.HasSuffix(doc.file, ".system.spec-report.md"):
 			root = doc.route
 		case !nested:
-			indexes = append(indexes, doc)
+			indexes[folder] = doc
 		case strings.HasSuffix(doc.file, "report.md"):
-			folders[folder] = append(folders[folder], doc)
+			// A component's requirements live beneath its directory. Their
+			// document type determines where readers find them in the sidebar.
+			reports[doc.reportType] = append(reports[doc.reportType], doc)
 		}
 	}
 	if root == "" {
@@ -479,41 +542,75 @@ func (s *webSite) exampleGroup(project, label string) (any, error) {
 	}
 	byTitle := func(a, b *webDoc) int { return strings.Compare(a.title, b.title) }
 	var pages []any
-	for _, kind := range exampleKinds {
-		docs := folders[kind.dir]
-		delete(folders, kind.dir)
-		if len(docs) == 0 {
+	for _, group := range specfile.SpecificationGroups() {
+		var children []any
+		var requirementPages []string
+		for _, rootClass := range group.Members {
+			for _, class := range append([]string{rootClass}, inlineFamilies[rootClass]...) {
+				family, ok := exampleFamilies[class]
+				if !ok {
+					return nil, fmt.Errorf("missing example sidebar label for %s", class)
+				}
+				typ := specfile.ReportType(class)
+				docs, index := reports[typ], indexes[family.index]
+				delete(reports, typ)
+				delete(indexes, family.index)
+				if len(docs) == 0 {
+					if index != nil {
+						children = append(children, index.route)
+					}
+					continue
+				}
+				slices.SortFunc(docs, byTitle)
+				var routes []string
+				for _, doc := range docs {
+					routes = append(routes, doc.route)
+				}
+				item := map[string]any{"group": family.label, "pages": routes}
+				if index != nil {
+					item["root"] = index.route
+				} else if class == "Requirement" {
+					requirementPages = routes
+				}
+				children = append(children, item)
+			}
+		}
+		if len(children) == 0 {
 			continue
 		}
-		slices.SortFunc(docs, byTitle)
-		var routes []any
-		for _, doc := range docs {
-			routes = append(routes, doc.route)
+		// A single requirements list needs no nested directory.
+		if len(children) == 1 && len(requirementPages) > 0 {
+			pages = append(pages, map[string]any{"group": group.Title, "pages": requirementPages})
+			continue
 		}
-		pages = append(pages, map[string]any{"group": kind.label, "pages": routes})
+		pages = append(pages, map[string]any{"group": group.Title, "pages": children})
 	}
-	if len(folders) > 0 {
-		return nil, fmt.Errorf("add a sidebar label to exampleKinds for %v", folders)
+	if len(reports) > 0 {
+		return nil, fmt.Errorf("unclassified example report types in %s: %v", project, slices.Sorted(maps.Keys(reports)))
 	}
-	slices.SortFunc(indexes, byTitle)
+	var extra []*webDoc
 	for _, doc := range indexes {
+		extra = append(extra, doc)
+	}
+	slices.SortFunc(extra, byTitle)
+	for _, doc := range extra {
 		pages = append(pages, doc.route)
 	}
 	return map[string]any{"group": label, "root": root, "pages": pages, "expanded": false}, nil
 }
 
 // Replace each generated group wherever the authored navigation places it.
-func navigationConfig(groups map[string]any) (generatedFile, error) {
+func navigationConfig(groups map[string]any, handbook []any) (generatedFile, error) {
 	const config = "mintlify/docs.json"
 	data, err := os.ReadFile(config)
 	if err != nil {
 		return generatedFile{}, err
 	}
-	var site any
+	var site map[string]any
 	if err = json.Unmarshal(data, &site); err != nil {
 		return generatedFile{}, err
 	}
-	nav, ok := site.(map[string]any)["navigation"]
+	nav, ok := site["navigation"]
 	if !ok {
 		return generatedFile{}, errors.New("missing navigation in " + config)
 	}
@@ -522,6 +619,11 @@ func navigationConfig(groups map[string]any) (generatedFile, error) {
 	replace = func(node any) any {
 		switch value := node.(type) {
 		case map[string]any:
+			if value["tab"] == "Handbook" {
+				value["groups"] = handbook
+				found["Handbook"] = true
+				return value
+			}
 			if name, ok := value["group"].(string); ok {
 				if group, ok := groups[name]; ok {
 					found[name] = true
@@ -538,7 +640,10 @@ func navigationConfig(groups map[string]any) (generatedFile, error) {
 		}
 		return node
 	}
-	site.(map[string]any)["navigation"] = replace(nav)
+	site["navigation"] = replace(nav)
+	if !found["Handbook"] {
+		return generatedFile{}, errors.New("missing Handbook tab in " + config)
+	}
 	for name := range groups {
 		if !found[name] {
 			return generatedFile{}, fmt.Errorf("missing %s navigation group in %s", name, config)
@@ -583,31 +688,4 @@ func publicInstallerTag() (string, error) {
 		return "", errors.New("the public installer redirects must select the same release")
 	}
 	return tags["/install.sh"], nil
-}
-
-// The overview's third-level sections are alternative views of the same example.
-func overviewTabs(body string) string {
-	var lines []string
-	inTabs := false
-	for _, line := range strings.Split(body, "\n") {
-		if title, ok := strings.CutPrefix(line, "### "); ok {
-			if inTabs {
-				lines = append(lines, "</Tab>")
-			} else {
-				lines = append(lines, "<Tabs>")
-				inTabs = true
-			}
-			lines = append(lines, "<Tab title="+strconv.Quote(title)+">")
-			continue
-		}
-		if inTabs && strings.HasPrefix(line, "## ") {
-			lines = append(lines, "</Tab>", "</Tabs>", "")
-			inTabs = false
-		}
-		lines = append(lines, line)
-	}
-	if inTabs {
-		lines = append(lines, "</Tab>", "</Tabs>")
-	}
-	return strings.Join(lines, "\n")
 }

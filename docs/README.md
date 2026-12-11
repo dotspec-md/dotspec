@@ -3,6 +3,8 @@
 | What do you want to do? | Start here |
 | --- | --- |
 | Install dotspec and build your first specification | [Website quickstart](../mintlify/get-started/first-requirement.mdx). With the CLI built from this revision, run `dotspec docs quickstart` for the offline walkthrough. |
+| Decide what to write | [Choose the right specification type](cli-handbook/guides/choose-a-specification-type.md) and [see how specifications fit together](cli-handbook/explanations/how-specifications-fit-together.md). |
+| Try a worked example | [Booking desk](cli-handbook/guides/booking-desk-tour.md), [To-do](cli-handbook/guides/todo-tour.md) or [how dotspec specifies itself](cli-handbook/guides/dotspec-tour.md). |
 | Author or inspect a specification | [CLI handbook](cli-handbook/README.md). Run `dotspec docs` to browse the same topics offline. |
 | Look up a command, inspection result, or model field | [CLI reference](reference/cli.md), [command output examples](reference/command-examples.md), [inspection reports](reference/inspection.md), and [model reference](reference/model/index.md). |
 | Understand why a saved snapshot can validate when a source has errors | [Specification model](reference/specification-model.md#export-and-validate-a-snapshot). |

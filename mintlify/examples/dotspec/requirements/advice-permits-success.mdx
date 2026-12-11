@@ -1,0 +1,66 @@
+---
+title: "Advice permits a successful check"
+---
+
+{/* Generated from specification/requirements/advice-permits-success.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+When a completed check reports only advisory findings, dotspec must return
+exit status zero.
+
+</div>
+
+## Applies to
+
+**Targets:** [Command line](</examples/dotspec/components/command-line/command-line>).
+
+### Conditions
+
+Project-wide and focused specification checks that complete without structural
+errors or operational failures.
+
+## Criterion
+
+Check a draft containing advice only. The text and JSON forms both report the advice and exit successfully. Introduce a structural error and the same draft fails inspection.
+
+## Rationale
+
+Unfinished specifications remain useful working material. Suggestions should
+not prevent contributors from checking a draft.
+
+## Supports
+
+<div className="spec-relation">
+
+[Fewer assumptions mistaken for decisions](</examples/dotspec/jobs/develop-requirements#fewer-assumptions-mistaken-for-decisions>).
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+[Specification inspection](</examples/dotspec/concepts/specification-inspection>)
+provides the conceptual context. The
+[report contract](</reference/inspection#check-specifications>) defines other exit statuses.
+
+**Feature**
+
+- [Specification checks](</examples/dotspec/features/specification-checks>)
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Advisory and incomplete checks](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/check_test.go#L95>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/advice-permits-success.requirement.spec.md#advice-permits-a-successful-check>)

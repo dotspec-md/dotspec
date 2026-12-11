@@ -1,0 +1,70 @@
+---
+title: "Associate verification procedures with a promise"
+---
+
+{/* Generated from specification/requirements/associate-verification-procedures-with-a-promise.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Show each procedure by name beside the promise it assesses and group observations under the corresponding procedure.
+
+</div>
+
+## Applies to
+
+**Targets:** [Verification assessment](</examples/dotspec/components/verification-assessment/verification-assessment>) and [Report publisher](</examples/dotspec/components/report-publisher/report-publisher>).
+
+### Conditions
+
+A subject or one of its named native specifications has declared procedures or recorded observations.
+
+## Criterion
+
+On a subject with no procedures or observations, omit Verification. Show a subject-level procedure by name. When a native specification has one procedure, show both in one entry. Nest multiple procedures under their declaration. A run of the native suite itself can use the suite as its own procedure.
+
+A declaration remains reachable without any observations. Recording a run must leave product membership unchanged.
+
+## Rationale
+
+The reviewer needs to see whether a procedure checks the original reservation as well as the decline.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time establishing what was checked](</examples/dotspec/jobs/judge-whether-a-change-meets-its-requirements#less-time-establishing-what-was-checked>).
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+The [assessment](</examples/dotspec/concepts/verification-assessment>) distinguishes the procedure from an observation.
+
+**Feature**
+
+- [Requirements traceability](</examples/dotspec/features/requirements-traceability>)
+- [Verification results](</examples/dotspec/features/verification-results>)
+
+**Quality attribute**
+
+- [Usability](</examples/dotspec/quality/usability/usability>)
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Compare declared procedures independently](<https://github.com/dotspec-md/dotspec/blob/main/internal/verification/assessment_test.go#L10>)
+- [Catalog a suite and resolve its declarations](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/catalog.txtar>)
+- [Compare observations across revisions and conditions](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/product_test.go#L35>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/associate-procedures.requirement.spec.md#associate-verification-procedures-with-a-promise>)

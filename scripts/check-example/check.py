@@ -220,13 +220,11 @@ def spec_journey(cli, tmp):
                for _, target, _, _ in markdown_links(page))
     overview = root.read_text(encoding="utf-8")
     navigation_groups = [
-        ("Intent", ["Purpose", "Overview", "Goals", "Stakeholders", "Jobs"]),
-        ("Context", ["Scope", "Domains", "Environment", "Assumptions", "Rules"]),
-        ("Behavior", ["Features", "Use cases"]),
-        ("", ["Quality Attributes"]),
-        ("", ["Requirements"]),
-        ("Design", ["Concepts", "Synchronizations", "Architecture"]),
-        ("", ["Contracts"]),
+        ("Context", ["Purpose", "Overview", "Goals", "Stakeholders", "Jobs",
+                     "Scope", "Domains", "Environment", "Assumptions", "Rules"]),
+        ("Functionality", ["Features", "Use cases"]),
+        ("Requirements", ["Requirements", "Quality Attributes"]),
+        ("Design", ["Concepts", "Synchronizations", "Architecture", "Contracts"]),
         ("", ["Verification"]),
     ]
     sections = [title for _, titles in navigation_groups for title in titles]
@@ -272,6 +270,8 @@ def spec_journey(cli, tmp):
     blocks = []
     for group, titles in navigation_groups:
         links = " · ".join(f"[{title}](<#{title.lower().replace(' ', '-')}>)" for title in titles)
+        if group == "Context":
+            links = links.replace(" · [Scope]", "\\\n[Scope]")
         blocks.append(f"**{group}**\\\n{links}" if group else links)
     assert local.split("\n\n") == blocks
     goals = overview.split("\n## Goals\n", 1)[1].split("\n## ", 1)[0]

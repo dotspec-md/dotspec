@@ -78,6 +78,11 @@ def publication_pages(catalog):
         pages[page] = (ROOT / page).read_text().splitlines()[0].removeprefix('# ')
     pages['model/markdown-mapping.md'] = "Markdown mapping profile."
     pages['examples/todo/README.md'] = "Walk through the To-do application."
+    for name in ('generated-specification', 'workspaces', 'specification-model', 'relationships', 'verification-results'):
+        page = f'docs/reference/{name}.md'
+        pages[page] = (ROOT / page).read_text().splitlines()[0].removeprefix('# ')
+    for file in (ROOT / 'examples/booking-desk').glob('spec*/**/*.md'):
+        pages[file.relative_to(ROOT).as_posix()] = "Booking desk example."
     for folder in ('examples/todo/specs', 'examples/todo/app/specs'):
         for file in sorted((ROOT / folder).rglob('*.spec.md')):
             pages[file.relative_to(ROOT).as_posix()] = "Worked specification from the To-do app."

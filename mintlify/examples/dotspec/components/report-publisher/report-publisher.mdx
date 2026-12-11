@@ -1,0 +1,70 @@
+---
+title: "Report publisher"
+---
+
+{/* Generated from specification/components/report-publisher/report-publisher.component.spec-report.md by mise run generate. */}
+
+Builds linked Markdown reports and checks the published pages against the expected edition.
+
+<Accordion title="On this page">
+
+**Context**\
+[Responsibilities](<#responsibilities>) · [Domain responsibilities](<#domain-responsibilities>) · [Scope](<#scope>)
+
+**Design**\
+[Architecture](<#architecture>) · [Contracts](<#contracts>)
+
+[Implementation](<#implementation>)
+
+</Accordion>
+
+<Accordion title="Browse specifications">
+
+- [Requirements](</examples/dotspec/components/report-publisher/requirements>)
+
+</Accordion>
+
+## Responsibilities
+
+Plan the [generated specification](</examples/dotspec/concepts/generated-specification>), [preserve qualifications](</examples/dotspec/requirements/preserve-the-meaning-of-a-published-requirement>) and lead readers back to the source. Place evidence beside its procedure. Compare or write the resulting pages and managed instruction blocks according to the requested operation.
+
+## Domain responsibilities
+
+Give each reader [a route from a question to the original decision](</examples/dotspec/domains/specification-communication>), including the conditions, exceptions and evidence needed to interpret it.
+
+## Scope
+
+### Boundary
+
+The publisher displays the assessment for each procedure. The producer runs the check and the reviewer judges its relevance.
+
+## Architecture
+
+### Part of
+
+[dotspec](</examples/dotspec/dotspec>).
+
+### Component context
+
+```mermaid
+flowchart LR
+    owner["Report publisher"]
+    owner ---|interacts with| n1["Specification model"]
+    owner ---|interacts with| n2["Verification assessment"]
+```
+
+### Interactions
+
+Use the [Specification model](</examples/dotspec/components/specification-model/specification-model>) to select subjects and resolve links. Present the results of [Verification assessment](</examples/dotspec/components/verification-assessment/verification-assessment>) beside their procedures.
+
+## Contracts
+
+The [publication plan](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/plan.go>) identifies the entry point, the pages to deliver and the links and passages that must survive rendering. Both comparison and installation use that plan.
+
+## Implementation
+
+[Source checks](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/contracts.go>) derive the content and links each page must retain. [Rendering](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/render.go>) and [verification entries](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/verification.go>) present them. [File operations](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/files.go>) and [inspection](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/verify.go>) update and check the published edition.
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/specs/report-publisher.component.spec.md#report-publisher>)

@@ -3681,6 +3681,17 @@
             "title": "SpecificationCategory",
             "type": "string"
         },
+        "SpecificationGroup": {
+            "description": "Reading order for independently authored document types in guidance and reports.",
+            "enum": [
+                "context",
+                "functionality",
+                "requirements",
+                "design"
+            ],
+            "title": "SpecificationGroup",
+            "type": "string"
+        },
         "SpecificationProject": {
             "additionalProperties": false,
             "description": "A tooling partition rooted at the directory containing its dotspec.yaml.",

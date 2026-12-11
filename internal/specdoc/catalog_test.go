@@ -73,6 +73,17 @@ func TestNativeSpecificationCategories(t *testing.T) {
 		if strings.Contains(page.Markdown, `<a id="specification.`) || strings.Contains(page.Markdown, `<a id="category.`) {
 			t.Fatalf("visible HTML anchor in %s", owner.report)
 		}
+		if i < 2 {
+			_, nav, _ := strings.Cut(page.Markdown, "<summary>On this page</summary>")
+			nav, _, _ = strings.Cut(nav, "</details>")
+			for _, part := range []string{"**Context**", "[Jobs]", "[Rules]", "**Functionality**", "[Features]", "[Use cases]", "**Requirements**", "[Requirements]", "[Quality Attributes]", "**Design**", "[Concepts]", "[Architecture]", "[Contracts]"} {
+				rest, after, found := strings.Cut(nav, part)
+				if !found || strings.Contains(rest, "**") || strings.Contains(after, part) {
+					t.Fatalf("%s: expected %q once in order in %s", owner.report, part, nav)
+				}
+				nav = after
+			}
+		}
 		parsed := parseGenerated([]byte(page.Markdown))
 		if strings.Count(page.Markdown, " Linked\n") != len(categories) {
 			t.Fatalf("%s must show one Linked heading for each populated category", owner.report)

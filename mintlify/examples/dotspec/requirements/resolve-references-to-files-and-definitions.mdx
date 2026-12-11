@@ -1,0 +1,67 @@
+---
+title: "Resolve references to files and definitions"
+---
+
+{/* Generated from specification/requirements/resolve-references-to-files-and-definitions.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Check direct local references against the addressed file and, for supported fragments, the indicated heading, identifier or native definition. Identify a broken reference at the referring occurrence.
+
+</div>
+
+## Applies to
+
+**Targets:** [Source inspection](</examples/dotspec/components/source-inspection/source-inspection>).
+
+### Conditions
+
+Focused and project checks of successfully parsed selected sources and their enclosing system context.
+
+## Criterion
+
+Rename a cited scenario and check again. The finding identifies the referring source and the missing definition. Restore the name and the finding clears. A target outside the selected subtree can supply context without starting another traversal. Remote locators remain unfetched and uninspected fragments carry no claim of validation.
+
+Apply the [reference contract](</reference/inspection#references>) for supported addresses, repository boundaries, malformed targets and read failures.
+
+## Rationale
+
+An accessible file can still have lost the scenario that governed the change.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time finding the governing source](</examples/dotspec/jobs/work-out-which-behavior-to-implement#less-time-finding-the-governing-source>) and [Fewer overlooked dependencies](</examples/dotspec/jobs/manage-requirements#fewer-overlooked-dependencies>).
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Catalog a suite and resolve its declarations](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/catalog.txtar>)
+- [Reference resolution and repository boundaries](<https://github.com/dotspec-md/dotspec/blob/main/internal/check/references_test.go#L113>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Specification catalog](</examples/dotspec/features/specification-catalog>)
+- [Specification checks](</examples/dotspec/features/specification-checks>)
+
+**Quality attribute**
+
+- [Diagnosability](</examples/dotspec/quality/usability/diagnosability/diagnosability>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/resolve-references.requirement.spec.md#resolve-references-to-files-and-definitions>)

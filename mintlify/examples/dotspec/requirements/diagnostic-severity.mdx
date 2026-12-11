@@ -1,0 +1,73 @@
+---
+title: "Diagnostic severity is available without styling"
+---
+
+{/* Generated from specification/requirements/diagnostic-severity.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Every diagnostic must identify its severity using a text label independently
+of terminal styling.
+
+</div>
+
+## Applies to
+
+**Targets:** [Command line](</examples/dotspec/components/command-line/command-line>).
+
+### Conditions
+
+Human-readable reports from project-wide and focused specification checks.
+
+## Criterion
+
+Use the text-label rule in [Statement](<#statement>), with supported severity values
+defined by the [check report contract](</reference/inspection#check-specifications>).
+
+## Rationale
+
+Contributors need to distinguish diagnostic severities when reading plain-text
+logs or using tools that do not convey color. This criterion addresses that
+specific need. Other accessibility concerns require separate checks.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time finding affected decisions](</examples/dotspec/jobs/manage-requirements#less-time-finding-affected-decisions>).
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+[Specification inspection](</examples/dotspec/concepts/specification-inspection>)
+describes the report and inspection behavior. The
+[check report contract](</reference/inspection#check-specifications>) defines the
+supported severity values and report structure.
+
+**Feature**
+
+- [Specification checks](</examples/dotspec/features/specification-checks>)
+
+**Quality attribute**
+
+- [Accessibility](</examples/dotspec/quality/usability/accessibility/accessibility>)
+- [Diagnosability](</examples/dotspec/quality/usability/diagnosability/diagnosability>)
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [CLI quality-contract test for severity without styling](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/quality_contracts_test.go#L104>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/quality/usability/diagnosability/diagnostic-severity.requirement.spec.md#diagnostic-severity-is-available-without-styling>)

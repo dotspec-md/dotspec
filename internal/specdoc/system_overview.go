@@ -11,7 +11,8 @@ import (
 // Each authored passage has one home in the overview. The same outline drives
 // rendering, source content order, fragment allocation and the navigation map.
 type overviewSection struct {
-	group             string // optional label in the system section map
+	group             string // optional label in the section map
+	row               int
 	collection        string // type of specification listed in this section
 	title, anchor     string
 	directory         *collectionIndex // complete index rendered in this overview
@@ -29,16 +30,8 @@ func (h *heading) overviewField() string {
 }
 
 func (p *planner) planOverview(s *subject) []overviewSection {
-	architecture := p.architecture(s).sections()
-	var sections []overviewSection
-	if s.kind() == "System" {
-		sections = systemOutline(architecture)
-	} else {
-		sections = componentOutline(architecture)
-	}
-	sections = append(sections, overviewReferences...)
-	// Some component collections normally have a separate index. A native
-	// declaration gives the collection a home in the overview itself.
+	sections := overviewOutline(s, p.architecture(s).sections())
+	// Keep any additional declarations, including those for other systems.
 	for _, category := range slices.Sorted(maps.Keys(s.indexes)) {
 		if s.indexes[category].hasDeclarations && !slices.ContainsFunc(sections, func(section overviewSection) bool { return section.collection == category }) {
 			sections = append(sections, overviewSection{title: category, collection: category, level: 2})
@@ -224,6 +217,7 @@ func entryLine(w *writer, e entry) string {
 func overviewNavigation(w *writer, s *subject) {
 	var sections []string
 	var previousGroup string
+	var previousRow int
 	for _, section := range s.overview {
 		if section.level != 2 {
 			continue
@@ -234,19 +228,17 @@ func overviewNavigation(w *writer, s *subject) {
 			sections = append(sections, link)
 		case section.group != previousGroup:
 			sections = append(sections, "**"+section.group+"**\\\n"+link)
+		case section.row != previousRow:
+			sections[len(sections)-1] += "\\\n" + link
 		default:
 			sections[len(sections)-1] += " · " + link
 		}
-		previousGroup = section.group
+		previousGroup, previousRow = section.group, section.row
 	}
 	if anchor := s.catalogFragments["verification"]; anchor != "" {
 		sections = append(sections, w.link("Verification", s.file+"#"+anchor))
 	}
-	if s.kind() == "System" {
-		w.disclosureBody("On this page", strings.Join(sections, "\n\n"))
-	} else {
-		w.disclosure("On this page", sections)
-	}
+	w.disclosureBody("On this page", strings.Join(sections, "\n\n"))
 
 	titles := slices.Sorted(maps.Keys(s.indexes))
 	var collections []string

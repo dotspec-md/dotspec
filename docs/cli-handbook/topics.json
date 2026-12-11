@@ -16,13 +16,150 @@
       },
       {
         "page": "docs/cli-handbook/guides/write-a-booking-requirement.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/choose-a-specification-type.md"
+      }
+    ]
+  },
+  {
+    "topic": "foundations",
+    "title": "How dotspec works",
+    "description": "Follow a decision from a stakeholder need to its governing source, implementation and evidence.",
+    "pages": [
+      {
+        "page": "docs/cli-handbook/explanations/product-intent.md"
+      },
+      {
+        "page": "docs/cli-handbook/explanations/what-belongs-in-a-specification.md"
+      },
+      {
+        "page": "docs/cli-handbook/explanations/how-specifications-fit-together.md"
+      },
+      {
+        "page": "docs/cli-handbook/explanations/specification-sources.md"
+      },
+      {
+        "page": "docs/cli-handbook/explanations/traceability.md"
+      },
+      {
+        "page": "docs/cli-handbook/explanations/verification-and-validation.md"
+      },
+      {
+        "page": "docs/cli-handbook/explanations/generated-specifications.md"
+      }
+    ]
+  },
+  {
+    "topic": "define",
+    "title": "Define requirements",
+    "description": "Turn a stakeholder need into features, scenarios, rules and measurable requirements.",
+    "pages": [
+      {
+        "page": "docs/cli-handbook/guides/understand-stakeholder-needs.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/define-system-scope.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/describe-a-feature.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/specify-user-interactions.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/write-effective-requirements.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/specify-business-rules.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/specify-quality-requirements.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/review-a-set-of-requirements.md"
+      }
+    ]
+  },
+  {
+    "topic": "implementation",
+    "title": "Design and implement",
+    "description": "Find the behavior to build, model responsibilities and resolve open decisions.",
+    "pages": [
+      {
+        "page": "docs/cli-handbook/guides/find-a-requirement.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/identify-unresolved-decisions.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/model-domains.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/describe-architecture.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/specify-interfaces.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/design-with-concepts.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/work-with-coding-agents.md"
+      }
+    ]
+  },
+  {
+    "topic": "change",
+    "title": "Manage change",
+    "description": "Trace dependencies and review changes to an existing specification.",
+    "pages": [
+      {
+        "page": "docs/cli-handbook/guides/identify-affected-requirements.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/trace-dependencies.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/revise-a-requirement.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/review-a-proposed-change.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/maintain-specifications.md"
+      }
+    ]
+  },
+  {
+    "topic": "verification",
+    "title": "Verify requirements",
+    "description": "Set acceptance criteria, connect procedures and evaluate recorded observations.",
+    "pages": [
+      {
+        "page": "docs/cli-handbook/guides/define-acceptance-criteria.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/associate-verification-procedures.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/use-executable-specifications.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/record-verification-results.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/interpret-results.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/review-an-implementation.md"
       }
     ]
   },
   {
     "topic": "system",
     "title": "Systems",
-    "description": "Establish which promises the system makes and which conditions it relies on.",
+    "description": "Define the system boundary, goals, responsibilities and operating conditions.",
     "pages": [
       {
         "page": "docs/cli-handbook/specifications/systems.md",
@@ -104,7 +241,7 @@
       "feature names",
       "naming features"
     ],
-    "description": "Name a capability stakeholders recognize, explain its value and group the behaviors that deliver it.",
+    "description": "Name a feature people recognize, explain its value and group the use cases and requirements that deliver it.",
     "pages": [
       {
         "page": "docs/cli-handbook/specifications/features.md"
@@ -140,7 +277,7 @@
   {
     "topic": "use-case",
     "title": "Use cases",
-    "description": "Describe the paths an actor can take toward a goal and what the system promises at each ending.",
+    "description": "Describe how an actor reaches a goal and what must hold at each ending.",
     "pages": [
       {
         "page": "docs/cli-handbook/specifications/use-cases.md",
@@ -178,17 +315,17 @@
   },
   {
     "topic": "requirement",
-    "title": "Requirements",
-    "description": "Write a promise a reader can assess and review whether related requirements can serve a stakeholder goal together.",
+    "title": "Individual requirements",
+    "description": "State what must happen, when it applies and how a reviewer can judge the result.",
     "pages": [
       {
         "page": "docs/cli-handbook/specifications/requirements.md",
         "rules": {
-          "requirement.applies-to": "state-the-promise-and-its-scope",
-          "requirement.statement": "state-the-promise-and-its-scope",
-          "requirement.rationale": "state-the-promise-and-its-scope",
-          "structure.inline-requirement": "state-the-promise-and-its-scope",
-          "requirement.undefined-attribute": "check-the-classification-and-the-promise",
+          "requirement.applies-to": "state-the-required-behavior-and-its-scope",
+          "requirement.statement": "state-the-required-behavior-and-its-scope",
+          "requirement.rationale": "state-the-required-behavior-and-its-scope",
+          "structure.inline-requirement": "state-the-required-behavior-and-its-scope",
+          "requirement.undefined-attribute": "check-the-classification-and-the-criterion",
           "requirement.measurement-basis": "state-how-to-judge-a-result",
           "relationship.measurement_basis": "state-how-to-judge-a-result"
         }
@@ -242,7 +379,7 @@
   {
     "topic": "catalog",
     "title": "Specification sources",
-    "description": "Name the source that governs a set of decisions and associate verification procedures with the promise they assess.",
+    "description": "Identify the sources that define behavior and the procedures that verify it.",
     "synonyms": [
       "specification sources",
       "formal model",
@@ -268,6 +405,112 @@
       },
       {
         "page": "docs/cli-handbook/explanations/specification-sources.md"
+      }
+    ]
+  },
+  {
+    "topic": "examples",
+    "title": "Worked examples",
+    "description": "Explore Booking desk, To-do and the specification of dotspec itself.",
+    "pages": [
+      {
+        "page": "docs/cli-handbook/guides/booking-desk-tour.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/todo-tour.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/trace-a-feature.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/change-a-business-rule.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/check-what-survives-a-restart.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/dotspec-tour.md"
+      }
+    ]
+  },
+  {
+    "topic": "operations",
+    "title": "Using the CLI",
+    "description": "Configure projects, inspect sources, generate reports and export snapshots.",
+    "pages": [
+      {
+        "page": "docs/cli-handbook/guides/project-configuration.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/create-and-list.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/check-specifications.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/generate-reports.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/discover-sources.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/multiple-projects.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/continuous-integration.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/agent-instructions.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/export-snapshots.md"
+      }
+    ]
+  },
+  {
+    "topic": "troubleshooting",
+    "title": "Troubleshooting",
+    "description": "Locate errors, repair references and refresh stale reports.",
+    "pages": [
+      {
+        "page": "docs/cli-handbook/guides/resolve-errors.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/repair-links.md"
+      },
+      {
+        "page": "docs/cli-handbook/guides/repair-a-stale-specification.md"
+      }
+    ]
+  },
+  {
+    "topic": "reference",
+    "title": "Technical reference",
+    "description": "Look up file formats, relationships, inspection output and terminology.",
+    "pages": [
+      {
+        "page": "docs/reference/layout.md"
+      },
+      {
+        "page": "docs/reference/relationships.md"
+      },
+      {
+        "page": "docs/reference/generated-specification.md"
+      },
+      {
+        "page": "docs/reference/workspaces.md"
+      },
+      {
+        "page": "docs/reference/inspection.md"
+      },
+      {
+        "page": "docs/reference/verification-results.md"
+      },
+      {
+        "page": "docs/reference/specification-model.md"
+      },
+      {
+        "page": "docs/cli-handbook/explanations/glossary.md"
       }
     ]
   }

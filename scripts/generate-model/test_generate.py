@@ -23,6 +23,36 @@ class CatalogTests(unittest.TestCase):
     def slot(self, class_name, slot_name):
         return self.catalog["classes"][class_name]["slots"][slot_name]
 
+    def test_group_order_and_membership(self):
+        groups = self.catalog["specification_groups"]
+        self.assertEqual([(g["title"], g["members"]) for g in groups], [
+            ("Context", ["System", "Domain", "Job", "Rule"]),
+            ("Functionality", ["Feature", "UseCase"]),
+            ("Requirements", ["Requirement", "SystemQualityAttribute", "QualityModel"]),
+            ("Design", ["Concept", "Component"]),
+        ])
+        self.assertNotIn("Specification", self.catalog["classes"]["QualityModel"]["ancestors"])
+
+    def test_invalid_group_membership(self):
+        enum = yaml.safe_load(generate.MODEL.read_bytes())["enums"]["SpecificationGroup"]
+        for name, key, value in (
+            ("QualityModel", "specification_group", None),
+            ("Job", "specification_group", "unknown"),
+            ("Specification", "specification_group", "design"),
+            ("Scenario", "specification_order", "1"),
+            ("System", "specification_order", "0"),
+            ("Rule", "specification_order", "1"),
+        ):
+            with self.subTest(name=name, key=key, value=value):
+                classes = copy.deepcopy(self.catalog["classes"])
+                annotations = classes[name]["annotations"]
+                if value is None:
+                    del annotations[key]
+                else:
+                    annotations[key] = value
+                with self.assertRaisesRegex(ValueError, "specification"):
+                    generate.specification_groups(classes, enum)
+
     def test_inherited_and_narrowed_reference_ranges(self):
         # Requirements are concrete specification roots and may carry classification labels.
         self.assertFalse(self.catalog["classes"]["Requirement"]["abstract"])

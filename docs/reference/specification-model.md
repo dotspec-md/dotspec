@@ -1,6 +1,12 @@
 # Specification model
 
-A snapshot export contains the acquired source text, declared subjects, relationships and inspection findings for a project. The generated specification uses the same domain fields to present the project to readers. See the [model reference](model/index.md) and [generated specification guide](generated-specification.md).
+A snapshot export contains the acquired source text, declared subjects, relationships and inspection findings for a project. The generated specification uses the same domain fields to present the project to readers. See the [model reference (dotspec checkout)](model/index.md) and [generated specification guide](generated-specification.md).
+
+## How document types are grouped
+
+The [handbook](../cli-handbook/guides/choose-a-specification-type.md) and reports use **Context**, **Functionality**, **Requirements** and **Design** to help readers find a type. The [LinkML model (dotspec checkout)](model/index.md#specification-groups) assigns one group to each concrete `AuthoredDocumentRoot`. That includes `QualityModel`, a reusable reference document.
+
+The runtime catalog lists the ordered classes in `specification_groups`. Snapshot consumers can use the class to look up its group. A group implies no ownership, dependency or strategic role. Read those from the declared relationships and domain assessments.
 
 ## Export and validate a snapshot
 
@@ -31,7 +37,7 @@ A reusable quality model is a reference document. Export records its type in `sc
 
 ## Product membership
 
-Each specification element records its effective system in `specification_system`. A system's product specification is composed of the specifications associated with it and with its declared descendant systems. The generated specification places each member under its root system's report and keeps a link to a requirement in another project pointing at its destination. A reusable quality model is a reference, not a member: the generated specification lists it in the quality models index. [Composing the product specification](../maintainers/plans/product-specification-composition.md)
+Each specification element records its effective system in `specification_system`. A system's product specification is composed of the specifications associated with it and with its declared descendant systems. The generated specification places each member under its root system's report and keeps a link to a requirement in another project pointing at its destination. A reusable quality model is a reference, not a member: the generated specification lists it in the quality models index.
 
 ## Source text and locations
 
@@ -39,7 +45,7 @@ Look up the document by source ID. Its Markdown has LF line endings and no leadi
 
 ## References and semantic relationships
 
-Start with `references`. For each link, `authored_target` preserves the destination and `span` locates the occurrence. A typed occurrence adds its `role` and `context_owner`. Its `resolution` holds the status and, on success, the target ID. To find a requirement’s supporting links, select occurrences with that requirement as owner and `supports` as role. To navigate backwards, select resolved occurrences whose target is the requirement. Read ordered declaration membership directly from the owner. The [relationship reference](model/relationships.md) lists the allowed endpoint classes and meanings.
+Start with `references`. For each link, `authored_target` preserves the destination and `span` locates the occurrence. A typed occurrence adds its `role` and `context_owner`. Its `resolution` holds the status and, on success, the target ID. To find a requirement’s supporting links, select occurrences with that requirement as owner and `supports` as role. To navigate backwards, select resolved occurrences whose target is the requirement. Read ordered declaration membership directly from the owner. The [relationship reference (dotspec checkout)](model/relationships.md) lists the allowed endpoint classes and meanings.
 
 ### Specification catalog
 
@@ -55,6 +61,6 @@ A use case owns Markdown fields for actors, goal level, conditions and guarantee
 
 ## Concept definitions and composition
 
-A concept declares its purpose, state, named actions and operational principles. A system or component declares concept uses and synchronizations. Definition and dependency links identify their targets. A synchronization retains its authored When, Where, Then and Semantics fields. See the [core domain diagram](model/core.md).
+A concept declares its purpose, state, named actions and operational principles. A system or component declares concept uses and synchronizations. Definition and dependency links identify their targets. A synchronization retains its authored When, Where, Then and Semantics fields. See the [core domain diagram (dotspec checkout)](model/core.md).
 
 For an adoption, compare the provision locator, edition, applicability, and resolution between exports. When dotspec acquires the cited document, it includes `observed_source_sha256`. A different digest flags the whole document for review. Check the cited clause to decide whether its meaning changed. Remote references retain their locator for review with the provider.

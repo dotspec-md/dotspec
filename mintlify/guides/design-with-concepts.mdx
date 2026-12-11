@@ -1,0 +1,21 @@
+---
+title: "Design with concepts"
+---
+
+{/* Generated from docs/cli-handbook/guides/design-with-concepts.md by mise run generate. */}
+
+When one user action changes several independent things, give each its own account of state and actions. Then describe how those actions work together.
+
+## What does “complete” change?
+
+The [Task concept](</examples/todo/concepts/task>) describes progress. The [Day plan](</examples/todo/concepts/day-plan>) keeps daily choices. A [Follow-up](</examples/todo/concepts/follow-up>) records a reply the owner is waiting for.
+
+Each concept can answer a different question. Is the task finished? Did I choose it for today? Am I waiting for a reply?
+
+## Specify the coordination
+
+The system names the concept uses **My tasks**, **My day plan** and **My follow-ups**. A [synchronization](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/personal-task-list.system.spec.md#settle-a-task-across-views>) connects completing a task to removing its selection and clearing the outstanding reply.
+
+Try two tasks with the same title. Complete the selected one. The other task must keep its own selection and follow-up. Now compare [discarding a task](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/personal-task-list.system.spec.md#discard-a-task-across-views>). It also loses its home and deadline.
+
+Use [Concepts](</specifications/concepts>) to describe the actions, identity and state each part owns. Put the coordination where the system brings them together.

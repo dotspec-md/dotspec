@@ -1,0 +1,67 @@
+---
+title: "Start an editable specification in the chosen format"
+---
+
+{/* Generated from specification/requirements/start-an-editable-specification-in-the-chosen-format.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Create a Markdown draft for that kind and report its path and installed authoring guide. Make the prompts specific enough to distinguish the decisions the author needs to record.
+
+</div>
+
+## Applies to
+
+**Targets:** [Authoring](</examples/dotspec/components/authoring/authoring>).
+
+### Conditions
+
+A contributor selects a supported kind and a fresh target in an appropriate project directory.
+
+## Criterion
+
+Create a feature for task search. The draft identifies its type and title and separates Description, Purpose, Groups and Supports. The guide opens at feature authoring. For a use case, requesting the detailed draft adds context prompts without changing the format accepted by the checker.
+
+## Rationale
+
+An author needs to know where to record a capability’s purpose and where to link the behavior that delivers it.
+
+## Supports
+
+<div className="spec-relation">
+
+[Fewer conflicting interpretations](</examples/dotspec/jobs/develop-requirements#fewer-conflicting-interpretations>).
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+[Existing targets](</examples/dotspec/requirements/reject-existing-target>) must survive a repeated request.
+
+**Feature**
+
+- [Specification templates](</examples/dotspec/features/specification-templates>)
+
+**Quality attribute**
+
+- [Usability](</examples/dotspec/quality/usability/usability>)
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Create and list each registered draft and reject overwrites](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/kinds_test.go#L16>)
+- [Create a feature and find its guide](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/workflow.txtar>)
+- [Choose a use case template](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/use-cases.txtar>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/create-draft.requirement.spec.md#start-an-editable-specification-in-the-chosen-format>)

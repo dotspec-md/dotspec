@@ -1,15 +1,15 @@
-# Where does a product decision live?
+# Governing sources
 
-A specification can live in Markdown, an executable suite, a schema, a model, or a diagram. Give each decision one governing source. Ask what the team would edit to change the promised behavior.
-
-For example, a feature can promise that a returning owner sees which replies need attention. A Gherkin suite can own the cases that determine when a reply becomes due. The feature introduces the promise in prose and names the suite under `specifications`. Adding another timing case requires one edit in Gherkin. The report lists the named suite under Requirements, alongside requirements written in Markdown.
+The governing source is the file or passage your team would change to revise a decision. It might be a Markdown statement, an API operation, a decision table or a set of executable examples. Name the source precisely enough that someone reviewing a change can open it.
 
 ## When does a test define a requirement?
 
-A suite defines behavior when the team accepts its cases as the governing examples. A test that exercises a promise already specified elsewhere is a verification procedure. In the To-do example the restart requirement owns the preservation promise. Its verification procedure stops the service and compares the recovered identities and fields. The test could change how it starts the service while the requirement stays the same. [Restart requirement](../../../examples/todo/specs/requirements/restart.requirement.spec.md)
+In [Follow-ups](../../../examples/todo/specification/features/follow-ups.feature.spec-report.md), the team uses a suite of calendar date examples to define which inputs are accepted. Changing an accepted date means changing the suite. The feature names it under `specifications` and explains the behavior in plain language.
 
-An executable specification can itself be run against the product. An observation records what happened for the recorded revision and conditions. A model check describes the model within the explored bounds. A claim about the implementation needs evidence about the implementation.
+For [Preserve tasks across restart](../../../examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md), the team defines the required state in Markdown. A separate acceptance test stops the service and compares the recovered tasks. Changing how the test starts the service can leave the requirement intact. The requirement names this check under `verification`.
 
 ## Give readers a route
 
-Use an existing dotspec relationship when an authored specification refines another. Use an adoption to identify a provision, edition, and local applicability. Link a worked example or explanation from the passage it helps the reader understand. In the inventory, contextual links, governing sources, and verification procedures remain distinguishable. [Catalog a specification](../guides/catalog-a-specification.md)
+Use a Markdown link for a related explanation or example. Use a named declaration for a source that defines behavior. Use an adoption to name an external provision, its edition and the conditions where it applies. A file can serve different roles for different decisions.
+
+If two files disagree, ask which one a reviewer would approve to change the decision. Resolve that question before copying the wording. [Catalog an existing source](../guides/catalog-a-specification.md) or [associate a procedure](../guides/associate-verification-procedures.md).

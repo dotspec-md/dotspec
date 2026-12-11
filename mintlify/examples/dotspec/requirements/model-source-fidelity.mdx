@@ -1,0 +1,92 @@
+---
+title: "Preserve source and represented content in specification snapshots"
+---
+
+{/* Generated from specification/requirements/model-source-fidelity.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Export must preserve the meaning and order of authored Markdown, including conditions,
+criteria, reference destinations, and the locations of unsupported or malformed
+content. Source locations refer to the normalized Markdown included in the snapshot.
+The original files remain authoritative for exact bytes. A native contract, executable
+specification, or other non-Markdown target is identified by its path and read status.
+
+An unreadable source retains its identity and diagnostic. Inspection must continue for
+the remaining sources and report an incomplete read. A malformed specification must
+retain the available text and findings without acquiring a fabricated domain record.
+
+</div>
+
+## Applies to
+
+**Targets:** [Specification model](</examples/dotspec/components/specification-model/specification-model>).
+
+### Conditions
+
+Snapshot exports and validation of saved snapshots, including
+all supported specification types, malformed specifications, directly
+consulted Markdown, and other acquired reference targets.
+
+## Criterion
+
+Every valid mapped specification file contributes one primary record of its declared type. A named part retains the identity of its declaring source. Each reusable quality model contributes a QualityModel reference root and its owned definitions. The export distinguishes selected reference types from selected specification types. Only requirement files contribute Requirement records. Multiple references to one requirement resolve to that same record. Offline validation reports a mismatched primary record or multiple primary subjects for one source.
+
+An independently authored domain defines an area of business activity and may define local glossary terms. Each system can assess the same domain once in its own Domain strategy, as core, supporting or generic, with an explanation. Omission leaves the role unassessed. Systems and components record their own Domain responsibilities through explicit links to one or more domain specifications. Inspection rejects invalid roles, duplicate assessments and invalid domain targets, and advises when a role lacks a rationale.
+
+## Rationale
+
+Consumers need both faithful source material and explicit domain meaning to
+review, navigate and transform a specification safely. Lossy exports hide
+qualifications and unresolved decisions. Source ranges let consumers trace each represented field back to its authored passage.
+
+## Evidence
+
+Checks for this requirement include [content tests](<https://github.com/dotspec-md/dotspec/blob/main/internal/model/content_test.go>), [export tests](<https://github.com/dotspec-md/dotspec/blob/main/internal/model/export_test.go>), [export conformance tests](<https://github.com/dotspec-md/dotspec/blob/main/internal/model/export_conformance_test.go>), [CLI snapshot tests](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/snapshot_test.go>).
+
+## Supports
+
+<div className="spec-relation">
+
+[Fewer missed obligations](</examples/dotspec/jobs/work-out-which-behavior-to-implement#fewer-missed-obligations>).
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+[Inspection preserves source material](</examples/dotspec/requirements/inspection-preserves-source>)
+defines the existing source-preservation quality requirement.
+[Continue checking after a structural error](</examples/dotspec/requirements/continue-after-invalid-spec>)
+defines continued inspection. The
+[export use case](</examples/dotspec/use-cases/export-specification-model>)
+places these requirements in the tool integrator’s workflow.
+
+The [specification model documentation](</reference/specification-model>) and
+[Markdown mapping profile](<https://github.com/dotspec-md/dotspec/blob/main/model/markdown-mapping.md>) describe the
+representation and named mappings.
+
+**Feature**
+
+- [Model export](</examples/dotspec/features/model-export>)
+
+**Quality attribute**
+
+- [Source fidelity](</examples/dotspec/quality/reliability/source-fidelity/source-fidelity>)
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Export and validate source-backed content](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/snapshot_test.go#L15>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/model-source-fidelity.requirement.spec.md#preserve-source-and-represented-content-in-specification-snapshots>)

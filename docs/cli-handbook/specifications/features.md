@@ -31,7 +31,7 @@ Use the words someone would look for in the product’s feature list. Prefer a s
 | Groups | Link the specifications that together deliver the capability. | The search use case, the matching requirement and the requirement for distinguishing tasks by keyboard. |
 | Supports | Link the goal, job, step or outcome the feature serves. | [Fewer forgotten tasks](../../../examples/todo/specs/jobs/remember-for-later.job.spec.md#fewer-forgotten-tasks) and [Less reconstruction](../../../examples/todo/specs/jobs/pick-up-work.job.spec.md#less-reconstruction). |
 
-Open the [Task search source](../../../examples/todo/specs/features/find.feature.spec.md) to see the Markdown. Follow **Groups** to ask what the product owes the user. Follow **Supports** to ask why the team offers it. Keep the exact matching rules in the requirement so every feature that relies on them can link to the same decision.
+Open the [Task search source](../../../examples/todo/specs/features/find.feature.spec.md) to see the Markdown. Follow **Groups** to ask what the user should be able to do. Follow **Supports** to ask why the team offers it. Keep the exact matching rules in the requirement so every feature that relies on them can link to the same decision.
 
 ### Decide what belongs together
 

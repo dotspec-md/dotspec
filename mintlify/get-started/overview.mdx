@@ -1,49 +1,41 @@
 ---
-title: "dotspec overview"
-sidebarTitle: "Overview"
-description: "Read a product specification and follow a feature to the use cases and requirements that deliver it."
+title: "What is dotspec?"
+sidebarTitle: "What is dotspec?"
+description: "Write requirements with your code and follow them through implementation and review."
 ---
 
 {/* Generated from docs/cli-handbook/explanations/overview.md by mise run generate. */}
 
-A dotspec project keeps its specifications alongside the code. Each specification records a decision about the product. You can follow a feature to the use cases and requirements that deliver it, then use the generated system report to read those decisions together.
+dotspec is a way to write software requirements in Markdown and a command-line tool for checking and publishing them. Keep the sources in your repository. Run `dotspec build` to produce a linked specification that anyone can read in a Markdown viewer.
 
-Yesterday you returned the library books. You still have a parcel to mail. When you open your task list this morning, how can you tell where you left off?
+## Start with a decision
 
-## From a feature to its requirements
+A hotel wants to prevent double bookings. If a second guest requests the same room for the same night, the desk must decline the request **and keep the original reservation**. A developer can replace the reservation system and still use those two outcomes to judge the new one.
 
-With **Quick capture**, you can save an errand as soon as you remember it. [Inbox and lists](</examples/todo/features/inbox-and-lists>) lets you file it when you have time. A requirement records a promise you depend on even if the service stops overnight. [Read the feature](</examples/todo/features/quick-capture>)
+[Read the booking requirement](</examples/booking-desk/requirements/prevent-a-second-reservation>). The statement describes the behavior. The conditions say which request arrived first. The criterion tells a reviewer what to check in the reservation list.
 
-<Tabs>
-<Tab title="Save an errand">
+## Find the right part of a specification
 
-In **Capture a task before I forget**, you enter the parcel and submit it. The use case follows that interaction through to an outcome you can see. Open it when deciding what should happen if you submit an empty title.
+In the [To-do example](</examples/todo/personal-task-list>), a person remembers mailing a parcel but forgets which list they used. Four questions lead to different parts of the specification.
 
-[Read the use case](</examples/todo/use-cases/capture-a-task-before-i-forget>)
+- **Context** — Why does the owner need to find old tasks?
+- **Functionality** — How can the owner search across lists?
+- **Requirements** — Should a completed task still appear in the results?
+- **Design** — How do tasks keep their identity when two titles match?
 
-</Tab>
-<Tab title="Return to the list">
+[Follow the links between these decisions](</explanations/how-specifications-fit-together>) or [choose a specification type](</guides/choose-a-specification-type>) for a decision of your own.
 
-The feature **Task completion** covers going back to a partly finished list. In **Work through a list and pick up where I stopped**, you return to a grocery list after a phone call. Milk and bread are checked off, so you can see what you still need to buy. Open this use case when deciding how a person finds their unfinished work.
+## Use the specification during a change
 
-[Read the use case](</examples/todo/use-cases/work-through-a-list-and-pick-up-where-i-stopped>)
+| If you need to… | Start here |
+| --- | --- |
+| Agree on the behavior | [Write a requirement](</guides/write-effective-requirements>) and try a case where reasonable people might disagree. |
+| Implement a feature | [Find the relevant requirement](</guides/find-a-requirement>) and distinguish the decisions already made from choices still open. |
+| Change a rule | [Trace its dependencies](</guides/trace-dependencies>) before editing the source. |
+| Decide whether to accept a change | [Review the evidence](</guides/review-an-implementation>) for the revision under consideration. |
 
-</Tab>
-<Tab title="Restart the service">
+## What the CLI checks
 
-**Preserve tasks across restart** says which details must survive after the service acknowledges a change. When it restarts on the same functioning storage, the parcel must keep its identity, title, and open state. The requirement names the acceptance test that checks this promise.
+`dotspec check` inspects the structure of your files, the references it can resolve and, for a whole project with publication enabled, the generated reports. Your team still decides whether the behavior is right. Your own tests and review procedures establish what the implementation does.
 
-[Read the requirement](</examples/todo/requirements/preserve-tasks-across-restart>)
-
-</Tab>
-</Tabs>
-
-## One promise can serve several features
-
-Suppose you are waiting for the plumber to confirm a visit. The feature **Follow-ups** also depends on the list surviving a restart. It links to the same requirement, which covers the expected reply and follow-up date for waiting errands. If the team changes which details must survive, it has one promise to revise. [Read the follow-up feature](</examples/todo/features/follow-ups>)
-
-Open the generated system report to see how the feature relates to jobs, rules, and quality attributes. Follow a requirement to its criterion to find out how to judge the result. **View source** takes you to the file that defines the promise. [Explore the Personal task list](</examples/todo/personal-task-list>)
-
-## Make your first change
-
-The quickstart gives you a working Booking desk project. You’ll edit a requirement, rebuild the report with `dotspec build`, and run `dotspec check` to confirm the report matches its sources. [Build your first specification](</get-started/first-requirement>)
+[Build your first specification](</get-started/first-requirement>) with the hotel example, or [tour a complete To-do project](</guides/todo-tour>) without installing anything.

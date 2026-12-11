@@ -13,7 +13,7 @@ Represents inspected material as a source-backed snapshot and resolves the relat
 
 ## Responsibilities
 
-Represent each [subject](../../../specs/concepts/specification-subject.concept.spec.md) and its [declared relationships](../../../specs/concepts/specification-relationship.concept.spec.md). Retain [source locations and unresolved content](../../../specs/requirements/model-source-fidelity.requirement.spec.md). Distinguish the declaring owner, the selected system and the parts a requirement applies to. Resolve domain assessments from the perspective of each system. Validate saved representations and identify the native sources and procedures declared for each subject.
+Represent each [subject](../../../specs/concepts/specification-subject.concept.spec.md) and its [declared relationships](../../../specs/concepts/specification-relationship.concept.spec.md). Retain [source locations and unresolved content](../../../specs/requirements/model-source-fidelity.requirement.spec.md). Distinguish the declaring owner, the selected system and the parts a requirement applies to. Resolve domain assessments from the perspective of each system. Define the [reading groups](../../../specs/requirements/offline-authoring-guidance.requirement.spec.md) for all independently authored document types, including reusable quality models. Keep this navigation separate from relationships in a snapshot. Validate saved representations and identify the native sources and procedures declared for each subject.
 
 ## Domain responsibilities
 

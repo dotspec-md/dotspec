@@ -20,10 +20,6 @@
   "navbar": {
     "links": [
       {
-        "href": "/get-started/overview",
-        "label": "Docs"
-      },
-      {
         "href": "https://github.com/dotspec-md/dotspec",
         "icon": "github",
         "label": "dotspec-md/dotspec"
@@ -31,295 +27,698 @@
     ]
   },
   "navigation": {
-    "groups": [
+    "tabs": [
       {
-        "group": "Introduction",
-        "pages": [
-          "get-started/overview",
-          "get-started/first-requirement",
-          "get-started/install"
-        ]
-      },
-      {
-        "group": "Specifications",
-        "pages": [
-          "specifications/systems",
-          "specifications/domains",
-          "specifications/components",
-          "specifications/jobs-to-be-done",
-          "specifications/features",
-          "specifications/use-cases",
-          "specifications/rules",
-          "specifications/requirements",
-          "specifications/system-quality-attributes",
-          "specifications/concepts"
-        ]
-      },
-      {
-        "group": "Guides",
-        "pages": [
-          "handbook",
-          "guides/review-a-set-of-requirements",
-          "guides/catalog-a-specification"
-        ]
-      },
-      {
-        "group": "Examples",
-        "pages": [
+        "groups": [
           {
-            "expanded": false,
-            "group": "Personal task list",
+            "group": "Get started",
             "pages": [
-              {
-                "group": "Jobs",
-                "pages": [
-                  "examples/todo/jobs/decide-what-i-can-get-done-today",
-                  "examples/todo/jobs/pick-up-where-i-left-off",
-                  "examples/todo/jobs/remember-something-for-later"
-                ]
-              },
-              {
-                "group": "Use cases",
-                "pages": [
-                  "examples/todo/use-cases/adjust-my-plan-when-the-day-changes",
-                  "examples/todo/use-cases/capture-a-task-before-i-forget",
-                  "examples/todo/use-cases/decide-what-to-do-about-an-overdue-task",
-                  "examples/todo/use-cases/find-a-task-i-filed-earlier",
-                  "examples/todo/use-cases/follow-up-on-an-expected-reply",
-                  "examples/todo/use-cases/organize-a-list",
-                  "examples/todo/use-cases/plan-my-day",
-                  "examples/todo/use-cases/record-a-reply-i-m-waiting-for",
-                  "examples/todo/use-cases/review-upcoming-tasks",
-                  "examples/todo/use-cases/sort-out-the-tasks-i-ve-collected",
-                  "examples/todo/use-cases/work-through-a-list-and-pick-up-where-i-stopped"
-                ]
-              },
-              {
-                "group": "Domains",
-                "pages": [
-                  "examples/todo/domains/calendaring",
-                  "examples/todo/domains/daily-planning",
-                  "examples/todo/domains/task-lists"
-                ]
-              },
-              {
-                "group": "Features",
-                "pages": [
-                  "examples/todo/features/deadlines",
-                  "examples/todo/features/follow-ups",
-                  "examples/todo/features/inbox-and-lists",
-                  "examples/todo/features/quick-capture",
-                  "examples/todo/features/task-completion",
-                  "examples/todo/features/task-search",
-                  "examples/todo/features/today-s-plan"
-                ]
-              },
-              {
-                "group": "Requirements",
-                "pages": [
-                  "examples/todo/requirements/capture-a-task-and-open-today-promptly",
-                  "examples/todo/requirements/capture-a-task-with-just-a-title",
-                  "examples/todo/requirements/choose-and-revise-today-s-tasks",
-                  "examples/todo/requirements/correct-an-invalid-entry-without-losing-the-draft",
-                  "examples/todo/requirements/create-and-rename-a-list",
-                  "examples/todo/requirements/file-a-task-without-losing-its-progress",
-                  "examples/todo/requirements/find-tasks-across-lists",
-                  "examples/todo/requirements/identify-and-change-a-task-by-keyboard",
-                  "examples/todo/requirements/preserve-tasks-across-restart",
-                  "examples/todo/requirements/recognize-today-s-commitments",
-                  "examples/todo/requirements/record-an-expected-reply-and-check-back-day",
-                  "examples/todo/requirements/resume-a-partly-finished-list",
-                  "examples/todo/requirements/resurface-unfinished-work-for-a-fresh-decision",
-                  "examples/todo/requirements/review-a-task-that-is-waiting-for-a-reply",
-                  "examples/todo/requirements/review-dated-tasks-in-order",
-                  "examples/todo/requirements/review-the-current-task-after-a-stale-action",
-                  "examples/todo/requirements/see-appointments-alongside-today-s-choices",
-                  "examples/todo/requirements/set-or-change-a-task-deadline"
-                ]
-              },
-              {
-                "group": "Rules",
-                "pages": [
-                  "examples/todo/rules/check-for-a-reply-from-the-chosen-follow-up-day-onward",
-                  "examples/todo/rules/keep-completed-tasks-until-the-owner-removes-them",
-                  "examples/todo/rules/the-owner-chooses-the-day-s-plan",
-                  "examples/todo/rules/what-needs-attention-today",
-                  "examples/todo/rules/when-a-task-is-due"
-                ]
-              },
-              {
-                "group": "Concepts",
-                "pages": [
-                  "examples/todo/concepts/day-plan",
-                  "examples/todo/concepts/deadline",
-                  "examples/todo/concepts/follow-up",
-                  "examples/todo/concepts/task",
-                  "examples/todo/concepts/task-list"
-                ]
-              },
-              {
-                "group": "Concept uses",
-                "pages": [
-                  "examples/todo/concept-uses/my-day-plan",
-                  "examples/todo/concept-uses/my-deadlines",
-                  "examples/todo/concept-uses/my-follow-ups",
-                  "examples/todo/concept-uses/my-lists",
-                  "examples/todo/concept-uses/my-tasks"
-                ]
-              },
-              {
-                "group": "Synchronizations",
-                "pages": [
-                  "examples/todo/synchronizations/discard-a-task-across-views",
-                  "examples/todo/synchronizations/file-a-new-task",
-                  "examples/todo/synchronizations/settle-a-task-across-views"
-                ]
-              },
-              {
-                "group": "Interfaces",
-                "pages": [
-                  "examples/todo/interfaces/appointment-schedule",
-                  "examples/todo/interfaces/task-list-forms"
-                ]
-              },
-              {
-                "group": "Quality attributes",
-                "pages": [
-                  "examples/todo/quality/accessibility/accessibility",
-                  "examples/todo/quality/durability/durability",
-                  "examples/todo/quality/fault-tolerance/fault-tolerance",
-                  "examples/todo/quality/responsiveness/responsiveness",
-                  "examples/todo/quality/usability/usability",
-                  "examples/todo/quality/user-error-protection/user-error-protection"
-                ]
-              },
-              {
-                "group": "Quality models",
-                "pages": [
-                  "examples/todo/quality-models/personal-data-quality"
-                ]
-              },
-              {
-                "group": "Components",
-                "pages": [
-                  "examples/todo/components/task-application/requirements/acknowledge-after-commit",
-                  "examples/todo/components/appointment-reader/appointment-reader",
-                  "examples/todo/components/daily-planner/daily-planner",
-                  "examples/todo/components/appointment-reader/requirements/distinguish-an-empty-day-from-an-unavailable-calendar",
-                  "examples/todo/components/task-lists/requirements/keep-a-task-s-identity-and-progress-when-filing",
-                  "examples/todo/components/daily-planner/requirements/offer-each-candidate-once",
-                  "examples/todo/components/task-application/task-application",
-                  "examples/todo/components/task-lists/task-lists"
-                ]
-              },
-              "examples/todo/assumptions",
-              "examples/todo/domains",
-              "examples/todo/goals",
-              "examples/todo/quality-models",
-              "examples/todo/specifications"
-            ],
-            "root": "examples/todo/personal-task-list"
+              "get-started/overview",
+              "get-started/first-requirement",
+              "get-started/install",
+              "get-started/write-a-requirement"
+            ]
           },
           {
-            "expanded": false,
+            "group": "How dotspec works",
+            "pages": [
+              "explanations/product-intent",
+              "explanations/what-belongs-in-a-specification",
+              "explanations/how-specifications-fit-together",
+              "explanations/specification-sources",
+              "explanations/traceability",
+              "explanations/verification-and-validation",
+              "explanations/generated-specifications"
+            ]
+          },
+          {
+            "group": "Define requirements",
+            "pages": [
+              "guides/understand-stakeholder-needs",
+              "guides/define-system-scope",
+              "guides/describe-a-feature",
+              "guides/specify-user-interactions",
+              "guides/write-effective-requirements",
+              "guides/specify-business-rules",
+              "guides/specify-quality-requirements",
+              "guides/review-a-set-of-requirements"
+            ]
+          },
+          {
+            "group": "Design and implement",
+            "pages": [
+              "guides/find-a-requirement",
+              "guides/identify-unresolved-decisions",
+              "guides/model-domains",
+              "guides/describe-architecture",
+              "guides/specify-interfaces",
+              "guides/design-with-concepts",
+              "guides/work-with-coding-agents"
+            ]
+          },
+          {
+            "group": "Manage change",
+            "pages": [
+              "guides/identify-affected-requirements",
+              "guides/trace-dependencies",
+              "guides/revise-a-requirement",
+              "guides/review-a-proposed-change",
+              "guides/maintain-specifications"
+            ]
+          },
+          {
+            "group": "Verify requirements",
+            "pages": [
+              "guides/define-acceptance-criteria",
+              "guides/associate-verification-procedures",
+              "guides/use-executable-specifications",
+              "guides/record-verification-results",
+              "guides/interpret-results",
+              "guides/review-an-implementation"
+            ]
+          },
+          {
+            "group": "Home",
+            "hidden": true,
+            "pages": [
+              "index"
+            ],
+            "searchable": true
+          }
+        ],
+        "tab": "Documentation"
+      },
+      {
+        "groups": [
+          {
+            "group": "Authoring handbook",
+            "pages": [
+              "guides/choose-a-specification-type",
+              "handbook"
+            ]
+          },
+          {
+            "group": "Context",
+            "pages": [
+              "specifications/systems",
+              "specifications/domains",
+              "specifications/jobs-to-be-done",
+              "specifications/rules"
+            ]
+          },
+          {
+            "group": "Functionality",
+            "pages": [
+              "specifications/features",
+              "specifications/use-cases"
+            ]
+          },
+          {
+            "group": "Requirements",
+            "pages": [
+              "specifications/requirements",
+              "specifications/system-quality-attributes",
+              "specifications/quality-models"
+            ]
+          },
+          {
+            "group": "Design",
+            "pages": [
+              "specifications/concepts",
+              "specifications/components"
+            ]
+          },
+          {
+            "group": "Other sources",
+            "pages": [
+              "guides/catalog-a-specification"
+            ]
+          }
+        ],
+        "tab": "Handbook"
+      },
+      {
+        "groups": [
+          {
             "group": "Booking desk",
             "pages": [
+              "guides/booking-desk-tour",
               {
-                "group": "Requirements",
+                "expanded": false,
+                "group": "Booking desk specification",
                 "pages": [
-                  "examples/booking-desk/requirements/prevent-a-second-reservation"
-                ]
-              },
-              "examples/booking-desk/specifications"
-            ],
-            "root": "examples/booking-desk/booking-desk"
-          }
-        ]
-      },
-      {
-        "group": "Supporting pages",
-        "hidden": true,
-        "pages": [
-          "explanations/what-belongs-in-a-specification",
-          "explanations/specification-sources",
-          "get-started/write-a-requirement",
-          "troubleshooting/spec-stale",
-          "examples/restart",
-          "index"
-        ],
-        "searchable": true
-      },
-      {
-        "group": "Reference",
-        "pages": [
-          "specifications/quality-models",
+                  {
+                    "group": "Requirements",
+                    "pages": [
+                      "examples/booking-desk/requirements/prevent-a-second-reservation"
+                    ]
+                  },
+                  "examples/booking-desk/specifications"
+                ],
+                "root": "examples/booking-desk/booking-desk"
+              }
+            ]
+          },
           {
-            "expanded": false,
-            "group": "CLI reference",
+            "group": "To-do",
             "pages": [
-              "cli/build",
-              "cli/check",
+              "guides/todo-tour",
+              "guides/trace-a-feature",
+              "guides/change-a-business-rule",
+              "examples/restart",
               {
-                "group": "completion",
+                "expanded": false,
+                "group": "To-do specification",
                 "pages": [
-                  "cli/completion-bash",
-                  "cli/completion-fish",
-                  "cli/completion-powershell",
-                  "cli/completion-zsh"
+                  {
+                    "group": "Context",
+                    "pages": [
+                      "examples/todo/goals",
+                      "examples/todo/assumptions",
+                      {
+                        "group": "Domains",
+                        "pages": [
+                          "examples/todo/domains/calendaring",
+                          "examples/todo/domains/daily-planning",
+                          "examples/todo/domains/task-lists"
+                        ],
+                        "root": "examples/todo/domains"
+                      },
+                      {
+                        "group": "Jobs",
+                        "pages": [
+                          "examples/todo/jobs/decide-what-i-can-get-done-today",
+                          "examples/todo/jobs/pick-up-where-i-left-off",
+                          "examples/todo/jobs/remember-something-for-later"
+                        ]
+                      },
+                      {
+                        "group": "Rules",
+                        "pages": [
+                          "examples/todo/rules/check-for-a-reply-from-the-chosen-follow-up-day-onward",
+                          "examples/todo/rules/keep-completed-tasks-until-the-owner-removes-them",
+                          "examples/todo/rules/the-owner-chooses-the-day-s-plan",
+                          "examples/todo/rules/what-needs-attention-today",
+                          "examples/todo/rules/when-a-task-is-due"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "Functionality",
+                    "pages": [
+                      {
+                        "group": "Features",
+                        "pages": [
+                          "examples/todo/features/deadlines",
+                          "examples/todo/features/follow-ups",
+                          "examples/todo/features/inbox-and-lists",
+                          "examples/todo/features/quick-capture",
+                          "examples/todo/features/task-completion",
+                          "examples/todo/features/task-search",
+                          "examples/todo/features/today-s-plan"
+                        ]
+                      },
+                      {
+                        "group": "Use cases",
+                        "pages": [
+                          "examples/todo/use-cases/adjust-my-plan-when-the-day-changes",
+                          "examples/todo/use-cases/capture-a-task-before-i-forget",
+                          "examples/todo/use-cases/decide-what-to-do-about-an-overdue-task",
+                          "examples/todo/use-cases/find-a-task-i-filed-earlier",
+                          "examples/todo/use-cases/follow-up-on-an-expected-reply",
+                          "examples/todo/use-cases/organize-a-list",
+                          "examples/todo/use-cases/plan-my-day",
+                          "examples/todo/use-cases/record-a-reply-i-m-waiting-for",
+                          "examples/todo/use-cases/review-upcoming-tasks",
+                          "examples/todo/use-cases/sort-out-the-tasks-i-ve-collected",
+                          "examples/todo/use-cases/work-through-a-list-and-pick-up-where-i-stopped"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "Requirements",
+                    "pages": [
+                      {
+                        "group": "Individual requirements",
+                        "pages": [
+                          "examples/todo/components/task-application/requirements/acknowledge-after-commit",
+                          "examples/todo/requirements/capture-a-task-and-open-today-promptly",
+                          "examples/todo/requirements/capture-a-task-with-just-a-title",
+                          "examples/todo/requirements/choose-and-revise-today-s-tasks",
+                          "examples/todo/requirements/correct-an-invalid-entry-without-losing-the-draft",
+                          "examples/todo/requirements/create-and-rename-a-list",
+                          "examples/todo/components/appointment-reader/requirements/distinguish-an-empty-day-from-an-unavailable-calendar",
+                          "examples/todo/requirements/file-a-task-without-losing-its-progress",
+                          "examples/todo/requirements/find-tasks-across-lists",
+                          "examples/todo/requirements/identify-and-change-a-task-by-keyboard",
+                          "examples/todo/components/task-lists/requirements/keep-a-task-s-identity-and-progress-when-filing",
+                          "examples/todo/components/daily-planner/requirements/offer-each-candidate-once",
+                          "examples/todo/requirements/preserve-tasks-across-restart",
+                          "examples/todo/requirements/recognize-today-s-commitments",
+                          "examples/todo/requirements/record-an-expected-reply-and-check-back-day",
+                          "examples/todo/requirements/resume-a-partly-finished-list",
+                          "examples/todo/requirements/resurface-unfinished-work-for-a-fresh-decision",
+                          "examples/todo/requirements/review-a-task-that-is-waiting-for-a-reply",
+                          "examples/todo/requirements/review-dated-tasks-in-order",
+                          "examples/todo/requirements/review-the-current-task-after-a-stale-action",
+                          "examples/todo/requirements/see-appointments-alongside-today-s-choices",
+                          "examples/todo/requirements/set-or-change-a-task-deadline"
+                        ]
+                      },
+                      {
+                        "group": "Quality attributes",
+                        "pages": [
+                          "examples/todo/quality/accessibility/accessibility",
+                          "examples/todo/quality/durability/durability",
+                          "examples/todo/quality/fault-tolerance/fault-tolerance",
+                          "examples/todo/quality/responsiveness/responsiveness",
+                          "examples/todo/quality/usability/usability",
+                          "examples/todo/quality/user-error-protection/user-error-protection"
+                        ]
+                      },
+                      {
+                        "group": "Quality models",
+                        "pages": [
+                          "examples/todo/quality-models/personal-data-quality"
+                        ],
+                        "root": "examples/todo/quality-models"
+                      }
+                    ]
+                  },
+                  {
+                    "group": "Design",
+                    "pages": [
+                      {
+                        "group": "Concepts",
+                        "pages": [
+                          "examples/todo/concepts/day-plan",
+                          "examples/todo/concepts/deadline",
+                          "examples/todo/concepts/follow-up",
+                          "examples/todo/concepts/task",
+                          "examples/todo/concepts/task-list"
+                        ]
+                      },
+                      {
+                        "group": "Concept uses",
+                        "pages": [
+                          "examples/todo/concept-uses/my-day-plan",
+                          "examples/todo/concept-uses/my-deadlines",
+                          "examples/todo/concept-uses/my-follow-ups",
+                          "examples/todo/concept-uses/my-lists",
+                          "examples/todo/concept-uses/my-tasks"
+                        ]
+                      },
+                      {
+                        "group": "Synchronizations",
+                        "pages": [
+                          "examples/todo/synchronizations/discard-a-task-across-views",
+                          "examples/todo/synchronizations/file-a-new-task",
+                          "examples/todo/synchronizations/settle-a-task-across-views"
+                        ]
+                      },
+                      {
+                        "group": "Components",
+                        "pages": [
+                          "examples/todo/components/appointment-reader/appointment-reader",
+                          "examples/todo/components/daily-planner/daily-planner",
+                          "examples/todo/components/task-application/task-application",
+                          "examples/todo/components/task-lists/task-lists"
+                        ]
+                      },
+                      {
+                        "group": "Interfaces",
+                        "pages": [
+                          "examples/todo/interfaces/appointment-schedule",
+                          "examples/todo/interfaces/task-list-forms"
+                        ]
+                      }
+                    ]
+                  },
+                  "examples/todo/specifications"
                 ],
-                "root": "cli/completion"
-              },
-              "cli/docs",
-              "cli/help",
-              "cli/init",
+                "root": "examples/todo/personal-task-list"
+              }
+            ]
+          },
+          {
+            "group": "dotspec",
+            "pages": [
+              "guides/dotspec-tour",
               {
-                "group": "list",
+                "expanded": false,
+                "group": "dotspec specification",
                 "pages": [
-                  "cli/list-component",
-                  "cli/list-concept",
-                  "cli/list-domain",
-                  "cli/list-feature",
-                  "cli/list-job",
-                  "cli/list-quality-attribute",
-                  "cli/list-quality-model",
-                  "cli/list-requirement",
-                  "cli/list-rule",
-                  "cli/list-system",
-                  "cli/list-use-case"
+                  {
+                    "group": "Context",
+                    "pages": [
+                      "examples/dotspec/goals",
+                      {
+                        "group": "Domains",
+                        "pages": [
+                          "examples/dotspec/domains/command-line-interaction",
+                          "examples/dotspec/domains/project-management",
+                          "examples/dotspec/domains/requirements-specification",
+                          "examples/dotspec/domains/requirements-verification",
+                          "examples/dotspec/domains/source-management",
+                          "examples/dotspec/domains/specification-authoring",
+                          "examples/dotspec/domains/specification-communication"
+                        ],
+                        "root": "examples/dotspec/domains"
+                      },
+                      {
+                        "group": "Jobs",
+                        "pages": [
+                          "examples/dotspec/jobs/develop-requirements",
+                          "examples/dotspec/jobs/manage-requirements",
+                          "examples/dotspec/jobs/judge-whether-a-change-meets-its-requirements",
+                          "examples/dotspec/jobs/work-out-which-behavior-to-implement"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "Functionality",
+                    "pages": [
+                      {
+                        "group": "Features",
+                        "pages": [
+                          "examples/dotspec/features/authoring-handbook",
+                          "examples/dotspec/features/model-export",
+                          "examples/dotspec/features/quality-models",
+                          "examples/dotspec/features/requirements-traceability",
+                          "examples/dotspec/features/specification-catalog",
+                          "examples/dotspec/features/specification-checks",
+                          "examples/dotspec/features/specification-reports",
+                          "examples/dotspec/features/specification-templates",
+                          "examples/dotspec/features/verification-results"
+                        ]
+                      },
+                      {
+                        "group": "Use cases",
+                        "pages": [
+                          "examples/dotspec/use-cases/adopt-quality-attribute",
+                          "examples/dotspec/use-cases/build-generated-specification",
+                          "examples/dotspec/use-cases/check-specifications",
+                          "examples/dotspec/use-cases/create-specification",
+                          "examples/dotspec/use-cases/assess-results",
+                          "examples/dotspec/use-cases/document-decision",
+                          "examples/dotspec/use-cases/export-specification-model",
+                          "examples/dotspec/use-cases/find-requirement",
+                          "examples/dotspec/use-cases/identify-open-decision",
+                          "examples/dotspec/use-cases/trace-change",
+                          "examples/dotspec/use-cases/locate-executable-specification",
+                          "examples/dotspec/use-cases/prepare-specifications",
+                          "examples/dotspec/use-cases/resolve-findings",
+                          "examples/dotspec/use-cases/review-change",
+                          "examples/dotspec/use-cases/review-behavior",
+                          "examples/dotspec/use-cases/start-specification-project"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "group": "Requirements",
+                    "pages": [
+                      {
+                        "group": "Individual requirements",
+                        "pages": [
+                          "examples/dotspec/requirements/advice-permits-success",
+                          "examples/dotspec/requirements/associate-verification-procedures-with-a-promise",
+                          "examples/dotspec/requirements/connect-requirements-to-system-qualities",
+                          "examples/dotspec/requirements/continue-after-invalid-spec",
+                          "examples/dotspec/requirements/diagnostic-severity",
+                          "examples/dotspec/requirements/direct-coding-agents-to-the-current-specification",
+                          "examples/dotspec/requirements/distinguish-applicable-verification-results",
+                          "examples/dotspec/requirements/distinguish-governing-sources-from-contextual-references",
+                          "examples/dotspec/requirements/find-a-decision-without-knowing-the-repository-layout",
+                          "examples/dotspec/requirements/find-authoring-guidance-in-the-installed-cli",
+                          "examples/dotspec/requirements/find-direct-references-to-a-source",
+                          "examples/dotspec/requirements/follow-declared-relationships-in-both-directions",
+                          "examples/dotspec/requirements/get-faster-feedback-on-one-edited-requirement",
+                          "examples/dotspec/requirements/identify-missing-results-for-the-selected-assessment",
+                          "examples/dotspec/requirements/identify-outdated-specification-reports",
+                          "examples/dotspec/requirements/identify-the-governing-source-of-a-decision",
+                          "examples/dotspec/requirements/inspection-preserves-source",
+                          "examples/dotspec/requirements/isolate-specification-projects-in-a-workspace",
+                          "examples/dotspec/requirements/list-the-subjects-that-apply-to-each-part",
+                          "examples/dotspec/requirements/locate-the-editable-source-of-a-passage",
+                          "examples/dotspec/requirements/locate-the-reference-that-needs-correction",
+                          "examples/dotspec/requirements/look-up-a-term-in-its-defining-context",
+                          "examples/dotspec/requirements/navigate-the-generated-specification",
+                          "examples/dotspec/requirements/open-a-worked-requirement-on-first-run",
+                          "examples/dotspec/requirements/orient-readers-on-a-specification-page",
+                          "examples/dotspec/requirements/preserve-conflicting-verification-results",
+                          "examples/dotspec/requirements/model-source-fidelity",
+                          "examples/dotspec/requirements/preserve-the-meaning-of-a-published-requirement",
+                          "examples/dotspec/requirements/reject-existing-target",
+                          "examples/dotspec/requirements/repeatable-inspection",
+                          "examples/dotspec/requirements/resolve-references-to-files-and-definitions",
+                          "examples/dotspec/requirements/reuse-a-quality-definition-in-a-system",
+                          "examples/dotspec/requirements/show-each-system-s-assessment-of-a-domain",
+                          "examples/dotspec/requirements/show-the-parts-and-interactions-of-a-system",
+                          "examples/dotspec/requirements/start-an-editable-specification-in-the-chosen-format",
+                          "examples/dotspec/requirements/surface-unresolved-decisions-across-the-project"
+                        ]
+                      },
+                      {
+                        "group": "Quality attributes",
+                        "pages": [
+                          "examples/dotspec/quality/usability/accessibility/accessibility",
+                          "examples/dotspec/quality/usability/diagnosability/diagnosability",
+                          "examples/dotspec/quality/performance/performance",
+                          "examples/dotspec/quality/reliability/reliability",
+                          "examples/dotspec/quality/reliability/repeatability/repeatability",
+                          "examples/dotspec/quality/performance/responsiveness/responsiveness",
+                          "examples/dotspec/quality/reliability/source-fidelity/source-fidelity",
+                          "examples/dotspec/quality/reliability/source-preservation/source-preservation",
+                          "examples/dotspec/quality/usability/usability"
+                        ]
+                      },
+                      {
+                        "group": "Quality models",
+                        "pages": [
+                          "examples/dotspec/quality-models/iso-25010-2023"
+                        ],
+                        "root": "examples/dotspec/quality-models"
+                      }
+                    ]
+                  },
+                  {
+                    "group": "Design",
+                    "pages": [
+                      {
+                        "group": "Concepts",
+                        "pages": [
+                          "examples/dotspec/concepts/cli-interaction",
+                          "examples/dotspec/concepts/generated-specification",
+                          "examples/dotspec/concepts/governing-source",
+                          "examples/dotspec/concepts/job-map",
+                          "examples/dotspec/concepts/specification-inspection",
+                          "examples/dotspec/concepts/specification-project",
+                          "examples/dotspec/concepts/specification-relationship",
+                          "examples/dotspec/concepts/specification-subject",
+                          "examples/dotspec/concepts/verification-assessment"
+                        ]
+                      },
+                      {
+                        "group": "Components",
+                        "pages": [
+                          "examples/dotspec/components/authoring/authoring",
+                          "examples/dotspec/components/command-line/command-line",
+                          "examples/dotspec/components/project-operations/project-operations",
+                          "examples/dotspec/components/report-publisher/report-publisher",
+                          "examples/dotspec/components/source-inspection/source-inspection",
+                          "examples/dotspec/components/specification-model/specification-model",
+                          "examples/dotspec/components/verification-assessment/verification-assessment"
+                        ]
+                      },
+                      {
+                        "group": "Interfaces",
+                        "pages": [
+                          "examples/dotspec/interfaces/commands-and-results",
+                          "examples/dotspec/interfaces/specification-snapshot",
+                          "examples/dotspec/interfaces/verification-observations"
+                        ]
+                      }
+                    ]
+                  },
+                  "examples/dotspec/glossary",
+                  "examples/dotspec/specifications"
                 ],
-                "root": "cli/list"
-              },
-              {
-                "group": "new",
-                "pages": [
-                  "cli/new-component",
-                  "cli/new-concept",
-                  "cli/new-domain",
-                  "cli/new-feature",
-                  "cli/new-job",
-                  "cli/new-quality-attribute",
-                  "cli/new-quality-model",
-                  "cli/new-requirement",
-                  "cli/new-rule",
-                  "cli/new-system",
-                  "cli/new-use-case"
-                ],
-                "root": "cli/new"
-              },
-              {
-                "group": "snapshot",
-                "pages": [
-                  "cli/snapshot-export",
-                  "cli/snapshot-schema",
-                  "cli/snapshot-validate"
-                ],
-                "root": "cli/snapshot"
-              },
-              "cli/sources"
-            ],
-            "root": "cli/overview"
+                "root": "examples/dotspec/dotspec"
+              }
+            ]
           }
-        ]
+        ],
+        "tab": "Examples"
+      },
+      {
+        "groups": [
+          {
+            "group": "Using the CLI",
+            "pages": [
+              "guides/project-configuration",
+              "guides/create-and-list",
+              "guides/check-specifications",
+              "guides/generate-reports",
+              "guides/discover-sources",
+              "guides/multiple-projects",
+              "guides/continuous-integration",
+              "guides/agent-instructions",
+              "guides/export-snapshots"
+            ]
+          },
+          {
+            "group": "Commands",
+            "pages": [
+              {
+                "expanded": false,
+                "group": "CLI reference",
+                "pages": [
+                  "cli/build",
+                  "cli/check",
+                  {
+                    "group": "completion",
+                    "pages": [
+                      "cli/completion-bash",
+                      "cli/completion-fish",
+                      "cli/completion-powershell",
+                      "cli/completion-zsh"
+                    ],
+                    "root": "cli/completion"
+                  },
+                  "cli/docs",
+                  "cli/help",
+                  "cli/init",
+                  {
+                    "group": "list",
+                    "pages": [
+                      {
+                        "group": "Context",
+                        "pages": [
+                          "cli/list-system",
+                          "cli/list-domain",
+                          "cli/list-job",
+                          "cli/list-rule"
+                        ]
+                      },
+                      {
+                        "group": "Functionality",
+                        "pages": [
+                          "cli/list-feature",
+                          "cli/list-use-case"
+                        ]
+                      },
+                      {
+                        "group": "Requirements",
+                        "pages": [
+                          "cli/list-requirement",
+                          "cli/list-quality-attribute",
+                          "cli/list-quality-model"
+                        ]
+                      },
+                      {
+                        "group": "Design",
+                        "pages": [
+                          "cli/list-concept",
+                          "cli/list-component"
+                        ]
+                      }
+                    ],
+                    "root": "cli/list"
+                  },
+                  {
+                    "group": "new",
+                    "pages": [
+                      {
+                        "group": "Context",
+                        "pages": [
+                          "cli/new-system",
+                          "cli/new-domain",
+                          "cli/new-job",
+                          "cli/new-rule"
+                        ]
+                      },
+                      {
+                        "group": "Functionality",
+                        "pages": [
+                          "cli/new-feature",
+                          "cli/new-use-case"
+                        ]
+                      },
+                      {
+                        "group": "Requirements",
+                        "pages": [
+                          "cli/new-requirement",
+                          "cli/new-quality-attribute",
+                          "cli/new-quality-model"
+                        ]
+                      },
+                      {
+                        "group": "Design",
+                        "pages": [
+                          "cli/new-concept",
+                          "cli/new-component"
+                        ]
+                      }
+                    ],
+                    "root": "cli/new"
+                  },
+                  {
+                    "group": "snapshot",
+                    "pages": [
+                      "cli/snapshot-export",
+                      "cli/snapshot-schema",
+                      "cli/snapshot-validate"
+                    ],
+                    "root": "cli/snapshot"
+                  },
+                  "cli/sources"
+                ],
+                "root": "cli/overview"
+              }
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "guides/resolve-errors",
+              "guides/repair-links",
+              "troubleshooting/spec-stale"
+            ]
+          }
+        ],
+        "tab": "CLI"
+      },
+      {
+        "groups": [
+          {
+            "group": "Specification files",
+            "pages": [
+              "reference/layout",
+              "reference/relationships",
+              "reference/generated-specification",
+              "reference/workspaces"
+            ]
+          },
+          {
+            "group": "Inspection and evidence",
+            "pages": [
+              "reference/inspection",
+              "reference/verification-results",
+              "reference/specification-model"
+            ]
+          },
+          {
+            "group": "Terminology",
+            "pages": [
+              "explanations/glossary"
+            ]
+          }
+        ],
+        "tab": "Reference"
       }
     ]
   },

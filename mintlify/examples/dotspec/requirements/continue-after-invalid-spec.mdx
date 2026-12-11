@@ -1,0 +1,69 @@
+---
+title: "Continue checking after a structural error"
+---
+
+{/* Generated from specification/requirements/continue-after-invalid-spec.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+When a discovered specification contains a structural error, dotspec must
+continue inspecting the remaining discovered specifications.
+
+</div>
+
+## Applies to
+
+**Targets:** [Source inspection](</examples/dotspec/components/source-inspection/source-inspection>).
+
+### Conditions
+
+Project-wide specification checks.
+
+## Criterion
+
+Put independent structural problems in two discovered files. The same completed scan identifies both files. Within each malformed source, report its first structural error and skip checks that depend on a valid structure.
+
+## Rationale
+
+One malformed specification must not hide problems in other files.
+
+## Supports
+
+<div className="spec-relation">
+
+[Fewer overlooked dependencies](</examples/dotspec/jobs/manage-requirements#fewer-overlooked-dependencies>).
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+[Specification inspection](</examples/dotspec/concepts/specification-inspection>)
+provides the conceptual context. The
+[report contract](</reference/inspection#check-specifications>) describes report fields
+and handling within an individual malformed file.
+
+**Feature**
+
+- [Specification checks](</examples/dotspec/features/specification-checks>)
+
+**Quality attribute**
+
+- [Diagnosability](</examples/dotspec/quality/usability/diagnosability/diagnosability>)
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Inspect other files after an error](<https://github.com/dotspec-md/dotspec/blob/main/internal/check/check_test.go#L33>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/continue-after-invalid-spec.requirement.spec.md#continue-checking-after-a-structural-error>)

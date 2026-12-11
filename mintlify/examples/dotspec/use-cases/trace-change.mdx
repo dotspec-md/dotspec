@@ -1,0 +1,100 @@
+---
+title: "Identify commitments affected by a change"
+---
+
+{/* Generated from specification/use-cases/trace-change.use-case.spec-report.md by mise run generate. */}
+
+## Goal
+
+Find the decisions and checks to revisit before changing a shared rule.
+
+## Primary actor
+
+[Implementer](</examples/dotspec/dotspec#implementer>).
+
+## Trigger
+
+The team proposes changing when a reservation counts as confirmed.
+
+## Preconditions
+
+The implementer knows the file that contains the rule.
+
+## Main success scenario
+
+
+1. The implementer requests [incoming references](</examples/dotspec/requirements/find-direct-references-to-a-source>) for the file that defines confirmation.
+2. Dotspec returns the referring passages in the project. The implementer opens each relevant declaration.
+3. The implementer follows [declared relationships](</examples/dotspec/requirements/follow-declared-relationships-in-both-directions>) from the booking rule to the decline behavior and the procedure that inspects the reservation list.
+4. The implementer tells the reviewer which commitments depend on confirmation and which callers still need investigation.
+
+## Extensions
+
+[Another decision depends indirectly on this one](<#another-decision-depends-indirectly-on-this-one>) · [No incoming links](<#no-incoming-links>) · [Incomplete inventory](<#incomplete-inventory>)
+
+### Another decision depends indirectly on this one
+
+
+#### Handling
+
+At step 3, the implementer repeats step 1 for the newly discovered file. Each lookup exposes direct references within its own scope.
+
+### No incoming links
+
+
+#### Handling
+
+At step 2, the implementer checks the search scope and asks maintainers about other consumers. An empty inventory cannot establish that the change is safe.
+
+### Incomplete inventory
+
+
+#### Handling
+
+At step 2, the implementer records the unexamined scope and retries after access is restored or qualifies the review.
+
+## Success guarantees
+
+The implementer identifies the promises to keep, the ones to reconsider and the checks that depend on them.
+
+## Minimal guarantees
+
+The implementer can report the boundary of the search and any unresolved references.
+
+## System boundary
+
+The dotspec source inventory and reports for the selected project.
+
+## Goal level
+
+User task (sea level).
+
+## Sequence
+
+Representative. A maintainer can start with a caller and follow the link to the rule, or start with the rule and inspect its incoming references.
+
+## Supports
+
+<div className="spec-relation">
+
+[Fewer overlooked dependencies](</examples/dotspec/jobs/manage-requirements#fewer-overlooked-dependencies>) and [Less time finding affected decisions](</examples/dotspec/jobs/manage-requirements#less-time-finding-affected-decisions>).
+
+</div>
+
+## Authority
+
+The [source inventory](</examples/dotspec/use-cases/discover-specification-sources>) and report links expose explicit references. The implementer assesses the consequences.
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Requirements traceability](</examples/dotspec/features/requirements-traceability>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/use-cases/trace-change.use-case.spec.md#identify-commitments-affected-by-a-change>)

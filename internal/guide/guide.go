@@ -116,8 +116,13 @@ func Read(query string) (string, error) {
 	if query == "" {
 		var out strings.Builder
 		out.WriteString("# The dotspec handbook\n\nWhat am I trying to specify? Choose a topic.\n\n")
-		for _, t := range Topics() {
-			fmt.Fprintf(&out, "%s — %s\n  dotspec docs %s\n", t.Title, t.Description, t.Name)
+		for _, group := range TopicGroups() {
+			if group.Title != "" {
+				fmt.Fprintf(&out, "\n## %s\n\n", group.Title)
+			}
+			for _, t := range group.Topics {
+				fmt.Fprintf(&out, "%s — %s\n  dotspec docs %s\n", t.Title, t.Description, t.Name)
+			}
 		}
 		return out.String(), nil
 	}

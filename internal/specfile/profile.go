@@ -123,7 +123,36 @@ func IsCollectionHeading(title string) bool {
 	return collectionKinds[title] != ""
 }
 
+// SpecificationGroup is an ordered group of authored root classes for readers.
+type SpecificationGroup struct {
+	Name, Title, Description string
+	Members                  []string
+}
+
+// Kinds returns the authoring names of the group's document types.
+func (g SpecificationGroup) Kinds() []string {
+	kinds := make([]string, len(g.Members))
+	for i, class := range g.Members {
+		kind, ok := RootKind(class)
+		if !ok {
+			panic("no authoring kind for " + class)
+		}
+		kinds[i] = kind
+	}
+	return kinds
+}
+
+// SpecificationGroups returns the reading order declared in LinkML.
+func SpecificationGroups() []SpecificationGroup {
+	groups := slices.Clone(schemaCatalog().Groups)
+	for i := range groups {
+		groups[i].Members = slices.Clone(groups[i].Members)
+	}
+	return groups
+}
+
 type authoringCatalog struct {
+	Groups  []SpecificationGroup `json:"specification_groups"`
 	Classes map[string]struct{ Slots map[string]json.RawMessage }
 	Enums   map[string][]string
 }

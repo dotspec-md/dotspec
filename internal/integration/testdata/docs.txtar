@@ -4,12 +4,16 @@ stdout 'docs +Browse the offline authoring handbook'
 stdout 'Kinds: run dotspec new --help\. Handbook: run dotspec docs\.'
 exec dotspec help
 stdout 'Handbook: run dotspec docs'
+exec dotspec list --help
+stdout '(?s)Context\n  system .*  domain .*  job .*  rule .*Functionality\n  feature .*  use-case .*Requirements\n  requirement .*  quality-attribute .*  quality-model .*Design\n  concept .*  component '
 exec dotspec new --help
+stdout '(?s)Context\n  system .*Functionality\n  feature .*Requirements\n  requirement .*Design\n  concept '
 stdout 'job +Define jobs to be done \(JTBDs\)\n +dotspec docs job'
 exec dotspec new job --help
 stdout 'Learn more: dotspec docs job'
 exec dotspec docs
 stdout 'What am I trying to specify'
+stdout '(?s)## Context\n.*dotspec docs rule\n.*## Functionality\n.*dotspec docs use-case\n.*## Requirements\n.*dotspec docs quality-model\n.*## Design\n.*dotspec docs component\n.*## More resources'
 stdout 'dotspec docs job'
 exec dotspec docs job
 stdout 'Jobs to be done'
@@ -32,11 +36,19 @@ stdout '^job$'
 
 # Shared website guidance is discoverable and opens with an installed CLI.
 exec dotspec docs quickstart
-stdout 'dotspec overview'
+stdout 'What is dotspec'
 stdout 'Build your first specification'
-exec dotspec docs explanations/overview#save-an-errand
-stdout '^### Save an errand'
-stdout 'dotspec docs examples/todo/specification/use-cases/capture-a-task-before-i-forget.use-case.spec-report.md'
+exec dotspec docs explanations/overview#start-with-a-decision
+stdout '^## Start with a decision'
+stdout 'dotspec docs examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md'
+exec dotspec docs examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md
+stdout 'exactly the original reservation'
+exec dotspec docs verification
+stdout 'dotspec docs guides/record-verification-results'
+exec dotspec docs guides/record-verification-results
+stdout 'dotspec docs docs/reference/verification-results.md'
+exec dotspec docs docs/reference/verification-results.md
+stdout 'product_revision'
 exec dotspec docs guides/build-your-first-specification
 stdout 'dotspec init --example booking-desk'
 ! stdout 'InstallAlpha'

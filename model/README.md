@@ -2,6 +2,12 @@
 
 [metamodel.yaml](metamodel.yaml) defines the LinkML domain classes, snapshot representation and report types. The [Markdown profile](markdown-mapping.md) describes the authoring vocabulary. The CLI embeds the generated schema and runtime catalog for offline export and validation.
 
+## Specification groups
+
+The [specification groups](../docs/reference/model/index.md#specification-groups) give readers one route through the document types. The `SpecificationGroup` enum supplies their order, labels and questions. Each concrete `AuthoredDocumentRoot` declares a `specification_group` and a positive `specification_order` within that group. The generator checks membership and publishes the ordered groups in the runtime catalog.
+
+A class can still belong to several semantic subsets. The group adds no field to source frontmatter or snapshot records. `SpecificationCategory` describes what a named source defines. A domain’s strategic role belongs to the system assessing it.
+
 ## Regeneration
 
 Work from the root of a dotspec checkout with mise and the pinned tools installed. Run `mise run model-setup` to install the pinned generator environment. Edit `model/metamodel.yaml` for a type, field, or relationship. For a change to the selection or presentation in the core diagram, edit `model/views/core-domain.yaml`. Then run `mise run model-generate`, `mise run model-test` and `mise run model-check`. If `model-check` reports drift, inspect the change to its input, regenerate, and review the affected class or diagram. Commit the regenerated schema, catalog and [reference pages](../docs/reference/model/index.md) with the model change. For a breaking schema change, version the model and the Markdown mapping profile, then regenerate saved snapshots from source rather than editing them. To version the model, set the `equals_string` of the `Snapshot` `model_version` slot in `metamodel.yaml`. The profile version is `MappingProfile` in `internal/model/types.go`.

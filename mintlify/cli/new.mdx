@@ -12,46 +12,31 @@ dotspec new <kind> [flags]
 
 Create a specification draft of one kind below the working directory and report its path with the authoring guide to read next. New never overwrites: when the target already exists, it changes nothing and exits 2.
 
-Kinds:
-  system              Describe a system's purpose, scope, and context
-                      dotspec docs system
-  component           Describe a part of a system and its responsibilities
-                      dotspec docs component
-  domain              Define an area of business activity
-                      dotspec docs domain
-  feature             Group stakeholder-visible behavior
-                      dotspec docs feature
-  job                 Define jobs to be done (JTBDs)
-                      dotspec docs job
-  use-case            Describe actor goals and interactions with a system
-                      dotspec docs use-case
-  concept             Describe purposeful product behavior through state and actions
-                      dotspec docs concept
-  rule                State what governs a decision independently of its enforcement
-                      dotspec docs rule
-  requirement         Specify required results, rules, properties, and restrictions
-                      dotspec docs requirement
-  quality-attribute   Adopt a quality attribute for a system, blank or from a quality model
-                      dotspec docs quality-attribute
-  quality-model       Define reusable quality attributes for systems to adopt
-                      dotspec docs quality-model
+## Context
+
+- [`dotspec new system`](/cli/new-system) — Describe a system's purpose, scope, and context. See `dotspec docs system`.
+- [`dotspec new domain`](/cli/new-domain) — Define an area of business activity. See `dotspec docs domain`.
+- [`dotspec new job`](/cli/new-job) — Define jobs to be done (JTBDs). See `dotspec docs job`.
+- [`dotspec new rule`](/cli/new-rule) — State what governs a decision independently of its enforcement. See `dotspec docs rule`.
+
+## Functionality
+
+- [`dotspec new feature`](/cli/new-feature) — Describe what a feature enables and why it matters. See `dotspec docs feature`.
+- [`dotspec new use-case`](/cli/new-use-case) — Describe actor goals and interactions with a system. See `dotspec docs use-case`.
+
+## Requirements
+
+- [`dotspec new requirement`](/cli/new-requirement) — Specify required results, rules, properties, and restrictions. See `dotspec docs requirement`.
+- [`dotspec new quality-attribute`](/cli/new-quality-attribute) — Adopt a quality attribute for a system, blank or from a quality model. See `dotspec docs quality-attribute`.
+- [`dotspec new quality-model`](/cli/new-quality-model) — Define reusable quality attributes for systems to adopt. See `dotspec docs quality-model`.
+
+## Design
+
+- [`dotspec new concept`](/cli/new-concept) — Describe purposeful product behavior through state and actions. See `dotspec docs concept`.
+- [`dotspec new component`](/cli/new-component) — Describe a part of a system and its responsibilities. See `dotspec docs component`.
 
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for new |
 
 See [global flags](/cli/overview) for options available to every command.
-
-## Choose a command
-
-- [dotspec new component](/cli/new-component) — Create a component specification
-- [dotspec new concept](/cli/new-concept) — Create a concept specification
-- [dotspec new domain](/cli/new-domain) — Create a domain specification
-- [dotspec new feature](/cli/new-feature) — Create a feature specification
-- [dotspec new job](/cli/new-job) — Create a job specification
-- [dotspec new quality-attribute](/cli/new-quality-attribute) — Create a quality-attribute specification
-- [dotspec new quality-model](/cli/new-quality-model) — Create a quality-model specification
-- [dotspec new requirement](/cli/new-requirement) — Create a requirement specification
-- [dotspec new rule](/cli/new-rule) — Create a rule specification
-- [dotspec new system](/cli/new-system) — Create a system specification
-- [dotspec new use-case](/cli/new-use-case) — Create a use-case specification

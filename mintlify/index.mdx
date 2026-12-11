@@ -1,33 +1,79 @@
 ---
-title: "dotspec"
-description: "dotspec helps you develop and manage durable software specifications in Markdown alongside your application code."
-keywords: ["product specification", "requirements", "Markdown"]
-mode: "custom"
+title: "Software requirements that live with your code."
+description: "Write specifications in Markdown. Link requirements to the features and components they govern, and track how each one is verified."
+mode: "center"
 ---
+
+import InstallAlpha from "/snippets/install-alpha.mdx";
 
 <div className="ds-home">
   <div className="ds-intro">
-    <img src="/logo/favicon.svg" width="52" height="52" alt="" />
-    <h1>Keep intent in sight.</h1>
-    <p>dotspec helps you develop and manage durable software specifications in Markdown alongside your application code.</p>
+    <p>dotspec builds a browsable specification from the requirements, contracts, models and tests in your repository.</p>
     <div className="ds-actions">
       <a className="ds-primary" href="/get-started/first-requirement">Get started <span aria-hidden="true">→</span></a>
-      <a href="/get-started/overview">Read the docs</a>
+      <a href="#see-dotspec-in-action">Explore an example</a>
     </div>
   </div>
-  <section className="ds-example" aria-labelledby="personal-task-list-example">
-    <div>
-      <h2 id="personal-task-list-example">A promise in the Personal task list</h2>
-      <p>After a restart, my open errands are still open and my completed errands are still completed.</p>
-      <a className="ds-story-link" href="/examples/restart">Read the worked example <span aria-hidden="true">→</span></a>
-    </div>
-    <div className="ds-links">
-      <p className="ds-label">Feature</p>
-      <div><a href="/examples/todo/features/pick-up-where-i-left-off">Pick up where I left off</a></div>
-      <p className="ds-label">Requirement</p>
-      <div><a href="/examples/todo/requirements/preserve-tasks-across-restart">Preserve tasks across restart</a></div>
-      <p className="ds-label">Verification</p>
-      <div><a href="/examples/todo/requirements/preserve-tasks-across-restart#verification">Restart acceptance test</a></div>
-    </div>
-  </section>
 </div>
+
+## What you can do with dotspec
+
+<Columns cols={2}>
+  <Card title="Define expected behavior" icon="pen-line" href="/guides/write-effective-requirements">
+    Turn a stakeholder’s expectation into a requirement with a clear pass or fail condition.
+  </Card>
+  <Card title="Understand what to build" icon="book-open" href="/guides/find-a-requirement">
+    Follow a feature to its requirements, constraints and open questions.
+  </Card>
+  <Card title="Assess the impact of a change" icon="code-branch" href="/guides/identify-affected-requirements">
+    Find other features and components that depend on the behavior you plan to change.
+  </Card>
+  <Card title="Review verification results" icon="list-check" href="/guides/interpret-results">
+    See what was checked, on which revision, and where evidence is still missing.
+  </Card>
+</Columns>
+
+## See dotspec in action
+
+Follow a feature through the To-do app’s generated specification.
+
+<section className="ds-preview" aria-label="Task search feature">
+  <div className="ds-path">
+    <a href="/examples/todo/personal-task-list">Personal task list</a>
+    <span aria-hidden="true">›</span>
+    <a href="/examples/todo/personal-task-list#features">Features</a>
+  </div>
+  <div className="ds-feature">
+    <div>
+      <h3>Task search</h3>
+      <p>Find open, waiting and completed tasks across lists by part of their title.</p>
+      <a href="/examples/todo/features/task-search">Open feature report <span aria-hidden="true">→</span></a>
+    </div>
+    <div className="ds-related">
+      <span>Use case</span>
+      <a href="/examples/todo/use-cases/find-a-task-i-filed-earlier">Find a task I filed earlier</a>
+      <span>Requirements</span>
+      <a href="/examples/todo/requirements/find-tasks-across-lists">Find tasks across lists</a>
+      <a href="/examples/todo/requirements/identify-and-change-a-task-by-keyboard">Identify and change a task by keyboard</a>
+    </div>
+  </div>
+</section>
+
+[Trace this feature to its tests →](/guides/trace-a-feature)
+
+## Get started
+
+Install the dotspec CLI for your platform. [Other installation methods](/get-started/install)
+
+<InstallAlpha />
+
+In an empty directory, create a system and its first requirement.
+
+```sh wrap
+dotspec init "Personal task list"
+dotspec new requirement find-tasks-across-lists
+```
+
+Edit the two Markdown drafts, then run `dotspec build` to generate the specification. Run `dotspec check` to find errors and outdated reports.
+
+[Follow the step-by-step quickstart →](/get-started/first-requirement)

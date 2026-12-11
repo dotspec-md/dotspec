@@ -1,0 +1,69 @@
+---
+title: "Find a decision without knowing the repository layout"
+---
+
+{/* Generated from specification/requirements/find-a-decision-without-knowing-the-repository-layout.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+The reader must be able to follow named links from a system report to a relevant requirement, identify when it applies and reach its editable source without a repository search, diagram or pointer device.
+
+</div>
+
+## Applies to
+
+**Targets:** [Report publisher](</examples/dotspec/components/report-publisher/report-publisher>).
+
+### Conditions
+
+A reader has the current system report in a Markdown viewer with heading and link navigation. The reader can open repository files and has no prior knowledge of the source layout.
+
+## Criterion
+
+For Booking desk, follow the requirement title, find the prior confirmation condition and identify both outcomes. Open **View source** at the original heading. For dotspec, start with Verification results, find the rule for a missing observation and reach a named verification procedure. Each route must work from the textual headings and links alone.
+
+## Rationale
+
+A clerk reviewing the wording and an implementer looking for the file to edit can start from the same page.
+
+## Evidence
+
+The automated route check verifies the link destinations and visible text. The [reader exercise](<https://github.com/dotspec-md/dotspec/blob/main/docs/maintainers/reader-exercise.md#review-a-booking-promise>) tests whether an unfamiliar reader can discover and interpret them using their usual tools. Passing the route check alone leaves that question open.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time finding the governing source](</examples/dotspec/jobs/work-out-which-behavior-to-implement#less-time-finding-the-governing-source>).
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Follow the published decision and evidence links](<https://github.com/dotspec-md/dotspec/blob/main/scripts/check-specification/reader.py#L21>)
+- [Review a booking promise from the report](<https://github.com/dotspec-md/dotspec/blob/main/docs/maintainers/reader-exercise.md#review-a-booking-promise>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Specification reports](</examples/dotspec/features/specification-reports>)
+
+**Quality attribute**
+
+- [Accessibility](</examples/dotspec/quality/usability/accessibility/accessibility>)
+- [Usability](</examples/dotspec/quality/usability/usability>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/quality/usability/find-decision.requirement.spec.md#find-a-decision-without-knowing-the-repository-layout>)

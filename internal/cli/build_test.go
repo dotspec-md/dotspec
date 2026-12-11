@@ -564,7 +564,7 @@ func TestSystemContextSectionsStandAlone(t *testing.T) {
 	page := build()
 	_, nav, found := strings.Cut(page, "<summary>On this page</summary>")
 	nav, _, _ = strings.Cut(nav, "</details>")
-	if !found || strings.Contains(nav, "**Behavior**") || strings.Contains(nav, "**Design**") {
+	if !found || strings.TrimSpace(nav) != "**Context**\\\n[Purpose](<#purpose>)\\\n[Environment](<#environment>)\n\n**Requirements**\\\n[Requirements](<#requirements>)" {
 		t.Fatalf("unexpected groups in sparse system navigation: %s", nav)
 	}
 	for _, title := range []string{"Scope", "Out of scope", "Assumptions", "Constraints"} {

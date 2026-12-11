@@ -12,12 +12,13 @@ Represents inspected material as a source-backed snapshot and resolves the relat
 <details>
 <summary>On this page</summary>
 
-- [Responsibilities](<#responsibilities>)
-- [Domain responsibilities](<#domain-responsibilities>)
-- [Scope](<#scope>)
-- [Architecture](<#architecture>)
-- [Contracts](<#contracts>)
-- [Implementation](<#implementation>)
+**Context**\
+[Responsibilities](<#responsibilities>) · [Domain responsibilities](<#domain-responsibilities>) · [Scope](<#scope>)
+
+**Design**\
+[Architecture](<#architecture>) · [Contracts](<#contracts>)
+
+[Implementation](<#implementation>)
 
 </details>
 
@@ -30,7 +31,7 @@ Represents inspected material as a source-backed snapshot and resolves the relat
 
 ## Responsibilities
 
-Represent each [subject](<../../concepts/specification-subject.concept.spec-report.md>) and its [declared relationships](<../../concepts/specification-relationship.concept.spec-report.md>). Retain [source locations and unresolved content](<../../requirements/model-source-fidelity.requirement.spec-report.md>). Distinguish the declaring owner, the selected system and the parts a requirement applies to. Resolve domain assessments from the perspective of each system. Validate saved representations and identify the native sources and procedures declared for each subject.
+Represent each [subject](<../../concepts/specification-subject.concept.spec-report.md>) and its [declared relationships](<../../concepts/specification-relationship.concept.spec-report.md>). Retain [source locations and unresolved content](<../../requirements/model-source-fidelity.requirement.spec-report.md>). Distinguish the declaring owner, the selected system and the parts a requirement applies to. Resolve domain assessments from the perspective of each system. Define the [reading groups](<../../requirements/find-authoring-guidance-in-the-installed-cli.requirement.spec-report.md>) for all independently authored document types, including reusable quality models. Keep this navigation separate from relationships in a snapshot. Validate saved representations and identify the native sources and procedures declared for each subject.
 
 ## Domain responsibilities
 

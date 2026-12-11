@@ -1,0 +1,170 @@
+---
+title: "Agree on what a change should do"
+---
+
+{/* Generated from specification/jobs/develop-requirements.job.spec-report.md by mise run generate. */}
+
+## Job
+
+Reach an agreement that lets the people affected and the people building the change predict the same results for the cases that matter.
+
+## Performer
+
+A [contributor](</examples/dotspec/dotspec#contributor>) working with [product stakeholders](</examples/dotspec/dotspec#product-stakeholder>) and [implementers](</examples/dotspec/dotspec#implementer>).
+
+## Situation
+
+A hotel asks us to prevent double bookings. Everyone agrees that two guests cannot have the same room. We haven’t discussed what to tell the second guest or what happens to the first guest’s confirmation.
+
+## Supports
+
+<div className="spec-relation">
+
+[Catch misunderstandings before building](</examples/dotspec/goals#catch-misunderstandings-before-building>).
+
+</div>
+
+## Steps
+
+### Find out whose problem we are solving
+
+
+Ask the clerk to walk through the last time two guests wanted the same room. What had the hotel already promised? Who had to put things right?
+
+**Applies here**
+
+- [Earlier discovery of missing needs](<#earlier-discovery-of-missing-needs>)
+
+### Draw the boundary
+
+
+Choose a case we can decide now. One guest has received confirmation before the second request arrives. Two requests arriving at the same instant raise a separate question.
+
+**Applies here**
+
+- [Earlier discovery of missing needs](<#earlier-discovery-of-missing-needs>)
+- [Fewer assumptions mistaken for decisions](<#fewer-assumptions-mistaken-for-decisions>)
+
+**Supported by**
+
+- [Start a specification project](</examples/dotspec/use-cases/start-specification-project>)
+
+### Describe an acceptable result
+
+
+State what each guest can expect. Identify something we can observe afterward. The second guest gets a decline and the reservation list still contains the first guest’s booking.
+
+**Applies here**
+
+- [Fewer conflicting interpretations](<#fewer-conflicting-interpretations>)
+
+**Supported by**
+
+- [Adopt a quality attribute for a system](</examples/dotspec/use-cases/adopt-quality-attribute>)
+- [Create a specification draft](</examples/dotspec/use-cases/create-specification>)
+
+### Evaluate the requirements
+
+
+Ask the clerk and the implementer independently what the desk should do. Try an alternative that could satisfy the words and still leave a guest stranded. Check other policies for conflicting instructions.
+
+**Applies here**
+
+- [Earlier detection of conflicts](<#earlier-detection-of-conflicts>)
+- [Fewer conflicting interpretations](<#fewer-conflicting-interpretations>)
+
+**Supported by**
+
+- [Check specifications before committing](</examples/dotspec/use-cases/check-specifications>)
+
+### Settle differences and share the decision
+
+
+Agree on the response and what must remain true afterward. Leave an unanswered question with the person who can settle it. Make clear whether work can proceed while that question is open.
+
+**Applies here**
+
+- [Earlier detection of conflicts](<#earlier-detection-of-conflicts>)
+- [Fewer assumptions mistaken for decisions](<#fewer-assumptions-mistaken-for-decisions>)
+
+## Outcomes
+
+### Earlier discovery of missing needs
+
+
+Reduce the chance that the team first learns about an affected person’s needs after implementation has begun.
+
+**Supported by**
+
+- [Authoring handbook](</examples/dotspec/features/authoring-handbook>)
+- [Open a worked requirement on first run](</examples/dotspec/requirements/open-a-worked-requirement-on-first-run>)
+- [Review proposed product behavior](</examples/dotspec/use-cases/review-behavior>)
+- [Specification reports](</examples/dotspec/features/specification-reports>)
+- [Surface unresolved decisions across the project](</examples/dotspec/requirements/surface-unresolved-decisions-across-the-project>)
+
+#### Applies to
+
+[Find out whose problem we are solving](<#find-out-whose-problem-we-are-solving>) and [Draw the boundary](<#draw-the-boundary>).
+
+### Fewer conflicting interpretations
+
+
+Reduce the chance that two people working from the same agreement predict different results for the same case.
+
+**Supported by**
+
+- [Authoring handbook](</examples/dotspec/features/authoring-handbook>)
+- [Document a product decision](</examples/dotspec/use-cases/document-decision>)
+- [Find authoring guidance in the installed CLI](</examples/dotspec/requirements/find-authoring-guidance-in-the-installed-cli>)
+- [Look up a term in its defining context](</examples/dotspec/requirements/look-up-a-term-in-its-defining-context>)
+- [Prepare a change for review](</examples/dotspec/use-cases/prepare-specifications>)
+- [Quality models](</examples/dotspec/features/quality-models>)
+- [Repeated inspections produce equivalent reports](</examples/dotspec/requirements/repeatable-inspection>)
+- [Reuse a quality definition in a system](</examples/dotspec/requirements/reuse-a-quality-definition-in-a-system>)
+- [Review proposed product behavior](</examples/dotspec/use-cases/review-behavior>)
+- [Specification templates](</examples/dotspec/features/specification-templates>)
+- [Start an editable specification in the chosen format](</examples/dotspec/requirements/start-an-editable-specification-in-the-chosen-format>)
+
+#### Applies to
+
+[Describe an acceptable result](<#describe-an-acceptable-result>) and [Evaluate the requirements](<#evaluate-the-requirements>).
+
+### Earlier detection of conflicts
+
+
+**ID:** OUT-009
+
+Reduce the chance that the team starts work with two commitments it cannot keep together.
+
+**Supported by**
+
+- [Check specifications before committing](</examples/dotspec/use-cases/check-specifications>)
+
+#### Applies to
+
+[Evaluate the requirements](<#evaluate-the-requirements>) and [Settle differences and share the decision](<#settle-differences-and-share-the-decision>).
+
+### Fewer assumptions mistaken for decisions
+
+
+Reduce the chance that someone starts work believing the team settled a question it left open.
+
+**Supported by**
+
+- [Advice permits a successful check](</examples/dotspec/requirements/advice-permits-success>)
+- [Distinguish governing sources from contextual references](</examples/dotspec/requirements/distinguish-governing-sources-from-contextual-references>)
+- [Identify an unresolved decision](</examples/dotspec/use-cases/identify-open-decision>)
+- [Specification templates](</examples/dotspec/features/specification-templates>)
+- [Surface unresolved decisions across the project](</examples/dotspec/requirements/surface-unresolved-decisions-across-the-project>)
+
+#### Applies to
+
+[Draw the boundary](<#draw-the-boundary>) and [Settle differences and share the decision](<#settle-differences-and-share-the-decision>).
+
+## Evidence
+
+The [booking desk exercise](</get-started/write-a-requirement>) illustrates the job. The steps and outcomes are hypotheses. Ask a contributor about the last request two people interpreted differently. When did they notice, and what helped them reach agreement?
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/jobs/develop-requirements.job.spec.md#agree-on-what-a-change-should-do>)

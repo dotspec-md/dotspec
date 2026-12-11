@@ -1,0 +1,64 @@
+---
+title: "Locate the reference that needs correction"
+---
+
+{/* Generated from specification/requirements/locate-the-reference-that-needs-correction.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+The finding must identify the referring location and the address that failed so the contributor can correct the reference from the report.
+
+</div>
+
+## Applies to
+
+**Targets:** [Source inspection](</examples/dotspec/components/source-inspection/source-inspection>) and [Command line](</examples/dotspec/components/command-line/command-line>).
+
+### Conditions
+
+A contributor checks a readable source containing a relative reference to a missing file or a supported definition that has been renamed.
+
+## Criterion
+
+Place a valid link beside a broken one. Identify the source path and occurrence of the broken link. In text output, show the finding before the summary, identify the missing target and exclude that missing file from the list of existing context files. For a renamed definition, identify the missing definition as well as the referring file. Restore the target and repeat the check to confirm the finding clears.
+
+## Rationale
+
+Telling a maintainer that a contract is missing leaves them guessing which of its callers still uses an old name.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time finding affected decisions](</examples/dotspec/jobs/manage-requirements#less-time-finding-affected-decisions>).
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Find the referring source and distinguish missing context](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/check_test.go#L49>)
+- [Find a renamed scenario in a suite](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/catalog.txtar>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Specification checks](</examples/dotspec/features/specification-checks>)
+
+**Quality attribute**
+
+- [Diagnosability](</examples/dotspec/quality/usability/diagnosability/diagnosability>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/quality/usability/diagnosability/locate-finding.requirement.spec.md#locate-the-reference-that-needs-correction>)

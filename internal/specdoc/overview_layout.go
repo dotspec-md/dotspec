@@ -1,6 +1,10 @@
 package specdoc
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/dotspec-md/dotspec/internal/specfile"
+)
 
 // Shared section definitions bind authored content and directory membership.
 // Each layout takes value copies and supplies their order, nesting and navigation.
@@ -20,7 +24,6 @@ var (
 
 var overviewReferences = []overviewSection{
 	{title: "Adopts", level: 2, sources: []string{"adopts"}},
-	{title: "Contracts", collection: "Contracts", level: 2, sources: []string{"contracts"}},
 	{title: "Implementation", level: 2, sources: []string{"implementation"}},
 	{title: "Open questions", level: 2, sources: []string{"open_questions"}},
 	{title: "Glossary", level: 2, sources: []string{"glossary"}},
@@ -35,40 +38,70 @@ func overviewDirectory(kind string, sources ...string) overviewSection {
 	return overviewSection{title: title, collection: title, level: 2, sources: sources}
 }
 
-// Only top-level sections have entries in the navigation map.
-func navGroup(label string, sections ...overviewSection) []overviewSection {
-	for i := range sections {
-		if sections[i].level == 2 {
-			sections[i].group = label
+// The model orders the document types. An overview also places inline material
+// beside the type that describes it, with a second row for the system boundary.
+func overviewOutline(s *subject, architecture []overviewSection) []overviewSection {
+	system := s.kind() == "System"
+	var boundary []overviewSection
+	if system {
+		contextField := func(field string, level int) overviewSection {
+			return overviewSection{title: sentenceCase(strings.ReplaceAll(field, "_", " ")), level: level, sources: []string{field}, omitEmptyPassages: true}
+		}
+		boundary = []overviewSection{
+			contextField("scope", 2), contextField("out_of_scope", 3), domains, contributions,
+			contextField("environment", 2), contextField("assumptions", 2), contextField("constraints", 2),
 		}
 	}
-	return sections
-}
 
-func systemOutline(architecture []overviewSection) []overviewSection {
 	sections := []overviewSection{overviewLead}
-	sections = append(sections, navGroup("Intent", purpose, overview, goals, contributions, stakeholders, overviewDirectory("Job"))...)
-	contextField := func(field string, level int) overviewSection {
-		return overviewSection{title: sentenceCase(strings.ReplaceAll(field, "_", " ")), level: level, sources: []string{field}, omitEmptyPassages: true}
+	for _, group := range specfile.SpecificationGroups() {
+		var first, second []overviewSection
+		for _, class := range group.Members {
+			switch class {
+			case "System":
+				first = append(first, purpose, overview)
+				if system {
+					first = append(first, goals, stakeholders)
+				} else {
+					first = append(first,
+						overviewSection{title: "Responsibilities", level: 2, sources: []string{"responsibilities"}},
+						contributions,
+						overviewSection{title: "Scope", level: 2, sources: []string{"boundary_description", "out_of_scope"}},
+					)
+				}
+			case "Domain":
+				second = append(second, boundary...)
+			case "Job", "Rule", "UseCase", "Requirement":
+				directory := overviewDirectory(class)
+				// Component collections have their own index unless a native
+				// declaration needs a home in the overview.
+				idx := s.indexes[directory.collection]
+				if system || idx != nil && idx.hasDeclarations {
+					if system && class == "Rule" {
+						second = append(second, directory)
+					} else {
+						first = append(first, directory)
+					}
+				}
+			case "Feature":
+				first = append(first, features)
+			case "SystemQualityAttribute":
+				first = append(first, qualityAttributes)
+			case "QualityModel":
+				// Reusable models are linked from the system footer.
+			case "Concept":
+				first = append(first, concepts, synchronizations)
+			case "Component":
+				first = append(first, architecture...)
+				first = append(first, overviewSection{title: "Contracts", collection: "Contracts", level: 2, sources: []string{"contracts"}})
+			}
+		}
+		for row, items := range [][]overviewSection{first, second} {
+			for _, item := range items {
+				item.group, item.row = group.Title, row
+				sections = append(sections, item)
+			}
+		}
 	}
-	sections = append(sections, navGroup("Context",
-		contextField("scope", 2), contextField("out_of_scope", 3), domains,
-		contextField("environment", 2), contextField("assumptions", 2), contextField("constraints", 2),
-		overviewDirectory("Rule"),
-	)...)
-	sections = append(sections, navGroup("Behavior", features, overviewDirectory("UseCase"))...)
-	sections = append(sections, qualityAttributes, overviewDirectory("Requirement"))
-	sections = append(sections, navGroup("Design", concepts, synchronizations)...)
-	return append(sections, navGroup("Design", architecture...)...)
-}
-
-func componentOutline(architecture []overviewSection) []overviewSection {
-	sections := []overviewSection{
-		overviewLead, purpose, overview,
-		{title: "Responsibilities", level: 2, sources: []string{"responsibilities"}},
-		contributions,
-		{title: "Scope", level: 2, sources: []string{"boundary_description", "out_of_scope"}},
-	}
-	sections = append(sections, architecture...)
-	return append(sections, features, concepts, synchronizations, qualityAttributes)
+	return append(sections, overviewReferences...)
 }

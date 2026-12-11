@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/dotspec-md/dotspec/docs"
+	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
 // A Topic groups destinations in editorial order. The first is the starting
@@ -136,6 +137,45 @@ func indexTopics(entries []Topic, references ...Destination) (catalog, error) {
 
 func Topics() []Topic {
 	return slices.Clone(handbook.ordered)
+}
+
+// TopicGroup is a section of the printed handbook index.
+type TopicGroup struct {
+	Title  string
+	Topics []Topic
+}
+
+// TopicGroups preserves the editorial order of tasks and references around
+// the block of authoring topics, whose reading order comes from the model.
+func TopicGroups() []TopicGroup {
+	var tasks TopicGroup
+	more := TopicGroup{Title: "More resources"}
+	section := &tasks
+	for _, topic := range handbook.ordered {
+		if topic.AuthoringSection != "" {
+			section = &more
+			continue
+		}
+		section.Topics = append(section.Topics, topic)
+	}
+	groups := append([]TopicGroup{tasks}, AuthoringTopics()...)
+	if len(more.Topics) > 0 {
+		groups = append(groups, more)
+	}
+	return groups
+}
+
+// AuthoringTopics returns the handbook page for each type in model order.
+func AuthoringTopics() []TopicGroup {
+	var groups []TopicGroup
+	for _, group := range specfile.SpecificationGroups() {
+		section := TopicGroup{Title: group.Title}
+		for _, kind := range group.Kinds() {
+			section.Topics = append(section.Topics, handbook.topics[kind])
+		}
+		groups = append(groups, section)
+	}
+	return groups
 }
 
 func HasRule(rule string) bool { return handbook.rules[rule] != "" }

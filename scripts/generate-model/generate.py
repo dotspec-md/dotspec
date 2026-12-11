@@ -202,11 +202,41 @@ def make_catalog(view: Any, raw_model: dict[str, Any], model_bytes: bytes) -> di
             apply_relationship_defaults(str(slot.name), shape, categories)
             record["slots"][str(slot.name)] = shape
         result["classes"][str(name)] = record
+    result["specification_groups"] = specification_groups(result["classes"], raw_model["enums"]["SpecificationGroup"])
     validate_groups(result)
     validate_annotations(result)
     validate_relationships(result)
     result["projections"] = projection_paths(result, raw_model)
     return result
+
+
+def specification_groups(classes: dict[str, Any], enum: dict[str, Any]) -> list[dict[str, Any]]:
+    """Partition the authored roots for readers independently of semantic subsets."""
+    values = enum["permissible_values"]
+    members: dict[str, dict[int, str]] = {key: {} for key in values}
+    for name, cls in classes.items():
+        annotations = cls["annotations"]
+        if cls["abstract"] or "AuthoredDocumentRoot" not in cls["ancestors"]:
+            if {"specification_group", "specification_order"} & annotations.keys():
+                raise ValueError(f"{name}: only concrete authored roots have a specification group")
+            continue
+        key = annotations.get("specification_group")
+        if key not in members:
+            raise ValueError(f"{name}: missing or unknown specification_group {key!r}")
+        rank = annotations.get("specification_order", "")
+        if not rank.isdecimal() or int(rank) < 1 or int(rank) in members[key]:
+            raise ValueError(f"{name}: expected a unique positive specification_order in {key}")
+        members[key][int(rank)] = name
+
+    groups = []
+    for key, value in values.items():
+        if not members[key]:
+            raise ValueError(f"{key}: empty specification group")
+        groups.append({
+            "name": key, "title": value["title"], "description": value["description"],
+            "members": [name for _, name in sorted(members[key].items())],
+        })
+    return groups
 
 
 def validate_annotations(catalog: dict[str, Any]) -> None:
@@ -255,6 +285,24 @@ def escape(value: Any) -> str:
     return " ".join(str(value).split()).replace("|", "\\|")
 
 
+def group_navigation(groups: list[dict[str, Any]]) -> list[str]:
+    lines = [
+        "## Specification groups", "",
+        "Each concrete [authored document root](#authoreddocumentroot) has one place in the "
+        "handbook. A type can still belong to several semantic subsets. "
+        "The group is metadata on the class and adds no field to a document.", "",
+        "```mermaid", "flowchart LR",
+    ]
+    for group in groups:
+        members = "<br/>".join(group["members"])
+        lines.append(f'  {group["name"]}["{group["title"]}"] --> {group["name"]}Types["{members}"]')
+    lines += ["```", "", "| Group | Reader’s question | Document types |", "| --- | --- | --- |"]
+    for group in groups:
+        links = ", ".join(f"[{name}](#{name.lower()})" for name in group["members"])
+        lines.append(f'| {group["title"]} | {group["description"]} | {links} |')
+    return lines + [""]
+
+
 def reference_markdown(catalog: dict[str, Any], raw_model: dict[str, Any]) -> bytes:
     """A complete lookup surface generated from the same induced-slot catalog."""
     lines = [
@@ -273,7 +321,7 @@ def reference_markdown(catalog: dict[str, Any], raw_model: dict[str, Any]) -> by
         escape(catalog["annotations"].get("graph_rules", "")), "",
         "## Classes", "",
     ]
-    lines[-2:] = subset_navigation(catalog) + ["## Classes", ""]
+    lines[-2:] = group_navigation(catalog["specification_groups"]) + subset_navigation(catalog) + ["## Classes", ""]
     for name, cls in catalog["classes"].items():
         lines += [f"### {name}", "", escape(cls["description"]), ""]
         lines += ["Subsets: " + ", ".join(f"`{s}`" for s in cls["subsets"]) + ".", ""]

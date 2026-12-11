@@ -12,11 +12,13 @@ Coordinates task changes and assembles the views served through the task list fo
 <details>
 <summary>On this page</summary>
 
-- [Responsibilities](<#responsibilities>)
-- [Scope](<#scope>)
-- [Architecture](<#architecture>)
-- [Contracts](<#contracts>)
-- [Implementation](<#implementation>)
+**Context**\
+[Responsibilities](<#responsibilities>) · [Scope](<#scope>)
+
+**Design**\
+[Architecture](<#architecture>) · [Contracts](<#contracts>)
+
+[Implementation](<#implementation>)
 
 </details>
 

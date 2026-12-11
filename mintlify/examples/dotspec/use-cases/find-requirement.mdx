@@ -1,0 +1,100 @@
+---
+title: "Find the requirement governing a behavior"
+---
+
+{/* Generated from specification/use-cases/find-requirement.use-case.spec-report.md by mise run generate. */}
+
+## Goal
+
+Identify the promise a change must preserve and what the implementer can choose.
+
+## Primary actor
+
+[Implementer](</examples/dotspec/dotspec#implementer>).
+
+## Trigger
+
+The booking desk team wants to suggest another room when the requested room is taken.
+
+## Preconditions
+
+The implementer has the project’s reports for the intended revision.
+
+## Main success scenario
+
+
+1. The implementer finds the booking behavior in the system’s [requirements directory](</examples/dotspec/requirements/navigate-the-generated-specification>).
+2. The implementer reads the condition and criterion together. A confirmation exists before the new request arrives.
+3. The implementer follows the [source link](</examples/dotspec/requirements/locate-the-editable-source-of-a-passage>) and checks which statements govern the decision.
+4. The implementer explains that an offer can accompany the decline, but replacing the original reservation would break the promise.
+
+## Extensions
+
+[A contract governs the response](<#a-contract-governs-the-response>) · [The example gives more detail than the promise](<#the-example-gives-more-detail-than-the-promise>) · [The sources disagree](<#the-sources-disagree>)
+
+### A contract governs the response
+
+
+#### Handling
+
+At step 3, the report names an external suite. The implementer [locates the executable specification](</examples/dotspec/use-cases/locate-executable-specification>) and resumes at step 4.
+
+### The example gives more detail than the promise
+
+
+#### Handling
+
+At step 3, the example names Room 12. The implementer [distinguishes illustration from authority](</examples/dotspec/requirements/distinguish-governing-sources-from-contextual-references>) and checks the general wording before applying it to Room 14.
+
+### The sources disagree
+
+
+#### Handling
+
+At step 3, the implementer flags both passages and asks the contributor to resolve the difference. The choice remains open.
+
+## Success guarantees
+
+The implementer can point to the applicable condition and criterion and explain one acceptable change and one violation.
+
+## Minimal guarantees
+
+The implementer can identify gaps in the available material without treating examples as agreed constraints.
+
+## System boundary
+
+The dotspec reports and the sources they link to. The team makes the decision outside dotspec.
+
+## Goal level
+
+User task (sea level).
+
+## Sequence
+
+Representative. An implementer who knows the source can start there and follow references back to the behavior that depends on it.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time finding the governing source](</examples/dotspec/jobs/work-out-which-behavior-to-implement#less-time-finding-the-governing-source>) and [Fewer accidental constraints](</examples/dotspec/jobs/work-out-which-behavior-to-implement#fewer-accidental-constraints>).
+
+</div>
+
+## Authority
+
+The [governing source](</examples/dotspec/requirements/identify-the-governing-source-of-a-decision>) supplies the decision. A successful check alone cannot establish its meaning.
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Specification catalog](</examples/dotspec/features/specification-catalog>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/use-cases/find-requirement.use-case.spec.md#find-the-requirement-governing-a-behavior>)

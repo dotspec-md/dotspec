@@ -12,6 +12,7 @@ import (
 	"github.com/dotspec-md/dotspec/internal/qualitymodel"
 	"github.com/dotspec-md/dotspec/internal/requirement"
 	"github.com/dotspec-md/dotspec/internal/rule"
+	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/dotspec-md/dotspec/internal/system"
 	"github.com/dotspec-md/dotspec/internal/usecase"
 )
@@ -38,7 +39,7 @@ func ordinary(create func(string, string) (string, error)) func(string, string, 
 	return func(dir, slug string, _ DraftOptions) (string, error) { return create(dir, slug) }
 }
 
-// Definitions returns fresh definitions in authoring order.
+// Definitions returns the built-in policies. The model supplies reading order.
 func Definitions() []Definition {
 	return []Definition{
 		{
@@ -67,7 +68,7 @@ func Definitions() []Definition {
 		},
 		{
 			Type: system.FeatureCheckType(), precedence: 4, FrontmatterFields: system.FeatureForm.FrontmatterFields,
-			Description: "Group stakeholder-visible behavior", Plural: "features",
+			Description: "Describe what a feature enables and why it matters", Plural: "features",
 			heading: heading(system.ReadFeature, func(s *system.Feature) string { return s.Name }),
 			Create:  ordinary(system.InitFeature),
 		},
@@ -122,6 +123,28 @@ func Definitions() []Definition {
 			Create:  func(dir, value string, o DraftOptions) (string, error) { return qualitymodel.Init(dir, value, o.From) },
 		},
 	}
+}
+
+// AuthoringGroup presents the commands for one group of document types.
+type AuthoringGroup struct {
+	Title       string
+	Definitions []Definition
+}
+
+func AuthoringGroups() []AuthoringGroup {
+	byName := map[string]Definition{}
+	for _, def := range Definitions() {
+		byName[def.Layout.Kind] = def
+	}
+	var groups []AuthoringGroup
+	for _, group := range specfile.SpecificationGroups() {
+		section := AuthoringGroup{Title: group.Title}
+		for _, kind := range group.Kinds() {
+			section.Definitions = append(section.Definitions, byName[kind])
+		}
+		groups = append(groups, section)
+	}
+	return groups
 }
 
 // All is the inspection projection of the same definitions.

@@ -1,6 +1,6 @@
 # dotspec
 
-dotspec helps teams record what their software must do and why. Write requirements in Markdown alongside your code. The CLI builds one specification where readers can follow a promise to the model or contract that defines it, or to the test that checks it.
+Write software requirements in Markdown alongside your code. dotspec builds a browsable specification from your repository. Follow a feature to the requirements it groups, the contracts that define its behavior and the tests that check it.
 
 ## Install the alpha
 
@@ -23,13 +23,13 @@ The installer prints the installed version. From a directory where you keep proj
 dotspec init --example booking-desk
 ```
 
-Open the requirement report named in the output to see what the booking desk promises when two guests request the same room. [Change the promise](https://dotspec.md/get-started/first-requirement#change-the-promise) · [Preview the finished report](examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md) · [Other install methods and installer source](https://dotspec.md/get-started/install).
+Open the requirement report named in the output to see what the booking desk must do when two guests request the same room. [Change the criterion](https://dotspec.md/get-started/first-requirement#change-the-criterion) · [Preview the finished report](examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md) · [Other install methods and installer source](https://dotspec.md/get-started/install).
 
 Already have Node.js? Run `npx dotspec@alpha docs job` to try the embedded handbook.
 
 ## What survives a restart?
 
-After the To-do app confirms a save, restarting it on the same database must preserve a waiting task’s expected reply and follow-up date. The report links to the Python function that tests this promise and shows whether a matching result has been recorded. [Read the requirement](examples/todo/specs/requirements/restart.requirement.spec.md#statement) · [Inspect the generated report](examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification) · [Run the restart example](https://dotspec.md/examples/restart#run-the-two-checks).
+After the To-do app confirms a save, restarting it on the same database must preserve a waiting task’s expected reply and follow-up date. The report links to the Python function that tests this behavior and shows whether a matching result has been recorded. [Read the requirement](examples/todo/specs/requirements/restart.requirement.spec.md#statement) · [Inspect the generated report](examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification) · [Run the restart example](https://dotspec.md/examples/restart#run-the-two-checks).
 
 ## Documentation
 

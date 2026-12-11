@@ -1,0 +1,61 @@
+---
+title: "Find direct references to a source"
+---
+
+{/* Generated from specification/requirements/find-direct-references-to-a-source.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Return the direct incoming references in the file’s enclosing project, using the invoking project for a shared file outside a project. Identify the referring subjects and occurrences.
+
+</div>
+
+## Applies to
+
+**Targets:** [Source inspection](</examples/dotspec/components/source-inspection/source-inspection>).
+
+### Conditions
+
+An inventory request for an existing file in a project, or a shared file selected from a project.
+
+## Criterion
+
+Select a suite cited in two passages. Each reference identifies where to look and the role it plays. A reference to one of those passages is not a direct reference to the suite. A complete inventory with no references and an incomplete search have distinct outcomes.
+
+The [source inventory](</reference/inspection#discover-specification-sources>) defines scope and selection.
+
+## Rationale
+
+A maintainer changing a shared contract needs a starting point for the next review.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time finding affected decisions](</examples/dotspec/jobs/manage-requirements#less-time-finding-affected-decisions>) and [Fewer overlooked dependencies](</examples/dotspec/jobs/manage-requirements#fewer-overlooked-dependencies>).
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Select a source by path and read its incoming declarations](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/sources.txtar>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Requirements traceability](</examples/dotspec/features/requirements-traceability>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/incoming-references.requirement.spec.md#find-direct-references-to-a-source>)

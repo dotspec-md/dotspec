@@ -11,12 +11,11 @@ The booking desk records room reservations for a small hotel.
 <details>
 <summary>On this page</summary>
 
-**Intent**\
-[Purpose](<#purpose>)
-
 **Context**\
+[Purpose](<#purpose>)\
 [Scope](<#scope>)
 
+**Requirements**\
 [Requirements](<#requirements>)
 
 </details>

@@ -18,6 +18,7 @@ import (
 
 	"github.com/dotspec-md/dotspec/internal/cli"
 	"github.com/dotspec-md/dotspec/internal/guide"
+	"github.com/dotspec-md/dotspec/internal/speckinds"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 )
@@ -157,18 +158,23 @@ func documentationMap() (string, error) {
 	}
 	var out strings.Builder
 	out.WriteString(intro + marker + "\n")
-	for _, topic := range guide.Topics() {
-		fmt.Fprintf(&out, "\n### %s\n\n%s Run `dotspec docs %s`.\n\n", topic.Title, topic.Description, topic.Name)
-		for _, destination := range topic.Pages {
-			target, err := filepath.Rel("docs/cli-handbook", destination.Page)
-			if err != nil {
-				return "", err
+	for _, group := range guide.TopicGroups() {
+		if group.Title != "" {
+			fmt.Fprintf(&out, "\n## %s\n", group.Title)
+		}
+		for _, topic := range group.Topics {
+			fmt.Fprintf(&out, "\n### %s\n\n%s Run `dotspec docs %s`.\n\n", topic.Title, topic.Description, topic.Name)
+			for _, destination := range topic.Pages {
+				target, err := filepath.Rel("docs/cli-handbook", destination.Page)
+				if err != nil {
+					return "", err
+				}
+				title, err := destination.PageTitle()
+				if err != nil {
+					return "", err
+				}
+				fmt.Fprintf(&out, "- [%s](%s) (%s)\n", title, filepath.ToSlash(target), destination.Form())
 			}
-			title, err := destination.PageTitle()
-			if err != nil {
-				return "", err
-			}
-			fmt.Fprintf(&out, "- [%s](%s) (%s)\n", title, filepath.ToSlash(target), destination.Form())
 		}
 	}
 	return out.String(), nil
@@ -179,7 +185,7 @@ func writeCommand(out *strings.Builder, cmd *cobra.Command) {
 		return
 	}
 	fmt.Fprintf(out, "## %s\n\n", cmd.CommandPath())
-	writeCommandBody(out, cmd)
+	writeCommandBody(out, cmd, false)
 	for _, child := range cmd.Commands() {
 		writeCommand(out, child)
 	}
@@ -189,11 +195,16 @@ func writeCommand(out *strings.Builder, cmd *cobra.Command) {
 // render them literally, including when they appear inside an example path.
 var metavar = regexp.MustCompile(`[A-Za-z0-9./_-]*<[A-Za-z0-9_-]+>[A-Za-z0-9./_-]*`)
 
-func writeCommandBody(out *strings.Builder, cmd *cobra.Command) {
+func writeCommandBody(out *strings.Builder, cmd *cobra.Command, web bool) []kindMenuGroup {
+	var groups []kindMenuGroup
 	cmd.InitDefaultHelpFlag()
 	fmt.Fprintf(out, "%s\n\n```sh\n%s\n```\n", cmd.Short, cmd.UseLine())
 	if cmd.Long != "" {
-		fmt.Fprintf(out, "\n%s\n", metavar.ReplaceAllString(strings.TrimPrefix(cmd.Long, cmd.Short+"\n\n"), "`$0`"))
+		description, _, menu := strings.Cut(cmd.Long, "\n\nKinds:\n")
+		fmt.Fprintf(out, "\n%s\n", metavar.ReplaceAllString(strings.TrimPrefix(description, cmd.Short+"\n\n"), "`$0`"))
+		if menu {
+			groups = writeKindMenu(out, cmd, web)
+		}
 	}
 	if cmd.Example != "" {
 		// Help indents examples; a fenced block needs no indent.
@@ -218,6 +229,49 @@ func writeCommandBody(out *strings.Builder, cmd *cobra.Command) {
 		})
 	}
 	out.WriteByte('\n')
+	return groups
+}
+
+type kindMenuGroup struct {
+	title    string
+	commands []*cobra.Command
+}
+
+// Use the same visible commands for links and the website sidebar.
+func writeKindMenu(out *strings.Builder, cmd *cobra.Command, web bool) []kindMenuGroup {
+	children := map[string]*cobra.Command{}
+	for _, child := range cmd.Commands() {
+		if !child.Hidden {
+			children[child.Name()] = child
+		}
+	}
+	var groups []kindMenuGroup
+	for _, group := range speckinds.AuthoringGroups() {
+		section := kindMenuGroup{title: group.Title}
+		for _, def := range group.Definitions {
+			child := children[def.Layout.Kind]
+			if child == nil {
+				continue
+			}
+			if len(section.commands) == 0 {
+				heading := "###"
+				if web {
+					heading = "##"
+				}
+				fmt.Fprintf(out, "\n%s %s\n\n", heading, group.Title)
+			}
+			section.commands = append(section.commands, child)
+			target := "#" + strings.ReplaceAll(child.CommandPath(), " ", "-")
+			if web {
+				target = "/" + commandRoute(child)
+			}
+			fmt.Fprintf(out, "- [`%s`](%s) — %s. See `dotspec docs %s`.\n", child.CommandPath(), target, def.Description, child.Name())
+		}
+		if len(section.commands) > 0 {
+			groups = append(groups, section)
+		}
+	}
+	return groups
 }
 
 func escape(s string) string { return strings.NewReplacer("|", "\\|", "\n", " ").Replace(s) }

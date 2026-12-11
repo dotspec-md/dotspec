@@ -10,11 +10,15 @@ dotspec init --example booking-desk
 
 Open the requirement report printed by the command. Under **Statement**, see what happens when two guests request the same room. Under **Criterion**, see which reservation must remain on the books.
 
-## Change the promise
+## Change the criterion
 
-Open the source file printed by the command. Under **Criterion**, add this sentence.
+Suppose the hotel now wants the desk to offer help finding another room. Open the source file printed by the command. Add the following sentence to **Statement**.
 
-> Offer to check another room for the second guest.
+> After declining a second request, the desk must offer to check another room.
+
+Under **Criterion**, add what the second guest should see.
+
+> The second guest receives an offer to check another room.
 
 Save the file. From the directory that contains `booking-desk`, run the following commands.
 
@@ -23,4 +27,4 @@ dotspec -C booking-desk build
 dotspec -C booking-desk check
 ```
 
-Reopen the report and find the revised response under **Criterion**. To start a project with your own system name, follow [Write a booking requirement from scratch](write-a-booking-requirement.md).
+Reopen the report. Confirm the offer appears under both **Statement** and **Criterion** and the first guest still keeps Room 12. To start a project with your own system name, follow [Write a booking requirement from scratch](write-a-booking-requirement.md).

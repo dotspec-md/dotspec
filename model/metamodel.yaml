@@ -864,6 +864,9 @@ classes:
         inlined: true
         description: Authored Markdown qualifying the specification system relationship.
   Rule:
+    annotations:
+      specification_group: context
+      specification_order: 4
     in_subset:
     - business-requirements
     description: A decision about what counts, what is allowed, or what must happen, independent of the software or process that enforces it.
@@ -937,6 +940,8 @@ classes:
           relationship_inverse: QualityModelAttribute.owner
           relationship_label: declares
     annotations:
+      specification_group: requirements
+      specification_order: 3
       owned_memberships: QualityModel.quality_attributes
   System:
     in_subset:
@@ -1137,6 +1142,8 @@ classes:
         inlined: true
         description: Authored Markdown qualifying the part of relationship.
     annotations:
+      specification_group: context
+      specification_order: 1
       owned_memberships: System.domain_strategy or System.goals or System.stakeholder_roles or System.assumptions or System.glossary
         or System.concept_uses or System.synchronizations
         or System.required_interfaces or System.provided_interfaces
@@ -1168,6 +1175,8 @@ classes:
       kind:
         equals_string: Domain
     annotations:
+      specification_group: context
+      specification_order: 2
       owned_memberships: Domain.glossary
     attributes:
       glossary:
@@ -1297,6 +1306,9 @@ classes:
         range: ContextualReferences
         inlined: true
   SystemQualityAttribute:
+    annotations:
+      specification_group: requirements
+      specification_order: 2
     in_subset:
     - software-requirements
     is_a: QualityAttribute
@@ -1402,6 +1414,8 @@ classes:
         description: Outcomes declared here, in authored order. Shared outcomes are declared once and have
           explicit applicability references.
     annotations:
+      specification_group: context
+      specification_order: 3
       owned_memberships: Job.steps or Job.outcomes
   JobStep:
     in_subset:
@@ -1567,6 +1581,8 @@ classes:
           relationship_basis: Projection of explicit authored reference or label occurrences.
           relationship_label: has subject system
     annotations:
+      specification_group: functionality
+      specification_order: 2
       owned_memberships: UseCase.main_success_scenario or UseCase.extensions
   Scenario:
     in_subset:
@@ -1712,6 +1728,8 @@ classes:
         range: RichContent
         inlined: true
     annotations:
+      specification_group: design
+      specification_order: 1
       owned_memberships: Concept.actions
   ConceptAction:
     in_subset:
@@ -1843,6 +1861,9 @@ classes:
         range: RichContent
         inlined: true
   Requirement:
+    annotations:
+      specification_group: requirements
+      specification_order: 1
     in_subset:
     - software-requirements
     description: One required property or behavior, declared in its own requirement specification. Functional
@@ -2381,8 +2402,13 @@ classes:
         description: Links and narrative; external native artifacts remain authoritative. No implementation
           or satisfaction claim is inferred.
     annotations:
+      specification_group: design
+      specification_order: 2
       owned_memberships: Component.concept_uses or Component.synchronizations or Component.required_interfaces or Component.provided_interfaces
   Feature:
+    annotations:
+      specification_group: functionality
+      specification_order: 1
     in_subset:
     - software-requirements
     is_a: SystemContextSpecification
@@ -2527,6 +2553,21 @@ enums:
         description: External locator.
       frontmatter:
         description: Locator authored as a YAML frontmatter value.
+  SpecificationGroup:
+    description: Reading order for independently authored document types in guidance and reports.
+    permissible_values:
+      context:
+        title: Context
+        description: What problem are we solving, for whom and under what conditions?
+      functionality:
+        title: Functionality
+        description: What can people do with the system?
+      requirements:
+        title: Requirements
+        description: What must the system do and how well must it work?
+      design:
+        title: Design
+        description: How does the solution work and which parts are responsible?
   SpecificationCategory:
     description: The kind of product intent governed by a named source.
     permissible_values:

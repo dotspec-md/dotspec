@@ -9,6 +9,10 @@ specifications:
     defines: requirements
     source: ../../internal/integration/testdata/help.txtar
 verification:
+  - name: Check reading order and coverage of authored document types
+    source: ../../scripts/generate-model/test_generate.py#test_group_order_and_membership
+  - name: Find each specification type in the published handbook and examples
+    source: ../../scripts/generate/web_test.go#TestPublishedSpecificationGroups
   - name: Follow handbook links outside the checkout
     source: ../../internal/integration/handbook_test.go
 ---
@@ -27,6 +31,15 @@ Contributors using an installed version of dotspec, including in an empty direct
 A contributor must be able to reach the relevant versioned guidance from a specification type, a question in their own words, or a mapped diagnostic, then read the selected page, section, or worked example offline. The guidance must identify what the contributor needs to carry out its instructions with that installation.
 
 ## Criterion
+
+Group the specification types in command help, handbook navigation, the knowledge index and published example directories in the same reading order.
+
+- **Context** covers systems, domains, jobs and rules.
+- **Functionality** covers features and use cases.
+- **Requirements** covers requirements, system quality attributes and reusable quality models.
+- **Design** covers concepts and components.
+
+A type has one group in the specification model. Authors choose the type when creating the document. They need no additional field to classify it. Omit groups without destinations and keep task guides accessible independently.
 
 Root help identifies the handbook and the list of specification kinds. The kind list in `dotspec new --help` names each kind with its topic, and `dotspec new <kind> --help` opens a route to that kind's topic. Creating a draft reports its path and a direct reading command. A topic and its synonym show the same ordered destinations, each with its title, documentation form and reading command. Searching by words gives title and topic matches priority over body matches, with repeatable ordering. An exact address opens its destination. An invalid address reports the failed lookup with a route back to browsing.
 

@@ -1,0 +1,73 @@
+---
+title: "Navigate the generated specification"
+---
+
+{/* Generated from specification/requirements/navigate-the-generated-specification.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Publish a deterministic Markdown specification with one entry point. A reader must be able to reach every generated page, choose a subject from its authored preview and open the same promise through any directory that includes it.
+
+</div>
+
+## Applies to
+
+**Targets:** [Report publisher](</examples/dotspec/components/report-publisher/report-publisher>).
+
+### Conditions
+
+Whole-project builds with reporting enabled. The default is enabled. A project can opt out with `build.enabled` set to `false`.
+
+## Criterion
+
+For one named root system, announce `specification/<name>.system.spec-report.md`. For multiple root systems, external-system specifications or a reference-only catalog, announce `specification/README.md`. System and component reports replace the source suffix `.spec.md` with `.spec-report.md`. Standalone collections sit beside the owner’s report and use plural names such as `goals.md`. Omit empty indexes.
+
+Open the same requirement from its feature and the system’s Requirements directory. Both routes arrive at its canonical page or passage. Breadcrumbs on subjects and collections lead through the owners in order. The final subject breadcrumb opens its collection, using the relevant section when it lives on a system or component page. Collection citations follow the same rule.
+
+Offer links to each named extension of a use case with several extensions. Provide the same navigation for concept actions and quality model attributes.
+
+## Rationale
+
+The clerk starts with a feature. An implementer may know only the promise. Both need the same decision.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time finding the governing source](</examples/dotspec/jobs/work-out-which-behavior-to-implement#less-time-finding-the-governing-source>) and [Fewer missed obligations](</examples/dotspec/jobs/work-out-which-behavior-to-implement#fewer-missed-obligations>).
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+[Reading order](</examples/dotspec/requirements/orient-readers-on-a-specification-page>), [directory membership](</examples/dotspec/requirements/list-the-subjects-that-apply-to-each-part>), [preserved meaning](</examples/dotspec/requirements/preserve-the-meaning-of-a-published-requirement>) and [source links](</examples/dotspec/requirements/locate-the-editable-source-of-a-passage>) govern the pages along the way. A [project check](</examples/dotspec/requirements/identify-outdated-specification-reports>) detects drift.
+
+**Feature**
+
+- [Specification reports](</examples/dotspec/features/specification-reports>)
+
+**Quality attribute**
+
+- [Repeatability](</examples/dotspec/quality/reliability/repeatability/repeatability>)
+- [Usability](</examples/dotspec/quality/usability/usability>)
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Follow a promise from feature and system indexes](<https://github.com/dotspec-md/dotspec/blob/main/scripts/check-example/check.py>)
+- [Check rendered source attribution and routes](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/files_test.go#L50>)
+- [Generate a specification with multiple roots](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/build_test.go#L74>)
+- [Read a reference-only catalog](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/product_test.go#L126>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/generated-specification.requirement.spec.md#navigate-the-generated-specification>)

@@ -12,46 +12,31 @@ dotspec list <kind> [flags]
 
 List the specification files of one kind in the enclosing project, grouped by the system each belongs to. list system prints systems by directory, and list component prints components by their Part of links.
 
-Kinds:
-  system              Describe a system's purpose, scope, and context
-                      dotspec docs system
-  component           Describe a part of a system and its responsibilities
-                      dotspec docs component
-  domain              Define an area of business activity
-                      dotspec docs domain
-  feature             Group stakeholder-visible behavior
-                      dotspec docs feature
-  job                 Define jobs to be done (JTBDs)
-                      dotspec docs job
-  use-case            Describe actor goals and interactions with a system
-                      dotspec docs use-case
-  concept             Describe purposeful product behavior through state and actions
-                      dotspec docs concept
-  rule                State what governs a decision independently of its enforcement
-                      dotspec docs rule
-  requirement         Specify required results, rules, properties, and restrictions
-                      dotspec docs requirement
-  quality-attribute   Adopt a quality attribute for a system, blank or from a quality model
-                      dotspec docs quality-attribute
-  quality-model       Define reusable quality attributes for systems to adopt
-                      dotspec docs quality-model
+## Context
+
+- [`dotspec list system`](/cli/list-system) — Describe a system's purpose, scope, and context. See `dotspec docs system`.
+- [`dotspec list domain`](/cli/list-domain) — Define an area of business activity. See `dotspec docs domain`.
+- [`dotspec list job`](/cli/list-job) — Define jobs to be done (JTBDs). See `dotspec docs job`.
+- [`dotspec list rule`](/cli/list-rule) — State what governs a decision independently of its enforcement. See `dotspec docs rule`.
+
+## Functionality
+
+- [`dotspec list feature`](/cli/list-feature) — Describe what a feature enables and why it matters. See `dotspec docs feature`.
+- [`dotspec list use-case`](/cli/list-use-case) — Describe actor goals and interactions with a system. See `dotspec docs use-case`.
+
+## Requirements
+
+- [`dotspec list requirement`](/cli/list-requirement) — Specify required results, rules, properties, and restrictions. See `dotspec docs requirement`.
+- [`dotspec list quality-attribute`](/cli/list-quality-attribute) — Adopt a quality attribute for a system, blank or from a quality model. See `dotspec docs quality-attribute`.
+- [`dotspec list quality-model`](/cli/list-quality-model) — Define reusable quality attributes for systems to adopt. See `dotspec docs quality-model`.
+
+## Design
+
+- [`dotspec list concept`](/cli/list-concept) — Describe purposeful product behavior through state and actions. See `dotspec docs concept`.
+- [`dotspec list component`](/cli/list-component) — Describe a part of a system and its responsibilities. See `dotspec docs component`.
 
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for list |
 
 See [global flags](/cli/overview) for options available to every command.
-
-## Choose a command
-
-- [dotspec list component](/cli/list-component) — List components by Part of
-- [dotspec list concept](/cli/list-concept) — List concepts by system
-- [dotspec list domain](/cli/list-domain) — List domains by system
-- [dotspec list feature](/cli/list-feature) — List features by system
-- [dotspec list job](/cli/list-job) — List jobs by system
-- [dotspec list quality-attribute](/cli/list-quality-attribute) — List quality attributes by system
-- [dotspec list quality-model](/cli/list-quality-model) — List quality models by system
-- [dotspec list requirement](/cli/list-requirement) — List requirements by system
-- [dotspec list rule](/cli/list-rule) — List rules by system
-- [dotspec list system](/cli/list-system) — List systems by directory
-- [dotspec list use-case](/cli/list-use-case) — List use cases by system

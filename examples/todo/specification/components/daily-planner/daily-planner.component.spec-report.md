@@ -12,11 +12,13 @@ Keeps the owner’s daily choices and explains which other tasks need attention.
 <details>
 <summary>On this page</summary>
 
-- [Responsibilities](<#responsibilities>)
-- [Domain responsibilities](<#domain-responsibilities>)
-- [Scope](<#scope>)
-- [Architecture](<#architecture>)
-- [Implementation](<#implementation>)
+**Context**\
+[Responsibilities](<#responsibilities>) · [Domain responsibilities](<#domain-responsibilities>) · [Scope](<#scope>)
+
+**Design**\
+[Architecture](<#architecture>)
+
+[Implementation](<#implementation>)
 
 </details>
 

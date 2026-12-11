@@ -1,10 +1,10 @@
 # Requirements
 
-Suppose a completed task comes back after a restart with the right title and a new identity. Has the application kept its promise? A requirement gives that question a determinate answer by stating which result is required and when the promise applies.
+Suppose a completed task comes back after a restart with the right title and a new identity. Would you accept the result? A requirement states what must happen and under which conditions. In this case the answer depends on whether the task’s identity must survive.
 
-The To-do application's restart requirement covers changes the service has acknowledged, on the same database and functioning storage. Each surviving entry must retain its identity, title and state, including the expected reply and follow-up date for a waiting entry. Deleted entries must stay absent. Counting missing, unexpected or changed entries gives a **measure**. Requiring zero discrepancies across all three views gives a **criterion** for satisfaction. A new identity violates the promise even if the screen looks the same. Losing an edit before the service acknowledges it raises a different question, outside this requirement's conditions. [Preserve tasks across restart](../../../examples/todo/specs/requirements/restart.requirement.spec.md).
+The To-do application's restart requirement covers changes the service has acknowledged, on the same database and functioning storage. Each surviving entry must retain its identity, title and state, including the expected reply and follow-up date for a waiting entry. Deleted entries must stay absent. Counting missing, unexpected or changed entries gives a **measure**. Requiring zero discrepancies across all three views gives a **criterion** for satisfaction. A new identity violates the requirement even if the screen looks the same. Losing an edit before the service acknowledges it raises a different question, outside this requirement's conditions. [Preserve tasks across restart](../../../examples/todo/specs/requirements/restart.requirement.spec.md).
 
-## Where does the promise live?
+## Where is the requirement defined?
 
 The more general To-do requirement says where a person can find saved work on returning to the list. The restart requirement *refines* it by spelling out what must survive a process stop. Giving each commitment an address in its governing source lets a use case, a more specific requirement and a test all refer to the same decision. Someone changing the restart test can find out why comparing titles alone would miss a failure. [Resume a partly finished list](../../../examples/todo/specs/requirements/resume-list.requirement.spec.md) · [The restart criterion](../../../examples/todo/specs/requirements/restart.requirement.spec.md#criterion).
 
@@ -12,7 +12,7 @@ ISO/IEC/IEEE 29148 distinguishes the qualities of an individual requirement, inc
 
 ## Can individually assessable requirements conflict?
 
-Two readers could agree on how to verify each requirement and still disagree about what the system owes the owner. Imagine an exact copy of Thursday’s list restored on Friday. That would preserve the words on the screen, including yesterday’s follow-up cue. The owner needs the saved follow-up day and a cue appropriate to the day of return. Reading the restart and follow-up promises together exposes which information is durable and which is calculated. [Review a set of requirements](../guides/review-a-set-of-requirements.md).
+Two readers could agree on how to verify each requirement and still disagree about what the owner should see. Imagine an exact copy of Thursday’s list restored on Friday. That would preserve the words on the screen, including yesterday’s follow-up cue. The owner needs the saved follow-up day and a cue appropriate to the day of return. Reading the restart and follow-up requirements together exposes which information is durable and which is calculated. [Review a set of requirements](../guides/review-a-set-of-requirements.md).
 
 ## What would count as evidence?
 
@@ -20,19 +20,19 @@ Bertrand Meyer suggests looking for a counterexample when judging verifiability.
 
 ## Write a requirement
 
-From the owning system or component directory, run `dotspec new requirement preserve-entries`, using a slug for your promise. In the task-list example, the owner expects acknowledged changes to survive a restart.
+From the owning system or component directory, run `dotspec new requirement preserve-entries`, using a slug for your requirement. In the task-list example, the owner expects acknowledged changes to survive a restart.
 
-### State the promise and its scope
+### State the required behavior and its scope
 
-Under **Statement**, say what must survive. Under **Applies to**, identify the subject with a `**Targets:**` link and state the operating conditions. In this case the owner returns to the same functioning database. Explain under **Rationale** what the owner would lose if saved work disappeared. Compare the draft with the owner’s actual decision. A test can verify a precisely stated promise that the owner never asked for. [Restart conditions](../../../examples/todo/specs/requirements/restart.requirement.spec.md#applies-to)
+Under **Statement**, say what must survive. Under **Applies to**, identify the subject with a `**Targets:**` link and state the operating conditions. In this case the owner returns to the same functioning database. Explain under **Rationale** what the owner would lose if saved work disappeared. Compare the draft with the owner’s actual decision. A test can verify a precisely stated requirement that the owner never asked for. [Restart conditions](../../../examples/todo/specs/requirements/restart.requirement.spec.md#applies-to)
 
 ### State how to judge a result
 
-Try one result that meets the statement and one that violates it. A task returning with a new identity violates this promise even if the title looks right. If the decision depends on a measurement, describe it under **Criterion → Measure** and give or reference the acceptable **Target**. The example requires zero missing, changed, or unexpected entries. [Worked criterion](../../../examples/todo/specs/requirements/restart.requirement.spec.md#criterion)
+Try one result that meets the statement and one that violates it. A task returning with a new identity violates this requirement even if the title looks right. If the decision depends on a measurement, describe it under **Criterion → Measure** and give or reference the acceptable **Target**. The example requires zero missing, changed, or unexpected entries. [Worked criterion](../../../examples/todo/specs/requirements/restart.requirement.spec.md#criterion)
 
-### Check the classification and the promise
+### Check the classification and the criterion
 
-If a system quality attribute helps readers find this requirement, put its ID in `quality_attributes`. From the project root, run `dotspec check`. Resolve an unknown attribute against the governing system. Link a verification procedure in frontmatter and describe the observations it makes under **Evidence**. When several promises serve the same goal, [review them together](../guides/review-a-set-of-requirements.md).
+If a system quality attribute helps readers find this requirement, put its ID in `quality_attributes`. From the project root, run `dotspec check`. Resolve an unknown attribute against the governing system. Link a verification procedure in frontmatter and describe the observations it makes under **Evidence**. When several requirements serve the same goal, [review them together](../guides/review-a-set-of-requirements.md).
 
 ## Format reference
 

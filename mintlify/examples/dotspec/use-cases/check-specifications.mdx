@@ -1,0 +1,168 @@
+---
+title: "Check specifications before committing"
+---
+
+{/* Generated from specification/use-cases/check-specifications.use-case.spec-report.md by mise run generate. */}
+
+## Goal
+
+Identify structural problems and missing-content advice in the specifications
+affected by a proposed change before committing it.
+
+## Primary actor
+
+A [contributor](</examples/dotspec/dotspec#contributor>) preparing a change for review.
+
+## Trigger
+
+The contributor requests a specification check before committing a change.
+
+## Preconditions
+
+The contributor has selected an existing project directory. Reading files and
+invoking Git during discovery can fail; those failures are handled below, not
+assumed away by this precondition.
+
+## Main success scenario
+
+
+1. The contributor selects the project subtree to inspect and requests a check.
+2. Dotspec discovers supported specifications and reads the system context
+   needed to interpret them.
+3. Dotspec checks structure and references and gathers writing advice. For a whole project with reporting enabled and valid sources, it also [checks the publication](</examples/dotspec/requirements/identify-outdated-specification-reports>).
+4. Dotspec presents the report, including source locations and scan completion,
+   so the contributor can decide what to revise before committing.
+
+## Extensions
+
+[Malformed specification](<#malformed-specification>) · [Unreadable input or failed discovery](<#unreadable-input-or-failed-discovery>) · [Empty scope](<#empty-scope>) · [Generated pages are out of date](<#generated-pages-are-out-of-date>) · [Unfinished content](<#unfinished-content>)
+
+### Malformed specification
+
+
+#### Handling
+
+During steps 2–3, a specification is malformed. Report its structural error,
+skip dependent checks for that file, and continue according to the
+[continued-inspection requirement](</examples/dotspec/requirements/continue-after-invalid-spec>).
+Resume reporting at step 4. A complete report with errors still achieves this goal.
+
+### Unreadable input or failed discovery
+
+
+#### Handling
+
+During steps 2–3, a file cannot be read or discovery fails, including a required
+Git invocation. Report the operational failure and mark the scan incomplete.
+End without achieving the complete-report goal; the contributor can repair access
+and start another check.
+
+### Empty scope
+
+
+#### Handling
+
+At step 2, no supported specifications are found. Explicitly report an empty,
+completed scan at step 4. This is an alternative successful outcome.
+
+### Generated pages are out of date
+
+
+#### Handling
+
+At step 3, the project comparison identifies stale pages or managed instructions. The contributor checks the source change, [rebuilds the publication](</examples/dotspec/use-cases/build-generated-specification>) and repeats the project check.
+
+### Unfinished content
+
+
+#### Handling
+
+At step 3, content is unfinished. Retain readable drafts, report applicable writing
+advice, and continue to step 4. The
+[advice-permits-success requirement](</examples/dotspec/requirements/advice-permits-success>)
+governs exit status. This also completes the information-gathering goal.
+
+## Success guarantees
+
+The contributor receives a complete report identifying the inspected scope,
+structural errors, advisory findings, and any additional context. The
+report distinguishes a completed scan from an operational failure. A report
+with structural errors still completes this information-gathering goal.
+
+The [check report contract](</reference/inspection#check-specifications>) defines the
+report fields and exit statuses. A successful check does not establish that
+requirements are complete, validated, or satisfied.
+
+## Minimal guarantees
+
+Inspection leaves authored sources unchanged, as defined by the
+[source preservation requirement](</examples/dotspec/requirements/inspection-preserves-source>).
+The [check report contract](</reference/inspection#check-specifications>) requires the
+report to distinguish incomplete scans from completed ones, even when inspection
+cannot finish.
+
+## System boundary
+
+The dotspec CLI, reading specifications from the [selected project subtree](</reference/layout#creating-and-finding-sources>),
+enclosing system specifications, and direct reference targets needed as context.
+
+## Goal level
+
+User task (sea level).
+
+## Supporting actors
+
+Git supplies repository discovery information when the selected directory is
+inside a Git repository.
+
+## Stakeholder interests
+
+[Contributors](</examples/dotspec/dotspec#contributor>) need actionable findings. [Reviewers](</examples/dotspec/dotspec#reviewer>) need an honest account of what
+was inspected. Both need their authored sources preserved.
+
+## Sequence
+
+Representative. The narrative explains the interaction; the
+[check report contract](</reference/inspection#check-specifications>) governs error
+handling and reporting behavior.
+
+## Supports
+
+<div className="spec-relation">
+
+[Evaluate the requirements](</examples/dotspec/jobs/develop-requirements#evaluate-the-requirements>). A broken reference can hide a policy the reviewer needs to compare. Restoring the link helps the reviewer [detect conflicts](</examples/dotspec/jobs/develop-requirements#earlier-detection-of-conflicts>). The reviewer judges whether the policies agree.
+
+</div>
+
+## Authority
+
+This use case specifies the contributor’s inspection interaction. The linked report contract governs output and the linked requirements govern diagnostic severity, repeatability and preservation of the input.
+
+## Related specifications
+
+<div className="spec-related">
+
+[Specification inspection](</examples/dotspec/concepts/specification-inspection>)
+describes the report and inspection behavior used in this interaction.
+
+Its [quality requirements](</examples/dotspec/concepts/specification-inspection#state>)
+cover diagnostic severity, report repeatability, and source preservation.
+
+**Feature**
+
+- [Specification checks](</examples/dotspec/features/specification-checks>)
+
+</div>
+
+## Requirements
+
+### Linked
+
+- [Advice on assumptions without Basis or Applicability and interfaces without a contract link](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/boundary-advice.txtar>)
+- [Diagnostics and exit statuses](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/diagnostics.txtar>)
+- [Focused and project-wide checks of draft and malformed use cases](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/use-cases.txtar>)
+- [Repository discovery](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/discovery.txtar>)
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/use-cases/check-specifications.use-case.spec.md#check-specifications-before-committing>)

@@ -1,8 +1,8 @@
 # Generate a requirements specification
 
-Use a generated spec when readers need one entry point for requirements authored across a project. Open the report named by `dotspec build` to read the system’s purpose and scope, choose a feature, and follow its promises to the source and supporting evidence. The To-do example includes a [complete generated spec](../../examples/todo/specification/personal-task-list.system.spec-report.md).
+Use a generated spec when readers need one entry point for requirements authored across a project. Open the report named by `dotspec build` to read the system’s purpose and scope, choose a feature, and trace its requirements to the source and supporting evidence. The To-do example includes a [complete generated spec](../../examples/todo/specification/personal-task-list.system.spec-report.md).
 
-For a review, start with one stakeholder goal and use the generated links to follow the promises across their owners. [Review a set of requirements](../cli-handbook/guides/review-a-set-of-requirements.md).
+For a review, start with one stakeholder goal and follow the links to the requirements and components that support it. [Review a set of requirements](../cli-handbook/guides/review-a-set-of-requirements.md).
 
 ## Set up a project
 
@@ -61,30 +61,40 @@ Set `agent_instruction_files: []` under `build` to opt out. The next build remov
 
 ### Navigate a system or component report
 
-System and component reports open with the subject name, authored description, and a linked section map. Component reports also show their purpose, overview, responsibilities, contracts, architecture, implementation, and specification sources where authored.
-Expand **On this page** to jump to a section in reading order. On a system report, **Intent**, **Context**, **Behavior** and **Design** bring related links together. Choose **Quality Attributes** or **Requirements** directly between Behavior and Design. Only populated sections appear. **Browse specifications** appears when a collection has a separate index. To edit the report’s authored content, follow **View source** at the foot of the report.
+System and component reports open with the subject name and authored description. Expand **On this page** to jump to a section in reading order. The headings in the map follow the [same four groups as the handbook](../cli-handbook/guides/choose-a-specification-type.md).
+
+- **Context** introduces the purpose, people and goals. On a system, the next row covers its boundaries, domains, operating conditions and rules. A component describes its responsibilities and scope.
+- **Functionality** leads to features and use cases.
+- **Requirements** brings together individual requirements and the quality attributes that classify them.
+- **Design** covers concepts, synchronizations, architecture and contracts. Open Architecture to find subsystems, components and interfaces.
+
+Only populated groups appear. Other sections, such as Implementation and Verification, have direct links. **Browse specifications** lists separate indexes alphabetically. To edit the report’s authored content, follow **View source** at the foot of the report.
+
+The system report presents the following sections when they have content.
 
 | Section | What you can find |
 | --- | --- |
 | Purpose | The system’s authored purpose |
 | Overview | The authors’ explanation of what the system is and how its parts fit together |
 | Goals | Authored goals. Select a named goal to read its full statement and see which specifications support it. |
-| Domain responsibilities | Authored work in domains. On systems, passages about locally assessed domains appear alongside the assessment. On components this section follows Responsibilities. |
 | Stakeholders | Named stakeholder roles in source order, each with its description and a heading that jobs and use cases can link to |
 | Jobs | Linked jobs with their authored job statements |
 | Scope | The work, people and situations the system serves, followed by agreed exclusions under **Out of scope** |
 | Domains | The system’s assessments in source order. Each linked domain heading gives the strategic role. The business activity, rationale and the assessing system’s own responsibilities appear together. |
+| Domain responsibilities | Authored work in domains. On systems, passages about locally assessed domains appear alongside the assessment. On components this section follows Responsibilities. |
 | Environment | Conditions in the surrounding world that help explain the requirements |
 | Assumptions | Named premises in declaration order. Follow a premise to its full statement, basis, applicability and the requirements that rely on it. |
 | Constraints | Externally imposed limits on the solutions available for this system |
 | Rules | Linked local and applicable rules with statement excerpts |
 | Features | Product features and their authored descriptions |
 | Use cases | Linked interactions with their authored goals |
-| Quality Attributes | Every attribute declared for this system, with a short definition excerpt. Follow an attribute to see its parent and child attributes and the requirements it classifies. |
 | Requirements | Requirements in scope with excerpts from their statements |
+| Quality Attributes | Every attribute declared for this system, with a short definition excerpt. Follow an attribute to see its parent and child attributes and the requirements it classifies. |
 | Concepts | Local definitions and definitions referenced by scoped uses, with their authored purpose. Each named use appears beneath its definition, after *Uses:*. Open a use for its configuration and the specifications that apply to it. |
 | Synchronizations | Authored coordination between concept uses. |
 | Architecture | The system boundary and its immediate subsystems and components, the interfaces it offers or uses, and its declared interactions |
+| Contracts | Agreements and links to their governing definitions |
+| Implementation | The author’s notes on the current implementation |
 | Open questions | Decisions that remain open in the system specification |
 | Glossary | Terms defined for this system and links to their definitions |
 | Project references | Authored explanations and links to delivery plans, responsibilities, risks and decisions, when supplied |
@@ -127,7 +137,7 @@ Description. System and component reports use the description as their lead. Oth
 an excerpt from the first paragraph. An entry with no description shows
 the subject name alone. Interfaces use their introductory description and quality
 models use their Description section. For requirements and rules, a
-short Statement introduces the promise or rule. Use cases use their Goal and
+short Statement introduces the requirement or rule. Use cases use their Goal and
 jobs use their Job statement. Concept definitions use their Purpose.
 
 On a system report, choose a feature under **Features** or a component under **Architecture → Components**. When a system or component report contains the directory, each member’s collection breadcrumb returns to that section. **Browse specifications** links to collections with a separate index. The same alphabetical listing applies in both locations.

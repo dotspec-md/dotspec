@@ -83,7 +83,7 @@ Reduce the time it takes to decide what to keep and what to leave for later when
 
 ### Connect a need to product behavior
 
-Write the product’s promise in a requirement and link its **Supports** section to the outcome it serves. Run `dotspec build` and `dotspec check` from your project root. Follow **Supported by** in the job report to the promise. [Worked outcome and its supporting specifications](../../../examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits)
+State the required product behavior and link its **Supports** section to the outcome it serves. Run `dotspec build` and `dotspec check` from your project root. Follow **Supported by** in the job report to the requirement. [Worked outcome and its supporting specifications](../../../examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits)
 
 ## Format reference
 

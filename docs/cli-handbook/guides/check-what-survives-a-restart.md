@@ -4,9 +4,9 @@ Yesterday you returned the library books and crossed them off. You still have a 
 
 You can read the linked To-do reports with the installed handbook. To run the application and its tests, use a dotspec checkout and its pinned tools.
 
-## Read the promise
+## Read the requirement
 
-Open **Preserve tasks across restart** and read **Statement** and **Conditions** together. The promise covers changes the service acknowledged before it stopped, on functioning local storage. If you reopen the same database, you should find the parcel in Open and the books in Completed. If you discover another book in your bag, you can reopen the original task. [Restart requirement](../../../examples/todo/specs/requirements/restart.requirement.spec.md#statement).
+Open **Preserve tasks across restart** and read **Statement** and **Conditions** together. The requirement covers changes the service acknowledged before it stopped, on functioning local storage. If you reopen the same database, you should find the parcel in Open and the books in Completed. If you discover another book in your bag, you can reopen the original task. [Restart requirement](../../../examples/todo/specs/requirements/restart.requirement.spec.md#statement).
 
 ## Follow the requirement to its test
 

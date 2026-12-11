@@ -1,10 +1,10 @@
 # Review a set of requirements
 
-Choose a stakeholder goal and an occasion when several promises must hold together. Give a second reader the goal, the system boundary and the same occasion. Can you each work out what the person should experience, who owes each part of it and whether that outcome serves the goal?
+Choose a stakeholder goal and an occasion when several requirements must hold together. Give a second reader the goal, the system boundary and the same occasion. Can you each work out what the person should experience, who is responsible for each part and whether that outcome serves the goal?
 
-## Follow a goal across the promises
+## Follow a goal across requirements
 
-Start at the report named in your project's build output. If it is missing or out of date, run `dotspec build` from the project root. Follow the feature or use case to the requirements for the ordinary path. Include component commitments and environmental assumptions on which that path depends. Each report shows the relationships recorded for its subject. A missing promise may have no link to follow, so walk through an interruption or alternative from the actor's perspective too.
+Start at the report named in your project's build output. If it is missing or out of date, run `dotspec build` from the project root. Follow the feature or use case to the requirements for the ordinary path. Include component commitments and environmental assumptions on which that path depends. Each report shows the relationships recorded for its subject. A missing requirement may have no link to follow, so walk through an interruption or alternative from the actor's perspective too.
 
 For To-do, open **Follow-ups** in the system report. Follow **Record a reply I鈥檓 waiting for**, then **Follow up on an expected reply**. On Thursday the owner records a reply to chase on Friday. The list acknowledges the change, the service stops and the owner opens Waiting on Friday. Before looking at the test, write down what should be on the screen. Try the same sequence with an entry the owner deleted before stopping the service. [Worked specification](../../../examples/todo/specification/personal-task-list.system.spec-report.md) 路 [Feature and its grouped specifications](../../../examples/todo/specs/features/follow-up.feature.spec.md#groups).
 
@@ -12,7 +12,7 @@ For To-do, open **Follow-ups** in the system report. Follow **Record a reply I鈥
 
 Suppose a draft requires the service to restore the Waiting view exactly as it appeared. Thursday's screen said **Upcoming**. The follow-up requirement calls for **Follow up now** on Friday. Each instruction gives a tester a definite answer. Applied together, they give the owner two answers for the same reply.
 
-Ask what the owner decided on Thursday and what the list determines when it serves Friday's page. The authored restart promise preserves the entry, expected reply and chosen day. The follow-up requirement evaluates that day when Waiting loads. The service owes a durable save before acknowledging the change. For the deleted entry, the list-resumption requirement keeps it out of every view. A correction to the recovery promise belongs in its source, where every use of it can follow the same decision. [Restart](../../../examples/todo/specs/requirements/restart.requirement.spec.md) 路 [Follow-up](../../../examples/todo/specs/requirements/follow-up.requirement.spec.md) 路 [Acknowledgement](../../../examples/todo/app/internal/application/specs/requirements/acknowledge-after-commit.requirement.spec.md) 路 [Resume a partly finished list](../../../examples/todo/specs/requirements/resume-list.requirement.spec.md).
+Ask what the owner decided on Thursday and what the list determines when it serves Friday's page. The restart requirement protects the entry, expected reply and chosen day. The follow-up requirement evaluates that day when Waiting loads. The service must save the change before acknowledging it. For the deleted entry, the list-resumption requirement keeps it out of every view. A correction to the recovery requirement belongs in its source, where every use of it can follow the same decision. [Restart](../../../examples/todo/specs/requirements/restart.requirement.spec.md) 路 [Follow-up](../../../examples/todo/specs/requirements/follow-up.requirement.spec.md) 路 [Acknowledgement](../../../examples/todo/app/internal/application/specs/requirements/acknowledge-after-commit.requirement.spec.md) 路 [Resume a partly finished list](../../../examples/todo/specs/requirements/resume-list.requirement.spec.md).
 
 ## Judge the set within its scope
 
@@ -21,10 +21,10 @@ ISO/IEC/IEEE 29148 gives five characteristics for reviewing a set. Use the cases
 | Characteristic | Question to try in your project |
 | --- | --- |
 | Complete | Can you account for the needs and exceptions inside the chosen boundary? Which outcome still depends on an unresolved decision? |
-| Consistent | Can two obligations apply to the same event and require incompatible results? Check duplicated promises, terms, units and time boundaries. |
-| Feasible | Can the team meet the promises together within its cost, time and operating constraints? If recovery assumes the original database, try a proposed promise to recover after disk loss. What would supply the missing data? |
-| Comprehensible | Can another reader use the specifications to predict the outcome and explain which part of the system owes it? Ask where they had to guess. |
-| Able to be validated | If the system met every promise, how could the people who depend on it judge whether it served their purpose under real conditions? |
+| Consistent | Can two obligations apply to the same event and require incompatible results? Check duplicated requirements, terms, units and time boundaries. |
+| Feasible | Can the team meet the requirements together within its cost, time and operating constraints? If recovery assumes the original database, try a proposal to recover after disk loss. What would supply the missing data? |
+| Comprehensible | Can another reader use the specifications to predict the outcome and explain which part of the system provides it? Ask where they had to guess. |
+| Able to be validated | If the system met every requirement, how could the people who depend on it judge whether it served their purpose under real conditions? |
 
 Record the conflict, gap or open decision beside its owning specification, along with the evidence or person needed to resolve it. Repeat the case after the decision changes. To prepare for that discussion, run `dotspec check` from the project root for inspection findings, and open **Open questions** from the generated system report for the questions recorded across the project.
 

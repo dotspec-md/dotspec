@@ -1,0 +1,69 @@
+---
+title: "Authoring"
+---
+
+{/* Generated from specification/components/authoring/authoring.component.spec-report.md by mise run generate. */}
+
+Provides editable starting points, adopted quality definitions and guidance from the installed version.
+
+<Accordion title="On this page">
+
+**Context**\
+[Responsibilities](<#responsibilities>) · [Domain responsibilities](<#domain-responsibilities>) · [Scope](<#scope>)
+
+**Design**\
+[Architecture](<#architecture>) · [Contracts](<#contracts>)
+
+[Implementation](<#implementation>)
+
+</Accordion>
+
+<Accordion title="Browse specifications">
+
+- [Requirements](</examples/dotspec/components/authoring/requirements>)
+
+</Accordion>
+
+## Responsibilities
+
+Create a [draft](</examples/dotspec/requirements/start-an-editable-specification-in-the-chosen-format>) in the requested location, protect existing work and direct the author to the relevant passage. Plan a [quality adoption](</examples/dotspec/requirements/reuse-a-quality-definition-in-a-system>) before creating missing declarations.
+
+## Domain responsibilities
+
+Offer [starting points for recording a decision](</examples/dotspec/domains/specification-authoring>), including editable drafts, reusable quality definitions and guidance for the form the author chose.
+
+## Scope
+
+### Boundary
+
+The author supplies the actual product decision. For example, the [job map](</examples/dotspec/concepts/job-map>) organizes steps and outcomes the author learned about from a performer. The templates, handbook and worked examples can be used independently of inspection or publication.
+
+## Architecture
+
+### Part of
+
+[dotspec](</examples/dotspec/dotspec>).
+
+### Component context
+
+```mermaid
+flowchart LR
+    owner["Authoring"]
+    owner ---|interacts with| n1["Specification model"]
+```
+
+### Interactions
+
+Use link locations from the [Specification model](</examples/dotspec/components/specification-model/specification-model>) to keep citations pointing to the same material when an author copies a quality definition into a system.
+
+## Contracts
+
+The [draft and listing operations](<https://github.com/dotspec-md/dotspec/blob/main/internal/speckinds/speckinds.go>) pair each form with its reader. A draft returns its new path. [Attribute adoption](<https://github.com/dotspec-md/dotspec/blob/main/internal/qualitymodel/apply/apply.go>) returns a decision for each requested term and any parents it needs.
+
+## Implementation
+
+The kind registry selects a writer such as the [feature writer](<https://github.com/dotspec-md/dotspec/blob/main/internal/system/feature.go>) and the [listing policy](<https://github.com/dotspec-md/dotspec/blob/main/internal/speckinds/members.go>). The same registration identifies the reader used during inspection and the fields shown in the handbook. [Quality adoption](<https://github.com/dotspec-md/dotspec/blob/main/internal/qualitymodel/apply/apply.go>) plans the declarations. [Handbook lookup](<https://github.com/dotspec-md/dotspec/blob/main/internal/guide/guide.go>) provides installed guidance.
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/internal/guide/specs/authoring.component.spec.md#authoring>)

@@ -11,23 +11,18 @@ A personal task list for choosing what fits today and keeping track of everythin
 <details>
 <summary>On this page</summary>
 
-**Intent**\
-[Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)
-
 **Context**\
+[Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)\
 [Scope](<#scope>) · [Domains](<#domains>) · [Environment](<#environment>) · [Assumptions](<#assumptions>) · [Rules](<#rules>)
 
-**Behavior**\
+**Functionality**\
 [Features](<#features>) · [Use cases](<#use-cases>)
 
-[Quality Attributes](<#quality-attributes>)
-
-[Requirements](<#requirements>)
+**Requirements**\
+[Requirements](<#requirements>) · [Quality Attributes](<#quality-attributes>)
 
 **Design**\
-[Concepts](<#concepts>) · [Synchronizations](<#synchronizations>) · [Architecture](<#architecture>)
-
-[Contracts](<#contracts>)
+[Concepts](<#concepts>) · [Synchronizations](<#synchronizations>) · [Architecture](<#architecture>) · [Contracts](<#contracts>)
 
 [Verification](<#verification>)
 
@@ -164,15 +159,6 @@ The owner learns about commitments and replies outside the app. The library sets
 
 - [Returning to errands between visits](<../specs/return-to-errands.feature>)
 
-## Quality Attributes
-
-- [Accessibility](<quality/accessibility/accessibility.quality-attribute.spec-report.md>) — The ability to distinguish tasks even when their titles match, operate its controls, and establish the result when navigating by keyboard or using a screen reader.
-- [Durability](<quality/durability/durability.quality-attribute.spec-report.md>) — Preservation of the owner’s acknowledged decisions between local sessions, including named lists, deadlines, daily selections, the reply expected for a waiting errand and the day chosen for follow-up. …
-- [Fault tolerance](<quality/fault-tolerance/fault-tolerance.quality-attribute.spec-report.md>) — The ability to continue choosing and revising tasks when the owner’s appointment calendar cannot supply the schedule.
-- [Responsiveness](<quality/responsiveness/responsiveness.quality-attribute.spec-report.md>) — How long the owner waits to see a newly captured task in Inbox or to use today’s plan on a populated list.
-- [Usability](<quality/usability/usability.quality-attribute.spec-report.md>) — How readily the owner can capture a task and make sense of the day’s plan, including which tasks they chose, why others are suggested, how much time appointments leave and what they can still change.
-- [User error protection](<quality/user-error-protection/user-error-protection.quality-attribute.spec-report.md>) — The ability to prevent a mistaken submission from overwriting a newer decision and to let the owner correct an invalid entry while keeping the work they already entered.
-
 ## Requirements
 
 - [Acknowledge after commit](<components/task-application/requirements/acknowledge-after-commit.requirement.spec-report.md>) — The task application must record each change in a single commit to the local database and acknowledge it to the browser only after that commit succeeds.
@@ -202,6 +188,15 @@ The owner learns about commitments and replies outside the app. The library sets
 
 - [Calendar dates accepted for follow-up](<features/follow-ups.feature.sources.md#calendar-dates-accepted-for-follow-up>)
 - [Saved follow-up dates across time zones](<quality/durability/durability.quality-attribute.sources.md#saved-follow-up-dates-across-time-zones>)
+
+## Quality Attributes
+
+- [Accessibility](<quality/accessibility/accessibility.quality-attribute.spec-report.md>) — The ability to distinguish tasks even when their titles match, operate its controls, and establish the result when navigating by keyboard or using a screen reader.
+- [Durability](<quality/durability/durability.quality-attribute.spec-report.md>) — Preservation of the owner’s acknowledged decisions between local sessions, including named lists, deadlines, daily selections, the reply expected for a waiting errand and the day chosen for follow-up. …
+- [Fault tolerance](<quality/fault-tolerance/fault-tolerance.quality-attribute.spec-report.md>) — The ability to continue choosing and revising tasks when the owner’s appointment calendar cannot supply the schedule.
+- [Responsiveness](<quality/responsiveness/responsiveness.quality-attribute.spec-report.md>) — How long the owner waits to see a newly captured task in Inbox or to use today’s plan on a populated list.
+- [Usability](<quality/usability/usability.quality-attribute.spec-report.md>) — How readily the owner can capture a task and make sense of the day’s plan, including which tasks they chose, why others are suggested, how much time appointments leave and what they can still change.
+- [User error protection](<quality/user-error-protection/user-error-protection.quality-attribute.spec-report.md>) — The ability to prevent a mistaken submission from overwriting a newer decision and to let the owner correct an invalid entry while keeping the work they already entered.
 
 ## Concepts
 

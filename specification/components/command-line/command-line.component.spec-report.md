@@ -12,12 +12,13 @@ Translates requests from people and scripts into operations and presents finding
 <details>
 <summary>On this page</summary>
 
-- [Responsibilities](<#responsibilities>)
-- [Domain responsibilities](<#domain-responsibilities>)
-- [Scope](<#scope>)
-- [Architecture](<#architecture>)
-- [Contracts](<#contracts>)
-- [Implementation](<#implementation>)
+**Context**\
+[Responsibilities](<#responsibilities>) · [Domain responsibilities](<#domain-responsibilities>) · [Scope](<#scope>)
+
+**Design**\
+[Architecture](<#architecture>) · [Contracts](<#contracts>)
+
+[Implementation](<#implementation>)
 
 </details>
 

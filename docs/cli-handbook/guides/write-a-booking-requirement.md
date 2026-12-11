@@ -14,7 +14,7 @@ Open `specs/booking-desk.system.spec.md`. Keep the title and headings. Replace t
 | Purpose | Guests need to know whether a room will be waiting for them. |
 | Scope | The front desk confirms or declines requests for a room and night. The hotel takes payment at check-in. |
 
-## Give the desk one promise
+## Add a requirement
 
 From the same directory, create a requirement.
 
@@ -67,7 +67,7 @@ specification/booking-desk.system.spec-report.md                     # open firs
 specification/requirements/prevent-a-second-reservation.requirement.spec-report.md
 ```
 
-Open the system report and under **Requirements** choose **Prevent a second reservation**. A teammate can now read the promise, the condition, and the example together. **View source** takes them back to the file you edited.
+Open the system report and under **Requirements** choose **Prevent a second reservation**. A teammate can now read the expected response, the condition and the example together. **View source** takes them back to the file you edited.
 
 ## Fix a stale report
 

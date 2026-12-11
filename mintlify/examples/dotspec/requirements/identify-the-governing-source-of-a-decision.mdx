@@ -1,0 +1,69 @@
+---
+title: "Identify the governing source of a decision"
+---
+
+{/* Generated from specification/requirements/identify-the-governing-source-of-a-decision.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Readers must be able to reach the decision from the declaring subject and from the applicable directory, whether it lives in authored Markdown or a native contract, model or executable suite.
+
+</div>
+
+## Applies to
+
+**Targets:** [Specification model](</examples/dotspec/components/specification-model/specification-model>) and [Report publisher](</examples/dotspec/components/report-publisher/report-publisher>).
+
+### Conditions
+
+Published Markdown subjects and native sources declared under `specifications`. A declaration names what the source defines and addresses a file or an exact definition.
+
+## Criterion
+
+From a feature and the system’s Requirements directory, reach the suite it declares. From its inventory entry, find the declaration. Adding a case inside the same suite requires no Markdown edit. Where the author names a particular definition, follow the link to that definition.
+
+The outermost system’s Specifications index includes both forms. Each populated category lists ordinary subjects first, then a **Linked** group of declarations in alphabetical order, even when declarations are the only members. On the owner’s report the link opens the native source. Elsewhere in scope it opens the owner’s declaration entry, which links to the definition and its category. Changing a procedure leaves that entry’s address intact.
+
+## Rationale
+
+The booking rule can change in one place while several features continue to rely on it.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time finding the governing source](</examples/dotspec/jobs/work-out-which-behavior-to-implement#less-time-finding-the-governing-source>) and [Fewer accidental constraints](</examples/dotspec/jobs/work-out-which-behavior-to-implement#fewer-accidental-constraints>).
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+[Governing source](</examples/dotspec/concepts/governing-source>) explains the author’s choice. [Reference roles](</examples/dotspec/requirements/distinguish-governing-sources-from-contextual-references>) distinguishes a declaration from an example or a check.
+
+**Feature**
+
+- [Specification catalog](</examples/dotspec/features/specification-catalog>)
+
+**Quality attribute**
+
+- [Usability](</examples/dotspec/quality/usability/usability>)
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Check system boundaries, domain roles and contracts in live and saved specifications](<https://github.com/dotspec-md/dotspec/blob/main/internal/model/boundaries_test.go#L68>)
+- [Catalog a suite and resolve its declarations](<https://github.com/dotspec-md/dotspec/blob/main/internal/integration/testdata/catalog.txtar>)
+- [Publish native sources under their declared categories](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/catalog_test.go#L18>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/specification-catalog.requirement.spec.md#identify-the-governing-source-of-a-decision>)

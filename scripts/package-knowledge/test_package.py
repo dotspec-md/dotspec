@@ -25,6 +25,9 @@ class KnowledgePackageTest(unittest.TestCase):
                 self.assertEqual(json.loads(archive.read('dotspec/knowledge.json'))['version'], '1.2.3')
                 root = 'dotspec/src/'
                 index = archive.read(root + 'index.md').decode()
+                groups = json.loads((ROOT / 'model/generated/catalog.json').read_text())['specification_groups']
+                headings = [line[3:] for line in index.splitlines() if line.startswith('## ')]
+                self.assertEqual(headings, [g['title'] for g in groups] + ['More resources'])
                 for topic in json.loads((ROOT / 'docs/cli-handbook/topics.json').read_text()):
                     self.assertIn(f'### {topic["title"]}', index)
                     for destination in topic['pages']:

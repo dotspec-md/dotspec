@@ -25,8 +25,15 @@ import (
 func TestHandbookPublication(t *testing.T) {
 	repository := os.DirFS("../..")
 	open := offlineReader(t)
-	pages := []string{docs.Root + "/README.md"}
-	err := fs.WalkDir(repository, docs.Root, func(file string, entry fs.DirEntry, err error) error {
+	pages, err := fs.Glob(docs.DiagnosticFiles, "reference/*.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, file := range pages {
+		pages[i] = "docs/" + file
+	}
+	pages = append(pages, docs.Root+"/README.md")
+	err = fs.WalkDir(repository, docs.Root, func(file string, entry fs.DirEntry, err error) error {
 		if err == nil && !entry.IsDir() && path.Dir(file) != docs.Root && path.Ext(file) == ".md" {
 			pages = append(pages, file)
 		}
@@ -128,7 +135,7 @@ func checkHandbookLink(repository fs.FS, source string, link *ast.Link, body []b
 	}
 	// The exception is visible to the reader and belongs to this one citation.
 	last, ok := link.LastChild().(*ast.Text)
-	if ok && strings.HasSuffix(string(last.Value(body)), " (dotspec checkout)") {
+	if ok && strings.HasSuffix(string(last.Value(body)), docs.CheckoutSuffix) {
 		data, err := fs.ReadFile(repository, file)
 		if err != nil {
 			return err

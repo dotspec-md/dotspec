@@ -11,18 +11,15 @@ dotspec is a requirements framework and command-line tool for teams that keep th
 <details>
 <summary>On this page</summary>
 
-**Intent**\
-[Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)
-
 **Context**\
+[Purpose](<#purpose>) · [Overview](<#overview>) · [Goals](<#goals>) · [Stakeholders](<#stakeholders>) · [Jobs](<#jobs>)\
 [Scope](<#scope>) · [Domains](<#domains>) · [Environment](<#environment>)
 
-**Behavior**\
+**Functionality**\
 [Features](<#features>) · [Use cases](<#use-cases>)
 
-[Quality Attributes](<#quality-attributes>)
-
-[Requirements](<#requirements>)
+**Requirements**\
+[Requirements](<#requirements>) · [Quality Attributes](<#quality-attributes>)
 
 **Design**\
 [Concepts](<#concepts>) · [Architecture](<#architecture>)
@@ -211,18 +208,6 @@ People read generated Markdown in their repository or editor. A build pipeline c
 - [Review proposed product behavior](<use-cases/review-behavior.use-case.spec-report.md>) — Decide whether a proposed response protects the people affected by it.
 - [Start a specification project](<use-cases/start-specification-project.use-case.spec-report.md>) — Declare a directory as a specification project with a named root system, so that later checks and builds know which specifications belong together.
 
-## Quality Attributes
-
-- [Accessibility](<quality/usability/accessibility/accessibility.quality-attribute.spec-report.md>) — How effectively people can read and navigate the specification and interpret command results with different ways of accessing text, including a keyboard, screen reader or unstyled terminal.
-- [Diagnosability](<quality/usability/diagnosability/diagnosability.quality-attribute.spec-report.md>) — How effectively findings help contributors understand and locate specification problems.
-- [Performance](<quality/performance/performance.quality-attribute.spec-report.md>) — The time and computing resources required to perform operations under stated workloads.
-- [Reliability](<quality/reliability/reliability.quality-attribute.spec-report.md>) — How consistently dotspec performs its intended operations under stated conditions.
-- [Repeatability](<quality/reliability/repeatability/repeatability.quality-attribute.spec-report.md>) — Whether equivalent inspections under unchanged conditions produce equivalent reports.
-- [Responsiveness](<quality/performance/responsiveness/responsiveness.quality-attribute.spec-report.md>) — How long someone waits from requesting an operation to receiving a usable result. …
-- [Source fidelity](<quality/reliability/source-fidelity/source-fidelity.quality-attribute.spec-report.md>) — How faithfully a report or exported model conveys the content, qualifications, relationships and origins of the material it represents. …
-- [Source preservation](<quality/reliability/source-preservation/source-preservation.quality-attribute.spec-report.md>) — Whether operations leave authored files, paths and content intact outside the changes the contributor requested. …
-- [Usability](<quality/usability/usability.quality-attribute.spec-report.md>) — How effectively people can record a decision, find its source, understand what it requires and review the evidence for a change. …
-
 ## Requirements
 
 - [Advice permits a successful check](<requirements/advice-permits-success.requirement.spec-report.md>) — When a completed check reports only advisory findings, dotspec must return exit status zero.
@@ -277,6 +262,18 @@ People read generated Markdown in their repository or editor. A build pipeline c
 - [Repository discovery](<use-cases/check-specifications.use-case.sources.md#repository-discovery>)
 - [Source inventory and incoming declarations](<use-cases/discover-specification-sources.use-case.sources.md#source-inventory-and-incoming-declarations>)
 - [Starting a project, refusing to overwrite, and starting one inside another](<use-cases/start-specification-project.use-case.sources.md#starting-a-project-refusing-to-overwrite-and-starting-one-inside-another>)
+
+## Quality Attributes
+
+- [Accessibility](<quality/usability/accessibility/accessibility.quality-attribute.spec-report.md>) — How effectively people can read and navigate the specification and interpret command results with different ways of accessing text, including a keyboard, screen reader or unstyled terminal.
+- [Diagnosability](<quality/usability/diagnosability/diagnosability.quality-attribute.spec-report.md>) — How effectively findings help contributors understand and locate specification problems.
+- [Performance](<quality/performance/performance.quality-attribute.spec-report.md>) — The time and computing resources required to perform operations under stated workloads.
+- [Reliability](<quality/reliability/reliability.quality-attribute.spec-report.md>) — How consistently dotspec performs its intended operations under stated conditions.
+- [Repeatability](<quality/reliability/repeatability/repeatability.quality-attribute.spec-report.md>) — Whether equivalent inspections under unchanged conditions produce equivalent reports.
+- [Responsiveness](<quality/performance/responsiveness/responsiveness.quality-attribute.spec-report.md>) — How long someone waits from requesting an operation to receiving a usable result. …
+- [Source fidelity](<quality/reliability/source-fidelity/source-fidelity.quality-attribute.spec-report.md>) — How faithfully a report or exported model conveys the content, qualifications, relationships and origins of the material it represents. …
+- [Source preservation](<quality/reliability/source-preservation/source-preservation.quality-attribute.spec-report.md>) — Whether operations leave authored files, paths and content intact outside the changes the contributor requested. …
+- [Usability](<quality/usability/usability.quality-attribute.spec-report.md>) — How effectively people can record a decision, find its source, understand what it requires and review the evidence for a change. …
 
 ## Concepts
 

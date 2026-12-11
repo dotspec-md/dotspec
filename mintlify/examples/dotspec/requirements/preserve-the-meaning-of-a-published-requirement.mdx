@@ -1,0 +1,67 @@
+---
+title: "Preserve the meaning of a published requirement"
+---
+
+{/* Generated from specification/requirements/preserve-the-meaning-of-a-published-requirement.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Present the authored statement, applicability, conditions and acceptance criteria together in full at the canonical destination. Preserve the author’s qualifications, citations, evidence and diagrams with the relevant passage.
+
+</div>
+
+## Applies to
+
+**Targets:** [Report publisher](</examples/dotspec/components/report-publisher/report-publisher>).
+
+### Conditions
+
+A requirement reached through a directory, relationship or citation in a generated specification.
+
+## Criterion
+
+Read the booking promise from the report alone. Recover that the first confirmation precedes the second request, the second guest receives a decline and exactly the original booking remains. Neither a shortened preview nor a related page can replace this account. Follow supporting references where the author used them.
+
+A project check must detect an altered condition even if the title and statement remain unchanged. Inspection locates unrecognized sections and misplaced collection prose in their sources.
+
+## Rationale
+
+Omitting the starting condition could make an example about consecutive bookings appear to settle simultaneous requests.
+
+## Supports
+
+<div className="spec-relation">
+
+[Fewer missed obligations](</examples/dotspec/jobs/work-out-which-behavior-to-implement#fewer-missed-obligations>) and [Fewer accidental constraints](</examples/dotspec/jobs/work-out-which-behavior-to-implement#fewer-accidental-constraints>).
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Check the published booking rule against its condition](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/booking_review_test.go#L14>)
+- [Check rendered source attribution and routes](<https://github.com/dotspec-md/dotspec/blob/main/internal/specdoc/files_test.go#L50>)
+- [Follow a promise from feature and system indexes](<https://github.com/dotspec-md/dotspec/blob/main/scripts/check-example/check.py>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Specification reports](</examples/dotspec/features/specification-reports>)
+
+**Quality attribute**
+
+- [Source fidelity](</examples/dotspec/quality/reliability/source-fidelity/source-fidelity>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/preserve-meaning.requirement.spec.md#preserve-the-meaning-of-a-published-requirement>)

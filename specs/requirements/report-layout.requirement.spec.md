@@ -6,6 +6,10 @@ verification:
     source: ../../internal/cli/build_test.go#TestGeneratedSystemReadingLayout
   - name: Read optional context sections
     source: ../../internal/cli/build_test.go#TestSystemContextSectionsStandAlone
+  - name: Group system and component links with native sources
+    source: ../../internal/specdoc/catalog_test.go#TestNativeSpecificationCategories
+  - name: Preserve the section map on the website
+    source: ../../scripts/generate/web_test.go#TestReportNavigationOnWeb
   - name: Place feature overview after purpose
     source: ../../internal/cli/build_test.go#TestFeatureOverviewFollowsPurpose
 ---
@@ -26,13 +30,12 @@ Open system and component reports with the subject’s name and authored descrip
 
 ## Criterion
 
-Start **On this page** and **Browse specifications** collapsed. The first links once to each visible top-level body section in reading order. The second offers an alphabetical list of collections with separate browsing destinations. On systems, group links under plain labels with wrappable rows.
+Start **On this page** and **Browse specifications** collapsed. The first links once to each visible top-level body section in reading order. The second offers an alphabetical list of collections with separate browsing destinations. On systems and components, group links under plain labels in the same order as the authoring guides. Let long rows wrap.
 
-- **Intent** covers Purpose, Overview, Goals, Domain responsibilities, Stakeholders and Jobs.
-- **Context** covers Scope, Domains, Environment, Assumptions, Constraints and Rules.
-- **Behavior** covers Features and Use cases.
-- Quality Attributes and Requirements each have a direct link on its own line.
-- **Design** covers Concepts, Synchronizations and Architecture.
+- **Context** covers Purpose, Overview, Goals, Stakeholders and Jobs, followed on a fresh row by Scope, Domains, Domain responsibilities, Environment, Assumptions, Constraints and Rules. A component presents Responsibilities and Domain responsibilities together before Scope.
+- **Functionality** covers Features and Use cases.
+- **Requirements** covers Requirements and Quality Attributes.
+- **Design** covers Concepts, Synchronizations, Architecture and Contracts.
 
 Omit empty groups. Show additional populated sections as direct links. Keep group labels in navigation and stakeholder needs in the body. Present scope before exclusions, with **Out of scope** as an addressable subsection even when it is the only scope content. Omit Scope when both are absent. Preserve local heading hierarchy.
 

@@ -9,24 +9,18 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// These handbook topics span several specification types.
-var crossCuttingTopics = map[string]bool{"catalog": true, "quickstart": true}
-
 func TestHandbookTopicsMatchAuthoredDocumentTypes(t *testing.T) {
 	missing := map[string]bool{}
 	for _, typ := range speckinds.All() {
 		missing[typ.Layout.Kind] = true
 	}
 	for _, topic := range guide.Topics() {
-		if !missing[topic.Name] && !crossCuttingTopics[topic.Name] {
-			t.Errorf("handbook topic %q has no authored document type", topic.Name)
-		}
-		delete(missing, topic.Name)
 		forms := map[string]bool{}
 		for _, page := range topic.Pages {
 			forms[page.Form()] = true
 		}
-		if !crossCuttingTopics[topic.Name] {
+		if missing[topic.Name] {
+			delete(missing, topic.Name)
 			page := topic.Pages[0]
 			if page.Form() != "Specification" || topic.AuthoringSection == "" {
 				t.Errorf("topic %q needs a specification page and an authoring section", topic.Name)
@@ -36,8 +30,29 @@ func TestHandbookTopicsMatchAuthoredDocumentTypes(t *testing.T) {
 					t.Errorf("topic %s: %s: %v", topic.Name, id, err)
 				}
 			}
-		} else if !forms["Explanation"] || !forms["How-to"] {
-			t.Errorf("topic %q needs an explanation and an authoring guide", topic.Name)
+			continue
+		}
+		// Task and reference topics span kinds and have no draft command.
+		if topic.AuthoringSection != "" || forms["Specification"] {
+			t.Errorf("handbook topic %q has no authored document type", topic.Name)
+		}
+		switch topic.Name {
+		case "catalog", "quickstart":
+			if !forms["Explanation"] || !forms["How-to"] {
+				t.Errorf("topic %q needs an explanation and an authoring guide", topic.Name)
+			}
+		case "foundations":
+			if !forms["Explanation"] {
+				t.Error("foundations needs an explanation")
+			}
+		case "reference":
+			if !forms["Reference"] {
+				t.Error("reference needs a reference page")
+			}
+		default:
+			if !forms["How-to"] {
+				t.Errorf("task topic %q needs a guide", topic.Name)
+			}
 		}
 	}
 	for kind := range missing {

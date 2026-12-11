@@ -1,6 +1,6 @@
 # Catalog a specification
 
-Choose the system, feature, component, or other specification whose decisions the source governs. In its body explain the promise in terms a reader of the product can understand. In its frontmatter give the native source a name readers will recognize.
+Choose the system, feature, component, or other specification whose decisions the source governs. In its body describe the decision in terms a user of the product can understand. In its frontmatter give the native source a name readers will recognize.
 
 ```yaml
 specifications:
@@ -11,7 +11,7 @@ specifications:
 
 ## Choose the source
 
-Choose a form that makes the decision easy to review. A table can show which combinations of conditions change a rule. A Mermaid state diagram can show permitted transitions and let reviewers see a changed edge in the diff. If the promise depends on the ordering of concurrent events, a formal model can state the invariant precisely. Keep the claim and its explanation in the Markdown body so a reader can understand the promise before opening the native definition.
+Choose a form that makes the decision easy to review. A table can show which combinations of conditions change a rule. A Mermaid state diagram can show permitted transitions and let reviewers see a changed edge in the diff. If the requirement depends on the ordering of concurrent events, a formal model can state the invariant precisely. Keep the claim and its explanation in the Markdown body so a reader can understand the requirement before opening the native definition.
 
 Use a whole file when its scope matches the declaration. Use a fragment for one rule in a mixed suite, one invariant in a model, or one operation in a contract. Another subject can link directly to that native definition or to the catalog entry on the declaring spec, for example `waiting.feature.spec.md#specification.follow-up-timing-for-waiting-replies`. The declaration anchor is `specification.` followed by the heading-style fragment of the name.
 

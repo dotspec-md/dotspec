@@ -1,0 +1,73 @@
+---
+title: "Command line"
+---
+
+{/* Generated from specification/components/command-line/command-line.component.spec-report.md by mise run generate. */}
+
+Translates requests from people and scripts into operations and presents findings, output and exit status.
+
+<Accordion title="On this page">
+
+**Context**\
+[Responsibilities](<#responsibilities>) · [Domain responsibilities](<#domain-responsibilities>) · [Scope](<#scope>)
+
+**Design**\
+[Architecture](<#architecture>) · [Contracts](<#contracts>)
+
+[Implementation](<#implementation>)
+
+</Accordion>
+
+<Accordion title="Browse specifications">
+
+- [Requirements](</examples/dotspec/components/command-line/requirements>)
+
+</Accordion>
+
+## Responsibilities
+
+Parse commands and options, establish the working directory, and present text or structured output. Distinguish findings from an interrupted operation. Expose the installed handbook, diagnostic guidance and command help.
+
+## Domain responsibilities
+
+Translate [arguments and flags into requests](</examples/dotspec/domains/command-line-interaction>) and return readable output, structured results and the appropriate exit status.
+
+## Scope
+
+### Boundary
+
+A caller decides whether a result is sufficient to proceed. [Command invocation](</examples/dotspec/concepts/cli-interaction>) describes what a script can observe.
+
+## Architecture
+
+### Part of
+
+[dotspec](</examples/dotspec/dotspec>).
+
+### Component context
+
+```mermaid
+flowchart LR
+    owner["Command line"]
+    owner ---|interacts with| n1["Project operations"]
+    owner ---|interacts with| n2["Authoring"]
+    owner ---|interacts with| n3["Specification model"]
+```
+
+### Interactions
+
+Delegate the selected workflow to [Project operations](</examples/dotspec/components/project-operations/project-operations>). Present the draft options and handbook offered by [Authoring](</examples/dotspec/components/authoring/authoring>).
+
+Validate a saved snapshot with the [Specification model](</examples/dotspec/components/specification-model/specification-model>) without rediscovering a project.
+
+## Contracts
+
+The [commands and results](</examples/dotspec/interfaces/commands-and-results>) specify what a person or script can request and how to interpret the response.
+
+## Implementation
+
+[Command setup](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/cli.go>) registers operations. [Working directory and workspace output](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/workspace.go>), [build output](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/build.go>) and [check output](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/check.go>) adapt requests and present results.
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/specs/command-line.component.spec.md#command-line>)

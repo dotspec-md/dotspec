@@ -1,0 +1,63 @@
+---
+title: "Surface unresolved decisions across the project"
+---
+
+{/* Generated from specification/requirements/surface-unresolved-decisions-across-the-project.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Direct readers from the root system’s section map to the project’s open questions. Identify each subject and link its question to the passage where it was asked.
+
+</div>
+
+## Applies to
+
+**Targets:** [Report publisher](</examples/dotspec/components/report-publisher/report-publisher>).
+
+### Conditions
+
+A project with authored open questions or a rebuild after the final question is resolved.
+
+## Criterion
+
+Add a question to a requirement. The authored question and subject appear in `specification/open-questions.md`. Follow the link to the full passage. Resolve the last question and rebuild. The index and the navigation link disappear together.
+
+## Rationale
+
+A question about simultaneous requests should reach the clerk even when it was recorded deep in a component.
+
+## Supports
+
+<div className="spec-relation">
+
+[Fewer assumptions mistaken for decisions](</examples/dotspec/jobs/develop-requirements#fewer-assumptions-mistaken-for-decisions>) and [Earlier discovery of missing needs](</examples/dotspec/jobs/develop-requirements#earlier-discovery-of-missing-needs>).
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Add and resolve the last open question](<https://github.com/dotspec-md/dotspec/blob/main/internal/cli/build_test.go#L317>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Specification reports](</examples/dotspec/features/specification-reports>)
+
+**Quality attribute**
+
+- [Usability](</examples/dotspec/quality/usability/usability>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/specs/requirements/open-questions.requirement.spec.md#surface-unresolved-decisions-across-the-project>)
