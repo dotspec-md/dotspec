@@ -7,15 +7,15 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 	"runtime/debug"
 	"strings"
 
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/fang"
 	"github.com/charmbracelet/x/term"
-	"github.com/dotspec-md/dotspec/internal/diagnostic"
 	"github.com/spf13/cobra"
+
+	"github.com/dotspec-md/dotspec/internal/diagnostic"
 )
 
 // Release builds set these through GoReleaser's ldflags.
@@ -248,18 +248,6 @@ func indentExamples(cmd *cobra.Command) {
 func group(use, short string) *cobra.Command {
 	return &cobra.Command{Use: use, Short: short, Args: subcommands,
 		RunE: func(cmd *cobra.Command, _ []string) error { return cmd.Help() }}
-}
-
-func displayPath(path string) string {
-	if cwd, err := os.Getwd(); err == nil {
-		if resolved, err := filepath.EvalSymlinks(cwd); err == nil {
-			cwd = resolved
-		}
-		if relative, err := filepath.Rel(cwd, path); err == nil {
-			return filepath.ToSlash(relative)
-		}
-	}
-	return filepath.ToSlash(path)
 }
 
 func indent(value string) string {

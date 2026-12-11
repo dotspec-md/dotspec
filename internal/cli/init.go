@@ -4,9 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/dotspec-md/dotspec/internal/specfile"
-	"github.com/dotspec-md/dotspec/internal/system"
 	"github.com/spf13/cobra"
+
+	"github.com/dotspec-md/dotspec/internal/project"
+	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
 type initResult struct {
@@ -27,29 +28,18 @@ func newInitCommand() *cobra.Command {
 			if example, _ := cmd.Flags().GetBool("example"); example {
 				return initExample(cmd, args[0])
 			}
-			project := flagValue(cmd, "name")
-			if project == "" {
-				project = specfile.NameSlug(args[0])
-				if project != "" && !specfile.ValidProjectName(project) {
-					return fmt.Errorf("invalid project name %q derived from the system name; choose one with --name", project)
-				}
-			}
-			// Read the enclosing manifest first, so a failure to read it writes nothing.
-			enclosing, err := specfile.EnclosingProject(".")
+			created, err := project.Start(".", args[0], flagValue(cmd, "name"))
 			if err != nil {
 				return err
 			}
-			manifest, root, err := system.InitProject(".", args[0], project)
-			if err != nil {
-				return err
-			}
+			name, manifest, root, enclosing := created.Name, created.Manifest, created.System, created.Enclosing
 			if jsonOutput(cmd) {
-				return writeJSON(cmd.OutOrStdout(), initResult{schemaVersion, project, manifest, root, enclosing})
+				return writeJSON(cmd.OutOrStdout(), initResult{schemaVersion, name, manifest, root, enclosing})
 			}
 			var out strings.Builder
-			fmt.Fprintf(&out, "Created %s for project %s\nCreated %s\n", displayPath(manifest), project, displayPath(root))
+			fmt.Fprintf(&out, "Created %s for project %s\nCreated %s\n", specfile.CallerPath(manifest), name, specfile.CallerPath(root))
 			if enclosing != nil {
-				fmt.Fprintf(&out, "This project is nested in project %s (%s). Checks and builds of %s no longer include this directory.\n", enclosing.Name, displayPath(enclosing.Manifest()), enclosing.Name)
+				fmt.Fprintf(&out, "This project is nested in project %s (%s). Checks and builds of %s no longer include this directory.\n", enclosing.Name, specfile.CallerPath(enclosing.Manifest()), enclosing.Name)
 			}
 			fmt.Fprintf(&out, "Edit Description, Purpose, and Scope. Keep the filename in sync if you rename the system.\nAuthoring guide: %s\n", authoringPage("system"))
 			_, err = fmt.Fprint(cmd.OutOrStdout(), out.String())

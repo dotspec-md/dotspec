@@ -14,7 +14,7 @@ specifications:
 
 ## Applies to
 
-**Targets:** [Authoring tools](../../internal/guide/specs/authoring-tools.component.spec.md) and [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
+**Targets:** [Project operations](../../internal/project/specs/project-operations.component.spec.md) and [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
 
 ### Conditions
 

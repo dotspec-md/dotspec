@@ -1,66 +1,19 @@
 package cli
 
 import (
-	"bytes"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
 
-	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/spf13/cobra"
+
+	"github.com/dotspec-md/dotspec/internal/check"
+	"github.com/dotspec-md/dotspec/internal/project"
+	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
-// scope is where a command starts when no positional path narrows it. Each
-// command declares its scope when it is built.
-type scope int
-
-const (
-	// projectScope reads the enclosing project from its manifest root.
-	projectScope scope = iota
-	// workingScope creates files and looks up the nearest subject from the
-	// working directory, which may lie inside a component.
-	workingScope
-)
-
-// dir resolves the directory a command reads or writes. A path narrows the
-// scope and is relative to the working directory. Inspections report a path
-// that cannot be read, so an unreadable path is returned unresolved.
-func (s scope) dir(path string) (string, error) {
-	narrowed := path != ""
-	if !narrowed {
-		path = "."
-	}
-	dir, err := specfile.Directory(path)
-	if err != nil {
-		if narrowed {
-			return path, nil
-		}
-		return "", err
-	}
-	p, err := specfile.FindProject(dir)
-	if err != nil {
-		return "", err
-	}
-	if p == nil {
-		found, err := specfile.HasProjects(dir)
-		if err != nil {
-			return "", err
-		}
-		if found {
-			return "", fmt.Errorf("%s is outside any specification project; run dotspec -C <project-dir>, or dotspec check --all", displayPath(dir))
-		}
-		return dir, nil
-	}
-	if narrowed || s == workingScope {
-		return dir, nil
-	}
-	return p.Root, nil
-}
-
-// optionalPath returns a command's [<path>] operand, or "" when it is omitted.
 func optionalPath(args []string) string {
 	if len(args) == 0 {
 		return ""
@@ -105,48 +58,36 @@ type workspaceResult struct {
 	Projects      []projectResult `json:"projects"`
 }
 type projectResult struct {
-	Name     string          `json:"name"`
-	Root     string          `json:"root"`
-	ExitCode int             `json:"exit_code"`
-	Result   json.RawMessage `json:"result"`
+	Name     string       `json:"name"`
+	Root     string       `json:"root"`
+	ExitCode int          `json:"exit_code"`
+	Result   check.Report `json:"result"`
 }
 
 // checkWorkspace checks every project discovered from the working directory
 // and exits with the highest project exit code.
 func checkWorkspace(cmd *cobra.Command, asJSON bool) error {
-	cwd, err := os.Getwd()
-	if err != nil {
-		return err
-	}
-	w, err := specfile.FindWorkspace(cwd)
-	if err != nil {
-		return err
-	}
-	if len(w.Projects) == 0 {
-		return fmt.Errorf("no specification projects found in %s", displayPath(w.Root))
-	}
-	out := cmd.OutOrStdout()
-	result := workspaceResult{SchemaVersion: schemaVersion, Workspace: filepath.ToSlash(w.Root), Projects: []projectResult{}}
-	code := 0
-	for _, p := range w.Projects {
-		report := inspectProject(p.Root)
-		var buffer bytes.Buffer
-		if err := writeCheckReport(&buffer, report, asJSON); err != nil {
-			return err
-		}
-		entry := projectResult{Name: p.Name, Root: filepath.ToSlash(p.Root), ExitCode: report.ExitCode()}
-		code = max(code, entry.ExitCode)
+	result := workspaceResult{SchemaVersion: schemaVersion}
+	root, code, err := project.InspectWorkspace(".", func(p specfile.Project, report check.Report) error {
 		if asJSON {
-			entry.Result = append(json.RawMessage(nil), buffer.Bytes()...)
-			result.Projects = append(result.Projects, entry)
-			continue
+			result.Projects = append(result.Projects, projectResult{Name: p.Name, Root: filepath.ToSlash(p.Root), ExitCode: report.ExitCode(), Result: report})
+			return nil
 		}
-		if _, err := fmt.Fprintf(out, "# Project: %s\n\n%s\n", p.Name, buffer.String()); err != nil {
+		if _, err := fmt.Fprintf(cmd.OutOrStdout(), "# Project: %s\n\n", p.Name); err != nil {
 			return err
 		}
+		if err := writeCheckReport(cmd.OutOrStdout(), report, false); err != nil {
+			return err
+		}
+		_, err := fmt.Fprintln(cmd.OutOrStdout())
+		return err
+	})
+	if err != nil {
+		return err
 	}
 	if asJSON {
-		if err := writeJSON(out, result); err != nil {
+		result.Workspace = filepath.ToSlash(root)
+		if err := writeJSON(cmd.OutOrStdout(), result); err != nil {
 			return err
 		}
 	}

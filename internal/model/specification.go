@@ -41,6 +41,16 @@ func (g *Specification) Subject(id string) (Subject, bool) {
 	return s, ok
 }
 
+// Root is the canonical directory resolved during acquisition. All relative
+// publication and observation addresses must use this same directory.
+func (g *Specification) Root() string {
+	roots := Strings(g.snapshot.Scope["roots"])
+	if len(roots) != 1 {
+		return ""
+	}
+	return filepath.FromSlash(roots[0])
+}
+
 // WholeProject distinguishes an unknown subject from one outside a selection.
 func (g *Specification) WholeProject(root string) bool {
 	scope := g.snapshot.Scope

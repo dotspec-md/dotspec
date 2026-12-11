@@ -240,29 +240,34 @@ flowchart LR
         n2["Command line adapter"]
         n3["Authoring tools"]
         n4["Specification model"]
-        n5["Report publisher"]
-        n6["Verification assessment"]
-        n7(["Command line"])
-        n8(["Specification snapshot"])
-        n9(["Verification observations"])
-        n2 ---|interacts with| n3
-        n2 ---|interacts with| n1
-        n2 ---|interacts with| n4
+        n5["Project operations"]
+        n6["Report publisher"]
+        n7["Verification assessment"]
+        n8(["Command line"])
+        n9(["Specification snapshot"])
+        n10(["Verification observations"])
         n2 ---|interacts with| n5
-        n2 ---|contract| n7
+        n2 ---|interacts with| n3
+        n2 ---|contract| n8
         n4 ---|interacts with| n1
-        n4 ---|contract| n8
+        n4 ---|contract| n9
+        n5 ---|interacts with| n3
+        n5 ---|interacts with| n1
         n5 ---|interacts with| n4
+        n5 ---|interacts with| n7
         n5 ---|interacts with| n6
         n6 ---|interacts with| n4
-        n6 ---|contract| n9
+        n6 ---|interacts with| n7
+        n7 ---|interacts with| n4
+        n7 ---|contract| n10
     end
 ```
 
 ### Components
 
 - [Authoring tools](<components/authoring-tools/authoring-tools.component.spec-report.md>) — Provides editable starting points, adopted quality definitions and guidance from the installed version.
-- [Command line adapter](<components/command-line-adapter/command-line-adapter.component.spec-report.md>) — Turns a person’s or a script’s request into an operation in the selected project and reports the outcome.
+- [Command line adapter](<components/command-line-adapter/command-line-adapter.component.spec-report.md>) — Translates requests from people and scripts into operations and presents findings, output and exit status.
+- [Project operations](<components/project-operations/project-operations.component.spec-report.md>) — Selects the project, coordinates checks and exports, and publishes an edition from the same inputs a project check would compare.
 - [Report publisher](<components/report-publisher/report-publisher.component.spec-report.md>) — Builds linked Markdown reports and checks the published pages against the expected edition.
 - [Source inspection](<components/source-inspection/source-inspection.component.spec-report.md>) — Finds specifications in scope, checks their structure and records where each direct reference leads.
 - [Specification model](<components/specification-model/specification-model.component.spec-report.md>) — Represents inspected material as a source-backed snapshot and resolves the relationships needed for review.

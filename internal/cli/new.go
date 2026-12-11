@@ -5,10 +5,13 @@ import (
 	"io"
 	"strings"
 
+	"github.com/spf13/cobra"
+
+	"github.com/dotspec-md/dotspec/internal/project"
 	"github.com/dotspec-md/dotspec/internal/qualitymodel"
 	qualityapply "github.com/dotspec-md/dotspec/internal/qualitymodel/apply"
+	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/dotspec-md/dotspec/internal/system"
-	"github.com/spf13/cobra"
 )
 
 type createdResult struct {
@@ -30,7 +33,7 @@ func newNewCommand() *cobra.Command {
 			k.flags(cmd)
 		}
 		cmd.RunE = func(cmd *cobra.Command, args []string) error {
-			dir, err := workingScope.dir("")
+			dir, err := project.Working.Directory("")
 			if err != nil {
 				return err
 			}
@@ -85,7 +88,7 @@ func writeCreated(out io.Writer, asJSON bool, target string, k kind) error {
 	if k.guidance != "" {
 		guidance = k.guidance + "\n"
 	}
-	_, err := fmt.Fprintf(out, "Created %s\n%sAuthoring guide: %s\n", displayPath(target), guidance, authoringPage(k.layout.Kind))
+	_, err := fmt.Fprintf(out, "Created %s\n%sAuthoring guide: %s\n", specfile.CallerPath(target), guidance, authoringPage(k.layout.Kind))
 	return err
 }
 
@@ -131,7 +134,7 @@ func adoptQualityAttributes(cmd *cobra.Command, dir string, ids []string) error 
 		if entry.Decision == "reuse" {
 			label = "Reused parent"
 		}
-		fmt.Fprintf(&text, "%s %s — %s\n", label, entry.ID, displayPath(entry.Path))
+		fmt.Fprintf(&text, "%s %s — %s\n", label, entry.ID, specfile.CallerPath(entry.Path))
 		if dryRun && entry.Content != "" {
 			fmt.Fprintln(&text, entry.Content)
 		}
@@ -141,7 +144,7 @@ func adoptQualityAttributes(cmd *cobra.Command, dir string, ids []string) error 
 		if len(result.Added) == 1 {
 			noun = "attribute"
 		}
-		fmt.Fprintf(&text, "Added %d %s to %s.\nAuthoring guide: %s\n", len(result.Added), noun, displayPath(target.Path), authoringPage("quality-attribute"))
+		fmt.Fprintf(&text, "Added %d %s to %s.\nAuthoring guide: %s\n", len(result.Added), noun, specfile.CallerPath(target.Path), authoringPage("quality-attribute"))
 	}
 	_, err = io.WriteString(out, text.String())
 	return err

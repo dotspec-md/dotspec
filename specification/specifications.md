@@ -71,6 +71,7 @@ generated_by: dotspec
 - [Preserve source and represented content in specification snapshots](<requirements/model-source-fidelity.requirement.spec-report.md>) *(Requirements)*
 - [Preserve the meaning of a published requirement](<requirements/preserve-the-meaning-of-a-published-requirement.requirement.spec-report.md>) *(Requirements)*
 - [Preview, bundled and local models, and a term with two parents](<use-cases/adopt-quality-attribute.use-case.sources.md#preview-bundled-and-local-models-and-a-term-with-two-parents>) *(Adopt a quality attribute for a system)*
+- [Project operations](<components/project-operations/project-operations.component.spec-report.md>) *(Components)*
 - [Quality models](<features/quality-models.feature.spec-report.md>) *(Features)*
 - [Reject initialization at an existing target](<requirements/reject-existing-target.requirement.spec-report.md>) *(Requirements)*
 - [Reliability](<quality/reliability/reliability.quality-attribute.spec-report.md>) *(Quality attributes)*

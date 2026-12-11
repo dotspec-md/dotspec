@@ -2,6 +2,8 @@
 type: requirement-spec
 quality_attributes: [repeatability, source-preservation]
 verification:
+  - name: Compare project publication with focused inspection
+    source: ../../internal/project/project_test.go#TestPublicationAndInspection
   - name: Detect missing and misdirected content
     source: ../../internal/specdoc/files_test.go#TestCheckRenderedSourceAndRoutes
   - name: Preserve authored documents
@@ -16,7 +18,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
+**Targets:** [Project operations](../../internal/project/specs/project-operations.component.spec.md) and [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
 
 ### Conditions
 

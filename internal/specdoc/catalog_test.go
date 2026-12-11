@@ -58,7 +58,7 @@ func TestNativeSpecificationCategories(t *testing.T) {
 	if result.ExitCode != 0 {
 		t.Fatalf("invalid fixture: %v", result.Snapshot.Diagnostics)
 	}
-	plan, err := Generate(root, result.Snapshot, model.NewSpecification(result.Snapshot), verification.Assessment{})
+	plan, err := Generate(result.Snapshot, model.NewSpecification(result.Snapshot), verification.Assessment{})
 	if err != nil {
 		t.Fatal(err)
 	}

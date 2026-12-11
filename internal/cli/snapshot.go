@@ -5,10 +5,11 @@ import (
 	"io"
 	"os"
 
-	"github.com/dotspec-md/dotspec/internal/model"
-	"github.com/dotspec-md/dotspec/internal/speckinds"
-	modelschema "github.com/dotspec-md/dotspec/model"
 	"github.com/spf13/cobra"
+
+	"github.com/dotspec-md/dotspec/internal/model"
+	"github.com/dotspec-md/dotspec/internal/project"
+	modelschema "github.com/dotspec-md/dotspec/model"
 )
 
 func newSnapshotCommand() *cobra.Command {
@@ -20,11 +21,7 @@ func newSnapshotCommand() *cobra.Command {
 		Long:    "Export selected specifications, reusable quality models, enclosing systems, and direct reference context as JSON. Retain readable Markdown and source locations, including diagnostics for invalid documents. With no <path>, export covers the enclosing project; a directory selects that subtree. Filesystem discovery and authoring findings follow check; external references are not fetched. " + findingsExit + "\n\nLearn more: dotspec docs specs/use-cases/export-specification-model.use-case.spec.md",
 		Example: "dotspec snapshot export\ndotspec snapshot export internal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			path, err := projectScope.dir(optionalPath(args))
-			if err != nil {
-				return err
-			}
-			result, err := exportValidated(path)
+			result, err := project.Export(optionalPath(args))
 			if err != nil {
 				return err
 			}
@@ -86,21 +83,4 @@ func newSnapshotCommand() *cobra.Command {
 	addJSON(validate)
 	cmd.AddCommand(export, schema, validate)
 	return cmd
-}
-
-// exportValidated exports the project at path and rejects a snapshot that
-// violates the model's invariants, so commands never emit a malformed model.
-func exportValidated(path string) (model.ExportResult, error) {
-	result, err := model.Export(path, speckinds.All()...)
-	if err != nil {
-		return result, err
-	}
-	findings, err := model.Validate(result.Snapshot)
-	if err != nil {
-		return result, fmt.Errorf("validate exported model: %w", err)
-	}
-	if len(findings) > 0 {
-		return result, fmt.Errorf("exported model violates %d invariants; first: %s at %s: %s", len(findings), findings[0].Code, findings[0].Path, findings[0].Message)
-	}
-	return result, nil
 }

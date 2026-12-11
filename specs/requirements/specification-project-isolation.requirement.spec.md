@@ -1,6 +1,8 @@
 ---
 type: requirement-spec
 verification:
+  - name: Compare project publication with focused inspection
+    source: ../../internal/project/project_test.go#TestPublicationAndInspection
   - name: Select a workspace and check projects independently
     source: ../../internal/cli/workspace_test.go#TestChdirSelectsProjectAndSeparateWorkspaceResults
 ---
@@ -8,7 +10,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Source inspection](../../internal/check/specs/source-inspection.component.spec.md) and [Command line adapter](../../internal/cli/specs/command-line-adapter.component.spec.md).
+**Targets:** [Source inspection](../../internal/check/specs/source-inspection.component.spec.md) and [Project operations](../../internal/project/specs/project-operations.component.spec.md).
 
 ### Conditions
 

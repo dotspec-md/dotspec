@@ -5,7 +5,7 @@ type: component-spec
 
 ## Description
 
-Turns a person’s or a script’s request into an operation in the selected project and reports the outcome.
+Translates requests from people and scripts into operations and presents findings, output and exit status.
 
 ## Part of
 
@@ -13,7 +13,7 @@ Turns a person’s or a script’s request into an operation in the selected pro
 
 ## Responsibilities
 
-Identify the [project](../../../specs/concepts/specification-project.concept.spec.md) and select the working scope. Distinguish a finding from an interrupted operation through output and exit status. For a build, stop before publication if inspection or mapping fails. For a check, compare the expected edition without writing it.
+Parse commands and options, establish the working directory, and present text or structured output. Distinguish findings from an interrupted operation. Expose the installed handbook, diagnostic guidance and command help.
 
 ## Boundary
 
@@ -21,7 +21,7 @@ A caller decides whether a result is sufficient to proceed. [Command invocation]
 
 ## Interacts with
 
-Dispatch drafting and handbook requests to [Authoring tools](../../guide/specs/authoring-tools.component.spec.md) and request inventories from [Source inspection](../../check/specs/source-inspection.component.spec.md). For a whole-project build, pass the inspected material to the [Specification model](../../model/specs/specification-model.component.spec.md) and the resulting snapshot to the [Report publisher](../../specdoc/specs/report-publisher.component.spec.md).
+Delegate the selected workflow to [Project operations](../../project/specs/project-operations.component.spec.md). Expose the draft options and handbook offered by [Authoring tools](../../guide/specs/authoring-tools.component.spec.md).
 
 ## Contracts
 
@@ -29,4 +29,4 @@ The [command line](../../../specs/dotspec.system.spec.md#command-line) defines h
 
 ## Implementation
 
-[Command setup](../cli.go) registers operations. [Project selection](../workspace.go), [build planning](../build.go) and [check output](../check.go) coordinate their execution.
+[Command setup](../cli.go) registers operations. [Working directory and workspace output](../workspace.go), [build output](../build.go) and [check output](../check.go) adapt requests and present results.

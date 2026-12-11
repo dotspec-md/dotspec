@@ -6,6 +6,9 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
+
+	"github.com/dotspec-md/dotspec/internal/project"
+	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
 // listResult is the one list envelope every kind shares.
@@ -25,7 +28,7 @@ func newListCommand() *cobra.Command {
 		cmd := &cobra.Command{Use: k.layout.Kind, Short: short, Long: short + ". " + k.short + ".\n\nLearn more: dotspec docs " + k.layout.Kind,
 			Example: "dotspec list " + k.layout.Kind, Args: operands(0, 0),
 			RunE: func(cmd *cobra.Command, _ []string) error {
-				dir, err := projectScope.dir("")
+				dir, err := project.Enclosing.Directory("")
 				if err != nil {
 					return err
 				}
@@ -60,10 +63,10 @@ func writeList(out io.Writer, asJSON bool, k kind, entries []listEntry) error {
 			if e.System == nil {
 				text.WriteString("\nNo associated system\n")
 			} else {
-				fmt.Fprintf(&text, "\nSystem: %s (%s)\n", e.System.Name, displayPath(e.System.Path))
+				fmt.Fprintf(&text, "\nSystem: %s (%s)\n", e.System.Name, specfile.CallerPath(e.System.Path))
 			}
 		}
-		fmt.Fprintf(&text, "  %s  (%s)\n", e.Name, displayPath(e.Path))
+		fmt.Fprintf(&text, "  %s  (%s)\n", e.Name, specfile.CallerPath(e.Path))
 	}
 	_, err := io.WriteString(out, text.String())
 	return err

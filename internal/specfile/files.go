@@ -309,3 +309,16 @@ func walkSelectedPaths(dir string, match func(string) bool, skip func(string) (b
 	})
 	return paths, err
 }
+
+// CallerPath expresses a resolved source relative to the current directory when possible.
+func CallerPath(path string) string {
+	if cwd, err := os.Getwd(); err == nil {
+		if resolved, err := filepath.EvalSymlinks(cwd); err == nil {
+			cwd = resolved
+		}
+		if relative, err := filepath.Rel(cwd, path); err == nil {
+			return filepath.ToSlash(relative)
+		}
+	}
+	return filepath.ToSlash(path)
+}

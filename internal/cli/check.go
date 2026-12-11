@@ -3,15 +3,15 @@ package cli
 import (
 	"fmt"
 	"io"
-	"os"
-	"path/filepath"
 	"strings"
+
+	"github.com/spf13/cobra"
 
 	"github.com/dotspec-md/dotspec/internal/check"
 	"github.com/dotspec-md/dotspec/internal/diagnostic"
 	"github.com/dotspec-md/dotspec/internal/guide"
-	"github.com/dotspec-md/dotspec/internal/speckinds"
-	"github.com/spf13/cobra"
+	"github.com/dotspec-md/dotspec/internal/project"
+	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
 func newCheckCommand() *cobra.Command {
@@ -26,24 +26,12 @@ func newCheckCommand() *cobra.Command {
 				}
 				return checkWorkspace(cmd, asJSON)
 			}
-			target := optionalPath(args)
-			if kind := check.MatchType(target, speckinds.All()); target != "" && kind != nil {
-				// A specification file is checked from its own directory, so it
-				// belongs to its enclosing project wherever the check starts.
-				dir, err := workingScope.dir(filepath.Dir(target))
-				if err != nil {
-					return err
-				}
-				return emitCheckReport(cmd.OutOrStdout(), check.Focused(dir, filepath.Base(target), *kind, speckinds.All()...), asJSON)
-			}
-			if info, err := os.Stat(target); target != "" && err == nil && !info.IsDir() {
-				return fmt.Errorf("unknown source document type: %s", target)
-			}
-			dir, err := projectScope.dir(target)
+			report, err := project.Inspect(optionalPath(args))
 			if err != nil {
 				return err
 			}
-			return emitCheckReport(cmd.OutOrStdout(), inspectProject(dir), asJSON)
+			return emitCheckReport(cmd.OutOrStdout(), report, asJSON)
+
 		},
 	}
 	cmd.Flags().Bool("all", false, "check every discovered project separately")
@@ -102,7 +90,7 @@ func writeCheckReport(out io.Writer, report check.Report, asJSON bool) error {
 	if len(context) > 0 {
 		text.WriteString("\nContext files:\n")
 		for _, path := range context {
-			fmt.Fprintf(&text, "  %s\n", displayPath(path))
+			fmt.Fprintf(&text, "  %s\n", specfile.CallerPath(path))
 		}
 	}
 	_, err := io.WriteString(out, text.String())
@@ -115,7 +103,7 @@ func scopeName(scope check.Scope) string {
 	if scope.Project != nil && scope.Path == scope.Project.Root && scope.Discovery != "direct" {
 		return "project " + scope.Project.Name
 	}
-	return displayPath(scope.Path)
+	return specfile.CallerPath(scope.Path)
 }
 
 // generatedSpecState states in words whether a check covered the generated
@@ -145,6 +133,6 @@ func count(n int, one, many string) string {
 }
 
 func diagnosticPath(location diagnostic.Location) string {
-	location.Path = displayPath(location.Path)
+	location.Path = specfile.CallerPath(location.Path)
 	return location.String()
 }

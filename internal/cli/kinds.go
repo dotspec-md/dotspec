@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/spf13/cobra"
+
 	"github.com/dotspec-md/dotspec/internal/concept"
 	"github.com/dotspec-md/dotspec/internal/job"
 	"github.com/dotspec-md/dotspec/internal/qualitymodel"
@@ -14,7 +16,6 @@ import (
 	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/dotspec-md/dotspec/internal/system"
 	"github.com/dotspec-md/dotspec/internal/usecase"
-	"github.com/spf13/cobra"
 )
 
 // kind is one specification kind as the CLI presents it. new and list
@@ -262,7 +263,7 @@ func componentTree(entries []listEntry) string {
 	var out strings.Builder
 	out.WriteString("Components by Part of\n")
 	for _, root := range roots {
-		fmt.Fprintf(&out, "\n%s  (%s)\n", root.Name, displayPath(root.Path))
+		fmt.Fprintf(&out, "\n%s  (%s)\n", root.Name, specfile.CallerPath(root.Path))
 		writeBranches(&out, children, root.Path, "")
 	}
 	return out.String()
@@ -275,7 +276,7 @@ func writeBranches(out *strings.Builder, children map[string][]listEntry, parent
 		if i == len(nodes)-1 {
 			branch, next = "└── ", "    "
 		}
-		fmt.Fprintf(out, "%s%s%s  (%s)\n", prefix, branch, node.Name, displayPath(node.Path))
+		fmt.Fprintf(out, "%s%s%s  (%s)\n", prefix, branch, node.Name, specfile.CallerPath(node.Path))
 		writeBranches(out, children, node.Path, prefix+next)
 	}
 }

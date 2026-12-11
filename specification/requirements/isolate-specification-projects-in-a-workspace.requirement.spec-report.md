@@ -22,7 +22,7 @@ return the highest exit code.
 
 ## Applies to
 
-**Targets:** [Source inspection](<../components/source-inspection/source-inspection.component.spec-report.md>) and [Command line adapter](<../components/command-line-adapter/command-line-adapter.component.spec-report.md>).
+**Targets:** [Source inspection](<../components/source-inspection/source-inspection.component.spec-report.md>) and [Project operations](<../components/project-operations/project-operations.component.spec-report.md>).
 
 ### Conditions
 
@@ -52,6 +52,7 @@ Checks for this requirement include [discovery tests](<../../internal/specfile/w
 
 ## Verification
 
+- [Compare project publication with focused inspection](<../../internal/project/project_test.go#L12>)
 - [Select a workspace and check projects independently](<../../internal/cli/workspace_test.go#L35>)
 
 ## Related specifications

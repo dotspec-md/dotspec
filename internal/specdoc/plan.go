@@ -124,13 +124,8 @@ var families = map[string]string{
 	"Job": "jobs", "UseCase": "use-cases", "Concept": "concepts",
 }
 
-func Generate(root string, snapshot *model.Snapshot, spec *model.Specification, assessment verification.Assessment) (*Plan, error) {
-	// Export resolves directory aliases (e.g. /var versus /private/var).
-	// All source locators are relative to that same canonical root.
-	if roots := model.Strings(snapshot.Scope["roots"]); len(roots) == 1 {
-		root = filepath.FromSlash(roots[0])
-	}
-	p := &planner{spec: spec, assessment: assessment, root: root, snapshot: snapshot, plan: &Plan{Pages: map[string]*Page{}}, sources: map[string]*sourceFile{}, nodes: map[string]model.Record{}, elements: map[string]model.Record{}, pages: map[string]*subject{}, targets: map[string]string{}, glossaryTargets: map[string]map[string]string{}}
+func Generate(snapshot *model.Snapshot, spec *model.Specification, assessment verification.Assessment) (*Plan, error) {
+	p := &planner{spec: spec, assessment: assessment, root: spec.Root(), snapshot: snapshot, plan: &Plan{Pages: map[string]*Page{}}, sources: map[string]*sourceFile{}, nodes: map[string]model.Record{}, elements: map[string]model.Record{}, pages: map[string]*subject{}, targets: map[string]string{}, glossaryTargets: map[string]map[string]string{}}
 	if err := p.read(); err != nil {
 		return nil, err
 	}

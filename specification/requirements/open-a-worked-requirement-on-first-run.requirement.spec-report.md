@@ -13,7 +13,7 @@ A contributor on macOS, Linux or Windows must be able to install the native CLI 
 
 ## Applies to
 
-**Targets:** [Authoring tools](<../components/authoring-tools/authoring-tools.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+**Targets:** [Project operations](<../components/project-operations/project-operations.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
 
 ### Conditions
 
