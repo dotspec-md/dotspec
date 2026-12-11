@@ -8,8 +8,8 @@ Choosing which unfinished tasks to take on today, given the appointments already
 
 **Systems and components**
 
+- [Daily planner](</examples/todo/components/daily-planner/daily-planner#domain-responsibilities>) — The planner remembers the tasks chosen for each day and gives each suggestion one reason to reconsider it.
 - [Personal task list](</examples/todo/personal-task-list#daily-planning--core>) — The owner chooses which suggestions to add to the day’s plan.
-- [Task service](</examples/todo/components/task-service/task-service#domain-responsibilities>) — The service remembers the tasks chosen for each day and suggests unfinished selections and replies due for follow-up.
 
 ## Glossary
 
@@ -17,6 +17,16 @@ Choosing which unfinished tasks to take on today, given the appointments already
 
 
 The tasks the owner has chosen for one local calendar day. A suggestion becomes part of the plan when the owner chooses it.
+
+### Suggestion
+
+
+An unfinished task with a reason to think about it today, such as a reply to chase. The owner decides whether to take it on.
+
+### Local day
+
+
+The calendar day on the computer serving the list, from midnight until the next midnight. Opening or refreshing a view uses the day at that visit.
 
 ---
 

@@ -4,13 +4,14 @@ from contextlib import closing
 from datetime import date, timedelta
 from math import ceil
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import tempfile
 
 from playwright.sync_api import expect, sync_playwright
 
-from acceptance import running
+from acceptance import FRIDAY, running
 
 
 def tab_to(page, role, name):
@@ -46,10 +47,81 @@ def keyboard_journey(page, base):
     expect(page.get_by_role("button", name="Add to Today · Mail parcel", exact=True)).to_be_visible()
     expect(page.get_by_role("button", name="Add to Today · Mail parcel label", exact=True)).to_be_visible()
 
+    # The same title and home need a further cue to distinguish the two tasks.
+    tab_to(page, "textbox", "New task")
+    page.keyboard.type("Mail parcel")
+    keyboard_activate(page, "button", "Add task")
+    duplicates = page.get_by_role("button", name=re.compile(r"^Add to Today · Mail parcel · Inbox #\d+$"))
+    expect(duplicates).to_have_count(2)
+    labels = [re.search(r"#\d+", button.inner_text()).group() for button in duplicates.all()]
+    assert labels[0] != labels[1]
+    keyboard_activate(page, "button", "Add to Today · Mail parcel · Inbox " + labels[1])
+    expect(page.get_by_role("button", name="Remove from Today · Mail parcel · Inbox " + labels[1],
+                            exact=True)).to_be_visible()
+    expect(page.get_by_role("button", name="Add to Today · Mail parcel · Inbox " + labels[0],
+                            exact=True)).to_be_visible()
+
+    # In a combined view the home distinguishes the third parcel.
+    tab_to(page, "textbox", "New task")
+    page.keyboard.type("Mail parcel")
+    tab_to(page, "combobox", "List")
+    page.keyboard.press("ControlOrMeta+a")
+    page.keyboard.type("Work")
+    page.keyboard.press("Escape")
+    keyboard_activate(page, "button", "Add task")
+    tab_to(page, "searchbox", "Search tasks")
+    page.keyboard.type("parcel")
+    page.keyboard.press("Enter")
+    keyboard_activate(page, "button", "Complete · Mail parcel · Work")
+    expect(page.get_by_role("button", name="Reopen · Mail parcel · Work", exact=True)).to_be_visible()
+    for label in labels:
+        expect(page.get_by_role("button", name="Complete · Mail parcel · Inbox " + label, exact=True)).to_be_visible()
+
+
+def adjust_plan(page, base, calendar):
+    """Rehearse the README with the same books, parcel and moved appointment."""
+    def follow(name):
+        page.get_by_role("link", name=name, exact=True).click()
+        assert page.evaluate("document.body.scrollWidth <= innerWidth"), page.url
+
+    def add(title, choose=False):
+        page.get_by_role("textbox", name="New task").fill(title)
+        if choose:
+            page.get_by_role("checkbox", name="Add to Today").check()
+        page.get_by_role("button", name="Add task").click()
+
+    page.goto(base)
+    follow("Inbox")
+    add("Mail parcel")
+    page.locator(".create summary").click()
+    page.get_by_label("List name", exact=True).fill("Errands")
+    page.get_by_role("button", name="Create list").click()
+    add("Return library books", choose=True)
+    follow("Today")
+    expect(page.locator(".event")).to_have_text("14:00–15:00 · Dentist")
+    page.locator(".edit summary").click()
+    page.get_by_label("Deadline (optional) · Return library books").fill(FRIDAY)
+    page.get_by_role("button", name="Save deadline · Return library books").click()
+    follow("Upcoming")
+    expect(page.locator(".meta")).to_contain_text(FRIDAY)
+    calendar.write_text("date,start,end,title\n2026-12-09,15:30,16:30,Dentist\n", encoding="utf-8")
+    follow("Today")
+    expect(page.locator(".event")).to_have_text("15:30–16:30 · Dentist")
+    page.get_by_role("button", name="Remove from Today · Return library books").click()
+    page.locator("#chooser summary").click()
+    page.get_by_role("button", name="Add to Today · Mail parcel").click()
+    expect(page.locator("p.task")).to_have_text(["Mail parcel"])
+    page.get_by_role("searchbox").fill("library")
+    page.get_by_role("button", name="Search", exact=True).click()
+    expect(page.locator(".meta")).to_contain_text("Errands")
+    expect(page.locator(".meta")).to_contain_text(FRIDAY)
+
 
 def seed(db):
     today = date.today()
     with closing(sqlite3.connect(db)) as conn, conn:
+        for n in range(5):
+            conn.execute("INSERT INTO task_lists(name) VALUES (?)", (f"List {n}",))
         for n in range(1, 201):
             task_id = conn.execute("INSERT INTO tasks(title, completed) VALUES (?, ?)",
                                    (f"Errand {n}", n > 160)).lastrowid
@@ -77,7 +149,7 @@ def timings(page, base, db, check_budget):
     for i in range(35):
         page.goto(base + "/lists")
         title = f"Timed parcel {i}"
-        page.get_by_label("New task").fill(title)
+        page.get_by_role("textbox", name="New task", exact=True).fill(title)
         page.locator("form.add").evaluate("""el => el.addEventListener('submit', () =>
             sessionStorage.setItem('quality-start', performance.timeOrigin + performance.now()))""")
         page.get_by_role("button", name="Add task", exact=True).click()
@@ -119,9 +191,15 @@ def main():
         print("Keyboard journey and accessible control names passed.")
         db = tmp / "timing.sqlite"
         calendar = tmp / "calendar.csv"
-        calendar.write_text(f"date,time,title\n{date.today()},14:00,Dentist\n", encoding="utf-8")
+        calendar.write_text(f"date,start,end,title\n{date.today()},14:00,15:00,Dentist\n", encoding="utf-8")
         with running(binary, db, calendar=calendar) as base:
             timings(page, base, db, args.check_budget)
+        for width in (1280, 375, 320):
+            page.set_viewport_size({"width": width, "height": 800})
+            calendar.write_text("date,start,end,title\n2026-12-09,14:00,15:00,Dentist\n", encoding="utf-8")
+            with running(binary, tmp / f"plan-{width}.sqlite", day="2026-12-09", calendar=calendar) as base:
+                adjust_plan(page, base, calendar)
+            print(f"Revised plan after the appointment moved at {width}px.")
         browser.close()
 
 

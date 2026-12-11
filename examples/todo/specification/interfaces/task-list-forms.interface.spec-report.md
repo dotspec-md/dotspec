@@ -7,13 +7,13 @@ source: "../../specs/personal-task-list.system.spec.md#task-list-forms"
 
 # Task list forms
 
-The forms the list owner uses to review and update commitments.
+The forms the list owner uses to capture tasks, plan the day and review progress.
 
-Inbox accepts a title. Named lists keep tasks together across days. Today presents appointments, chosen tasks and suggestions. Open offers work the owner can advance. Waiting shows the expected reply and when to chase it. Completed holds settled errands the owner may reopen. After an accepted change the browser returns to the view where the person submitted it.
+Inbox and named lists give each task a home. Today presents appointments, chosen tasks, suggestions and other tasks the owner can choose. Upcoming orders dated work. Open, Waiting and Completed show progress across lists. Search finds a task by the words in its title. After an accepted task change the browser returns to the submitting view. Creating or renaming a list opens it under its new name.
 
 ## Contracts
 
-[Form template](<../../app/list.html>) supplies the actions and fields. The [return destinations](<../../specs/return-views.csv>) give the browser address after an accepted change.
+[Form template](<../../app/internal/web/list.html>) supplies the actions and fields. The [return destinations](<../../specs/return-views.csv>) give the browser address after an accepted change.
 
 ## Adopts
 
@@ -29,7 +29,7 @@ RFC 9110, June 2022.
 
 #### Applicability
 
-After accepting a change through a task form, Task service redirects the browser to the originating list view.
+After accepting a task change, the web handler redirects the browser to the originating view. A list creation or rename leads to the resulting list.
 
 ## Related specifications
 
@@ -37,6 +37,7 @@ After accepting a change through a task form, Task service redirects the browser
 
 - [Capture a task and open Today promptly](<../requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>)
 - [Choose and revise today’s tasks](<../requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>)
+- [Correct an invalid entry without losing the draft](<../requirements/correct-an-invalid-entry-without-losing-the-draft.requirement.spec-report.md>)
 - [File a task without losing its progress](<../requirements/file-a-task-without-losing-its-progress.requirement.spec-report.md>)
 - [Identify and change a task by keyboard](<../requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md>)
 - [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>)

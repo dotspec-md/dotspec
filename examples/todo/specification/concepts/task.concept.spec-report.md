@@ -87,7 +87,10 @@ Remove the selected task. Capturing the same words later creates a new task.
 
 ## Verification
 
-- [Renaming an entry by identity](<../../specs/concepts/rename.als#L1>) — [Check preservation of other titles](<../../specs/concepts/rename.als#L14>)
+- [Renaming an entry by identity](<../../specs/concepts/rename.als#L1>)
+  - [Check preservation of other titles](<../../specs/concepts/rename.als#L14>)
+  - [Run the bounded rename model](<../../tests/acceptance.py#L884>)
+  - [Rename one task through the forms](<../../tests/acceptance.py#L679>)
 
 ## Related specifications
 

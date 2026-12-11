@@ -23,12 +23,18 @@ I choose which unfinished tasks fit today and can change those choices when an a
 
 **Applies here**
 
+- [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>)
 - [Resurface unfinished work for a fresh decision](<../requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>)
+- [What needs attention today](<../rules/what-needs-attention-today.rule.spec-report.md>)
 
 **Used in**
 
 - [Adjust my plan when the day changes](<../use-cases/adjust-my-plan-when-the-day-changes.use-case.spec-report.md>)
+- [Capture a task before I forget](<../use-cases/capture-a-task-before-i-forget.use-case.spec-report.md>)
+- [Decide what to do about an overdue task](<../use-cases/decide-what-to-do-about-an-overdue-task.use-case.spec-report.md>)
+- [Follow up on an expected reply](<../use-cases/follow-up-on-an-expected-reply.use-case.spec-report.md>)
 - [Plan my day](<../use-cases/plan-my-day.use-case.spec-report.md>)
+- [Review upcoming tasks](<../use-cases/review-upcoming-tasks.use-case.spec-report.md>)
 
 ---
 

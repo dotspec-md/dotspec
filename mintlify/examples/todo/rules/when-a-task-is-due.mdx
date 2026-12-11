@@ -1,0 +1,42 @@
+---
+title: "When a task is due"
+---
+
+{/* Generated from examples/todo/specification/rules/when-a-task-is-due.rule.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+An unfinished task is due on the local day of its current deadline and overdue whenever that deadline is in the past.
+
+</div>
+
+## Applies to
+
+**Targets:** [My deadlines](</examples/todo/concept-uses/my-deadlines>).
+
+Removing the deadline ends that obligation. Reopening a completed task with a deadline makes the date count again. A [follow-up day](</examples/todo/domains/task-lists#follow-up-day>) tells me when to check for a reply. I can change it while keeping the deadline.
+
+## Authority
+
+The list owner records the date agreed for the result and revises it if the agreement changes.
+
+## Rationale
+
+I promised a working sink by Friday. Calling the plumber on Wednesday or choosing the repair for Thursday leaves the Friday promise in place.
+
+## Related specifications
+
+<div className="spec-related">
+
+**Basis for**
+
+- [Review dated tasks in order](</examples/todo/requirements/review-dated-tasks-in-order>)
+- [Set or change a task deadline](</examples/todo/requirements/set-or-change-a-task-deadline>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/rules/deadline.rule.spec.md#when-a-task-is-due>)

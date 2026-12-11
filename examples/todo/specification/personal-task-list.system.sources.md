@@ -12,3 +12,7 @@ generated_by: dotspec
 ## [Return destinations after a task update](<../specs/return-views.csv>)
 
 [Personal task list · Contracts](<personal-task-list.system.spec-report.md#linked-4>)
+
+## [Calendar export format](<../specs/calendar.md>)
+
+[Personal task list · Contracts](<personal-task-list.system.spec-report.md#linked-4>)

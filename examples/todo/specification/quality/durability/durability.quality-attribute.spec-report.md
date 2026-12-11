@@ -9,7 +9,7 @@ source: "../../../specs/quality/durability/durability.quality-attribute.spec.md#
 
 ## Definition
 
-Preservation of the owner’s acknowledged decisions between local sessions, including the reply they expect for a waiting errand and the day they chose to follow up. The follow-up cue can change overnight even though those decisions survive intact.
+Preservation of the owner’s acknowledged decisions between local sessions, including named lists, deadlines, daily selections, the reply expected for a waiting errand and the day chosen for follow-up. The follow-up cue can change overnight even though those decisions survive intact.
 
 The [time-zone cases](<durability.quality-attribute.sources.md#saved-follow-up-dates-across-time-zones>) govern what the owner sees when the same saved list is opened on different local days. The suite exercises those cases on Unix.
 
@@ -21,18 +21,18 @@ The [time-zone cases](<durability.quality-attribute.sources.md#saved-follow-up-d
 
 ### Linked
 
-- [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L479>)
+- [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L514>)
 
 ## Verification
 
-- [Recover acknowledged changes after restart](<../../../tests/acceptance.py#L181>)
-- [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L479>) — [Run the acceptance suite on Unix](<../../../tests/acceptance.py#L527>)
+- [Recover acknowledged changes after restart](<../../../tests/acceptance.py#L221>)
+- [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L514>) — [Run the acceptance suite on Unix](<../../../tests/acceptance.py#L897>)
 
 ## Related specifications
 
 **Classifies**
 
-- [Acknowledge after commit](<../../components/task-service/requirements/acknowledge-after-commit.requirement.spec-report.md>)
+- [Acknowledge after commit](<../../components/task-application/requirements/acknowledge-after-commit.requirement.spec-report.md>)
 - [Preserve tasks across restart](<../../requirements/preserve-tasks-across-restart.requirement.spec-report.md>)
 
 ---

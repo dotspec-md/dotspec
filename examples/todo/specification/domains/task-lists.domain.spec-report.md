@@ -7,11 +7,11 @@ source: "../../specs/domains/task-lists.domain.spec.md#task-lists"
 
 # Task lists
 
-Capturing tasks, filing them where the owner can find them again, and keeping track of which are open, waiting for a reply or complete.
+Capturing work, keeping it in a place the owner can find, and remembering its progress, deadlines and outstanding replies.
 
 **Systems and components**
 
-- [Task service](<../components/task-service/task-service.component.spec-report.md#domain-responsibilities>) — The service files each task and records its status, including the expected reply and the day to check back while it is waiting.
+- [Task lists](<../components/task-lists/task-lists.component.spec-report.md#domain-responsibilities>) — The component files each task and records its status so the owner can find it after a break.
 
 ## Glossary
 
@@ -19,7 +19,19 @@ Capturing tasks, filing them where the owner can find them again, and keeping tr
 
 <!-- dotspec-doc {"type":"glossary-term-spec-report","documents":"../../specs/domains/task-lists.domain.spec.md#inbox"} -->
 
-The list that holds a newly captured task until the owner files it elsewhere.
+The default home for a task captured before deciding where it belongs.
+
+### Home list
+
+<!-- dotspec-doc {"type":"glossary-term-spec-report","documents":"../../specs/domains/task-lists.domain.spec.md#home-list"} -->
+
+The one list a task belongs to, even when it appears in a search, in Today or among completed tasks.
+
+### Deadline
+
+<!-- dotspec-doc {"type":"glossary-term-spec-report","documents":"../../specs/domains/task-lists.domain.spec.md#deadline"} -->
+
+The last day the owner intends to have the result ready. The task can be chosen for another day and can have a different follow-up day.
 
 ### Expected reply
 

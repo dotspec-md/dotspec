@@ -31,6 +31,16 @@ I have library books to return, a parcel to mail and a dentist appointment at tw
 
 Check the appointments and other commitments that shape the day. How long will I have before the library closes?
 
+### Check what is coming due
+
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/plan-my-day.job.spec.md#check-what-is-coming-due"} -->
+
+The books have to be back by Friday. I also need to check with the plumber on Wednesday to have a good chance of getting the sink fixed by Friday.
+
+**Applies here**
+
+- [Fewer missed deadlines](<#fewer-missed-deadlines>)
+
 ### Choose what fits
 
 <!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/plan-my-day.job.spec.md#choose-what-fits"} -->
@@ -39,6 +49,7 @@ Consider what matters, which tasks I can act on, and what can wait. One stop aft
 
 **Applies here**
 
+- [Fewer missed deadlines](<#fewer-missed-deadlines>)
 - [Less time deciding what still fits](<#less-time-deciding-what-still-fits>)
 
 ### Reconsider when the day changes
@@ -53,6 +64,21 @@ If the appointment moves later, decide whether to keep the library visit or leav
 
 ## Outcomes
 
+### Fewer missed deadlines
+
+<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/plan-my-day.job.spec.md#fewer-missed-deadlines"} -->
+
+Reduce the chance that I discover a deadline too late to do anything about it.
+
+**Supported by**
+
+- [Review dated tasks in order](<../requirements/review-dated-tasks-in-order.requirement.spec-report.md>)
+- [Set or change a task deadline](<../requirements/set-or-change-a-task-deadline.requirement.spec-report.md>)
+
+#### Applies to
+
+[Check what is coming due](<#check-what-is-coming-due>) and [Choose what fits](<#choose-what-fits>).
+
 ### Less time deciding what still fits
 
 <!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/plan-my-day.job.spec.md#less-time-deciding-what-still-fits"} -->
@@ -65,6 +91,7 @@ Reduce the time it takes to decide what to keep and what to leave for later when
 - [Choose and revise today’s tasks](<../requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>)
 - [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>)
 - [Resurface unfinished work for a fresh decision](<../requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>)
+- [See appointments alongside today’s choices](<../requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>)
 
 #### Applies to
 
@@ -79,8 +106,11 @@ The [changed appointment](<../use-cases/adjust-my-plan-when-the-day-changes.use-
 **Supported by**
 
 - [Adjust my plan when the day changes](<../use-cases/adjust-my-plan-when-the-day-changes.use-case.spec-report.md>)
+- [Decide what to do about an overdue task](<../use-cases/decide-what-to-do-about-an-overdue-task.use-case.spec-report.md>)
 - [My day plan](<../concept-uses/my-day-plan.concept-use.spec-report.md>)
+- [My deadlines](<../concept-uses/my-deadlines.concept-use.spec-report.md>)
 - [Plan my day](<../use-cases/plan-my-day.use-case.spec-report.md>)
+- [Review upcoming tasks](<../use-cases/review-upcoming-tasks.use-case.spec-report.md>)
 
 ---
 

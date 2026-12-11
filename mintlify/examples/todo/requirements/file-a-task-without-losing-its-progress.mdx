@@ -8,13 +8,13 @@ title: "File a task without losing its progress"
 
 <div className="spec-statement">
 
-Each task must have one home list. Filing a task elsewhere must preserve its identity, completion state, active follow-up and selection for Today.
+Each task must have one home list. Filing a task elsewhere must preserve its identity, completion state, deadline, active follow-up and selection for Today.
 
 </div>
 
 ## Applies to
 
-**Targets:** [Task list forms](</examples/todo/interfaces/task-list-forms>).
+**Targets:** [My lists](</examples/todo/concept-uses/my-lists>) and [Task list forms](</examples/todo/interfaces/task-list-forms>).
 
 ## Criterion
 
@@ -24,7 +24,7 @@ Choose the waiting repair for Today and move it from Inbox to Home. It disappear
 
 <div className="spec-relation">
 
-[Less interruption](</examples/todo/jobs/remember-something-for-later#less-interruption>).
+[Fewer forgotten tasks](</examples/todo/jobs/remember-something-for-later#fewer-forgotten-tasks>).
 
 </div>
 
@@ -36,7 +36,7 @@ The owner may have time to jot down an errand before they know where to file it.
 
 <div className="spec-verification">
 
-- [File an errand while planning the day](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L372>)
+- [File an errand while planning the day](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L412>)
 
 </div>
 
@@ -46,7 +46,11 @@ The owner may have time to jot down an errand before they know where to file it.
 
 **Feature**
 
-- [Save and review errands](</examples/todo/features/save-and-review-errands>)
+- [Capture and organize tasks](</examples/todo/features/capture-and-organize-tasks>)
+
+**Refined by**
+
+- [Keep a task’s identity and progress when filing](</examples/todo/components/task-lists/requirements/keep-a-task-s-identity-and-progress-when-filing>)
 
 </div>
 

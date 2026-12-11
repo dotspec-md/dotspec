@@ -17,6 +17,33 @@ type architectureView struct {
 	partners               []string
 }
 
+// Ordinary Markdown links resolve to heading fragments. Only a link under
+// Contracts to the interface declaration itself belongs in this diagram.
+func (p *planner) indexInterfaceContracts() {
+	interfaces := make(map[string]string)
+	for _, s := range p.subjects {
+		if s.kind() == "Interface" {
+			interfaces[s.name.node] = id(s.r)
+			interfaces[id(s.r)] = id(s.r)
+		}
+	}
+	for _, fragment := range p.snapshot.Fragments {
+		if target := interfaces[attr(fragment, "content_node")]; target != "" {
+			interfaces[id(fragment)] = target
+		}
+	}
+	for _, ref := range p.snapshot.References {
+		if attr(ref, "context_field") != "contracts.content" {
+			continue
+		}
+		part := p.pages[attr(ref, "context_owner")]
+		target := interfaces[attr(model.Object(ref["resolution"]), "target")]
+		if part != nil && target != "" {
+			part.contractInterfaces = append(part.contractInterfaces, target)
+		}
+	}
+}
+
 func (p *planner) architecture(owner *subject) architectureView {
 	v := architectureView{owner: owner}
 	for _, s := range p.subjects {
@@ -67,10 +94,12 @@ func (p *planner) insideBoundary(target, owner string) bool {
 
 func (v architectureView) diagram(structure, boundary bool) string {
 	var inside, outside strings.Builder
+	nodes := make(map[string]int)
 	node := 0
 	add := func(parts []*subject, open, close string) {
 		for _, s := range parts {
 			node++
+			nodes[id(s.r)] = node
 			fmt.Fprintf(&inside, "        n%d%s\"%s\"%s\n", node, open, mermaid.Label(s.name.title), close)
 		}
 	}
@@ -88,6 +117,27 @@ func (v architectureView) diagram(structure, boundary bool) string {
 	}
 	if node == 0 {
 		return ""
+	}
+	// Only draw edges with both endpoints visible at this level of the
+	// decomposition. A mutual interaction needs one undirected edge.
+	seen := make(map[[2]int]bool)
+	connect := func(from, to int, label string) {
+		pair := [2]int{min(from, to), max(from, to)}
+		if from != 0 && to != 0 && from != to && !seen[pair] {
+			fmt.Fprintf(&inside, "        n%d ---|%s| n%d\n", from, label, to)
+			seen[pair] = true
+		}
+	}
+	for _, group := range [][]*subject{v.subsystems, v.components} {
+		for _, part := range group {
+			from := nodes[id(part.r)]
+			for _, target := range model.Strings(part.r["interacts_with"]) {
+				connect(from, nodes[target], "interacts with")
+			}
+			for _, target := range part.contractInterfaces {
+				connect(from, nodes[target], "contract")
+			}
+		}
 	}
 	label := mermaid.Label(v.owner.name.title)
 	var diagram strings.Builder

@@ -11,7 +11,7 @@ generated_by: dotspec
 
 [View section source](<../specs/personal-task-list.system.spec.md#make-tasks-easy-to-capture-and-find-again>)
 
-The owner can put an errand down while it is fresh and find it later, even before deciding where it belongs or when to do it.
+The owner can put a task down while it is fresh, organize it later and find it again even if they forget which list they chose.
 
 **Supported by**
 
@@ -21,7 +21,7 @@ The owner can put an errand down while it is fresh and find it later, even befor
 
 <!-- dotspec-doc {"type":"goal-spec-report","documents":"../specs/personal-task-list.system.spec.md#help-me-make-a-realistic-plan-for-today"} -->
 
-The owner can choose what fits around appointments, leave other work for later, and change their mind when the day changes.
+The owner can weigh deadlines and replies against time already spoken for, choose what fits and revise those choices when the day changes.
 
 **Referenced by**
 
@@ -35,7 +35,7 @@ The owner can choose what fits around appointments, leave other work for later, 
 
 <!-- dotspec-doc {"type":"goal-spec-report","documents":"../specs/personal-task-list.system.spec.md#reduce-the-effort-of-figuring-out-what-still-needs-attention"} -->
 
-After a break the owner can tell what is finished, what they can act on, and which reply they are waiting for.
+After a break the owner can tell what is finished, what is due, which tasks they can act on and which replies they are waiting for.
 
 **Referenced by**
 

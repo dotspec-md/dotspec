@@ -1,6 +1,6 @@
 # What survives a restart?
 
-Yesterday you returned the library books and crossed them off. You still have a parcel to mail. The task service stops overnight. What should your list show this morning?
+Yesterday you returned the library books and crossed them off. You still have a parcel to mail. The app stops overnight. What should your list show this morning?
 
 You can read the linked To-do reports with the installed handbook. To run the application and its tests, use a dotspec checkout and its pinned tools.
 

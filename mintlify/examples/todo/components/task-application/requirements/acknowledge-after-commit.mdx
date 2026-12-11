@@ -1,0 +1,64 @@
+---
+title: "Acknowledge after commit"
+---
+
+{/* Generated from examples/todo/specification/components/task-application/requirements/acknowledge-after-commit.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+The task application must record each change in a single commit to the local database and acknowledge it to the browser only after that commit succeeds.
+
+</div>
+
+## Applies to
+
+**Targets:** [Task application](</examples/todo/components/task-application/task-application>).
+
+### Conditions
+
+The browser submits a change through [Task list forms](</examples/todo/interfaces/task-list-forms>). The application signals success to the web handler, which acknowledges acceptance by redirecting the browser to the destination defined by the forms.
+
+## Criterion
+
+A redirect after a failed write, or while the write can still roll back, violates this requirement. So does an error response after which any part of the change is saved, such as a failed Complete that leaves a waiting errand in Open without its expected reply. An error response that leaves every entry as it was, including a waiting errand’s reply and follow-up day, meets it.
+
+## Derived from
+
+<div className="spec-relation">
+
+[Preserve tasks across restart](</examples/todo/requirements/preserve-tasks-across-restart>). The service’s redirect is the point after which the owner can stop the process and rely on that promise.
+
+</div>
+
+## Rationale
+
+A successful response tells the person that it is safe to close the task list.
+
+## Evidence
+
+The [form acceptance test](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py>) submits Complete for a waiting errand and makes the database reject the write that would mark it completed. A second case submits Resume and makes the database reject removal of the waiting details. Each submission returns the error “Could not access the task list.” without a redirect. Waiting still shows the same entry, expected reply and follow-up day. The restart scenario in that test checks the saved entries after acknowledged changes. Inspect the [transaction coordinator](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/application/application.go>) and [HTTP handler](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/web/web.go>) to verify that every path to the success redirect passes through a successful commit.
+
+## Verification
+
+<div className="spec-verification">
+
+- [Reject a failed change and recover the waiting task and its selection](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L539>)
+- [Recover acknowledged changes after a process stop](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L221>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Quality attribute**
+
+- [Durability](</examples/todo/quality/durability/durability>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/application/specs/requirements/acknowledge-after-commit.requirement.spec.md#acknowledge-after-commit>)

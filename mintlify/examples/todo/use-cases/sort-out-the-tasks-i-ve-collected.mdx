@@ -69,6 +69,10 @@ At step 2 I can’t remember what I meant by “Weekend”.
 
 The tasks I kept have the names and homes I chose. Anything I left for later is still in Inbox, even if I stopped after a single item. I can finish reviewing without choosing a day for any task.
 
+## Minimal guarantees
+
+If a change fails, the item keeps its last saved name and home. The changes I already made to other items survive.
+
 ## Goal level
 
 User task.
@@ -89,11 +93,15 @@ User task.
 
 </div>
 
+## Sequence
+
+The review order is illustrative. I can rename a task before or after filing it, skip any item and stop after any saved change.
+
 ## Verification
 
 <div className="spec-verification">
 
-- [Review captured tasks through the Inbox forms](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L413>)
+- [Review captured tasks through the Inbox forms](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L453>)
 
 </div>
 
@@ -103,7 +111,7 @@ User task.
 
 **Feature**
 
-- [Save and review errands](</examples/todo/features/save-and-review-errands>)
+- [Capture and organize tasks](</examples/todo/features/capture-and-organize-tasks>)
 
 </div>
 

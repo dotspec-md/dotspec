@@ -9,7 +9,7 @@ source: "../../specs/requirements/day-plan.requirement.spec.md#choose-and-revise
 
 ## Statement
 
-On Today, the day’s plan must contain only the unfinished tasks the owner chose for the current local day. Suggestions and appointments appear separately. Removing a task from Today keeps it in its list and preserves its status. Completing or deleting it removes it from the plan. Reopening a completed task leaves it available to choose again.
+On Today, the day’s plan must contain only the unfinished tasks the owner chose for the current local day. Suggestions and appointments appear separately. The owner can choose any remaining unfinished task directly from Today. Removing a task from Today keeps it in its list and preserves its status and deadline. Completing or deleting it removes it from the plan. Reopening a completed task leaves it available to choose again.
 
 ## Applies to
 
@@ -37,7 +37,8 @@ Yesterday’s choice tells the owner what they meant to do then. Today they may 
 
 ## Verification
 
-- [Choose and revisit a day plan](<../../tests/acceptance.py#L295>)
+- [Choose a task directly from Today](<../../tests/acceptance.py#L611>)
+- [Choose and revisit a day plan](<../../tests/acceptance.py#L335>)
 
 ## Related specifications
 

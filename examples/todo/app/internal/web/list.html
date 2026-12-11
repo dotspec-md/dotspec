@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Title}} · To-do</title>
+<link rel="stylesheet" href="/list.css">
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to tasks</a>
+<aside>
+  <a href="/" class="brand"><span aria-hidden="true">✓</span> To-do</a>
+  <form class="search" method="get" action="/search" role="search">
+    <input type="search" name="q" value="{{.Query}}" aria-label="Search tasks" placeholder="Search tasks">
+    <button aria-label="Search"><span class="icon find"></span></button>
+  </form>
+  <nav aria-label="Views">
+    <a href="/" {{if eq .State "today"}}aria-current="page"{{end}}><span class="icon day"></span>Today</a>
+    <a href="/lists" {{if and (eq .State "lists") (eq .Title "Inbox")}}aria-current="page"{{end}}><span class="icon inbox"></span>Inbox</a>
+    <a href="/upcoming" {{if eq .State "upcoming"}}aria-current="page"{{end}}><span class="icon calendar"></span>Upcoming</a>
+    <a href="/waiting" {{if eq .State "waiting"}}aria-current="page"{{end}}><span class="icon clock"></span>Waiting</a>
+    <a href="/open" {{if eq .State "open"}}aria-current="page"{{end}}><span class="icon circle"></span>Open</a>
+    <a href="/completed" {{if eq .State "completed"}}aria-current="page"{{end}}><span class="icon checked"></span>Completed</a>
+  </nav>
+  <h2>My lists</h2>
+  <nav aria-label="My lists">
+    {{range .Names}}<a href="{{listURL .}}" {{if and (eq $.State "lists") (eq $.Title .)}}aria-current="page"{{end}}><span class="marker"></span>{{.}}</a>{{end}}
+  </nav>
+  {{$creating := eq .Draft.Action "create-list"}}
+  <details class="create" {{if $creating}}open{{end}}>
+    <summary>New list</summary>
+    <form method="post" action="/lists/create">
+      <input type="hidden" name="from" value="{{.From}}">
+      <label for="create-name">List name</label>
+      <input id="create-name" name="list" required {{if $creating}}value="{{.Draft.List}}" autofocus aria-invalid="true"{{end}}>
+      {{if $creating}}{{template "error" .Error}}{{end}}
+      <button>Create list</button>
+    </form>
+  </details>
+</aside>
+<main id="workspace">
+  {{if .MissingList}}
+  <h1>List unavailable</h1>
+  <p class="notice">There’s no list named “{{.Title}}”. It may have been renamed. Choose a current list or <a href="/lists">open Inbox</a>.</p>
+  {{else}}
+  <header>
+    <div>
+      <h1>{{.Title}}</h1>
+      {{if or (eq .State "today") (eq .State "upcoming")}}<time datetime="{{.Day}}">{{longDate .Day}}</time>{{end}}
+    </div>
+    {{if and (eq .State "lists") (ne .Title "Inbox")}}
+      {{$renaming := eq .Draft.Action "rename-list"}}
+      <details class="rename" {{if $renaming}}open{{end}}>
+        <summary>Rename list</summary>
+        <form method="post" action="/lists/rename">
+          <input type="hidden" name="from" value="{{.From}}">
+          <input type="hidden" name="home" value="{{.Title}}">
+          <input type="hidden" name="revision" value="{{.ListRevision}}">
+          <label for="rename-list">New list name</label>
+          <div class="fields">
+            <input id="rename-list" name="list" required value="{{if $renaming}}{{.Draft.List}}{{else}}{{.Title}}{{end}}" {{if $renaming}}autofocus aria-invalid="true"{{end}}>
+            <button>Rename list</button>
+          </div>
+          {{if $renaming}}{{template "error" .Error}}{{end}}
+        </form>
+      </details>
+    {{end}}
+  </header>
+  <datalist id="homes">
+    <option value="Inbox"></option>
+    {{range .Names}}<option value="{{.}}"></option>{{end}}
+  </datalist>
+  {{$captureError := and .Error (eq .Draft.Action "")}}
+  <details class="capture" {{if or (eq .State "open") (eq .State "lists") $captureError}}open{{end}}>
+    <summary>New task</summary>
+    <form method="post" class="add" action="/tasks">
+      <input type="hidden" name="from" value="{{.From}}">
+      <input type="hidden" name="day" value="{{.Day}}">
+      {{if and (eq .State "lists") (ne .Title "Inbox")}}
+        <input type="hidden" name="home" value="{{.Title}}">
+        <input type="hidden" name="revision" value="{{.ListRevision}}">
+      {{end}}
+      <input id="new" name="title" aria-label="New task" placeholder="What do you need to do?" required {{if $captureError}}value="{{.Draft.Title}}" autofocus aria-describedby="capture-error"{{end}}>
+      <div class="fields">
+        <label>List<input id="home" name="list" list="homes" value="{{.CaptureList}}" required></label>
+        <label>Deadline (optional)<input type="date" name="deadline" {{if $captureError}}value="{{.Draft.Deadline}}"{{end}}></label>
+        <label class="choice"><input type="checkbox" name="choose_today" value="1" {{if .Draft.ChooseToday}}checked{{end}}> Add to Today</label>
+        <button class="primary">Add task</button>
+      </div>
+      {{if $captureError}}<div id="capture-error">{{template "error" .Error}}</div>{{end}}
+    </form>
+  </details>
+  {{if .Saved}}<p class="notice" role="status">Task saved. <a href="/open">View open tasks</a></p>{{end}}
+  {{if eq .State "today"}}
+    {{if .Configured}}
+      <section aria-labelledby="appointments">
+        <h2 id="appointments">Appointments</h2>
+        {{if .CalendarError}}<p class="notice">Calendar unavailable. Check the calendar file and refresh.</p>
+        {{else}}
+          {{range .Events}}<p class="event"><time>{{.Time}}</time>–<time>{{.End}}</time> · {{.Title}}</p>
+          {{else}}<p class="muted">No appointments today.</p>{{end}}
+        {{end}}
+      </section>
+    {{end}}
+    <section aria-labelledby="plan">
+      <h2 id="plan">My plan</h2>
+      <details id="chooser">
+        <summary>Choose tasks</summary>
+        {{$group := ""}}
+        {{range .Candidates}}
+          {{if ne $group .ListName}}<h3>{{.ListName}}</h3>{{$group = .ListName}}{{end}}
+          {{template "candidate" ($.Row .)}}
+        {{else}}<p class="muted">All unfinished tasks are already on this page. <a href="/lists">Open Inbox</a></p>{{end}}
+      </details>
+      {{if .Tasks}}<ul>{{range .Tasks}}{{template "task" ($.Row .)}}{{end}}</ul>
+      {{else}}<p class="empty">No tasks chosen for today.</p>{{end}}
+    </section>
+    {{if .Suggestions}}
+      <section aria-labelledby="suggestions">
+        <h2 id="suggestions">Suggestions</h2>
+        <ul>{{range .Suggestions}}{{template "task" ($.Row .)}}{{end}}</ul>
+      </section>
+    {{end}}
+  {{else}}
+    {{if and (eq .State "search") .Query}}<p class="muted">Results for “{{.Query}}”</p>{{end}}
+    {{if .Tasks}}<ul>{{range .Tasks}}{{template "task" ($.Row .)}}{{end}}</ul>
+    {{else if eq .State "lists"}}<p class="empty">No tasks in this list.</p>
+    {{else if eq .State "search"}}<p class="empty">{{if .Query}}No matching tasks.{{else}}Search for a title across all lists, including completed tasks.{{end}}</p>
+    {{else if eq .State "upcoming"}}<p class="empty">No deadlines or follow-ups scheduled.</p>
+    {{else}}<p class="empty">No {{.State}} tasks.</p>{{end}}
+  {{end}}
+  {{end}}
+</main>
+</body>
+</html>
+
+{{define "candidate"}}
+<form class="candidate" method="post" action="/tasks/{{.ID}}/plan">
+  {{template "view" .}}
+  <input type="hidden" name="day" value="{{.Day}}">
+  <div>{{.Title}}{{if .ShowID}} #{{.ID}}{{end}}
+    {{if .WaitingFor}}<small>Waiting for {{.WaitingFor}} · {{.FollowUp}}</small>{{end}}
+    {{if .Deadline}}<small>Deadline {{.Deadline}}</small>{{end}}
+  </div>
+  <button>Add to Today{{template "task-name" .}}</button>
+</form>
+{{end}}
+
+{{define "task"}}
+<li id="task-{{.ID}}" class="{{.State}}">
+  <div class="line">
+    {{if eq .State "completed"}}
+      <form method="post" action="/tasks/{{.ID}}/reopen">{{template "view" .}}<button class="tick done" title="Reopen"><span class="sr-only">Reopen</span>{{template "task-name" .}}</button></form>
+    {{else}}
+      <form method="post" action="/tasks/{{.ID}}/complete">{{template "view" .}}<button class="tick" title="Complete"><span class="sr-only">Complete</span>{{template "task-name" .}}</button></form>
+    {{end}}
+    <div class="copy">
+      <p class="task">{{.Title}}</p>
+      <div class="meta">
+        {{if .ShowID}}<span>#{{.ID}}</span>{{end}}
+        {{if .ShowHome}}<a href="{{listURL .ListName}}">{{.ListName}}</a>{{end}}
+        {{if and (ne .State "completed") (or (eq .State "waiting") (not .ShowHome) (ne .From "/open"))}}<span>{{if eq .State "waiting"}}Waiting{{else}}Open{{end}}</span>{{end}}
+        {{if eq .State "completed"}}<span>Completed</span>{{end}}
+        {{if and (eq .From "/") .Suggestion}}<span class="reason">{{.Suggestion}}</span>{{end}}
+        {{if .Deadline}}<span {{if .Overdue}}class="late"{{end}}>Deadline <time datetime="{{.Deadline}}">{{.Deadline}}</time>{{if and .Overdue (ne .Suggestion "Overdue")}} · Overdue{{end}}{{if and .DueToday (ne .Suggestion "Due today")}} · Due today{{end}}</span>{{end}}
+      </div>
+      {{if eq .State "waiting"}}
+        <p class="reply">Expected reply: {{.WaitingFor}}</p>
+        <p class="follow-up">{{if or (ne .From "/") (not .Suggestion)}}<strong>{{if .FollowUpNow}}Follow up now{{else}}Upcoming{{end}}</strong> · {{end}}Follow-up date <time datetime="{{.FollowUp}}">{{.FollowUp}}</time></p>
+      {{end}}
+    </div>
+    {{if ne .State "completed"}}
+      <div class="actions">
+        {{if eq .State "waiting"}}<form method="post" action="/tasks/{{.ID}}/resume">{{template "view" .}}<button>Resume{{template "task-name" .}}</button></form>{{end}}
+        {{if .Chosen}}
+          <form method="post" action="/tasks/{{.ID}}/unplan">{{template "view" .}}<input type="hidden" name="day" value="{{.Day}}"><button>Remove from Today{{template "task-name" .}}</button></form>
+        {{else}}
+          <form method="post" action="/tasks/{{.ID}}/plan">{{template "view" .}}<input type="hidden" name="day" value="{{.Day}}"><button class="plan">Add to Today{{template "task-name" .}}</button></form>
+        {{end}}
+      </div>
+    {{end}}
+  </div>
+  <details class="edit" {{if .Error}}open{{end}}>
+    <summary title="Edit task"><span class="sr-only">Edit task</span>{{template "task-name" .}}</summary>
+    {{if .Error}}{{template "error" .Error}}{{end}}
+    <div class="editor">
+      <form method="post" action="/tasks/{{.ID}}/rename">
+        {{template "view" .}}
+        <label for="name-{{.ID}}">Task name{{template "task-name" .}}</label>
+        <div class="fields">
+          <input id="name-{{.ID}}" name="title" value="{{if eq .Draft.Action "rename"}}{{.Draft.Title}}{{else}}{{.Title}}{{end}}" required {{if eq .Draft.Action "rename"}}autofocus aria-invalid="true"{{end}}>
+          <button>Rename{{template "task-name" .}}</button>
+        </div>
+      </form>
+      <form method="post" action="/tasks/{{.ID}}/move">
+        {{template "view" .}}
+        <label for="list-{{.ID}}">List name{{template "task-name" .}}</label>
+        <div class="fields">
+          <input id="list-{{.ID}}" name="list" list="homes" value="{{if eq .Draft.Action "move"}}{{.Draft.List}}{{else}}{{.ListName}}{{end}}" required {{if eq .Draft.Action "move"}}autofocus aria-invalid="true"{{end}}>
+          <button>Move to list{{template "task-name" .}}</button>
+        </div>
+      </form>
+      {{if ne .State "completed"}}
+        <form method="post" action="/tasks/{{.ID}}/deadline">
+          {{template "view" .}}
+          <label for="deadline-{{.ID}}">Deadline (optional){{template "task-name" .}}</label>
+          <div class="fields">
+            <input id="deadline-{{.ID}}" type="date" name="deadline" value="{{if eq .Draft.Action "deadline"}}{{.Draft.Deadline}}{{else}}{{.Deadline}}{{end}}" {{if eq .Draft.Action "deadline"}}autofocus aria-invalid="true"{{end}}>
+            <button>Save deadline{{template "task-name" .}}</button>
+          </div>
+        </form>
+        {{$label := "Wait for reply"}}{{$action := "wait"}}
+        {{if eq .State "waiting"}}{{$label = "Update follow-up"}}{{$action = "update-follow-up"}}{{end}}
+        <form class="wait-fields" method="post" action="/tasks/{{.ID}}/{{$action}}">
+          {{template "view" .}}
+          <label for="reply-{{.ID}}">Expected reply{{template "task-name" .}}</label>
+          <input id="reply-{{.ID}}" name="waiting_for" value="{{if eq .Draft.Action $action}}{{.Draft.WaitingFor}}{{else}}{{.WaitingFor}}{{end}}" required {{if eq .Draft.Action $action}}autofocus{{end}}>
+          <label for="follow-{{.ID}}">Follow-up date{{template "task-name" .}}</label>
+          <div class="fields">
+            <input id="follow-{{.ID}}" type="date" name="follow_up" value="{{if eq .Draft.Action $action}}{{.Draft.FollowUp}}{{else}}{{.FollowUp}}{{end}}" required>
+            <button>{{$label}}{{template "task-name" .}}</button>
+          </div>
+        </form>
+      {{end}}
+      <form method="post" action="/tasks/{{.ID}}/delete">{{template "view" .}}<button class="delete">Delete task{{template "task-name" .}}</button></form>
+    </div>
+  </details>
+</li>
+{{end}}
+
+{{define "view"}}<input type="hidden" name="view" value="{{.State}}"><input type="hidden" name="from" value="{{.From}}"><input type="hidden" name="revision" value="{{.Revision}}">{{end}}
+{{define "task-name"}}<span class="sr-only"> · {{.Label}}</span>{{end}}
+{{define "error"}}<p role="alert" class="error">{{.}}</p>{{end}}
+{{define "conflict"}}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Task changed · To-do</title><link rel="stylesheet" href="/list.css"></head>
+<body><main><h1>This task has changed</h1>
+<p>Your action was not applied. Review the latest state before deciding what to do.</p>
+<a href="/{{.State}}#task-{{.ID}}">Review {{.Title}} ({{.State}})</a>
+</main></body></html>{{end}}

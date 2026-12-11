@@ -79,7 +79,7 @@ The cut removes roughly 2,000 lines of Go source, about 1,400 lines of tests and
   - System and component are hand-built.
 - `component` has only `init`.
 - `system` has no `check`.
-- `system show app/specs/task-service.component.spec.md` fails with "expected a system source path".
+- `system show app/internal/application/specs/task-application.component.spec.md` fails with "expected a system source path".
 - Feature and capability drift from the other kinds:
   - Their Shorts are generic ("Create a standalone specification", `product.go:20`).
   - Their lists are flat, with no system grouping.

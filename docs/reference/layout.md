@@ -6,7 +6,7 @@ Choose a directory for the subject you are specifying. Keeping a requirement bes
 
 A directory can declare one system or component. Place the declaration directly
 in that directory or directly in its optional `specs/` folder. For example,
-`app/task-service.component.spec.md` and `app/specs/task-service.component.spec.md`
+`app/task-application.component.spec.md` and `app/specs/task-application.component.spec.md`
 both claim `app/`. Creating both is a conflict. The filename uses the lowercase subject heading with spaces and punctuation replaced by hyphens.
 
 Each other directory can claim its own subject. For example,
@@ -24,14 +24,14 @@ specs/
 app/
   main.go
   specs/
-    task-service.component.spec.md
+    task-application.component.spec.md
     requirements/
       acknowledge-after-commit.requirement.spec.md
   handlers/
     retry.requirement.spec.md
 ```
 
-Both requirements here belong to Task service. A requirement's `Applies to`
+Both requirements here belong to Task application. A requirement's `Applies to`
 section identifies what it governs. Its `quality_attributes` field names its
 qualities. Attribute definitions declare their parents with `subattribute_of`.
 

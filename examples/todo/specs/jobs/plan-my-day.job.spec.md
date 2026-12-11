@@ -25,6 +25,10 @@ I have library books to return, a parcel to mail and a dentist appointment at tw
 
 Check the appointments and other commitments that shape the day. How long will I have before the library closes?
 
+### Check what is coming due
+
+The books have to be back by Friday. I also need to check with the plumber on Wednesday to have a good chance of getting the sink fixed by Friday.
+
 ### Choose what fits
 
 Consider what matters, which tasks I can act on, and what can wait. One stop after the dentist is realistic. Two might be a stretch.
@@ -34,6 +38,14 @@ Consider what matters, which tasks I can act on, and what can wait. One stop aft
 If the appointment moves later, decide whether to keep the library visit or leave it for another day. I can change my plan even though the books are still due Friday.
 
 ## Outcomes
+
+### Fewer missed deadlines
+
+Reduce the chance that I discover a deadline too late to do anything about it.
+
+#### Applies to
+
+[Check what is coming due](#check-what-is-coming-due) and [Choose what fits](#choose-what-fits).
 
 ### Less time deciding what still fits
 

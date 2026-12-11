@@ -24,10 +24,15 @@ I record the reply I need and when to check back, then decide what to do when I 
 **Applies here**
 
 - [Check for a reply from the chosen follow-up day onward](<../rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.spec-report.md>)
+- [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>)
+- [Record an expected reply and check-back day](<../requirements/record-an-expected-reply-and-check-back-day.requirement.spec-report.md>)
+- [Review dated tasks in order](<../requirements/review-dated-tasks-in-order.requirement.spec-report.md>)
 
 **Used in**
 
-- [Work through a list and pick up where I stopped](<../use-cases/work-through-a-list-and-pick-up-where-i-stopped.use-case.spec-report.md>)
+- [Follow up on an expected reply](<../use-cases/follow-up-on-an-expected-reply.use-case.spec-report.md>)
+- [Record a reply I’m waiting for](<../use-cases/record-a-reply-i-m-waiting-for.use-case.spec-report.md>)
+- [Review upcoming tasks](<../use-cases/review-upcoming-tasks.use-case.spec-report.md>)
 
 ---
 

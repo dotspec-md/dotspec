@@ -15,7 +15,7 @@ A task belongs to a day’s plan only while it is unfinished and the owner has c
 
 **Targets:** [Personal task list](<../personal-task-list.system.spec-report.md>).
 
-Filing a task and choosing it for today are independent decisions. Taking a task off the plan leaves its home list and its status intact.
+Filing a task, setting a deadline and choosing it for today are independent decisions. Taking a task off the plan leaves its home, deadline, progress and any expected reply intact. It may still [need attention today](<what-needs-attention-today.rule.spec-report.md>).
 
 ## Authority
 

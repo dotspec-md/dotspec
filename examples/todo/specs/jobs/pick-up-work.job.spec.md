@@ -25,7 +25,7 @@ Yesterday I went to the library and left the parcel by the door. Before I go out
 
 **Stage:** locate
 
-Find the errands I left open and any replies I was expecting. My notes, a parcel by the door, or a message from the plumber might jog my memory.
+Find the errands I left open and any replies I was expecting, even if I only remember a few words of a task. My notes, a parcel by the door, or a message from the plumber might jog my memory.
 
 ### Check what remains
 
@@ -59,4 +59,4 @@ Reduce the time it takes after an interruption to identify the next outstanding 
 
 ## Evidence
 
-Ask someone who resumed a task after a break what they consulted and how they knew whose turn it was. The [return scenario](../use-cases/work-through-list.use-case.spec.md#i-come-back-to-a-task-waiting-for-a-reply) illustrates how a reply can change their next action.
+Ask someone who resumed a task after a break what they consulted and how they knew whose turn it was. The [return scenario](../use-cases/review-reply.use-case.spec.md) illustrates how a reply can change their next action.

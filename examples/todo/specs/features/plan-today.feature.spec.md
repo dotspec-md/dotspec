@@ -5,11 +5,11 @@ type: feature-spec
 
 ## Description
 
-Look at today's appointments and unfinished errands, then choose the tasks to take on.
+Consider appointments, deadlines and replies, then choose what fits the day.
 
 ## Purpose
 
-At breakfast I have two errands and a dentist appointment. I can choose the library for today and leave the parcel for another day. Tomorrow I can reconsider anything still open.
+At breakfast I have two errands and a dentist appointment. I can choose the library for today and leave the parcel for another day. If the appointment moves, I can see which work is still possible.
 
 ## Groups
 
@@ -18,3 +18,5 @@ At breakfast I have two errands and a dentist appointment. I can choose the libr
 - [Choose and revise today’s tasks](../requirements/day-plan.requirement.spec.md).
 - [Resurface unfinished work for a fresh decision](../requirements/resurface.requirement.spec.md).
 - [See appointments alongside today’s choices](../requirements/appointments.requirement.spec.md).
+- [Recognize today’s commitments](../requirements/recognize-plan.requirement.spec.md).
+- [Capture a task and open Today promptly](../requirements/response-time.requirement.spec.md).

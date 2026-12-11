@@ -4,13 +4,13 @@ title: "Task list forms"
 
 {/* Generated from examples/todo/specification/interfaces/task-list-forms.interface.spec-report.md by mise run generate. */}
 
-The forms the list owner uses to review and update commitments.
+The forms the list owner uses to capture tasks, plan the day and review progress.
 
-Inbox accepts a title. Named lists keep tasks together across days. Today presents appointments, chosen tasks and suggestions. Open offers work the owner can advance. Waiting shows the expected reply and when to chase it. Completed holds settled errands the owner may reopen. After an accepted change the browser returns to the view where the person submitted it.
+Inbox and named lists give each task a home. Today presents appointments, chosen tasks, suggestions and other tasks the owner can choose. Upcoming orders dated work. Open, Waiting and Completed show progress across lists. Search finds a task by the words in its title. After an accepted task change the browser returns to the submitting view. Creating or renaming a list opens it under its new name.
 
 ## Contracts
 
-[Form template](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/list.html>) supplies the actions and fields. The [return destinations](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/return-views.csv>) give the browser address after an accepted change.
+[Form template](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/web/list.html>) supplies the actions and fields. The [return destinations](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/return-views.csv>) give the browser address after an accepted change.
 
 ## Adopts
 
@@ -25,7 +25,7 @@ RFC 9110, June 2022.
 
 #### Applicability
 
-After accepting a change through a task form, Task service redirects the browser to the originating list view.
+After accepting a task change, the web handler redirects the browser to the originating view. A list creation or rename leads to the resulting list.
 
 ## Related specifications
 
@@ -35,6 +35,7 @@ After accepting a change through a task form, Task service redirects the browser
 
 - [Capture a task and open Today promptly](</examples/todo/requirements/capture-a-task-and-open-today-promptly>)
 - [Choose and revise today’s tasks](</examples/todo/requirements/choose-and-revise-today-s-tasks>)
+- [Correct an invalid entry without losing the draft](</examples/todo/requirements/correct-an-invalid-entry-without-losing-the-draft>)
 - [File a task without losing its progress](</examples/todo/requirements/file-a-task-without-losing-its-progress>)
 - [Identify and change a task by keyboard](</examples/todo/requirements/identify-and-change-a-task-by-keyboard>)
 - [Recognize today’s commitments](</examples/todo/requirements/recognize-today-s-commitments>)

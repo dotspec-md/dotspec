@@ -1,0 +1,45 @@
+---
+title: "Keep a task’s identity and progress when filing"
+---
+
+{/* Generated from examples/todo/specification/components/task-lists/requirements/keep-a-task-s-identity-and-progress-when-filing.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Moving a task must change only its home list and preserve its identity, progress, deadline and outstanding reply.
+
+</div>
+
+## Applies to
+
+**Targets:** [Task lists](</examples/todo/components/task-lists/task-lists>).
+
+## Criterion
+
+Move a waiting repair to Home while another task has the same title. Home contains the original waiting repair with its expected reply and follow-up day. The other task stays in Inbox.
+
+## Refines
+
+<div className="spec-relation">
+
+[File a task without losing its progress](</examples/todo/requirements/file-a-task-without-losing-its-progress>).
+
+</div>
+
+## Rationale
+
+The owner files the repair to find it at home. Having to record the plumber’s reply details again would turn filing into a change of progress.
+
+## Verification
+
+<div className="spec-verification">
+
+- [File one of two tasks with the same title](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L412>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/tasklists/specs/requirements/task-home.requirement.spec.md#keep-a-tasks-identity-and-progress-when-filing>)

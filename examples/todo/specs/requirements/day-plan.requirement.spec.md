@@ -1,6 +1,8 @@
 ---
 type: requirement-spec
 verification:
+  - name: Choose a task directly from Today
+    source: ../../tests/acceptance.py#verify_capture
   - name: Choose and revisit a day plan
     source: ../../tests/acceptance.py#verify_daily_plan
 ---
@@ -8,7 +10,7 @@ verification:
 
 ## Statement
 
-On Today, the day’s plan must contain only the unfinished tasks the owner chose for the current local day. Suggestions and appointments appear separately. Removing a task from Today keeps it in its list and preserves its status. Completing or deleting it removes it from the plan. Reopening a completed task leaves it available to choose again.
+On Today, the day’s plan must contain only the unfinished tasks the owner chose for the current local day. Suggestions and appointments appear separately. The owner can choose any remaining unfinished task directly from Today. Removing a task from Today keeps it in its list and preserves its status and deadline. Completing or deleting it removes it from the plan. Reopening a completed task leaves it available to choose again.
 
 ## Criterion
 

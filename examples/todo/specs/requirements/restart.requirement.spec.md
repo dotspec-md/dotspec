@@ -2,6 +2,10 @@
 type: requirement-spec
 quality_attributes: [durability]
 verification:
+  - name: Reopen empty and renamed lists
+    source: ../../tests/acceptance.py#verify_lists
+  - name: Reassess saved deadlines on the next day
+    source: ../../tests/acceptance.py#verify_deadlines
   - name: Restart acceptance test
     source: ../../tests/acceptance.py#verify
   - name: Reopen a saved plan and filed tasks
@@ -12,7 +16,7 @@ verification:
 ## Statement
 
 After the service acknowledges a change, stopping and restarting it on the same
-database must preserve each surviving entry’s identity, title and state. Its filed list and most recent selected day must also survive. Today is evaluated against the current local day when the owner returns. For a waiting entry, the expected reply and follow-up date must also survive. Deleted entries must stay absent.
+database must preserve each surviving entry’s identity, title and state. Its home list, deadline and outstanding selection day must also survive. Named lists keep their current names even when empty. Today is evaluated against the current local day when the owner returns. For a waiting entry, the expected reply and follow-up date must also survive. Deleted entries must stay absent.
 
 ## Refines
 
@@ -28,7 +32,7 @@ database must preserve each surviving entry’s identity, title and state. Its f
 
 ## Applies to
 
-**Targets:** [My tasks](../personal-task-list.system.spec.md#my-tasks).
+**Targets:** [My tasks](../personal-task-list.system.spec.md#my-tasks), [My lists](../personal-task-list.system.spec.md#my-lists), [My deadlines](../personal-task-list.system.spec.md#my-deadlines), [My follow-ups](../personal-task-list.system.spec.md#my-follow-ups) and [My day plan](../personal-task-list.system.spec.md#my-day-plan).
 
 ### Conditions
 
@@ -39,11 +43,11 @@ before the process stops.
 
 ### Measure
 
-Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. Compare the home list and selected day separately. A task can appear both in its home list and in Today. The cue for the saved date is assessed on the day of return under [Review a task that is waiting for a reply](follow-up.requirement.spec.md).
+Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. Compare each home, deadline and outstanding selection day separately, along with the saved list names. A task can appear both in its home list and in Today. The cue for the saved date is assessed on the day of return under [Review a task that is waiting for a reply](follow-up.requirement.spec.md).
 
 ### Target
 
-Zero discrepancies across Open, Waiting and Completed, in list membership and in the saved selection day.
+Zero discrepancies across Open, Waiting and Completed, in list names and membership, in deadlines and in the saved selection day.
 
 ## Evidence
 

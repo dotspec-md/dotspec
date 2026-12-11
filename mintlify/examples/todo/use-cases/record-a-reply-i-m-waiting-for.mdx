@@ -1,0 +1,106 @@
+---
+title: "Record a reply I’m waiting for"
+---
+
+{/* Generated from examples/todo/specification/use-cases/record-a-reply-i-m-waiting-for.use-case.spec-report.md by mise run generate. */}
+
+## Goal
+
+Put a task aside until I hear back or it is time to follow up.
+
+## Primary actor
+
+[List owner](</examples/todo/personal-task-list#list-owner>).
+
+## Trigger
+
+On Monday I ask the plumber for a visit time. I’ve promised my guest a working sink by Friday.
+
+## Main success scenario
+
+
+1. I find “Fix the guest sink” in Home. Its deadline is Friday.
+2. I record that I’m waiting for the plumber’s visit time and want to check back on Wednesday.
+3. Waiting shows the repair with the expected reply and Wednesday marked Upcoming. The repair is still due Friday.
+   - **Illustrates:** [Record an expected reply and check-back day](</examples/todo/requirements/record-an-expected-reply-and-check-back-day>).
+
+## Extensions
+
+[I forget the check-back day](<#i-forget-the-check-back-day>) · [I meant to check yesterday](<#i-meant-to-check-yesterday>)
+
+### I forget the check-back day
+
+
+#### Condition
+
+At step 2 I enter the expected reply and leave the date blank.
+
+#### Handling
+
+1. The form asks for the date and keeps the reply I entered. I can supply Wednesday and try again.
+   - **Illustrates:** [Correct an invalid entry without losing the draft](</examples/todo/requirements/correct-an-invalid-entry-without-losing-the-draft>).
+
+### I meant to check yesterday
+
+
+#### Condition
+
+At step 2 my intended follow-up day has already passed.
+
+#### Handling
+
+1. I enter that day. Waiting shows that I should [check for the reply](</examples/todo/use-cases/follow-up-on-an-expected-reply>) now.
+
+## Success guarantees
+
+I can close the list knowing which reply I’m waiting for and when I want to check back.
+
+## Minimal guarantees
+
+If the list rejects my change, the task keeps its previous state and deadline.
+
+## Goal level
+
+User task.
+
+## System boundary
+
+**Subject system:** [Personal task list](</examples/todo/personal-task-list>).
+
+## Involves
+
+[My tasks](</examples/todo/concept-uses/my-tasks>), [My follow-ups](</examples/todo/concept-uses/my-follow-ups>), [My deadlines](</examples/todo/concept-uses/my-deadlines>).
+
+## Supports
+
+<div className="spec-relation">
+
+[Pick up where I left off](</examples/todo/jobs/pick-up-where-i-left-off>).
+
+</div>
+
+## Sequence
+
+I can set a deadline before or after starting the wait. The list needs both an expected reply and a day to [start the follow-up](</examples/todo/concepts/follow-up#wait-for-reply>).
+
+## Verification
+
+<div className="spec-verification">
+
+- [Record a reply I’m waiting for](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L769>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Keep track of replies](</examples/todo/features/keep-track-of-replies>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/use-cases/track-reply.use-case.spec.md#record-a-reply-im-waiting-for>)

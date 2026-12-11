@@ -13,13 +13,21 @@ I capture “Library books” in Inbox before breakfast. Later I file it in Erra
 
 ## State
 
-Each surviving task has one home list. Inbox is the default home. Named lists group tasks the owner wants to review together.
+Each surviving task has one home list. A new task defaults to the list the owner is viewing, or Inbox when capturing elsewhere. Named lists group tasks the owner wants to review together. A list can be empty.
 
 ## Actions
 
+### Create a list
+
+Give a new list a name. Inbox already exists. Names must contain text after trimming and be unique regardless of letter case.
+
+### Rename a list
+
+Change the name of a named list while keeping its members. Inbox keeps its name. An invalid or conflicting name leaves the list and all its members intact.
+
 ### File
 
-Place a task in the chosen list. Filing it in its current home leaves it there. Filing it elsewhere removes it from the former list and preserves the task’s identity.
+Place a task in the chosen list. Filing it in its current home leaves it there. Giving a new name when capturing or moving a task creates that list. Filing it elsewhere removes it from the former list and preserves the task’s identity.
 
 ### Review a list
 

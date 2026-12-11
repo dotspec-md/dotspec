@@ -1,0 +1,66 @@
+---
+title: "Review dated tasks in order"
+---
+
+{/* Generated from examples/todo/specification/requirements/review-dated-tasks-in-order.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+Upcoming must show each unfinished task with a deadline or an outstanding reply once, ordered by its earliest active date. Show both dates when both apply. Past dates come first.
+
+</div>
+
+## Applies to
+
+**Targets:** [My deadlines](</examples/todo/concept-uses/my-deadlines>) and [My follow-ups](</examples/todo/concept-uses/my-follow-ups>).
+
+## Criterion
+
+Give the repair a Wednesday follow-up and a Friday deadline. Give the books a Thursday deadline. The repair appears once before the books, with both dates identified. Moving its check to Saturday leaves Friday as its earliest date, so it now follows the books.
+
+Keep an overdue waiting task visible here even while Today holds its suggestion until the chosen check-back day. Omit undated open tasks and completed tasks.
+
+## Derived from
+
+<div className="spec-relation">
+
+[When a task is due](</examples/todo/rules/when-a-task-is-due>) and [Check for a reply from the chosen follow-up day onward](</examples/todo/rules/check-for-a-reply-from-the-chosen-follow-up-day-onward>).
+
+</div>
+
+## Supports
+
+<div className="spec-relation">
+
+[Fewer missed deadlines](</examples/todo/jobs/decide-what-i-can-get-done-today#fewer-missed-deadlines>) and [Notice a stalled errand](</examples/todo/jobs/pick-up-where-i-left-off>).
+
+</div>
+
+## Rationale
+
+I need time to chase the plumber before the date I promised my guest. Seeing both dates tells me which decision is approaching.
+
+## Verification
+
+<div className="spec-verification">
+
+- [Review tasks by date and remove finished work](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L734>)
+- [Review both the reply date and the deadline](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L769>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Stay ahead of deadlines](</examples/todo/features/stay-ahead-of-deadlines>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/upcoming.requirement.spec.md#review-dated-tasks-in-order>)

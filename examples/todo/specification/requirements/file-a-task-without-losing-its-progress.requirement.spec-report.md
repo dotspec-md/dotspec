@@ -9,11 +9,11 @@ source: "../../specs/requirements/filing.requirement.spec.md#file-a-task-without
 
 ## Statement
 
-Each task must have one home list. Filing a task elsewhere must preserve its identity, completion state, active follow-up and selection for Today.
+Each task must have one home list. Filing a task elsewhere must preserve its identity, completion state, deadline, active follow-up and selection for Today.
 
 ## Applies to
 
-**Targets:** [Task list forms](<../interfaces/task-list-forms.interface.spec-report.md>).
+**Targets:** [My lists](<../concept-uses/my-lists.concept-use.spec-report.md>) and [Task list forms](<../interfaces/task-list-forms.interface.spec-report.md>).
 
 ## Criterion
 
@@ -21,7 +21,7 @@ Choose the waiting repair for Today and move it from Inbox to Home. It disappear
 
 ## Supports
 
-[Less interruption](<../jobs/remember-something-for-later.job.spec-report.md#less-interruption>).
+[Fewer forgotten tasks](<../jobs/remember-something-for-later.job.spec-report.md#fewer-forgotten-tasks>).
 
 ## Rationale
 
@@ -29,13 +29,17 @@ The owner may have time to jot down an errand before they know where to file it.
 
 ## Verification
 
-- [File an errand while planning the day](<../../tests/acceptance.py#L372>)
+- [File an errand while planning the day](<../../tests/acceptance.py#L412>)
 
 ## Related specifications
 
 **Feature**
 
-- [Save and review errands](<../features/save-and-review-errands.feature.spec-report.md>)
+- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
+
+**Refined by**
+
+- [Keep a task’s identity and progress when filing](<../components/task-lists/requirements/keep-a-task-s-identity-and-progress-when-filing.requirement.spec-report.md>)
 
 ---
 

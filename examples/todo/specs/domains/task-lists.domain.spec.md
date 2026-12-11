@@ -4,13 +4,21 @@ type: domain-spec
 
 # Task lists
 
-Capturing tasks, filing them where the owner can find them again, and keeping track of which are open, waiting for a reply or complete.
+Capturing work, keeping it in a place the owner can find, and remembering its progress, deadlines and outstanding replies.
 
 ## Glossary
 
 ### Inbox
 
-The list that holds a newly captured task until the owner files it elsewhere.
+The default home for a task captured before deciding where it belongs.
+
+### Home list
+
+The one list a task belongs to, even when it appears in a search, in Today or among completed tasks.
+
+### Deadline
+
+The last day the owner intends to have the result ready. The task can be chosen for another day and can have a different follow-up day.
 
 ### Expected reply
 

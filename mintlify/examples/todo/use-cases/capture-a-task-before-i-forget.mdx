@@ -12,6 +12,10 @@ Put an errand down so I can get back to what I was doing.
 
 [List owner](</examples/todo/personal-task-list#list-owner>).
 
+## Trigger
+
+I remember the parcel while I’m making breakfast and want to put it down before I forget.
+
 ## Main success scenario
 
 
@@ -20,6 +24,20 @@ Put an errand down so I can get back to what I was doing.
    - **Illustrates:** [Capture a task with just a title](</examples/todo/requirements/capture-a-task-with-just-a-title>).
 
 ## Extensions
+
+[I already know where the task belongs](<#i-already-know-where-the-task-belongs>) · [I submit an empty title](<#i-submit-an-empty-title>)
+
+### I already know where the task belongs
+
+
+#### Condition
+
+At step 1 I’m looking at Errands. I want to return the books today.
+
+#### Handling
+
+1. I add “Return library books” in Errands and choose Today. I find the same task in Errands and in today’s plan.
+   - **Illustrates:** [Capture a task with just a title](</examples/todo/requirements/capture-a-task-with-just-a-title>).
 
 ### I submit an empty title
 
@@ -35,7 +53,11 @@ At step 1 the title contains only spaces.
 
 ## Success guarantees
 
-I can return to breakfast. The parcel is saved in Inbox, ready to [sort out later](</examples/todo/use-cases/sort-out-the-tasks-i-ve-collected>), with no day chosen.
+The task is saved once in the home I chose. With just the title, the parcel is in Inbox ready to [sort out later](</examples/todo/use-cases/sort-out-the-tasks-i-ve-collected>). It joins today’s plan only if I choose it.
+
+## Minimal guarantees
+
+A rejected submission leaves existing tasks intact. If I miss the confirmation, I can check the destination list for the task before deciding whether to add it again.
 
 ## Goal level
 
@@ -47,7 +69,7 @@ User task.
 
 ## Involves
 
-[My tasks](</examples/todo/concept-uses/my-tasks>), [My lists](</examples/todo/concept-uses/my-lists>).
+[My tasks](</examples/todo/concept-uses/my-tasks>), [My lists](</examples/todo/concept-uses/my-lists>) and [My day plan](</examples/todo/concept-uses/my-day-plan>).
 
 ## Supports
 
@@ -57,11 +79,15 @@ User task.
 
 </div>
 
+## Sequence
+
+I can capture a task before I know where it belongs or when to do it. I can rely on the new task once the list [acknowledges the save](</examples/todo/components/task-application/requirements/acknowledge-after-commit>).
+
 ## Verification
 
 <div className="spec-verification">
 
-- [Capture a task by title in Inbox](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L413>)
+- [Capture into Inbox or a named list from Today](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L611>)
 
 </div>
 
@@ -71,7 +97,7 @@ User task.
 
 **Feature**
 
-- [Save and review errands](</examples/todo/features/save-and-review-errands>)
+- [Capture and organize tasks](</examples/todo/features/capture-and-organize-tasks>)
 
 </div>
 

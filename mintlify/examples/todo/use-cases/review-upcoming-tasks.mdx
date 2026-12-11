@@ -1,0 +1,107 @@
+---
+title: "Review upcoming tasks"
+---
+
+{/* Generated from examples/todo/specification/use-cases/review-upcoming-tasks.use-case.spec-report.md by mise run generate. */}
+
+## Goal
+
+Work out which commitments need attention first over the next few days.
+
+## Primary actor
+
+[List owner](</examples/todo/personal-task-list#list-owner>).
+
+## Trigger
+
+The books are due Friday. I also have to call the plumber on Wednesday if I haven’t heard back.
+
+## Main success scenario
+
+
+1. I record Friday as the deadline for returning the library books.
+   - **Illustrates:** [Set or change a task deadline](</examples/todo/requirements/set-or-change-a-task-deadline>).
+2. I open Upcoming. The repair appears once, showing Wednesday’s check and Friday’s deadline. The books appear after it.
+   - **Illustrates:** [Review dated tasks in order](</examples/todo/requirements/review-dated-tasks-in-order>).
+3. I choose the books for Today. I can still see their Friday deadline in Upcoming.
+   - **Illustrates:** [Choose and revise today’s tasks](</examples/todo/requirements/choose-and-revise-today-s-tasks>).
+
+## Extensions
+
+[A date has passed](<#a-date-has-passed>) · [Nothing is dated](<#nothing-is-dated>)
+
+### A date has passed
+
+
+#### Condition
+
+At step 2 the books are overdue.
+
+#### Handling
+
+1. I [decide what to do about the overdue task](</examples/todo/use-cases/decide-what-to-do-about-an-overdue-task>) before returning to the other dates.
+
+### Nothing is dated
+
+
+#### Condition
+
+At step 2 all remaining work has neither a deadline nor an outstanding reply.
+
+#### Handling
+
+1. Upcoming is empty. I can still review the unfinished tasks in my lists.
+
+## Success guarantees
+
+I know which check or deadline comes next and can choose what to take on today.
+
+## Minimal guarantees
+
+Reviewing dates leaves deadlines, check-back days and choices intact until I change them.
+
+## Goal level
+
+User task.
+
+## System boundary
+
+**Subject system:** [Personal task list](</examples/todo/personal-task-list>).
+
+## Involves
+
+[My deadlines](</examples/todo/concept-uses/my-deadlines>), [My follow-ups](</examples/todo/concept-uses/my-follow-ups>), [My day plan](</examples/todo/concept-uses/my-day-plan>).
+
+## Supports
+
+<div className="spec-relation">
+
+[Decide what I can get done today](</examples/todo/jobs/decide-what-i-can-get-done-today>).
+
+</div>
+
+## Sequence
+
+I can review the dates before or after making a plan. The earliest active date determines each task’s position in [Upcoming](</examples/todo/requirements/review-dated-tasks-in-order>).
+
+## Verification
+
+<div className="spec-verification">
+
+- [Review upcoming tasks](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L734>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Stay ahead of deadlines](</examples/todo/features/stay-ahead-of-deadlines>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/use-cases/review-upcoming.use-case.spec.md#review-upcoming-tasks>)

@@ -5,3 +5,5 @@ Named list,/lists?name={encoded name}
 Open,/open
 Waiting,/waiting
 Completed,/completed
+Upcoming,/upcoming
+Search,/search?q={encoded query}

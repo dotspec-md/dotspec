@@ -17,7 +17,7 @@ ACCEPTANCE = Path("tests/acceptance.py")
 TYPES = {
     "system": ("", "Personal task list"),
     "domain": ("daily-planning", "Daily planning"),
-    "feature": ("save-and-review-errands", "Save and review errands"),
+    "feature": ("capture", "Capture and organize tasks"),
     "rule": ("completion", "Keep completed tasks until the owner removes them"),
     "job": ("plan-my-day", "Decide what I can get done today"),
     "use-case": ("work-through-list", "Work through a list and pick up where I stopped"),
@@ -34,7 +34,7 @@ REPORTS = [
     ("personal-task-list.system.spec-report.md",
      "### [Daily planning](<domains/daily-planning.domain.spec-report.md>) · Core"),
     ("personal-task-list.system.spec-report.md", "The owner chooses which suggestions to add to the day’s plan."),
-    ("components/task-service/task-service.component.spec-report.md",
+    ("components/daily-planner/daily-planner.component.spec-report.md",
      "[remembers the tasks chosen for each day](<../../domains/daily-planning.domain.spec-report.md>)"),
     ("interfaces/task-list-forms.interface.spec-report.md",
      "## Adopts\n\n### Redirect after an accepted form submission"),
@@ -120,11 +120,13 @@ def check_project(cli, project, tmp):
     assert targets(supporting, "assessed_domain") == {lists["id"]}
     assessment = one("DomainAssessment", strategic_role="core")
     assert targets(assessment, "assessed_domain") == {domain["id"]}
-    assert len(domain["glossary"]) == 1 and len(lists["glossary"]) == 3
+    assert len(domain["glossary"]) == 3 and len(lists["glossary"]) == 5 and len(calendar["glossary"]) == 1
     system = one("System")
     assert assessment["owner"] == system["id"] and system["domain_strategy"] == [assessment["id"], supporting["id"], generic["id"]]
     assert targets(system, "domain_responsibilities") == {domain["id"]}
-    assert targets(one("Component"), "domain_responsibilities") == {domain["id"], lists["id"], calendar["id"]}
+    roles = {e["slug"]: targets(e, "domain_responsibilities") for e in elements if e["kind"] == "Component"}
+    assert roles == {"daily-planner": {domain["id"]}, "task-lists": {lists["id"]},
+                     "appointment-reader": {calendar["id"]}, "task-application": set()}
     adoption, = [e for e in elements if e["kind"] == "AdoptedProvision"]
     provision, = [r for r in model["references"] if r["id"] == adoption["provision"]]
     assert "rfc9110" in provision["authored_target"]
@@ -172,9 +174,9 @@ def check_project(cli, project, tmp):
                for r in model["label_occurrences"])
     uses = [e for e in elements if e["kind"] == "ConceptUse"]
     definitions = [targets(use, "definition") for use in uses]
-    assert len(uses) == 4 and all(len(refs) == 1 for refs in definitions)
+    assert len(uses) == 5 and all(len(refs) == 1 for refs in definitions)
     assert set.union(*definitions) == {one("Concept", slug=name)["id"]
-                                      for name in ("task", "task-list", "day-plan", "follow-up")}
+                                      for name in ("task", "task-list", "day-plan", "follow-up", "deadline")}
     assert one("QualityModel", slug="personal-data")["quality_attributes"]
     for report, marker in REPORTS:
         page = project / "specification" / report
@@ -231,7 +233,7 @@ def spec_journey(cli, tmp):
     assert re.findall(r"^## (.+)$", overview, re.M) == sections
     scope = overview.split("\n## Scope\n", 1)[1].split("\n## ", 1)[0]
     included, excluded = scope.split("\n### Out of scope\n")
-    assert "choose work for the current day" in included and "tracking task deadlines" in excluded
+    assert "choose work for the current day" in included and "deadlines" in included and "sending reminders" in excluded
     navigation = overview.split("\n## Purpose\n", 1)[0]
     panels = re.findall(r"<details>\n<summary>([^<]+)</summary>\n\n(.+?)\n\n</details>", navigation, re.S)
     assert [label for label, _ in panels] == ["On this page", "Browse specifications"]
@@ -242,7 +244,7 @@ def spec_journey(cli, tmp):
     for label, source in [
         ("Renaming an entry by identity", "specs/concepts/rename.als"),
         ("Follow-up decision table", "specs/rules/follow-up.csv"),
-        ("Task form actions and fields", "app/list.html"),
+        ("Task form actions and fields", "app/internal/web/list.html"),
     ]:
         declaring_page = follow(root.parent / "specifications.md", label)
         assert follow(declaring_page, label) == project / source
@@ -260,12 +262,12 @@ def spec_journey(cli, tmp):
 
     contracts = overview.split("\n## Contracts\n", 1)[1].split("\n## ", 1)[0]
     label = "Task form actions and fields"
-    assert f"- [{label}](<components/task-service/task-service.component.sources.md#task-form-actions-and-fields>)" in contracts
+    assert f"- [{label}](<components/task-application/task-application.component.sources.md#task-form-actions-and-fields>)" in contracts
     service_contract = follow(root, label)
-    assert follow(service_contract, "Task service") == follow(root, "Task service")
-    section = follow(root, "Task service").read_text(encoding="utf-8").split("\n## Contracts\n", 1)[1].split("\n## ", 1)[0]
+    assert follow(service_contract, "Task application") == follow(root, "Task application")
+    section = follow(root, "Task application").read_text(encoding="utf-8").split("\n## Contracts\n", 1)[1].split("\n## ", 1)[0]
     assert section.index("The browser submits") < section.index("### Linked") < section.index("- [Task form actions and fields]")
-    assert follow(service_contract, label) == project / "app/list.html"
+    assert follow(service_contract, label) == project / "app/internal/web/list.html"
 
     blocks = []
     for group, titles in navigation_groups:
@@ -300,30 +302,41 @@ def spec_journey(cli, tmp):
     architecture = overview.split("## Architecture\n", 1)[1].split("\n## ", 1)[0]
     diagram, components, interfaces = re.split(r"^### (?:Components|Interfaces)$", architecture, flags=re.M)
     assert diagram.count('```mermaid') == 1 and 'subgraph owner["Personal task list"]' in diagram
-    assert '["Task service"]' in diagram and '(["Task list forms"])' in diagram
-    assert "[Task service]" in components and "- [Task list forms]" in interfaces
-    assert components.count("  Domains: [Calendaring](<domains/calendaring.domain.spec-report.md>) · Generic, [Daily planning](<domains/daily-planning.domain.spec-report.md>) · Core, [Task lists](<domains/task-lists.domain.spec-report.md>) · Supporting") == 1
+    assert '["Task application"]' in diagram and '(["Task list forms"])' in diagram
+    assert diagram.count("---|interacts with|") == 3
+    assert diagram.count("---|contract|") == 2
+    assert "[Task application]" in components and "- [Task list forms]" in interfaces
+    for component_name, domain_name, domain_slug, role in [
+        ("Daily planner", "Daily planning", "daily-planning", "Core"),
+        ("Task lists", "Task lists", "task-lists", "Supporting"),
+        ("Appointment reader", "Calendaring", "calendaring", "Generic"),
+    ]:
+        entry = components.split(f"- [{component_name}]", 1)[1].split("\n- ", 1)[0]
+        assert f"Domains: [{domain_name}](<domains/{domain_slug}.domain.spec-report.md>) · {role}" in entry
+        assert f'["{component_name}"]' in diagram
+    assert components.count("  Domains:") == 3
     assert "Daily planning" not in diagram and "Domains:" not in interfaces
-    service = follow(root, "Task service").read_text(encoding="utf-8")
+    planner = follow(root, "Daily planner").read_text(encoding="utf-8")
     declaration = overview.split("\n### [Daily planning]", 1)[1].split("\n## ", 1)[0]
     assert "Core for Personal task list" not in declaration and "(<#daily-planning>)" not in declaration
     assert overview.count("The owner chooses which suggestions") == 1
-    assert "Systems and components" not in declaration and "[Task service]" not in declaration
+    assert "Systems and components" not in declaration and "[Task application]" not in declaration
     assert '<a id="domain.' not in overview
     assert "### [Calendaring](<domains/calendaring.domain.spec-report.md>) · Generic" in overview
     assert "### [Task lists](<domains/task-lists.domain.spec-report.md>) · Supporting" in overview
-    contribution = service.split("\n## Domain responsibilities\n", 1)[1].split("\n## ", 1)[0]
+    contribution = planner.split("\n## Domain responsibilities\n", 1)[1].split("\n## ", 1)[0]
     assert contribution.count("daily-planning.domain.spec-report.md>") == 1
-    assert "```mermaid" not in service
+    assert "```mermaid" not in planner
     concepts = overview.split("\n## Concepts\n", 1)[1].split("\n## ", 1)[0]
     assert "<a id=" not in concepts
     for name, use in (("Task", "My tasks"), ("Task list", "My lists"), ("Day plan", "My day plan"),
-                      ("Follow-up", "My follow-ups")):
+                      ("Follow-up", "My follow-ups"), ("Deadline", "My deadlines")):
         slug = name.lower().replace(" ", "-")
         use_slug = use.lower().replace(" ", "-")
         assert concepts.count(f"- [{name}](<concepts/{slug}.concept.spec-report.md>)") == 1
         assert f"  - [{use}](<concept-uses/{use_slug}.concept-use.spec-report.md>)" in concepts
-        assert follow(root, name) == follow(follow(root, use), name)
+        # A domain glossary can have the same link text as the concept.
+        assert follow(follow(root, use), name) == root.parent / f"concepts/{slug}.concept.spec-report.md"
     settlement = follow(root, "Settle a task across views")
     for action, concept in (("Complete", "Task"), ("Remove", "Day plan"), ("Clear", "Follow-up")):
         assert follow(settlement, action) == follow(root, concept)
@@ -332,9 +345,9 @@ def spec_journey(cli, tmp):
         ("Jobs", "Pick up where I left off", "jobs"),
         ("Requirements", "Preserve tasks across restart", "requirements"),
         ("Use cases", "Work through a list and pick up where I stopped", "use-cases"),
-        ("Components", "Task service", "components"),
+        ("Components", "Task application", "components"),
         ("Interfaces", "Task list forms", "interfaces"),
-        ("Features", "Save and review errands", "features"),
+        ("Features", "Capture and organize tasks", "features"),
         ("Concepts", "My tasks", "concepts"),
         ("Concepts", "Task", "concepts"),
         ("Quality attributes", "Durability", "quality-attributes"),
@@ -343,12 +356,12 @@ def spec_journey(cli, tmp):
         assert not (root.parent / f"{filename}.md").exists()
         assert any(label == collection and target == root and anchor == fragment
                    for label, target, anchor, _ in markdown_links(follow(root, name)))
-    feature = follow(root, "Save and review errands")
+    feature = follow(root, "Capture and organize tasks")
     promise = follow(feature, "Preserve tasks across restart")
     for name, (collection, source) in {
         "Personal task list": (None, "specs/personal-task-list.system.spec.md"),
-        "Save and review errands": ("Features", "specs/features/save-and-review-errands.feature.spec.md"),
-        "Task service": ("Components", "app/specs/task-service.component.spec.md"),
+        "Capture and organize tasks": ("Features", "specs/features/capture.feature.spec.md"),
+        "Task application": ("Components", "app/internal/application/specs/task-application.component.spec.md"),
         "My tasks": ("Concepts", "specs/personal-task-list.system.spec.md"),
     }.items():
         declaration = (project / source).read_text(encoding="utf-8")
@@ -356,7 +369,7 @@ def spec_journey(cli, tmp):
         description = subject[1]
         page = follow(root, name) if collection else root
         text = page.read_text(encoding="utf-8")
-        if name in ("Personal task list", "Task service"):
+        if name in ("Personal task list", "Task application"):
             assert f"# {name}\n\n{description}\n" in text
         else:
             assert re.search(r"^# " + re.escape(name) + r"\n\n## Description\n\n" + re.escape(description), text, re.M)
@@ -392,22 +405,24 @@ def spec_journey(cli, tmp):
         title = re.search(r"^# (.+)$", source.read_text(encoding="utf-8"), re.M)[1]
         anchor = re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
         assert (source.resolve(), anchor) in claims, source
-    component = follow(root, "Task service")
-    assert component == project / "specification/components/task-service/task-service.component.spec-report.md"
+    component = follow(root, "Task application")
+    assert component == project / "specification/components/task-application/task-application.component.spec-report.md"
     component_requirements = follow(component, "Requirements")
     acknowledgement = follow(component_requirements, "Acknowledge after commit")
     assert follow(acknowledgement, "Requirements") == component_requirements
-    assert follow(acknowledgement, "Task service") == component
+    assert follow(acknowledgement, "Task application") == component
     assert acknowledgement.parent == component.parent / "requirements"
     assert "**Applies here**" not in component.read_text(encoding="utf-8")
     assert follow(component, "Acknowledge after commit") == acknowledgement
     statement = acknowledgement.read_text(encoding="utf-8").split("## Statement\n\n", 1)[1].split("\n\n", 1)[0]
     assert component_requirements.read_text(encoding="utf-8").count(statement) == 1
     assert follow(feature, "Capture a task before I forget") == follow(root, "Capture a task before I forget")
-    remaining = follow(feature, "Work through a list and pick up where I stopped")
+    remaining = follow(follow(root, "Finish and resume work"), "Work through a list and pick up where I stopped")
     assert follow(remaining, "Resume a partly finished list") == follow(root, "Resume a partly finished list")
-    follow_up = follow(root, "Follow up when someone owes me a reply")
-    use_case = follow(follow_up, "Work through a list and pick up where I stopped")
+    follow_up = follow(root, "Keep track of replies")
+    use_case = remaining
+    review_reply = follow(follow_up, "Follow up on an expected reply")
+    assert follow(follow_up, "Record a reply I’m waiting for") == follow(root, "Record a reply I’m waiting for")
     assert "## Goal" in use_case.read_text(encoding="utf-8")
     assert any(label == "List owner" and target == root
                and fragment == "list-owner" for label, target, fragment, _ in markdown_links(use_case))
@@ -456,7 +471,7 @@ def spec_journey(cli, tmp):
                    "Deleted entries must stay absent", "Zero discrepancies across Open, Waiting and Completed"):
         assert phrase in text, phrase
     assert follow(promise, "restart acceptance test") == project / ACCEPTANCE
-    cue = follow(use_case, "Review a task that is waiting for a reply")
+    cue = follow(review_reply, "Review a task that is waiting for a reply")
     job = follow(root, "Pick up where I left off")
     job_text = job.read_text(encoding="utf-8")
     for outcome, title, requirement in (("Notice a stalled errand", "Review a task that is waiting for a reply", cue),
@@ -481,16 +496,16 @@ def spec_journey(cli, tmp):
     assert "### My original plan still works" in revised.read_text(encoding="utf-8")
     assert follow(feature, "Sort out the tasks I’ve collected") == follow(root, "Sort out the tasks I’ve collected")
     requirements = overview.split("\n## Requirements\n", 1)[1].split("\n## ", 1)[0].strip().splitlines()
-    assert follow(follow(root, "Calendar dates accepted for follow-up"), "Calendar dates accepted for follow-up") == project / "app/follow_up_date_test.go"
-    assert follow(follow_up, "Calendar dates accepted for follow-up") == project / "app/follow_up_date_test.go"
+    assert follow(follow(root, "Calendar dates accepted for follow-up"), "Calendar dates accepted for follow-up") == project / "app/internal/tasklists/follow_up_date_test.go"
+    assert follow(follow_up, "Calendar dates accepted for follow-up") == project / "app/internal/tasklists/follow_up_date_test.go"
     assert follow(follow(root, "Saved follow-up dates across time zones"), "Saved follow-up dates across time zones") == project / ACCEPTANCE
     assert follow(qualities, "Saved follow-up dates across time zones") == project / ACCEPTANCE
-    assert [re.fullmatch(r"- \[([^]]+)\]\(<[^>]+>\) — .+", row)[1] for row in requirements if " — " in row] == [
-        "Acknowledge after commit", "Capture a task and open Today promptly", "Capture a task with just a title",
-        "Choose and revise today’s tasks", "File a task without losing its progress", "Identify and change a task by keyboard",
-        "Preserve tasks across restart", "Recognize today’s commitments", "Resume a partly finished list",
-        "Resurface unfinished work for a fresh decision", "Review a task that is waiting for a reply",
-        "Review the current task after a stale action", "See appointments alongside today’s choices"]
+    # Each authored promise should be reachable exactly once, including component refinements.
+    expected_titles = [re.search(r"^# (.+)$", source.read_text(encoding="utf-8"), re.M)[1]
+                       for source in project.rglob("*.requirement.spec.md")]
+    rows = [re.fullmatch(r"- \[([^]]+)\]\(<[^>]+>\) — .+", row)[1]
+            for row in requirements if " — " in row]
+    assert rows == sorted(expected_titles, key=str.casefold), rows
     assert follow(root, "Acknowledge after commit") == acknowledgement
     assert "## Refines\n\n[Resume a partly finished list]" in promise.read_text(encoding="utf-8")
     assert follow(root, "Work through a list and pick up where I stopped") == use_case
@@ -500,10 +515,9 @@ def spec_journey(cli, tmp):
     report = json.loads(cli("check", "--json", cwd=project, status=1))
     assert "spec.content" in {item["rule"] for item in report["diagnostics"]}, report
     cli("build", cwd=project)
-    # Both anchors exist on the system report. The directory row must link to
-    # the specific subdomain declared by Task service.
-    root.write_text(overview.replace("Generic, [Daily planning](<domains/daily-planning.domain.spec-report.md>)",
-                                     "Generic, [Daily planning](<#domains>)"), encoding="utf-8")
+    # The component row must lead to the declared domain.
+    root.write_text(overview.replace("Domains: [Daily planning](<domains/daily-planning.domain.spec-report.md>)",
+                                     "Domains: [Daily planning](<#domains>)"), encoding="utf-8")
     report = json.loads(cli("check", "--json", cwd=project, status=1))
     assert "spec.membership" in {item["rule"] for item in report["diagnostics"]}, report
     cli("build", cwd=project)
@@ -543,7 +557,7 @@ def spec_journey(cli, tmp):
 
 
 def inspect(cli):
-    listed = dict(TYPES, component=("", "Task service"), **{"quality-attribute": ("", "Durability")})
+    listed = dict(TYPES, component=("", "Task application"), **{"quality-attribute": ("", "Durability")})
     for kind, (_, title) in listed.items():
         assert title in cli("list " + kind, "-C", TODO)
         entries = json.loads(cli("list " + kind, "-C", TODO, "--json"))["entries"]
@@ -799,6 +813,7 @@ def main():
         run(["go", "vet", "./..."], cwd=TODO / "app")
         run(["go", "mod", "tidy", "-diff"], cwd=TODO / "app")
         print(acceptance(TODO).strip())
+        print(run([sys.executable, "-B", TODO / "tests/demo.py", "--check", "--dotspec", binary]).strip())
         regressions(cli, tmp)
         # The project's subprocess tests own shell-specific output assertions.
         events = run(["go", "test", "-json", "-count=1", "./internal/integration", "-run", "^TestCLI$/^help$"])

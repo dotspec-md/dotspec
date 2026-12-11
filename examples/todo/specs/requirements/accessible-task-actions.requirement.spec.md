@@ -19,7 +19,7 @@ The owner must be able to capture a task, choose it for Today, remove it from To
 
 ## Criterion
 
-Use two tasks with similar titles. In both walkthroughs, change only the intended task. Each interactive step must be reachable and operable with the keyboard, with visible focus. In the screen-reader run, determine the task name, action, and final plan and Inbox contents from announced information. [WCAG 2.2 keyboard](https://www.w3.org/TR/WCAG22/#keyboard), [focus visible](https://www.w3.org/TR/WCAG22/#focus-visible), and [name, role, value](https://www.w3.org/TR/WCAG22/#name-role-value).
+Use two tasks with similar titles. Also try identical titles in different homes, then in one home. The owner can distinguish the actions by list and, when those names also match, by a stable task identifier. In both walkthroughs, change only the intended task. Each interactive step must be reachable and operable with the keyboard, with visible focus. In the screen-reader run, determine the task name, action, and final plan and Inbox contents from announced information. [WCAG 2.2 keyboard](https://www.w3.org/TR/WCAG22/#keyboard), [focus visible](https://www.w3.org/TR/WCAG22/#focus-visible), and [name, role, value](https://www.w3.org/TR/WCAG22/#name-role-value).
 
 ## Supports
 
@@ -31,4 +31,8 @@ Several tasks can have a Complete or Add to Today action on the same page. The o
 
 ## Evidence
 
-In a keyboard-driven session on Debian 12 with Orca 43.1 and Chromium 156.0.8078.149, Orca’s speech output identified “Add to Today · Mail parcel label” and “Add to Today · Mail parcel” as distinct buttons. On Today it announced “Remove from Today · Mail parcel” in the My plan region. After removal, reading below the My plan heading announced “No tasks chosen for today.” Returning to Inbox exposed both parcels with their Add to Today actions again.
+On 2026-12-11 the [keyboard check](../../tests/browser_quality.py) in Chrome 159.0.8154.58 passed for similar titles, duplicate titles in Inbox and matching titles across lists. It checked accessible control names and which task changed.
+
+On the same day an automated keyboard run recorded Orca 43.1 speech output in Chromium 156.0.8078.149 on Debian 12.15. Orca distinguished “Mail parcel label” from “Mail parcel” and announced the empty plan after removal. With two identical titles it announced “Add to Today · Mail parcel · Inbox #2” and “Add to Today · Mail parcel · Inbox #3”. Choosing #3 changed only its action to Remove from Today.
+
+In Search, completing the Work task changed its action to “Reopen · Mail parcel · Work”. Both Inbox actions still offered Complete. Returning to Today, Orca announced one item in My plan and identified Inbox #3. A participant walkthrough is still needed to learn whether someone encountering these controls can interpret them without help.

@@ -71,6 +71,7 @@ type subject struct {
 	system              *subject
 	navigationParent    *subject
 	contributionBlocks  map[*heading][]*contributionBlock
+	contractInterfaces  []string                  // interface declarations cited under Contracts
 	foldedContributions map[*heading]string       // source heading to its new home
 	domainLinks         map[string]string         // resolved domain ID to its first authored target
 	catalogFragments    map[string]string         // authored declaration and generated section keys to visible Markdown heading IDs
@@ -138,6 +139,7 @@ func Generate(root string, snapshot *model.Snapshot) (*Plan, error) {
 	if err := p.place(); err != nil {
 		return nil, err
 	}
+	p.indexInterfaceContracts()
 	p.indexTargets()
 	p.indexArchitectureContributions()
 	plan := p.render()

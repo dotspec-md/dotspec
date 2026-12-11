@@ -1,0 +1,55 @@
+---
+title: "Distinguish an empty day from an unavailable calendar"
+---
+
+{/* Generated from examples/todo/specification/components/appointment-reader/requirements/distinguish-an-empty-day-from-an-unavailable-calendar.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+For a configured calendar the reader must return either the requested day’s appointments in local time order or a read error. A valid schedule with no appointments that day must yield an empty result.
+
+</div>
+
+## Applies to
+
+**Targets:** [Appointment reader](</examples/todo/components/appointment-reader/appointment-reader>).
+
+## Criterion
+
+Read a schedule containing two appointments today and one yesterday. Only today’s two appear, earliest first. A valid header alone yields an empty day. A missing file or invalid row yields a failure even if an earlier row was valid. Try a visit ending at its start time and a visit ending earlier. Both violate the [schedule contract](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/calendar.md>).
+
+## Refines
+
+<div className="spec-relation">
+
+[See appointments alongside today’s choices](</examples/todo/requirements/see-appointments-alongside-today-s-choices>).
+
+</div>
+
+## Rationale
+
+An empty schedule tells the owner the export contains no appointments for this day. A failed read leaves that decision open until the owner checks their calendar.
+
+## Verification
+
+<div className="spec-verification">
+
+- [Read a local appointment schedule](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/calendar/calendar_test.go>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Quality attribute**
+
+- [Fault tolerance](</examples/todo/quality/fault-tolerance/fault-tolerance>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/calendar/specs/requirements/schedule-outcomes.requirement.spec.md#distinguish-an-empty-day-from-an-unavailable-calendar>)

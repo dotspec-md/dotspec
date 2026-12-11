@@ -45,7 +45,7 @@ Software requirements · [Model reference](<../docs/reference/model/index.md#fea
 
 ### Feature example
 
-[Save and review errands](<../examples/todo/specs/features/save-and-review-errands.feature.spec.md>) groups the [Work through a list and pick up where I stopped](<../examples/todo/specs/use-cases/work-through-list.use-case.spec.md>) use case.
+[Finish and resume work](<../examples/todo/specs/features/finish.feature.spec.md>) groups the [Work through a list and pick up where I stopped](<../examples/todo/specs/use-cases/work-through-list.use-case.spec.md>) use case.
 
 ## Job
 

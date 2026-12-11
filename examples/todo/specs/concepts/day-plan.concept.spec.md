@@ -13,7 +13,7 @@ At breakfast I choose the books because the library is near the dentist. At lunc
 
 ## State
 
-A selection associates a task with a local day. Today’s plan contains the unfinished tasks selected for today. An earlier outstanding selection can explain a suggestion. Only the owner can turn a suggestion into a selection.
+A task has at most one outstanding selection. Choosing it for the current local day replaces any earlier selection. Today’s plan contains the unfinished tasks selected for today. An earlier outstanding selection can explain a suggestion. Only the owner can turn a suggestion into a selection.
 
 ## Actions
 
@@ -23,11 +23,11 @@ Include an unfinished task in the current day’s plan. Choosing it again on the
 
 ### Remove
 
-Clear the selection for the task. Its home and progress survive. Completion or discard also clears any outstanding selection so reopening starts with a fresh choice.
+Withdraw the current day’s choice. The task keeps its home, progress and deadline. Completion or discard clears even an earlier outstanding selection.
 
 ### Review a new day
 
-Show the choices for the current local day. Present eligible unfinished work for reconsideration under [Resurface unfinished work for a fresh decision](../requirements/resurface.requirement.spec.md).
+Show the choices for the current local day. Offer each eligible task once under [What needs attention today](../rules/attention.rule.spec.md). The owner can also choose unfinished work that has no reason to appear in Suggestions.
 
 ## Evidence
 

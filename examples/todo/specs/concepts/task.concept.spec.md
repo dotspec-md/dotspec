@@ -7,6 +7,10 @@ specifications:
     verification:
       - name: Check preservation of other titles
         source: rename.als#OtherTitlesSurvive
+      - name: Run the bounded rename model
+        source: ../../tests/acceptance.py#check_alloy
+      - name: Rename one task through the forms
+        source: ../../tests/acceptance.py#verify_rename
 ---
 # Task
 

@@ -9,7 +9,7 @@ source: "../../specs/requirements/stale-task-state.requirement.spec.md#review-th
 
 ## Statement
 
-When the owner submits a form for a task that has since changed between Open, Waiting or Completed, the list must reject the action, preserve the current decision, and give the owner a direct route to the task in its current state.
+When the owner submits an action on an earlier revision of a task, the list must reject the action and preserve the current decision. It must lead the owner to the current task or report that the task was deleted.
 
 ## Applies to
 
@@ -18,6 +18,8 @@ When the owner submits a form for a task that has since changed between Open, Wa
 ## Criterion
 
 Move the repair to Waiting in one tab. Submit Complete in an older Open tab. Follow the conflict page’s link. It must lead to that same repair in Waiting with its expected reply and date intact. The owner can now decide whether to resume, complete, or leave it waiting.
+
+Move the repair from Open to Waiting and back to Open before submitting the earlier form. Reject that action too. Renaming a task, moving it, renaming its home or changing its daily selection also makes its earlier forms stale. A deleted task stays absent.
 
 ## Supports
 
@@ -29,9 +31,15 @@ The list can be open twice on one computer. Finding the current task lets the ow
 
 ## Verification
 
-- [Follow the stale form back to the waiting repair](<../../tests/acceptance.py#L181>)
+- [Reject an old rename and a task that returned to Open](<../../tests/acceptance.py#L687>)
+- [Reject a form made stale by a list rename](<../../tests/acceptance.py#L635>)
+- [Follow the stale form back to the waiting repair](<../../tests/acceptance.py#L221>)
 
 ## Related specifications
+
+**Feature**
+
+- [Finish and resume work](<../features/finish-and-resume-work.feature.spec-report.md>)
 
 **Quality attribute**
 

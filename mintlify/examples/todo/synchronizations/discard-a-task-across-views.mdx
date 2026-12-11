@@ -1,0 +1,42 @@
+---
+title: "Discard a task across views"
+---
+
+{/* Generated from examples/todo/specification/synchronizations/discard-a-task-across-views.synchronization.spec-report.md by mise run generate. */}
+
+## When
+
+### Discarded action
+
+**Concept use:** [My tasks](</examples/todo/concept-uses/my-tasks>)
+**Action:** [Discard](</examples/todo/concepts/task#discard>)
+
+## Then
+
+### Release membership
+
+**Concept use:** [My lists](</examples/todo/concept-uses/my-lists>)
+**Action:** [Remove a discarded task](</examples/todo/concepts/task-list#remove-a-discarded-task>)
+
+### Withdraw the choice
+
+**Concept use:** [My day plan](</examples/todo/concept-uses/my-day-plan>)
+**Action:** [Remove](</examples/todo/concepts/day-plan#remove>)
+
+### End the wait
+
+**Concept use:** [My follow-ups](</examples/todo/concept-uses/my-follow-ups>)
+**Action:** [Clear](</examples/todo/concepts/follow-up#clear>)
+
+### Remove the deadline
+
+**Concept use:** [My deadlines](</examples/todo/concept-uses/my-deadlines>)
+**Action:** [Clear deadline](</examples/todo/concepts/deadline#clear-deadline>)
+
+## Semantics
+
+Discarding the task removes its membership and any selection, follow-up and deadline together. Its home list survives even if it becomes empty. A later task with the same title starts with a new identity.
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/personal-task-list.system.spec.md#discard-a-task-across-views>)

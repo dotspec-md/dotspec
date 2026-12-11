@@ -78,3 +78,11 @@ At step 2 I can’t remember what I meant by “Weekend”.
 ## Success guarantees
 
 The tasks I kept have the names and homes I chose. Anything I left for later is still in Inbox, even if I stopped after a single item. I can finish reviewing without choosing a day for any task.
+
+## Minimal guarantees
+
+If a change fails, the item keeps its last saved name and home. The changes I already made to other items survive.
+
+## Sequence
+
+The review order is illustrative. I can rename a task before or after filing it, skip any item and stop after any saved change.

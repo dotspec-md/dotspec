@@ -45,13 +45,14 @@ The [form acceptance test](<../../tests/acceptance.py>) checks the reply, date a
 
 ## Verification
 
-- [Revisit, revise and settle waiting tasks](<../../tests/acceptance.py#L181>)
+- [Check a saved reply across two local days](<../../tests/acceptance.py#L769>)
+- [Revisit, revise and settle waiting tasks](<../../tests/acceptance.py#L221>)
 
 ## Related specifications
 
 **Feature**
 
-- [Follow up when someone owes me a reply](<../features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>)
+- [Keep track of replies](<../features/keep-track-of-replies.feature.spec-report.md>)
 
 ---
 

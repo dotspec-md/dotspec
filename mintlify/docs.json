@@ -83,7 +83,13 @@
                 "pages": [
                   "examples/todo/use-cases/adjust-my-plan-when-the-day-changes",
                   "examples/todo/use-cases/capture-a-task-before-i-forget",
+                  "examples/todo/use-cases/decide-what-to-do-about-an-overdue-task",
+                  "examples/todo/use-cases/find-a-task-i-filed-earlier",
+                  "examples/todo/use-cases/follow-up-on-an-expected-reply",
+                  "examples/todo/use-cases/organize-a-list",
                   "examples/todo/use-cases/plan-my-day",
+                  "examples/todo/use-cases/record-a-reply-i-m-waiting-for",
+                  "examples/todo/use-cases/review-upcoming-tasks",
                   "examples/todo/use-cases/sort-out-the-tasks-i-ve-collected",
                   "examples/todo/use-cases/work-through-a-list-and-pick-up-where-i-stopped"
                 ]
@@ -99,8 +105,11 @@
               {
                 "group": "Features",
                 "pages": [
-                  "examples/todo/features/follow-up-when-someone-owes-me-a-reply",
-                  "examples/todo/features/save-and-review-errands",
+                  "examples/todo/features/capture-and-organize-tasks",
+                  "examples/todo/features/find-a-task-again",
+                  "examples/todo/features/finish-and-resume-work",
+                  "examples/todo/features/keep-track-of-replies",
+                  "examples/todo/features/stay-ahead-of-deadlines",
                   "examples/todo/features/today-s-plan"
                 ]
               },
@@ -110,15 +119,21 @@
                   "examples/todo/requirements/capture-a-task-and-open-today-promptly",
                   "examples/todo/requirements/capture-a-task-with-just-a-title",
                   "examples/todo/requirements/choose-and-revise-today-s-tasks",
+                  "examples/todo/requirements/correct-an-invalid-entry-without-losing-the-draft",
+                  "examples/todo/requirements/create-and-rename-a-list",
                   "examples/todo/requirements/file-a-task-without-losing-its-progress",
+                  "examples/todo/requirements/find-tasks-across-lists",
                   "examples/todo/requirements/identify-and-change-a-task-by-keyboard",
                   "examples/todo/requirements/preserve-tasks-across-restart",
                   "examples/todo/requirements/recognize-today-s-commitments",
+                  "examples/todo/requirements/record-an-expected-reply-and-check-back-day",
                   "examples/todo/requirements/resume-a-partly-finished-list",
                   "examples/todo/requirements/resurface-unfinished-work-for-a-fresh-decision",
                   "examples/todo/requirements/review-a-task-that-is-waiting-for-a-reply",
+                  "examples/todo/requirements/review-dated-tasks-in-order",
                   "examples/todo/requirements/review-the-current-task-after-a-stale-action",
-                  "examples/todo/requirements/see-appointments-alongside-today-s-choices"
+                  "examples/todo/requirements/see-appointments-alongside-today-s-choices",
+                  "examples/todo/requirements/set-or-change-a-task-deadline"
                 ]
               },
               {
@@ -126,13 +141,16 @@
                 "pages": [
                   "examples/todo/rules/check-for-a-reply-from-the-chosen-follow-up-day-onward",
                   "examples/todo/rules/keep-completed-tasks-until-the-owner-removes-them",
-                  "examples/todo/rules/the-owner-chooses-the-day-s-plan"
+                  "examples/todo/rules/the-owner-chooses-the-day-s-plan",
+                  "examples/todo/rules/what-needs-attention-today",
+                  "examples/todo/rules/when-a-task-is-due"
                 ]
               },
               {
                 "group": "Concepts",
                 "pages": [
                   "examples/todo/concepts/day-plan",
+                  "examples/todo/concepts/deadline",
                   "examples/todo/concepts/follow-up",
                   "examples/todo/concepts/task",
                   "examples/todo/concepts/task-list"
@@ -142,6 +160,7 @@
                 "group": "Concept uses",
                 "pages": [
                   "examples/todo/concept-uses/my-day-plan",
+                  "examples/todo/concept-uses/my-deadlines",
                   "examples/todo/concept-uses/my-follow-ups",
                   "examples/todo/concept-uses/my-lists",
                   "examples/todo/concept-uses/my-tasks"
@@ -150,12 +169,15 @@
               {
                 "group": "Synchronizations",
                 "pages": [
+                  "examples/todo/synchronizations/discard-a-task-across-views",
+                  "examples/todo/synchronizations/file-a-new-task",
                   "examples/todo/synchronizations/settle-a-task-across-views"
                 ]
               },
               {
                 "group": "Interfaces",
                 "pages": [
+                  "examples/todo/interfaces/appointment-schedule",
                   "examples/todo/interfaces/task-list-forms"
                 ]
               },
@@ -179,8 +201,14 @@
               {
                 "group": "Components",
                 "pages": [
-                  "examples/todo/components/task-service/requirements/acknowledge-after-commit",
-                  "examples/todo/components/task-service/task-service"
+                  "examples/todo/components/task-application/requirements/acknowledge-after-commit",
+                  "examples/todo/components/appointment-reader/appointment-reader",
+                  "examples/todo/components/daily-planner/daily-planner",
+                  "examples/todo/components/appointment-reader/requirements/distinguish-an-empty-day-from-an-unavailable-calendar",
+                  "examples/todo/components/task-lists/requirements/keep-a-task-s-identity-and-progress-when-filing",
+                  "examples/todo/components/daily-planner/requirements/offer-each-candidate-once",
+                  "examples/todo/components/task-application/task-application",
+                  "examples/todo/components/task-lists/task-lists"
                 ]
               },
               "examples/todo/assumptions",

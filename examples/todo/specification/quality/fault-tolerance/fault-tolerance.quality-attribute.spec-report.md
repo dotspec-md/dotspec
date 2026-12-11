@@ -17,6 +17,7 @@ This applies fault tolerance from ISO/IEC 25010:2023 to a failure of an optional
 
 **Classifies**
 
+- [Distinguish an empty day from an unavailable calendar](<../../components/appointment-reader/requirements/distinguish-an-empty-day-from-an-unavailable-calendar.requirement.spec-report.md>)
 - [See appointments alongside today’s choices](<../../requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>)
 
 ---

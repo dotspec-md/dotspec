@@ -16,7 +16,7 @@ verification:
 
 ## Definition
 
-Preservation of the owner’s acknowledged decisions between local sessions, including the reply they expect for a waiting errand and the day they chose to follow up. The follow-up cue can change overnight even though those decisions survive intact.
+Preservation of the owner’s acknowledged decisions between local sessions, including named lists, deadlines, daily selections, the reply expected for a waiting errand and the day chosen for follow-up. The follow-up cue can change overnight even though those decisions survive intact.
 
 The [time-zone cases](#specification.saved-follow-up-dates-across-time-zones) govern what the owner sees when the same saved list is opened on different local days. The suite exercises those cases on Unix.
 

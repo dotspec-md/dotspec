@@ -1,0 +1,64 @@
+---
+title: "Set or change a task deadline"
+---
+
+{/* Generated from examples/todo/specification/requirements/set-or-change-a-task-deadline.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+The owner must be able to record, change or clear a deadline on an unfinished task independently of its home, daily selection and any expected reply.
+
+</div>
+
+## Applies to
+
+**Targets:** [My deadlines](</examples/todo/concept-uses/my-deadlines>).
+
+## Criterion
+
+Give the books a Friday deadline. Choosing and then removing them from Today leaves the deadline at Friday. On Saturday the books are overdue. Completing and reopening them preserves the date and restores the overdue cue. Clearing the deadline removes the cue. An invalid date preserves the saved deadline.
+
+## Derived from
+
+<div className="spec-relation">
+
+[When a task is due](</examples/todo/rules/when-a-task-is-due>).
+
+</div>
+
+## Supports
+
+<div className="spec-relation">
+
+[Fewer missed deadlines](</examples/todo/jobs/decide-what-i-can-get-done-today#fewer-missed-deadlines>).
+
+</div>
+
+## Rationale
+
+The library sets the date the books are due. Changing the day I plan to visit leaves the return date in force.
+
+## Verification
+
+<div className="spec-verification">
+
+- [Set, clear and recover a deadline after reopening](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L734>)
+- [Keep a deadline while waiting for a reply](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L769>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Stay ahead of deadlines](</examples/todo/features/stay-ahead-of-deadlines>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/deadline.requirement.spec.md#set-or-change-a-task-deadline>)

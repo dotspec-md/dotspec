@@ -31,14 +31,20 @@ Suppose my guest arrives on Friday. I choose Wednesday to chase the plumber so I
 
 **Basis for**
 
+- [Record an expected reply and check-back day](<../requirements/record-an-expected-reply-and-check-back-day.requirement.spec-report.md>)
 - [Resurface unfinished work for a fresh decision](<../requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>)
 - [Review a task that is waiting for a reply](<../requirements/review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>)
+- [Review dated tasks in order](<../requirements/review-dated-tasks-in-order.requirement.spec-report.md>)
 
 ## Rules
 
 ### Linked
 
 - [Follow-up decision table](<../../specs/rules/follow-up.csv>)
+
+## Verification
+
+- [Follow-up decision table](<../../specs/rules/follow-up.csv>) — [Check the cue before, on and after the chosen day](<../../tests/acceptance.py#L793>)
 
 ---
 

@@ -10,11 +10,11 @@ source: "../../specs/requirements/restart.requirement.spec.md#preserve-tasks-acr
 ## Statement
 
 After the service acknowledges a change, stopping and restarting it on the same
-database must preserve each surviving entry’s identity, title and state. Its filed list and most recent selected day must also survive. Today is evaluated against the current local day when the owner returns. For a waiting entry, the expected reply and follow-up date must also survive. Deleted entries must stay absent.
+database must preserve each surviving entry’s identity, title and state. Its home list, deadline and outstanding selection day must also survive. Named lists keep their current names even when empty. Today is evaluated against the current local day when the owner returns. For a waiting entry, the expected reply and follow-up date must also survive. Deleted entries must stay absent.
 
 ## Applies to
 
-**Targets:** [My tasks](<../concept-uses/my-tasks.concept-use.spec-report.md>).
+**Targets:** [My tasks](<../concept-uses/my-tasks.concept-use.spec-report.md>), [My lists](<../concept-uses/my-lists.concept-use.spec-report.md>), [My deadlines](<../concept-uses/my-deadlines.concept-use.spec-report.md>), [My follow-ups](<../concept-uses/my-follow-ups.concept-use.spec-report.md>) and [My day plan](<../concept-uses/my-day-plan.concept-use.spec-report.md>).
 
 ### Conditions
 
@@ -25,11 +25,11 @@ before the process stops.
 
 ### Measure
 
-Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. Compare the home list and selected day separately. A task can appear both in its home list and in Today. The cue for the saved date is assessed on the day of return under [Review a task that is waiting for a reply](<review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>).
+Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. Compare each home, deadline and outstanding selection day separately, along with the saved list names. A task can appear both in its home list and in Today. The cue for the saved date is assessed on the day of return under [Review a task that is waiting for a reply](<review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>).
 
 ### Target
 
-Zero discrepancies across Open, Waiting and Completed, in list membership and in the saved selection day.
+Zero discrepancies across Open, Waiting and Completed, in list names and membership, in deadlines and in the saved selection day.
 
 ## Refines
 
@@ -55,19 +55,22 @@ A list that loses track of earlier decisions forces the person to reconstruct th
 
 ## Verification
 
-- [Restart acceptance test](<../../tests/acceptance.py#L181>)
-- [Reopen a saved plan and filed tasks](<../../tests/acceptance.py#L295>)
+- [Reopen empty and renamed lists](<../../tests/acceptance.py#L635>)
+- [Reassess saved deadlines on the next day](<../../tests/acceptance.py#L734>)
+- [Restart acceptance test](<../../tests/acceptance.py#L221>)
+- [Reopen a saved plan and filed tasks](<../../tests/acceptance.py#L335>)
 
 ## Related specifications
 
 **Basis for**
 
-- [Acknowledge after commit](<../components/task-service/requirements/acknowledge-after-commit.requirement.spec-report.md>)
+- [Acknowledge after commit](<../components/task-application/requirements/acknowledge-after-commit.requirement.spec-report.md>)
 
 **Feature**
 
-- [Follow up when someone owes me a reply](<../features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>)
-- [Save and review errands](<../features/save-and-review-errands.feature.spec-report.md>)
+- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
+- [Finish and resume work](<../features/finish-and-resume-work.feature.spec-report.md>)
+- [Keep track of replies](<../features/keep-track-of-replies.feature.spec-report.md>)
 
 **Quality attribute**
 

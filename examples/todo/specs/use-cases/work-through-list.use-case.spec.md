@@ -3,8 +3,6 @@ type: use-case-spec
 verification:
   - name: Resume a grocery trip and correct an item
     source: ../../tests/acceptance.py#verify_grocery_trip
-  - name: Revisit waiting errands and record the outcome
-    source: ../../tests/acceptance.py#verify_errands
   - name: Recover the last saved state after a failed change
     source: ../../tests/acceptance.py#verify_failed_save
 ---
@@ -32,7 +30,11 @@ User task.
 
 ## Involves
 
-[My lists](../personal-task-list.system.spec.md#my-lists), [My tasks](../personal-task-list.system.spec.md#my-tasks), [My follow-ups](../personal-task-list.system.spec.md#my-follow-ups).
+[My lists](../personal-task-list.system.spec.md#my-lists) and [My tasks](../personal-task-list.system.spec.md#my-tasks).
+
+## Trigger
+
+I return to the shop floor after a call. I need to know what is still missing from my basket.
 
 ## Main success scenario
 
@@ -56,37 +58,31 @@ At step 1 I see coffee marked complete, but it’s missing from my basket.
 1. I reopen coffee. It appears among my unfinished groceries and the other items keep their recorded progress. I continue at step 2.
    - **Illustrates:** [Reopen](../concepts/task.concept.spec.md#reopen).
 
-### I come back to a task waiting for a reply
+### I made a change in another tab
 
 #### Condition
 
-At step 2 the item I choose is waiting on someone else. For “Book the repair”, I’m waiting to hear from the plumber.
+At step 3 the item has changed since I opened Groceries.
 
 #### Handling
 
-1. In Waiting I see which reply I expected and when I planned to follow up. I check my messages.
-   - **Illustrates:** [Review a task that is waiting for a reply](../requirements/follow-up.requirement.spec.md).
-2. I decide what to do with the repair based on what I learn.
-   - **No reply yet.** I leave the repair in Waiting. If I choose a later day to check back, Waiting shows the new date.
-   - **The plumber needs a photo.** I resume the task. It is back in Open, ready for me to send the photo.
-   - **The repair is finished.** I verify the work and mark the task complete. I can find it in Completed.
-   - **Illustrates:** [Update follow-up](../concepts/follow-up.concept.spec.md#update-follow-up), [Resume](../concepts/follow-up.concept.spec.md#resume), and [Complete](../concepts/task.concept.spec.md#complete).
-3. With the repair accounted for, I can choose another item at step 2 of the main scenario or stop here.
+1. The list rejects the old action and leads me back to the current item. I review it before deciding what to do.
+   - **Illustrates:** [Review the current task after a stale action](../requirements/stale-task-state.requirement.spec.md).
 
 ### The list cannot record the decision
 
 #### Condition
 
-When I mark an item complete at step 3, or record a change to a waiting task, the list cannot save my decision.
+At step 3 the list cannot save my decision.
 
 #### Handling
 
 1. The list tells me it could not save. When I reopen the list, I see the last saved state and can retry.
-   - **Illustrates:** [Acknowledge after commit](../../app/specs/requirements/acknowledge-after-commit.requirement.spec.md).
+   - **Illustrates:** [Acknowledge after commit](../../app/internal/application/specs/requirements/acknowledge-after-commit.requirement.spec.md).
 
 ## Success guarantees
 
-When I come back, I can tell which items are complete, which I can act on, and which are waiting for someone else. Correcting one item preserves the progress on the others.
+When I come back, I can tell which groceries I already have and what I still need. Correcting one item preserves the progress on the others.
 
 ## Minimal guarantees
 

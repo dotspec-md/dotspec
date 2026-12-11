@@ -1,0 +1,71 @@
+---
+title: "Task application"
+---
+
+{/* Generated from examples/todo/specification/components/task-application/task-application.component.spec-report.md by mise run generate. */}
+
+Coordinates task changes and assembles the views served through the task list forms.
+
+<details>
+<summary>On this page</summary>
+
+- [Responsibilities](<#responsibilities>)
+- [Scope](<#scope>)
+- [Architecture](<#architecture>)
+- [Contracts](<#contracts>)
+- [Implementation](<#implementation>)
+
+</details>
+
+<details>
+<summary>Browse specifications</summary>
+
+- [Requirements](</examples/todo/components/task-application/requirements>)
+
+</details>
+
+## Responsibilities
+
+Compare the submitted revision with the saved task before changing it. A previous revision stays stale even if the task has returned to Open. On a mismatch the browser can [review the current task](</examples/todo/requirements/review-the-current-task-after-a-stale-action>). Completing a task settles its progress, outstanding reply and daily selection in one transaction. [Acknowledge after commit](</examples/todo/components/task-application/requirements/acknowledge-after-commit>) governs when the browser can report success. [Preserve tasks across restart](</examples/todo/requirements/preserve-tasks-across-restart>) defines what the owner can recover after a successful response.
+
+## Scope
+
+### Boundary
+
+The application coordinates each save and assembles views for one local day. The web handler translates form fields into commands and renders validation errors, conflicts or redirects. The day comes from the serving computer unless the owner fixes a demonstration date with `-day YYYY-MM-DD`.
+
+## Architecture
+
+### Part of
+
+[Personal task list](</examples/todo/personal-task-list>).
+
+### Component context
+
+```mermaid
+flowchart LR
+    owner["Task application"]
+    owner ---|interacts with| n1["Task lists"]
+    owner ---|interacts with| n2["Daily planner"]
+    owner ---|interacts with| n3["Appointment reader"]
+```
+
+### Interactions
+
+The application reads task progress from [Task lists](</examples/todo/components/task-lists/task-lists>), asks the [Daily planner](</examples/todo/components/daily-planner/daily-planner>) for choices and suggestions, and reads appointments through the [Appointment reader](</examples/todo/components/appointment-reader/appointment-reader>). A calendar error leaves local task operations available.
+
+## Contracts
+
+The browser submits changes through [Task list forms](</examples/todo/interfaces/task-list-forms>). The [form template](</examples/todo/components/task-application/task-application-sources#task-form-actions-and-fields>) defines its actions and fields.
+
+### Linked
+
+- [Task form actions and fields](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/web/list.html>)
+
+## Implementation
+
+[Task application implementation](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/application/application.go>) coordinates the SQLite transaction. The [HTTP handler](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/web/web.go>) renders the resulting view or redirects after a successful change.
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/application/specs/task-application.component.spec.md#task-application>)

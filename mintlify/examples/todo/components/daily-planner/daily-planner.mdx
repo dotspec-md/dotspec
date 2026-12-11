@@ -1,0 +1,53 @@
+---
+title: "Daily planner"
+---
+
+{/* Generated from examples/todo/specification/components/daily-planner/daily-planner.component.spec-report.md by mise run generate. */}
+
+Keeps the owner’s daily choices and explains which other tasks need attention.
+
+<details>
+<summary>On this page</summary>
+
+- [Responsibilities](<#responsibilities>)
+- [Domain responsibilities](<#domain-responsibilities>)
+- [Scope](<#scope>)
+- [Architecture](<#architecture>)
+- [Implementation](<#implementation>)
+
+</details>
+
+<details>
+<summary>Browse specifications</summary>
+
+- [Requirements](</examples/todo/components/daily-planner/requirements>)
+
+</details>
+
+## Responsibilities
+
+Resolve [what needs attention today](</examples/todo/rules/what-needs-attention-today>) for one task at a time. A choice belongs to one local day. Withdrawing the choice leaves the task in its home list. A deadline or due follow-up may still bring it back as a suggestion.
+
+## Domain responsibilities
+
+The planner [remembers the tasks chosen for each day](</examples/todo/domains/daily-planning>) and gives each suggestion one reason to reconsider it.
+
+## Scope
+
+### Boundary
+
+The owner chooses the plan. The planner decides which reason to show when an earlier choice, a deadline and a follow-up coincide. Task lists supplies progress and dates.
+
+## Architecture
+
+### Part of
+
+[Personal task list](</examples/todo/personal-task-list>).
+
+## Implementation
+
+[Daily planner implementation](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/planning/planning.go>) owns daily selections and classifies each unfinished task against the day being reviewed.
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/app/internal/planning/specs/daily-planner.component.spec.md#daily-planner>)

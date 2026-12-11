@@ -12,6 +12,32 @@ import (
 	"github.com/dotspec-md/dotspec/internal/system"
 )
 
+func TestArchitectureConnectsOnlyVisiblePeersAndContracts(t *testing.T) {
+	part := func(name string, peers ...string) *subject {
+		return &subject{
+			name: &heading{title: name},
+			r:    model.Record{"id": name, "interacts_with": peers},
+		}
+	}
+	shop := part("Shop", "Register", "Warehouse")
+	register := part("Register", "Shop", "Drawer")
+	register.contractInterfaces = []string{"Checkout", "Checkout", "Internal API"}
+	view := architectureView{
+		owner:      part("Market"),
+		subsystems: []*subject{shop},
+		components: []*subject{register},
+		provided:   []*subject{part("Checkout")},
+	}
+	structure := view.diagram(true, false)
+	boundary := view.diagram(false, true)
+	together := view.diagram(true, true)
+	if strings.Count(structure, "---") != 1 || !strings.Contains(structure, "n1 ---|interacts with| n2") ||
+		strings.Contains(boundary, "---") || strings.Count(together, "---") != 2 ||
+		!strings.Contains(together, "n2 ---|contract| n3") {
+		t.Fatalf("unexpected architecture edges:\n%s\n%s\n%s", structure, boundary, together)
+	}
+}
+
 // Moving authored sections to another file changes both the base URL and the
 // availability of reference definitions and footnotes.
 func TestLiftedSectionPreservesAuthoredMarkdown(t *testing.T) {

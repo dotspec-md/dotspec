@@ -39,15 +39,14 @@ The [form acceptance test](<../../tests/acceptance.py>) returns to Open, Waiting
 
 ## Verification
 
-- [Review errands after a break and distinguish a failed read](<../../tests/acceptance.py#L152>)
-- [Return to a partially checked grocery list](<../../tests/acceptance.py#L427>)
+- [Review errands after a break and distinguish a failed read](<../../tests/acceptance.py#L192>)
+- [Return to a partially checked grocery list](<../../tests/acceptance.py#L467>)
 
 ## Related specifications
 
 **Feature**
 
-- [Follow up when someone owes me a reply](<../features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>)
-- [Save and review errands](<../features/save-and-review-errands.feature.spec-report.md>)
+- [Finish and resume work](<../features/finish-and-resume-work.feature.spec-report.md>)
 
 **Refined by**
 

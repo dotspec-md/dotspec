@@ -9,7 +9,7 @@ verification:
 
 ## Statement
 
-On Today the owner must be able to identify the tasks they chose, suggestions they have yet to choose, and time already taken by appointments. After an appointment moves, the owner must be able to establish which tasks are now on their plan.
+On Today the owner must be able to identify the tasks they chose, suggestions they have yet to choose, and the start and end of appointments. They must also be able to find other unfinished tasks they could choose. After an appointment moves, the owner must be able to establish which tasks are now on their plan.
 
 ## Applies to
 
@@ -17,7 +17,7 @@ On Today the owner must be able to identify the tasks they chose, suggestions th
 
 ## Criterion
 
-For a first-time participant, a successful trial means they correctly identify all three items in the walkthrough, decide what fits after the appointment moves, and leave exactly their intended selections without coaching. Record mistakes, requests for help and the final selection separately. Use the first round to establish a baseline before setting an aggregate pass rate.
+For a first-time participant, a successful trial means they correctly identify the chosen task, the suggestion and the appointment times, find another unfinished task they could choose, decide what fits after the appointment moves, and leave exactly their intended selections without coaching. Record mistakes, requests for help and the final selection separately. Use the first round to establish a baseline before setting an aggregate pass rate.
 
 ## Supports
 

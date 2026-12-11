@@ -1,6 +1,8 @@
 ---
 type: requirement-spec
 verification:
+  - name: Check a saved reply across two local days
+    source: ../../tests/acceptance.py#verify_waiting
   - name: Revisit, revise and settle waiting tasks
     source: ../../tests/acceptance.py#verify
 ---

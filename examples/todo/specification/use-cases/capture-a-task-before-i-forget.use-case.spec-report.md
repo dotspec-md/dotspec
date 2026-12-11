@@ -15,6 +15,10 @@ Put an errand down so I can get back to what I was doing.
 
 [List owner](<../personal-task-list.system.spec-report.md#list-owner>).
 
+## Trigger
+
+I remember the parcel while I’m making breakfast and want to put it down before I forget.
+
 ## Main success scenario
 
 <!-- dotspec-doc {"type":"scenario-spec-report","documents":"../../specs/use-cases/capture-task.use-case.spec.md#main-success-scenario"} -->
@@ -24,6 +28,21 @@ Put an errand down so I can get back to what I was doing.
    - **Illustrates:** [Capture a task with just a title](<../requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>).
 
 ## Extensions
+
+[I already know where the task belongs](<#i-already-know-where-the-task-belongs>) · [I submit an empty title](<#i-submit-an-empty-title>)
+
+### I already know where the task belongs
+
+<!-- dotspec-doc {"type":"use-case-extension-spec-report","documents":"../../specs/use-cases/capture-task.use-case.spec.md#i-already-know-where-the-task-belongs"} -->
+
+#### Condition
+
+At step 1 I’m looking at Errands. I want to return the books today.
+
+#### Handling
+
+1. I add “Return library books” in Errands and choose Today. I find the same task in Errands and in today’s plan.
+   - **Illustrates:** [Capture a task with just a title](<../requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>).
 
 ### I submit an empty title
 
@@ -40,7 +59,11 @@ At step 1 the title contains only spaces.
 
 ## Success guarantees
 
-I can return to breakfast. The parcel is saved in Inbox, ready to [sort out later](<sort-out-the-tasks-i-ve-collected.use-case.spec-report.md>), with no day chosen.
+The task is saved once in the home I chose. With just the title, the parcel is in Inbox ready to [sort out later](<sort-out-the-tasks-i-ve-collected.use-case.spec-report.md>). It joins today’s plan only if I choose it.
+
+## Minimal guarantees
+
+A rejected submission leaves existing tasks intact. If I miss the confirmation, I can check the destination list for the task before deciding whether to add it again.
 
 ## Goal level
 
@@ -52,21 +75,25 @@ User task.
 
 ## Involves
 
-[My tasks](<../concept-uses/my-tasks.concept-use.spec-report.md>), [My lists](<../concept-uses/my-lists.concept-use.spec-report.md>).
+[My tasks](<../concept-uses/my-tasks.concept-use.spec-report.md>), [My lists](<../concept-uses/my-lists.concept-use.spec-report.md>) and [My day plan](<../concept-uses/my-day-plan.concept-use.spec-report.md>).
 
 ## Supports
 
 [Remember something for later](<../jobs/remember-something-for-later.job.spec-report.md>).
 
+## Sequence
+
+I can capture a task before I know where it belongs or when to do it. I can rely on the new task once the list [acknowledges the save](<../components/task-application/requirements/acknowledge-after-commit.requirement.spec-report.md>).
+
 ## Verification
 
-- [Capture a task by title in Inbox](<../../tests/acceptance.py#L413>)
+- [Capture into Inbox or a named list from Today](<../../tests/acceptance.py#L611>)
 
 ## Related specifications
 
 **Feature**
 
-- [Save and review errands](<../features/save-and-review-errands.feature.spec-report.md>)
+- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
 
 ---
 

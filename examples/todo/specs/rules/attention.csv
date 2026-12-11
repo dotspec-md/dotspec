@@ -1,0 +1,17 @@
+state,selection,follow_up,deadline,placement,reason
+completed,none,none,overdue,omit,
+open,today,none,overdue,plan,
+waiting,today,due,today,plan,
+waiting,today,upcoming,none,plan,
+waiting,earlier,due,overdue,suggestion,Follow-up due
+waiting,none,due,none,suggestion,Follow-up due
+waiting,earlier,upcoming,overdue,omit,
+waiting,none,upcoming,today,omit,
+open,earlier,none,overdue,suggestion,Overdue
+open,none,none,overdue,suggestion,Overdue
+open,earlier,none,today,suggestion,Due today
+open,none,none,today,suggestion,Due today
+open,earlier,none,future,suggestion,Unfinished from an earlier plan
+open,earlier,none,none,suggestion,Unfinished from an earlier plan
+open,none,none,future,omit,
+open,none,none,none,omit,

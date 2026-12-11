@@ -4,6 +4,9 @@ specifications:
   - name: Follow-up decision table
     defines: rules
     source: follow-up.csv
+    verification:
+      - name: Check the cue before, on and after the chosen day
+        source: ../../tests/acceptance.py#verify_follow_up_rule
 ---
 # Check for a reply from the chosen follow-up day onward
 

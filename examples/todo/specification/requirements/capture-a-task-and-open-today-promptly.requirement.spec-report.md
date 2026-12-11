@@ -39,13 +39,17 @@ A slow acknowledgement leaves the owner wondering whether the task was saved. A 
 
 ## Evidence
 
-On the reference machine with Chrome 159.0.8154.58, the populated-list run measured 68 ms p95 for capture and 64 ms p95 for opening Today. Each figure covers 30 measured interactions after warm-up.
+On 2026-12-11 two runs of the [browser procedure](<../../tests/browser_quality.py#L142>) on the reference machine with Chrome 159.0.8154.58 measured 84 and 83 ms p95 for capture and 66 and 68 ms p95 for opening Today. Each measurement covers 30 observations after warm-up. Both runs met the budgets with the revised forms, deadline controls and list navigation.
 
 ## Verification
 
-- [Measure capture and opening Today in Chrome](<../../tests/browser_quality.py#L70>)
+- [Measure capture and opening Today in Chrome](<../../tests/browser_quality.py#L142>)
 
 ## Related specifications
+
+**Feature**
+
+- [Today’s plan](<../features/today-s-plan.feature.spec-report.md>)
 
 **Quality attribute**
 

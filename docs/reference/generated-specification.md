@@ -95,11 +95,11 @@ Each specification directory lists titles alphabetically within one type. Select
 
 The system directory includes specifications declared in the system and its nested components. A component directory covers that component and its descendants. A separately specified subsystem has its own directories. Explicit applicability can bring a specification into scope. A specification reached several ways appears once. Two specifications with the same title keep their own entries and destinations.
 
-The **Architecture** diagram shows immediate parts inside the boundary and declared external interaction partners outside it. When both are present, separate structure and context diagrams show decomposition and interactions. Select a component to read its responsibilities or an interface to see which subject provides or requires it. Under **Components** and **Subsystems**, a part with a declared contribution has a **Domains** line beneath its description. The role comes from the reporting system. Follow the domain link for the definition and its vocabulary. Open a subsystem’s report to see what its own parts contribute. On a component report, an authored **Architecture** passage leads the view.
+The **Architecture** diagram shows immediate parts inside the boundary and declared external interaction partners outside it. When both are present, separate structure and context diagrams show decomposition and interactions. Lines between visible parts show declared interactions. A contract line joins a part to an interface it cites under **Contracts**. Select a component to read its responsibilities or an interface to see which subject provides or requires it. Under **Components** and **Subsystems**, a part with a declared contribution has a **Domains** line beneath its description. The role comes from the reporting system. Follow the domain link for the definition and its vocabulary. Open a subsystem’s report to see what its own parts contribute. On a component report, an authored **Architecture** passage leads the view.
 
 On the component report, under **Concepts**, select a definition for its state and actions, or a use nested beneath it for how this component applies it. A use awaiting a definition appears in the list by its own title, marked *(no definition)*. A use can also link to a definition in another project.
 
-For example, the To-do system’s **Requirements** section includes **Acknowledge after commit**, declared on Task service. Following that title from either the system or the component’s requirements opens the same report. Open **Preserve tasks across restart** to read its full statement, conditions and criterion. Its **Refines** section leads to **Resume a partly finished list**. [To-do system report](../../examples/todo/specification/personal-task-list.system.spec-report.md#requirements)
+For example, the To-do system’s **Requirements** section includes **Acknowledge after commit**, declared on Task application. Following that title from either the system or the component’s requirements opens the same report. Open **Preserve tasks across restart** to read its full statement, conditions and criterion. Its **Refines** section leads to **Resume a partly finished list**. [To-do system report](../../examples/todo/specification/personal-task-list.system.spec-report.md#requirements)
 
 When the project has authored questions, **Open questions** opens their index from the root system’s section map. Run `dotspec check` for advisory findings.
 A child system has its own report showing the next level of detail.
@@ -107,8 +107,8 @@ A child system has its own report showing the next level of detail.
 ### Browse subject reports
 
 System and component reports keep the source basename and change `.spec.md`
-to `.spec-report.md`. For example, the Task service report lives at
-`components/task-service/task-service.component.spec-report.md`. Its directory also
+to `.spec-report.md`. For example, the Task application report lives at
+`components/task-application/task-application.component.spec-report.md`. Its directory also
 holds its local requirements, interfaces, and child components. The optional source
 `id` provides an anchor. The subject name determines the report filename.
 
@@ -118,7 +118,7 @@ to an authored passage that cites the entry in prose. [Task-list assumptions](..
 
 Use **On this page → Quality Attributes** to browse every system quality attribute. The **Quality attributes** breadcrumb on an attribute report returns to this directory. Follow **Quality models** beside **View source** to browse reusable models. This link is available when the system has a model catalog, even if it has yet to declare an attribute. Select an attribute to see its definition and relationships. Attribute reports nest beneath their first declared parent in the system’s `quality/` directory. Requirement reports live under their owner’s `requirements/` folder. Each attribute page links to requirements that name it. On a requirement page, read the statement, applicability and criterion together. Links beside the requirement lead back to the precise attribute or use-case passage.
 
-For example, [Save and review errands](../../examples/todo/specification/features/save-and-review-errands.feature.spec-report.md) opens with its authored description of the behavior it offers. Follow the interaction to see how the person resumes work, or follow the restart requirement to find what must survive and how the acceptance test checks it.
+For example, [Finish and resume work](../../examples/todo/specification/features/finish-and-resume-work.feature.spec-report.md) opens with its authored description of the behavior it offers. Follow the interaction to see how the person resumes work, or follow the restart requirement to find what must survive and how the acceptance test checks it.
 
 A job report presents its steps in authored order. Each step shows the outcomes it declares and, under **Applies here**, the shared outcomes that apply to it. A job without steps says “No steps recorded.” [To-do job steps](../../examples/todo/specification/jobs/pick-up-where-i-left-off.job.spec-report.md#steps)
 

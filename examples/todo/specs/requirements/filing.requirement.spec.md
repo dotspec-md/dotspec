@@ -8,7 +8,7 @@ verification:
 
 ## Statement
 
-Each task must have one home list. Filing a task elsewhere must preserve its identity, completion state, active follow-up and selection for Today.
+Each task must have one home list. Filing a task elsewhere must preserve its identity, completion state, deadline, active follow-up and selection for Today.
 
 ## Criterion
 
@@ -16,11 +16,11 @@ Choose the waiting repair for Today and move it from Inbox to Home. It disappear
 
 ## Supports
 
-[Less interruption](../jobs/remember-for-later.job.spec.md#less-interruption).
+[Fewer forgotten tasks](../jobs/remember-for-later.job.spec.md#fewer-forgotten-tasks).
 
 ## Applies to
 
-**Targets:** [Task list forms](../personal-task-list.system.spec.md#task-list-forms).
+**Targets:** [My lists](../personal-task-list.system.spec.md#my-lists) and [Task list forms](../personal-task-list.system.spec.md#task-list-forms).
 
 ## Rationale
 

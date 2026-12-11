@@ -1,0 +1,165 @@
+:root {
+  --ink: #192e2b;
+  --muted: #586b67;
+  --accent: #126b56;
+  --wash: #e5f3eb;
+  --edge: #dfe6e3;
+  --paper: #f6f8f6;
+  font: 16px/1.5 "DM Sans", system-ui, sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body { margin: 0; display: flex; min-height: 100vh }
+a, summary { color: var(--accent); text-underline-offset: 3px }
+a, p, h1, .candidate div { overflow-wrap: anywhere }
+h1, h2, h3, p, ul { margin: 0 }
+h1 { font-size: 2.1rem; letter-spacing: -.045em; line-height: 1.2 }
+h2 { font-size: 1.1rem; letter-spacing: -.02em }
+h3 { font-size: .92rem; margin: 1rem 0 .35rem }
+ul { padding: 0; list-style: none }
+button, input, summary { font: inherit; font-size: .88rem }
+button, summary { cursor: pointer; font-weight: 550 }
+button, input { color: inherit; border-radius: .5rem; background: white }
+button { border: 1px solid #cedad4; padding: .39rem .72rem; white-space: nowrap }
+button:hover, summary:hover { background: var(--wash); color: #0b5944 }
+input { padding: .5rem .7rem; width: 100%; min-width: 0; border: 1px solid #abbeb6 }
+input[type=checkbox] { width: 1rem; height: 1rem; accent-color: var(--accent) }
+label { display: block; font-size: .84rem; font-weight: 550; margin-bottom: .3rem }
+:focus-visible { outline: 3px solid #105cbe; outline-offset: 3px }
+:target { background: #fff8d6 }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip:focus { position: fixed; top: .5rem; left: 1rem; padding: 1rem; background: white; z-index: 2 }
+summary { display: flex; align-items: center; gap: .55rem; list-style: none; width: fit-content; border-radius: .5rem; padding: .45rem .7rem }
+summary::-webkit-details-marker { display: none }
+summary::before { content: "+"; line-height: 1; font-size: 1.18rem }
+details[open] > summary::before { content: "−" }
+aside { flex: none; width: 15.5rem; padding: 2rem 1.1rem; background: var(--paper); border-right: 1px solid var(--edge) }
+.brand { display: flex; align-items: center; gap: .7rem; margin: 0 .5rem 2rem; font-size: 1.28rem; font-weight: 750; letter-spacing: -.04em; text-decoration: none; color: var(--ink) }
+.brand span { background: var(--accent); color: white; width: 1.9rem; line-height: 1.9rem; text-align: center; border-radius: .6rem; font-size: 1.15rem }
+.search { display: flex; position: relative; margin-bottom: 1.3rem }
+.search input { padding-left: 2.45rem; border-color: #d6e0da }
+.search button { position: absolute; left: .2rem; top: .2rem; height: calc(100% - .4rem); border: 0; display: grid; place-items: center; padding: .5rem; color: var(--muted) }
+nav a { display: flex; gap: .85rem; align-items: center; margin-bottom: .15rem; border-radius: .5rem; padding: .54rem .75rem; font-size: .94rem; font-weight: 480; color: #334940; text-decoration: none }
+nav a:hover { background: #eef2ee }
+nav [aria-current] { background: #dceee5; color: #08553f; font-weight: 650 }
+aside h2 { color: var(--muted); margin: 2rem .8rem .5rem; font-size: .82rem; letter-spacing: .01em }
+.marker { flex: none; width: .6rem; height: .6rem; margin: 0 .2rem; background: #9384c8; border-radius: 50% }
+nav a:nth-child(3n+2) .marker { background: #e49955 }
+nav a:nth-child(3n) .marker { background: #5f9cb2 }
+.create form { padding: .55rem }
+.create button { margin-top: .5rem }
+.icon { display: inline-block; flex: none; position: relative; width: 1rem; height: 1rem; border: 1.6px solid; border-radius: .22rem }
+.icon::before, .icon::after { position: absolute; content: "" }
+.circle, .clock, .checked, .find { border-radius: 50% }
+.day::before, .calendar::before { width: 100%; top: 22%; border-top: 1.6px solid }
+.day::after { width: 35%; height: 32%; background: currentColor; bottom: 13%; left: 31%; border-radius: .05rem }
+.calendar::after { width: 69%; left: 15%; bottom: 18%; height: 16%; border-block: 1px dotted }
+.clock::after { top: 15%; left: 43%; height: 35%; width: 24%; border-left: 1.6px solid; border-bottom: 1.6px solid; transform: skewY(24deg) }
+.checked::after, .done::after { width: 49%; height: 23%; top: 24%; left: 20%; border-left: 1.6px solid; border-bottom: 1.6px solid; transform: rotate(-45deg) }
+.inbox { height: .85rem }
+.inbox::before { left: 0; top: 46%; width: 100%; border-top: 1.6px solid }
+.find { width: .83rem; height: .83rem; margin: 0 .18rem .18rem 0 }
+.find::after { width: 61%; right: -47%; top: 110%; border-top: 2px solid; transform: rotate(45deg) }
+main { width: min(100%, 55rem); min-width: 0; margin: 0 auto; padding: clamp(2rem, 6vw, 4.8rem) clamp(1.5rem, 5vw, 4rem) 6rem; position: relative }
+header { display: flex; align-items: flex-start; gap: .7rem; justify-content: space-between; margin-bottom: 1.3rem }
+time { white-space: nowrap }
+header time { display: block; margin-top: .4rem; font-size: .93rem; color: var(--muted) }
+.rename { flex: none }
+.rename[open] { width: 58% }
+.capture { margin-bottom: 1.5rem }
+.capture:not([open]) { position: absolute; right: clamp(1.5rem, 5vw, 4rem); top: clamp(2rem, 6vw, 4.8rem) }
+.capture > summary, .primary { background: var(--accent); color: white; border: 1px solid transparent; padding: .56rem .92rem }
+.capture > summary:hover, .primary:hover { background: #0b503f; color: white }
+.capture[open] > summary { background: none; padding: .3rem 0; color: var(--accent); margin-bottom: .4rem }
+.capture[open] > summary::before { content: "−" }
+body:has(.rename) .capture { position: static }
+.add { border: 1px solid #c5d4cc; border-radius: .8rem; padding: .2rem .9rem .75rem; box-shadow: 0 2px 4px #12392609 }
+#new { padding: .75rem .1rem; font-size: 1rem; border: 0; margin: .25rem 0 .6rem }
+.fields, .choice, .candidate, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem }
+.fields input:not([type=checkbox]) { flex: 1 1 8rem }
+.add .fields { align-items: end; border-top: 1px solid var(--edge); padding-top: .75rem }
+.add .fields label { margin: 0; color: var(--muted); min-width: 0 }
+.add .fields label:not(.choice) { flex: 1 1 9rem; max-width: 11.5rem }
+.add label input { margin-top: .25rem }
+.add .choice { padding: .56rem .15rem }
+#home { max-width: 11rem }
+.choice { gap: .3rem }
+.add button { margin-left: auto }
+section { margin: 2rem 0; position: relative }
+section h2 { min-height: 2.35rem }
+.event { padding: .78rem 1rem; background: #f3effb; border-left: 3px solid #8d72c1; color: #42355e; border-radius: .25rem .55rem .55rem .25rem; margin-bottom: .38rem }
+.event time { font-size: .92rem; font-weight: 600; font-variant-numeric: tabular-nums }
+#chooser > summary { position: absolute; right: 0; top: -.35rem; padding-right: .4rem }
+#chooser[open] { padding: .3rem 1rem .7rem; margin: .5rem 0 1.25rem; background: var(--paper); border-radius: .8rem; max-height: 23rem; overflow: auto }
+.candidate { justify-content: space-between; gap: .5rem; padding: .4rem 0; border-top: 1px solid var(--edge) }
+small, .muted, .empty { display: block; color: var(--muted); font-size: .9rem }
+.empty { border-block: 1px dashed #d6dfdb; padding: 1.3rem 0 }
+li { position: relative; padding: 1rem 0; border-top: 1px solid var(--edge); scroll-margin: 1rem }
+li:last-child { border-bottom: 1px solid var(--edge) }
+.line { display: flex; gap: .8rem; align-items: flex-start; padding-right: 2.4rem }
+.copy { flex: 1; min-width: 0 }
+.task { font-size: 1rem; font-weight: 550 }
+.completed .task { text-decoration: line-through; color: var(--muted) }
+.tick { position: relative; padding: 0; display: block; width: 1.34rem; height: 1.34rem; margin-top: .12rem; border: 1.6px solid #82958d; border-radius: 50% }
+.tick:hover { border-color: var(--accent) }
+.done { background: var(--accent); color: white; border-color: var(--accent) }
+.done::after { content: ""; position: absolute }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: .26rem .8rem; color: var(--muted); font-size: .82rem; margin-top: .22rem }
+.meta:empty { display: none }
+.meta a { color: var(--muted); text-decoration: none }
+.meta a:hover { text-decoration: underline }
+.reason { color: #7b4e1c; font-weight: 550 }
+.reply, .follow-up { margin-top: .25rem; font-size: .88rem }
+.follow-up { color: var(--muted) }
+.follow-up strong { color: #7b4e1c }
+.actions { justify-content: flex-end; gap: .38rem }
+.actions button, .candidate button { font-size: .81rem; padding: .35rem .55rem }
+.plan { background: #eff8f3; border-color: #d0e9d8; color: #12614c }
+.edit summary { position: absolute; right: 0; top: .95rem; width: 2rem; height: 2rem; justify-content: center; padding: 0; color: var(--muted) }
+.edit summary::before { content: "•••"; font-size: .8rem; letter-spacing: .07rem }
+.edit[open] summary { background: var(--wash) }
+.edit[open] summary::before { content: "×"; font-size: 1.35rem }
+.editor { margin-top: 1rem; padding: 1rem; border-radius: .8rem; background: var(--paper); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.editor form { min-width: 0 }
+.wait-fields label:not(:first-of-type) { margin-top: .7rem }
+.late, .delete, .error { color: #ac3725 }
+.notice, .error { font-size: .92rem; padding: .7rem; background: #fff6e7; margin-top: .55rem; border-radius: .6rem }
+.notice { color: var(--ink); background: var(--wash) }
+@media (max-width: 900px) {
+  aside { width: 13rem; padding: 1.4rem .75rem }
+  main { padding-inline: 1.5rem }
+  .capture:not([open]) { right: 1.5rem }
+  .line { flex-wrap: wrap }
+  .copy { flex-basis: calc(100% - 3rem) }
+  .actions { padding-left: 2.15rem }
+  .editor { grid-template-columns: 1fr }
+}
+@media (max-width: 680px) {
+  body { display: block }
+  aside { width: 100%; padding: 1rem; border: none; border-bottom: 1px solid var(--edge) }
+  .brand { float: left; margin: .25rem .6rem 0 .15rem }
+  .search { margin: 0 0 .8rem auto; width: 60% }
+  nav { display: flex; overflow-x: auto; gap: .4rem }
+  nav[aria-label="Views"] { display: grid; grid-template-columns: repeat(3, 1fr); gap: .1rem; overflow: visible }
+  nav[aria-label="Views"] a { padding-inline: .35rem; gap: .4rem }
+  nav a { flex: none; padding: .4rem .6rem; max-width: 15rem; font-size: .87rem; gap: .5rem }
+  aside h2 { position: absolute; clip-path: inset(50%) }
+  .create { margin-top: .15rem }
+  .create > summary { padding: .3rem .6rem }
+  main { padding: 1.4rem 1.1rem 4rem }
+  header { flex-wrap: wrap; margin-bottom: .8rem }
+  h1 { font-size: 1.65rem }
+  .rename[open] { width: 100% }
+  .capture:not([open]) { top: 1.4rem; right: 1.1rem }
+  .capture > summary { font-size: .81rem; padding: .45rem .6rem }
+  .fields { gap: .45rem }
+  .add .fields { flex-wrap: wrap }
+  .add .choice { flex: 1 0 52% }
+  .add .fields label:not(.choice) { max-width: none }
+  .actions { justify-content: flex-start }
+  section { margin-block: 1.5rem }
+  #chooser[open] { padding-inline: .7rem }
+}
+@media (max-width: 370px) {
+  nav[aria-label="Views"] .icon { display: none }
+}
