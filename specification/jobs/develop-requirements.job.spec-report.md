@@ -1,237 +1,178 @@
 ---
 generated_by: dotspec
 type: job-spec-report
-source: "../../specs/jobs/develop-requirements.job.spec.md#develop-requirements"
+source: "../../specs/jobs/develop-requirements.job.spec.md#agree-on-what-a-change-should-do"
 ---
 [dotspec](<../dotspec.system.spec-report.md>) › [Jobs](<../dotspec.system.spec-report.md#jobs>)
 
-# Develop Requirements
+# Agree on what a change should do
 
 ## Job
 
-Define an agreed set of requirements for a proposed software change, from
-understanding the intended change to making an agreed baseline available.
+Reach an agreement that lets the people affected and the people building the change predict the same results for the cases that matter.
 
 ## Performer
 
-The person responsible for defining the change, working with affected stakeholders.
+A [contributor](<../dotspec.system.spec-report.md#contributor>) working with [product stakeholders](<../dotspec.system.spec-report.md#product-stakeholder>) and [implementers](<../dotspec.system.spec-report.md#implementer>).
 
 ## Situation
 
-I’m defining a new product or changing an existing capability.
+A hotel asks us to prevent double bookings. Everyone agrees that two guests cannot have the same room. We haven’t discussed what to tell the second guest or what happens to the first guest’s confirmation.
 
-## Motivation
+## Supports
 
-I want to turn stakeholder needs and product intent into clear requirements.
-
-## Intended progress
-
-The team can agree on what to build and how to determine whether it meets
-those needs.
-
-## Outcomes
-
-### Early discovery of stakeholder needs
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#early-discovery-of-stakeholder-needs"} -->
-
-**ID:** OUT-001
-
-Minimize the likelihood that an important stakeholder need is
-discovered only after implementation begins.
-
-### Timely agreement on the proposed change
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#timely-agreement-on-the-proposed-change"} -->
-
-**ID:** OUT-002
-
-Minimize the time needed to reach agreement on requirements for
-a proposed change.
+[Catch misunderstandings before building](<../goals.md#catch-misunderstandings-before-building>).
 
 ## Steps
 
-### Determine the scope
+### Find out whose problem we are solving
 
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#determine-the-scope"} -->
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#find-out-whose-problem-we-are-solving"} -->
 
-**ID:** determine-scope
-**Stage:** define
+Ask the clerk to walk through the last time two guests wanted the same room. What had the hotel already promised? Who had to put things right?
 
-Establish the change's boundaries and the decisions the requirements must support.
+**Applies here**
 
-#### Outcomes
+- [Earlier discovery of missing needs](<#earlier-discovery-of-missing-needs>)
 
-##### Shared scope
+### Draw the boundary
 
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#shared-scope"} -->
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#draw-the-boundary"} -->
 
-**ID:** OUT-003
+Choose a case we can decide now. One guest has received confirmation before the second request arrives. Two requests arriving at the same instant raise a separate question.
 
-Minimize the likelihood that stakeholders interpret the boundaries
-of the proposed change differently.
+**Applies here**
 
-### Identify stakeholders and sources
+- [Earlier discovery of missing needs](<#earlier-discovery-of-missing-needs>)
+- [Fewer assumptions mistaken for decisions](<#fewer-assumptions-mistaken-for-decisions>)
 
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#identify-stakeholders-and-sources"} -->
+**Supported by**
 
-**ID:** identify-stakeholders
-**Stage:** locate
+- [Start a specification project](<../use-cases/start-specification-project.use-case.spec-report.md>)
 
-Identify affected people and sources of relevant needs, constraints, and evidence.
+### Describe an acceptable result
 
-#### Outcomes
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#describe-an-acceptable-result"} -->
 
-##### Stakeholder discovery time
+State what each guest can expect. Identify something we can observe afterward. The second guest gets a decline and the reservation list still contains the first guest’s booking.
 
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#stakeholder-discovery-time"} -->
+**Applies here**
 
-**ID:** OUT-004
+- [Fewer conflicting interpretations](<#fewer-conflicting-interpretations>)
 
-Minimize the time needed to identify affected stakeholders.
+**Supported by**
 
-##### Coverage of stakeholders
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#coverage-of-stakeholders"} -->
-
-**ID:** OUT-005
-
-Minimize the likelihood of overlooking a stakeholder with a
-relevant constraint.
-
-### Organize the available information
-
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#organize-the-available-information"} -->
-
-**ID:** organize-information
-**Stage:** prepare
-
-Organize needs, evidence, constraints, and assumptions so they can be considered together.
-
-#### Outcomes
-
-##### Evidence retrieval time
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#evidence-retrieval-time"} -->
-
-**ID:** OUT-006
-
-Minimize the time needed to find evidence supporting a stated need.
-
-### Establish readiness to specify
-
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#establish-readiness-to-specify"} -->
-
-**ID:** establish-readiness
-**Stage:** confirm
-
-Determine whether enough information is available to formulate requirements
-and identify any assumptions that must remain explicit.
-
-#### Outcomes
-
-##### Explicit unresolved assumptions
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#explicit-unresolved-assumptions"} -->
-
-**ID:** OUT-007
-
-Minimize the likelihood of treating an unresolved assumption as
-an agreed stakeholder need.
-
-### Formulate the requirements
-
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#formulate-the-requirements"} -->
-
-**ID:** formulate-requirements
-**Stage:** execute
-
-Express the intended behavior and constraints in terms the team can understand
-and assess.
-
-#### Outcomes
-
-##### Consistent interpretations
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#consistent-interpretations"} -->
-
-**ID:** OUT-008
-
-Minimize the likelihood that a requirement admits conflicting
-interpretations of the intended behavior.
+- [Adopt a quality attribute for a system](<../use-cases/adopt-quality-attribute.use-case.spec-report.md>)
+- [Create a specification draft](<../use-cases/create-specification.use-case.spec-report.md>)
 
 ### Evaluate the requirements
 
 <!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#evaluate-the-requirements"} -->
 
-**ID:** evaluate-requirements
-**Stage:** monitor
+Ask the clerk and the implementer independently what the desk should do. Try an alternative that could satisfy the words and still leave a guest stranded. Check other policies for conflicting instructions.
 
-Assess whether the set accurately represents stakeholder needs and is consistent,
-complete enough for the change, and possible to verify.
+**Applies here**
+
+- [Earlier detection of conflicts](<#earlier-detection-of-conflicts>)
+- [Fewer conflicting interpretations](<#fewer-conflicting-interpretations>)
 
 **Supported by**
 
 - [Check specifications before committing](<../use-cases/check-specifications.use-case.spec-report.md>)
 
-#### Outcomes
+### Settle differences and share the decision
 
-##### Detection of conflicts
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#settle-differences-and-share-the-decision"} -->
 
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#detection-of-conflicts"} -->
+Agree on the response and what must remain true afterward. Leave an unanswered question with the person who can settle it. Make clear whether work can proceed while that question is open.
+
+**Applies here**
+
+- [Earlier detection of conflicts](<#earlier-detection-of-conflicts>)
+- [Fewer assumptions mistaken for decisions](<#fewer-assumptions-mistaken-for-decisions>)
+
+## Outcomes
+
+### Earlier discovery of missing needs
+
+<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#earlier-discovery-of-missing-needs"} -->
+
+Reduce the chance that the team first learns about an affected person’s needs after implementation has begun.
+
+**Supported by**
+
+- [Authoring handbook](<../features/authoring-handbook.feature.spec-report.md>)
+- [Open a worked requirement on first run](<../requirements/open-a-worked-requirement-on-first-run.requirement.spec-report.md>)
+- [Review proposed product behavior](<../use-cases/review-behavior.use-case.spec-report.md>)
+- [Specification reports](<../features/specification-reports.feature.spec-report.md>)
+- [Surface unresolved decisions across the project](<../requirements/surface-unresolved-decisions-across-the-project.requirement.spec-report.md>)
+
+#### Applies to
+
+[Find out whose problem we are solving](<#find-out-whose-problem-we-are-solving>) and [Draw the boundary](<#draw-the-boundary>).
+
+### Fewer conflicting interpretations
+
+<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#fewer-conflicting-interpretations"} -->
+
+Reduce the chance that two people working from the same agreement predict different results for the same case.
+
+**Supported by**
+
+- [Authoring handbook](<../features/authoring-handbook.feature.spec-report.md>)
+- [Document a product decision](<../use-cases/document-decision.use-case.spec-report.md>)
+- [Find authoring guidance in the installed CLI](<../requirements/find-authoring-guidance-in-the-installed-cli.requirement.spec-report.md>)
+- [Look up a term in its defining context](<../requirements/look-up-a-term-in-its-defining-context.requirement.spec-report.md>)
+- [Prepare a change for review](<../use-cases/prepare-specifications.use-case.spec-report.md>)
+- [Quality models](<../features/quality-models.feature.spec-report.md>)
+- [Repeated inspections produce equivalent reports](<../requirements/repeatable-inspection.requirement.spec-report.md>)
+- [Reuse a quality definition in a system](<../requirements/reuse-a-quality-definition-in-a-system.requirement.spec-report.md>)
+- [Review proposed product behavior](<../use-cases/review-behavior.use-case.spec-report.md>)
+- [Specification templates](<../features/specification-templates.feature.spec-report.md>)
+- [Start an editable specification in the chosen format](<../requirements/start-an-editable-specification-in-the-chosen-format.requirement.spec-report.md>)
+
+#### Applies to
+
+[Describe an acceptable result](<#describe-an-acceptable-result>) and [Evaluate the requirements](<#evaluate-the-requirements>).
+
+### Earlier detection of conflicts
+
+<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#earlier-detection-of-conflicts"} -->
 
 **ID:** OUT-009
 
-Minimize the likelihood that conflicting requirements remain undetected.
+Reduce the chance that the team starts work with two commitments it cannot keep together.
 
-### Resolve gaps and disagreements
+**Supported by**
 
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#resolve-gaps-and-disagreements"} -->
+- [Check specifications before committing](<../use-cases/check-specifications.use-case.spec-report.md>)
 
-**ID:** resolve-gaps
-**Stage:** modify
+#### Applies to
 
-Work with stakeholders to resolve missing information, ambiguity, and conflicts.
-Revisit earlier steps as needed.
+[Evaluate the requirements](<#evaluate-the-requirements>) and [Settle differences and share the decision](<#settle-differences-and-share-the-decision>).
 
-#### Outcomes
+### Fewer assumptions mistaken for decisions
 
-##### Time to resolve disagreements
+<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#fewer-assumptions-mistaken-for-decisions"} -->
 
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#time-to-resolve-disagreements"} -->
+Reduce the chance that someone starts work believing the team settled a question it left open.
 
-**ID:** OUT-010
+**Supported by**
 
-Minimize the time needed to resolve a disagreement about intended behavior.
+- [Advice permits a successful check](<../requirements/advice-permits-success.requirement.spec-report.md>)
+- [Distinguish governing sources from contextual references](<../requirements/distinguish-governing-sources-from-contextual-references.requirement.spec-report.md>)
+- [Identify an unresolved decision](<../use-cases/identify-open-decision.use-case.spec-report.md>)
+- [Specification templates](<../features/specification-templates.feature.spec-report.md>)
+- [Surface unresolved decisions across the project](<../requirements/surface-unresolved-decisions-across-the-project.requirement.spec-report.md>)
 
-### Establish the agreed baseline
+#### Applies to
 
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#establish-the-agreed-baseline"} -->
-
-**ID:** establish-baseline
-**Stage:** conclude
-
-Make the agreed requirements and remaining assumptions available to the people
-responsible for implementation and verification.
-
-#### Outcomes
-
-##### Baseline retrieval time
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/develop-requirements.job.spec.md#baseline-retrieval-time"} -->
-
-**ID:** OUT-011
-
-Minimize the time needed to identify the agreed requirements
-applicable to the proposed change.
+[Draw the boundary](<#draw-the-boundary>) and [Settle differences and share the decision](<#settle-differences-and-share-the-decision>).
 
 ## Evidence
 
-This job map and its outcomes are working hypotheses based on the intended
-purpose of dotspec. They have not been validated through interviews or outcome
-research, and the map's completeness has not been established. The proposed
-steps include collaboration and judgment that dotspec may only support.
+The [booking desk exercise](<../../docs/cli-handbook/guides/write-a-booking-requirement.md>) illustrates the job. The steps and outcomes are hypotheses. Ask a contributor about the last request two people interpreted differently. When did they notice, and what helped them reach agreement?
 
 ---
 
-[View source](<../../specs/jobs/develop-requirements.job.spec.md#develop-requirements>)
+[View source](<../../specs/jobs/develop-requirements.job.spec.md#agree-on-what-a-change-should-do>)

@@ -38,7 +38,8 @@ Starting over after a small mistake interrupts capture and risks losing the very
 
 **Feature**
 
-- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
+- [Inbox and lists](<../features/inbox-and-lists.feature.spec-report.md>)
+- [Quick capture](<../features/quick-capture.feature.spec-report.md>)
 
 **Quality attribute**
 

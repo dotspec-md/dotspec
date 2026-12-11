@@ -14,6 +14,10 @@ ordering of array elements.
 
 ## Applies to
 
+**Targets:** [Source inspection](<../components/source-inspection/source-inspection.component.spec-report.md>).
+
+### Conditions
+
 Completed project-wide and focused specification checks using the same dotspec
 build, arguments, working directory, absolute project path, source tree, Git
 state, permissions, and environment. Source files and execution conditions
@@ -32,11 +36,19 @@ in [Applies to](<#applies-to>).
 Stable reports make changes in findings easier to identify during review and
 automation.
 
+## Supports
+
+[Fewer conflicting interpretations](<../jobs/develop-requirements.job.spec-report.md#fewer-conflicting-interpretations>).
+
 ## Related specifications
 
-[Specification Inspection](<../concepts/specification-inspection.concept.spec-report.md>)
+[Specification inspection](<../concepts/specification-inspection.concept.spec-report.md>)
 describes inspection. The [check report contract](<../../docs/reference/inspection.md#check-specifications>)
 defines report fields and their ordering rules.
+
+**Feature**
+
+- [Specification checks](<../features/specification-checks.feature.spec-report.md>)
 
 **Quality attribute**
 

@@ -108,7 +108,7 @@ The review order is illustrative. I can rename a task before or after filing it,
 
 **Feature**
 
-- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
+- [Inbox and lists](<../features/inbox-and-lists.feature.spec-report.md>)
 
 ---
 

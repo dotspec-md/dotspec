@@ -11,6 +11,10 @@ verification:
 
 ## Applies to
 
+**Targets:** [Command line adapter](../../../../internal/cli/specs/command-line-adapter.component.spec.md).
+
+### Conditions
+
 Human-readable reports from project-wide and focused specification checks.
 
 ## Statement
@@ -27,11 +31,15 @@ defined by the [check report contract](../../../../docs/reference/inspection.md#
 
 Contributors need to distinguish diagnostic severities when reading plain-text
 logs or using tools that do not convey color. This criterion addresses that
-specific need; it does not establish overall accessibility.
+specific need. Other accessibility concerns require separate checks.
 
 ## Related specifications
 
-[Specification Inspection](../../../concepts/specification-inspection.concept.spec.md)
+[Specification inspection](../../../concepts/specification-inspection.concept.spec.md)
 describes the report and inspection behavior. The
 [check report contract](../../../../docs/reference/inspection.md#check-specifications) defines the
 supported severity values and report structure.
+
+## Supports
+
+[Less time finding affected decisions](../../../jobs/manage-requirements.job.spec.md#less-time-finding-affected-decisions).

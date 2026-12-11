@@ -3,7 +3,7 @@ type: concept-spec
 id: job-map
 ---
 
-# Job Map
+# Job map
 
 ## Purpose
 
@@ -18,29 +18,24 @@ have explicit IDs for reference.
 
 This state is authored in a job specification. The
 [job mapping](../../model/markdown-mapping.md#job) defines its representation.
-Declaration ownership is separate from explicit outcome applicability; shared
-outcomes can apply to multiple jobs or steps without duplication.
+The declaring job or step owns the wording. Other jobs and steps can share the same outcome by reference.
 
 ## Actions
 
 ### Describe the job and its steps
 
 Edit the job specification to describe the accomplishment, add or reorder steps,
-and associate outcomes with the whole job or a particular step. These are file
-edits; the CLI supplies a starting document and reads the authored state.
+and associate outcomes with the whole job or a particular step. The CLI supplies a starting document and reads the changes the author makes in the file.
 
 ### View the map
 
 Read the job's generated page, which presents its steps in authored order with
 outcomes beside their owning job or step. A job with no steps still has a page
-that explicitly reports their absence. The order expresses the author's map; it
-does not require that execution sequence or establish completeness.
+that explicitly reports their absence. The order expresses the author’s map. A performer can revisit a step or work on several at once.
 
 ## Operational principles
 
 Describe a job such as
-[Develop Requirements](../jobs/develop-requirements.job.spec.md), then add steps
-such as identifying stakeholders and evaluating requirements. Attach success
-criteria to the relevant steps and read the generated job page. The map makes
-those relationships visible for discussion: each step's criteria appear beside
-it, apart from the criteria for success of the entire job.
+[Agree on what a change should do](../jobs/develop-requirements.job.spec.md), then add steps
+such as finding out whose problem to solve and evaluating requirements. Attach success
+criteria to the relevant steps and read the generated job page. Read the criteria beside each step and compare them with the criteria for success of the entire job.

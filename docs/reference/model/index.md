@@ -654,7 +654,7 @@ Concrete; inherits [SourceResource](#sourceresource).
 
 ### Feature
 
-A recognizable grouping of specified product behavior valued by stakeholders, independent of component structure. Membership does not duplicate or own requirements.
+A product capability or characteristic that stakeholders recognize and value. A feature groups the specifications that describe its behavior independently of component structure. Grouping does not transfer ownership or duplicate the specifications.
 
 Subsets: `software-requirements`.
 

@@ -33,13 +33,13 @@ assumed away by this precondition.
 1. The contributor selects the project subtree to inspect and requests a check.
 2. Dotspec discovers supported specifications and reads the system context
    needed to interpret them.
-3. Dotspec checks structure and references and gathers writing advice.
+3. Dotspec checks structure and references and gathers writing advice. For a whole project with reporting enabled and valid sources, it also [checks the publication](<../requirements/identify-outdated-specification-reports.requirement.spec-report.md>).
 4. Dotspec presents the report, including source locations and scan completion,
    so the contributor can decide what to revise before committing.
 
 ## Extensions
 
-[Malformed specification](<#malformed-specification>) · [Unreadable input or failed discovery](<#unreadable-input-or-failed-discovery>) · [Empty scope](<#empty-scope>) · [Unfinished content](<#unfinished-content>)
+[Malformed specification](<#malformed-specification>) · [Unreadable input or failed discovery](<#unreadable-input-or-failed-discovery>) · [Empty scope](<#empty-scope>) · [Generated pages are out of date](<#generated-pages-are-out-of-date>) · [Unfinished content](<#unfinished-content>)
 
 ### Malformed specification
 
@@ -71,6 +71,14 @@ and start another check.
 
 At step 2, no supported specifications are found. Explicitly report an empty,
 completed scan at step 4. This is an alternative successful outcome.
+
+### Generated pages are out of date
+
+<!-- dotspec-doc {"type":"use-case-extension-spec-report","documents":"../../specs/use-cases/check-specifications.use-case.spec.md#generated-pages-are-out-of-date"} -->
+
+#### Handling
+
+At step 3, the project comparison identifies stale pages or managed instructions. The contributor checks the source change, [rebuilds the publication](<build-generated-specification.use-case.spec-report.md>) and repeats the project check.
 
 ### Unfinished content
 
@@ -129,12 +137,7 @@ handling and reporting behavior.
 
 ## Supports
 
-This use case contributes to
-[Evaluate the requirements](<../jobs/develop-requirements.job.spec-report.md#evaluate-the-requirements>)
-in the Develop Requirements job, including its conflict-detection outcome
-(`OUT-009`).
-Structural findings can inform that evaluation; human review still determines
-whether the requirements accurately represent stakeholder needs.
+[Evaluate the requirements](<../jobs/develop-requirements.job.spec-report.md#evaluate-the-requirements>). A broken reference can hide a policy the reviewer needs to compare. Restoring the link helps the reviewer [detect conflicts](<../jobs/develop-requirements.job.spec-report.md#earlier-detection-of-conflicts>). The reviewer judges whether the policies agree.
 
 ## Authority
 
@@ -142,11 +145,15 @@ This use case specifies the contributor’s inspection interaction. The linked r
 
 ## Related specifications
 
-[Specification Inspection](<../concepts/specification-inspection.concept.spec-report.md>)
+[Specification inspection](<../concepts/specification-inspection.concept.spec-report.md>)
 describes the report and inspection behavior used in this interaction.
 
 Its [quality requirements](<../concepts/specification-inspection.concept.spec-report.md#state>)
 cover diagnostic severity, report repeatability, and source preservation.
+
+**Feature**
+
+- [Specification checks](<../features/specification-checks.feature.spec-report.md>)
 
 ## Requirements
 

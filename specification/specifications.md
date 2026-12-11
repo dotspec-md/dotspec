@@ -10,45 +10,101 @@ generated_by: dotspec
 - [Adoption into the nearest system, refusal of a declared attribute and parent reuse](<use-cases/adopt-quality-attribute.use-case.sources.md#adoption-into-the-nearest-system-refusal-of-a-declared-attribute-and-parent-reuse>) *(Adopt a quality attribute for a system)*
 - [Advice on assumptions without Basis or Applicability and interfaces without a contract link](<use-cases/check-specifications.use-case.sources.md#advice-on-assumptions-without-basis-or-applicability-and-interfaces-without-a-contract-link>) *(Check specifications before committing)*
 - [Advice permits a successful check](<requirements/advice-permits-success.requirement.spec-report.md>) *(Requirements)*
+- [Agree on what a change should do](<jobs/develop-requirements.job.spec-report.md>) *(Jobs)*
+- [Associate verification procedures with a promise](<requirements/associate-verification-procedures-with-a-promise.requirement.spec-report.md>) *(Requirements)*
+- [Authoring handbook](<features/authoring-handbook.feature.spec-report.md>) *(Features)*
+- [Authoring tools](<components/authoring-tools/authoring-tools.component.spec-report.md>) *(Components)*
 - [Booking desk first run](<requirements/open-a-worked-requirement-on-first-run.requirement.sources.md#booking-desk-first-run>) *(Open a worked requirement on first run)*
 - [Build the generated specification](<use-cases/build-generated-specification.use-case.spec-report.md>) *(Use cases)*
+- [Change a product without losing existing commitments](<jobs/manage-requirements.job.spec-report.md>) *(Jobs)*
 - [Check specifications before committing](<use-cases/check-specifications.use-case.spec-report.md>) *(Use cases)*
-- [Command Invocation](<concepts/cli-interaction.concept.spec-report.md>) *(Concepts)*
+- [Command invocation](<concepts/cli-interaction.concept.spec-report.md>) *(Concepts)*
+- [Command line adapter](<components/command-line-adapter/command-line-adapter.component.spec-report.md>) *(Components)*
+- [Connect requirements to system qualities](<requirements/connect-requirements-to-system-qualities.requirement.spec-report.md>) *(Requirements)*
 - [Continue checking after a structural error](<requirements/continue-after-invalid-spec.requirement.spec-report.md>) *(Requirements)*
 - [Create a specification draft](<use-cases/create-specification.use-case.spec-report.md>) *(Use cases)*
 - [Create and inspect](<use-cases/create-specification.use-case.sources.md#create-and-inspect>) *(Create a specification draft)*
-- [Develop Requirements](<jobs/develop-requirements.job.spec-report.md>) *(Jobs)*
+- [Determine whether verification results apply to a revision](<use-cases/assess-results.use-case.spec-report.md>) *(Use cases)*
 - [Diagnosability](<quality/usability/diagnosability/diagnosability.quality-attribute.spec-report.md>) *(Quality attributes)*
 - [Diagnostic severity is available without styling](<requirements/diagnostic-severity.requirement.spec-report.md>) *(Requirements)*
 - [Diagnostics and exit statuses](<use-cases/check-specifications.use-case.sources.md#diagnostics-and-exit-statuses>) *(Check specifications before committing)*
+- [Direct coding agents to the current specification](<requirements/direct-coding-agents-to-the-current-specification.requirement.spec-report.md>) *(Requirements)*
 - [Discover specification sources](<use-cases/discover-specification-sources.use-case.spec-report.md>) *(Use cases)*
+- [Distinguish applicable verification results](<requirements/distinguish-applicable-verification-results.requirement.spec-report.md>) *(Requirements)*
+- [Distinguish governing sources from contextual references](<requirements/distinguish-governing-sources-from-contextual-references.requirement.spec-report.md>) *(Requirements)*
+- [Document a product decision](<use-cases/document-decision.use-case.spec-report.md>) *(Use cases)*
 - [dotspec](<dotspec.system.spec-report.md>) *(Systems)*
 - [Export a specification snapshot](<use-cases/export-specification-model.use-case.spec-report.md>) *(Use cases)*
 - [Export and offline validation](<use-cases/export-specification-model.use-case.sources.md#export-and-offline-validation>) *(Export a specification snapshot)*
+- [Find a decision without knowing the repository layout](<requirements/find-a-decision-without-knowing-the-repository-layout.requirement.spec-report.md>) *(Requirements)*
 - [Find authoring guidance in the installed CLI](<requirements/find-authoring-guidance-in-the-installed-cli.requirement.spec-report.md>) *(Requirements)*
-- [Find the governing source of a product decision](<requirements/find-the-governing-source-of-a-product-decision.requirement.spec-report.md>) *(Requirements)*
+- [Find direct references to a source](<requirements/find-direct-references-to-a-source.requirement.spec-report.md>) *(Requirements)*
+- [Find the requirement governing a behavior](<use-cases/find-requirement.use-case.spec-report.md>) *(Use cases)*
 - [Focused and project-wide checks of draft and malformed use cases](<use-cases/check-specifications.use-case.sources.md#focused-and-project-wide-checks-of-draft-and-malformed-use-cases>) *(Check specifications before committing)*
+- [Follow declared relationships in both directions](<requirements/follow-declared-relationships-in-both-directions.requirement.spec-report.md>) *(Requirements)*
+- [Generated specification](<concepts/generated-specification.concept.spec-report.md>) *(Concepts)*
+- [Get faster feedback on one edited requirement](<requirements/get-faster-feedback-on-one-edited-requirement.requirement.spec-report.md>) *(Requirements)*
+- [Governing source](<concepts/governing-source.concept.spec-report.md>) *(Concepts)*
 - [Help, redirected output, completions and manual](<requirements/find-authoring-guidance-in-the-installed-cli.requirement.sources.md#help-redirected-output-completions-and-manual>) *(Find authoring guidance in the installed CLI)*
+- [Identify an unresolved decision](<use-cases/identify-open-decision.use-case.spec-report.md>) *(Use cases)*
+- [Identify commitments affected by a change](<use-cases/trace-change.use-case.spec-report.md>) *(Use cases)*
+- [Identify missing results for the selected assessment](<requirements/identify-missing-results-for-the-selected-assessment.requirement.spec-report.md>) *(Requirements)*
+- [Identify outdated specification reports](<requirements/identify-outdated-specification-reports.requirement.spec-report.md>) *(Requirements)*
+- [Identify the governing source of a decision](<requirements/identify-the-governing-source-of-a-decision.requirement.spec-report.md>) *(Requirements)*
 - [Inspection preserves source material](<requirements/inspection-preserves-source.requirement.spec-report.md>) *(Requirements)*
 - [Isolate specification projects in a workspace](<requirements/isolate-specification-projects-in-a-workspace.requirement.spec-report.md>) *(Requirements)*
-- [Job Map](<concepts/job-map.concept.spec-report.md>) *(Concepts)*
-- [Manage Requirements](<jobs/manage-requirements.job.spec-report.md>) *(Jobs)*
+- [Job map](<concepts/job-map.concept.spec-report.md>) *(Concepts)*
+- [Judge whether a change meets its requirements](<jobs/judge-whether-a-change-meets-its-requirements.job.spec-report.md>) *(Jobs)*
+- [List the subjects that apply to each part](<requirements/list-the-subjects-that-apply-to-each-part.requirement.spec-report.md>) *(Requirements)*
+- [Locate an executable specification](<use-cases/locate-executable-specification.use-case.spec-report.md>) *(Use cases)*
+- [Locate the editable source of a passage](<requirements/locate-the-editable-source-of-a-passage.requirement.spec-report.md>) *(Requirements)*
+- [Locate the reference that needs correction](<requirements/locate-the-reference-that-needs-correction.requirement.spec-report.md>) *(Requirements)*
+- [Look up a term in its defining context](<requirements/look-up-a-term-in-its-defining-context.requirement.spec-report.md>) *(Requirements)*
+- [Model export](<features/model-export.feature.spec-report.md>) *(Features)*
+- [Navigate the generated specification](<requirements/navigate-the-generated-specification.requirement.spec-report.md>) *(Requirements)*
 - [Offline guidance](<requirements/find-authoring-guidance-in-the-installed-cli.requirement.sources.md#offline-guidance>) *(Find authoring guidance in the installed CLI)*
 - [Open a worked requirement on first run](<requirements/open-a-worked-requirement-on-first-run.requirement.spec-report.md>) *(Requirements)*
+- [Orient readers on a specification page](<requirements/orient-readers-on-a-specification-page.requirement.spec-report.md>) *(Requirements)*
 - [Performance](<quality/performance/performance.quality-attribute.spec-report.md>) *(Quality attributes)*
-- [Prepare specifications for review](<use-cases/prepare-specifications.use-case.spec-report.md>) *(Use cases)*
+- [Prepare a change for review](<use-cases/prepare-specifications.use-case.spec-report.md>) *(Use cases)*
+- [Preserve conflicting verification results](<requirements/preserve-conflicting-verification-results.requirement.spec-report.md>) *(Requirements)*
 - [Preserve source and represented content in specification snapshots](<requirements/model-source-fidelity.requirement.spec-report.md>) *(Requirements)*
+- [Preserve the meaning of a published requirement](<requirements/preserve-the-meaning-of-a-published-requirement.requirement.spec-report.md>) *(Requirements)*
 - [Preview, bundled and local models, and a term with two parents](<use-cases/adopt-quality-attribute.use-case.sources.md#preview-bundled-and-local-models-and-a-term-with-two-parents>) *(Adopt a quality attribute for a system)*
-- [Read and verify the generated requirements specification](<requirements/read-and-verify-the-generated-requirements-specification.requirement.spec-report.md>) *(Requirements)*
+- [Quality models](<features/quality-models.feature.spec-report.md>) *(Features)*
 - [Reject initialization at an existing target](<requirements/reject-existing-target.requirement.spec-report.md>) *(Requirements)*
 - [Reliability](<quality/reliability/reliability.quality-attribute.spec-report.md>) *(Quality attributes)*
 - [Repeatability](<quality/reliability/repeatability/repeatability.quality-attribute.spec-report.md>) *(Quality attributes)*
 - [Repeated inspections produce equivalent reports](<requirements/repeatable-inspection.requirement.spec-report.md>) *(Requirements)*
+- [Report publisher](<components/report-publisher/report-publisher.component.spec-report.md>) *(Components)*
 - [Repository discovery](<use-cases/check-specifications.use-case.sources.md#repository-discovery>) *(Check specifications before committing)*
+- [Requirements traceability](<features/requirements-traceability.feature.spec-report.md>) *(Features)*
+- [Resolve references to files and definitions](<requirements/resolve-references-to-files-and-definitions.requirement.spec-report.md>) *(Requirements)*
+- [Resolve specification problems](<use-cases/resolve-findings.use-case.spec-report.md>) *(Use cases)*
 - [Responsiveness](<quality/performance/responsiveness/responsiveness.quality-attribute.spec-report.md>) *(Quality attributes)*
+- [Reuse a quality definition in a system](<requirements/reuse-a-quality-definition-in-a-system.requirement.spec-report.md>) *(Requirements)*
+- [Review a change against its requirements](<use-cases/review-change.use-case.spec-report.md>) *(Use cases)*
+- [Review proposed product behavior](<use-cases/review-behavior.use-case.spec-report.md>) *(Use cases)*
+- [Show each system’s assessment of a domain](<requirements/show-each-system-s-assessment-of-a-domain.requirement.spec-report.md>) *(Requirements)*
+- [Show the parts and interactions of a system](<requirements/show-the-parts-and-interactions-of-a-system.requirement.spec-report.md>) *(Requirements)*
+- [Source fidelity](<quality/reliability/source-fidelity/source-fidelity.quality-attribute.spec-report.md>) *(Quality attributes)*
+- [Source inspection](<components/source-inspection/source-inspection.component.spec-report.md>) *(Components)*
 - [Source inventory and incoming declarations](<use-cases/discover-specification-sources.use-case.sources.md#source-inventory-and-incoming-declarations>) *(Discover specification sources)*
 - [Source preservation](<quality/reliability/source-preservation/source-preservation.quality-attribute.spec-report.md>) *(Quality attributes)*
-- [Specification Inspection](<concepts/specification-inspection.concept.spec-report.md>) *(Concepts)*
+- [Specification catalog](<features/specification-catalog.feature.spec-report.md>) *(Features)*
+- [Specification checks](<features/specification-checks.feature.spec-report.md>) *(Features)*
+- [Specification inspection](<concepts/specification-inspection.concept.spec-report.md>) *(Concepts)*
+- [Specification model](<components/specification-model/specification-model.component.spec-report.md>) *(Components)*
+- [Specification project](<concepts/specification-project.concept.spec-report.md>) *(Concepts)*
+- [Specification relationship](<concepts/specification-relationship.concept.spec-report.md>) *(Concepts)*
+- [Specification reports](<features/specification-reports.feature.spec-report.md>) *(Features)*
+- [Specification subject](<concepts/specification-subject.concept.spec-report.md>) *(Concepts)*
+- [Specification templates](<features/specification-templates.feature.spec-report.md>) *(Features)*
 - [Start a specification project](<use-cases/start-specification-project.use-case.spec-report.md>) *(Use cases)*
+- [Start an editable specification in the chosen format](<requirements/start-an-editable-specification-in-the-chosen-format.requirement.spec-report.md>) *(Requirements)*
 - [Starting a project, refusing to overwrite, and starting one inside another](<use-cases/start-specification-project.use-case.sources.md#starting-a-project-refusing-to-overwrite-and-starting-one-inside-another>) *(Start a specification project)*
+- [Surface unresolved decisions across the project](<requirements/surface-unresolved-decisions-across-the-project.requirement.spec-report.md>) *(Requirements)*
 - [Usability](<quality/usability/usability.quality-attribute.spec-report.md>) *(Quality attributes)*
+- [Verification assessment](<concepts/verification-assessment.concept.spec-report.md>) *(Concepts)*
+- [Verification results](<features/verification-results.feature.spec-report.md>) *(Features)*
+- [Work out which behavior to implement](<jobs/work-out-which-behavior-to-implement.job.spec-report.md>) *(Jobs)*

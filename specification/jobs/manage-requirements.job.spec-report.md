@@ -1,226 +1,144 @@
 ---
 generated_by: dotspec
 type: job-spec-report
-source: "../../specs/jobs/manage-requirements.job.spec.md#manage-requirements"
+source: "../../specs/jobs/manage-requirements.job.spec.md#change-a-product-without-losing-existing-commitments"
 ---
 [dotspec](<../dotspec.system.spec-report.md>) › [Jobs](<../dotspec.system.spec-report.md#jobs>)
 
-# Manage Requirements
+# Change a product without losing existing commitments
 
 ## Job
 
-Keep an agreed requirements set aligned with a proposed product change, from
-identifying the change's implications to communicating an updated baseline.
+Identify what a proposal affects and agree with the people who rely on the product about which promises to revise and which to keep.
 
 ## Performer
 
-The person responsible for maintaining the requirements, working with
-stakeholders, implementers, and reviewers affected by the change.
+A [contributor](<../dotspec.system.spec-report.md#contributor>) responsible for keeping the product’s commitments current.
 
 ## Situation
 
-The product, its implementation, or stakeholder needs are changing.
+The hotel wants the desk to offer to check another room when it declines a request. Someone suggests reusing the process for moving a guest to a different room. That process can release a reservation. Whose room would it release here?
 
-## Motivation
+## Supports
 
-I want to understand which requirements are affected and keep them consistent
-and current.
-
-## Intended progress
-
-The team can make changes while preserving its commitments and continue
-to trust the requirements.
-
-## Outcomes
-
-### Preservation of applicable commitments
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#preservation-of-applicable-commitments"} -->
-
-**ID:** OUT-001
-
-Minimize the likelihood that a product change violates a
-commitment that remains applicable.
-
-### Time to align requirements
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#time-to-align-requirements"} -->
-
-**ID:** OUT-002
-
-Minimize the time needed to bring the agreed requirements into
-alignment with an approved product change.
+[Preserve commitments through change](<../goals.md#preserve-commitments-through-change>).
 
 ## Steps
 
-### Determine the change to assess
+### Establish what holds today
 
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#determine-the-change-to-assess"} -->
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#establish-what-holds-today"} -->
 
-**ID:** determine-change
-**Stage:** define
+Find the current policy for declining a request, who depends on it and the reason for protecting the confirmed reservation. Check that the policy applies to the version we are changing.
 
-Establish what is changing and the decisions needed about existing requirements.
+**Applies here**
 
-#### Outcomes
+- [Less time finding affected decisions](<#less-time-finding-affected-decisions>)
 
-##### Agreement on the intended change
+### Follow the consequences
 
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#agreement-on-the-intended-change"} -->
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#follow-the-consequences"} -->
 
-**ID:** OUT-003
+Identify the other situations that rely on that policy. Compare a second guest asking for a room with the original guest asking to move. Find out who can authorize a release in each case.
 
-Minimize the likelihood of assessing a different change from the
-one stakeholders intend.
+**Applies here**
 
-### Locate affected requirements
+- [Fewer overlooked dependencies](<#fewer-overlooked-dependencies>)
+- [Less time finding affected decisions](<#less-time-finding-affected-decisions>)
 
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#locate-affected-requirements"} -->
+### Decide what changes
 
-**ID:** locate-requirements
-**Stage:** locate
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#decide-what-changes"} -->
 
-Identify relevant requirements, commitments, rationale, and supporting evidence.
+Review the proposal with the clerk. Offering to look for another room changes the response to the second guest. The first guest keeps the original reservation. If we replace the booking software, both commitments still apply.
 
-#### Outcomes
+**Applies here**
 
-##### Discovery of affected requirements
+- [Fewer overlooked dependencies](<#fewer-overlooked-dependencies>)
 
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#discovery-of-affected-requirements"} -->
+### Bring the affected work into agreement
 
-**ID:** OUT-004
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#bring-the-affected-work-into-agreement"} -->
 
-Minimize the time needed to find requirements affected by a proposed change.
+Revise the decision where it is made. Check the other instructions and examples that rely on it. Make the revised agreement and any unresolved effects available to implementers and reviewers.
 
-### Assemble the change context
+**Applies here**
 
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#assemble-the-change-context"} -->
+- [Less work based on superseded decisions](<#less-work-based-on-superseded-decisions>)
 
-**ID:** assemble-context
-**Stage:** prepare
+## Outcomes
 
-Bring together the current baseline, proposed change, dependencies, and open questions.
+### Less time finding affected decisions
 
-#### Outcomes
+<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#less-time-finding-affected-decisions"} -->
 
-##### Use of the current baseline
+Reduce the time it takes to locate the current commitments that a proposed change could affect.
 
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#use-of-the-current-baseline"} -->
+**Supported by**
 
-**ID:** OUT-005
+- [Diagnostic severity is available without styling](<../requirements/diagnostic-severity.requirement.spec-report.md>)
+- [Discover specification sources](<../use-cases/discover-specification-sources.use-case.spec-report.md>)
+- [Find direct references to a source](<../requirements/find-direct-references-to-a-source.requirement.spec-report.md>)
+- [Follow declared relationships in both directions](<../requirements/follow-declared-relationships-in-both-directions.requirement.spec-report.md>)
+- [Identify commitments affected by a change](<../use-cases/trace-change.use-case.spec-report.md>)
+- [Locate the reference that needs correction](<../requirements/locate-the-reference-that-needs-correction.requirement.spec-report.md>)
+- [Requirements traceability](<../features/requirements-traceability.feature.spec-report.md>)
 
-Minimize the likelihood of assessing impact using an outdated baseline.
+#### Applies to
 
-### Confirm applicable commitments
+[Establish what holds today](<#establish-what-holds-today>) and [Follow the consequences](<#follow-the-consequences>).
 
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#confirm-applicable-commitments"} -->
+### Fewer overlooked dependencies
 
-**ID:** confirm-commitments
-**Stage:** confirm
+<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#fewer-overlooked-dependencies"} -->
 
-Establish which commitments remain applicable and who must participate in decisions.
+Reduce the chance that a change breaks a promise in another situation that relies on the same decision.
 
-#### Outcomes
+**Supported by**
 
-##### Participation in change decisions
+- [Continue checking after a structural error](<../requirements/continue-after-invalid-spec.requirement.spec-report.md>)
+- [Export a specification snapshot](<../use-cases/export-specification-model.use-case.spec-report.md>)
+- [Find direct references to a source](<../requirements/find-direct-references-to-a-source.requirement.spec-report.md>)
+- [Follow declared relationships in both directions](<../requirements/follow-declared-relationships-in-both-directions.requirement.spec-report.md>)
+- [Identify commitments affected by a change](<../use-cases/trace-change.use-case.spec-report.md>)
+- [Isolate specification projects in a workspace](<../requirements/isolate-specification-projects-in-a-workspace.requirement.spec-report.md>)
+- [List the subjects that apply to each part](<../requirements/list-the-subjects-that-apply-to-each-part.requirement.spec-report.md>)
+- [Model export](<../features/model-export.feature.spec-report.md>)
+- [Requirements traceability](<../features/requirements-traceability.feature.spec-report.md>)
+- [Resolve references to files and definitions](<../requirements/resolve-references-to-files-and-definitions.requirement.spec-report.md>)
+- [Show the parts and interactions of a system](<../requirements/show-the-parts-and-interactions-of-a-system.requirement.spec-report.md>)
+- [Specification checks](<../features/specification-checks.feature.spec-report.md>)
 
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#participation-in-change-decisions"} -->
+#### Applies to
 
-**ID:** OUT-006
+[Follow the consequences](<#follow-the-consequences>) and [Decide what changes](<#decide-what-changes>).
 
-Minimize the likelihood that an affected stakeholder is omitted
-from a decision about changing a commitment.
+### Less work based on superseded decisions
 
-### Assess impact and update requirements
+<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#less-work-based-on-superseded-decisions"} -->
 
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#assess-impact-and-update-requirements"} -->
+Reduce the chance that someone implements or reviews the change using an agreement the team has replaced.
 
-**ID:** update-requirements
-**Stage:** execute
+**Supported by**
 
-Determine how the change affects the requirements and propose the necessary revisions.
-
-#### Outcomes
-
-##### Detection of affected dependencies
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#detection-of-affected-dependencies"} -->
-
-**ID:** OUT-007
-
-Minimize the likelihood of overlooking a dependency affected by
-a requirements revision.
-
-### Check alignment
-
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#check-alignment"} -->
-
-**ID:** check-alignment
-**Stage:** monitor
-
-Evaluate whether the revised set is internally consistent and reflects the
-agreed product change.
-
-#### Outcomes
-
-##### Consistency with existing commitments
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#consistency-with-existing-commitments"} -->
-
-**ID:** OUT-008
-
-Minimize the likelihood that the revised requirements conflict
-with commitments that remain applicable.
-
-### Resolve discrepancies
-
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#resolve-discrepancies"} -->
-
-**ID:** resolve-discrepancies
-**Stage:** modify
-
-Resolve inconsistencies and open questions with the relevant stakeholders,
-revisiting the impact assessment when needed.
-
-#### Outcomes
-
-##### Time to resolve discrepancies
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#time-to-resolve-discrepancies"} -->
-
-**ID:** OUT-009
-
-Minimize the time needed to resolve a discrepancy between the
-agreed change and the revised requirements.
-
-### Communicate the updated baseline
-
-<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#communicate-the-updated-baseline"} -->
-
-**ID:** communicate-baseline
-**Stage:** conclude
-
-Make the updated requirements, decisions, and remaining assumptions available
-to the affected people.
-
-#### Outcomes
-
-##### Use of the revised requirements
-
-<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/manage-requirements.job.spec.md#use-of-the-revised-requirements"} -->
-
-**ID:** OUT-010
-
-Minimize the likelihood that affected people continue to use
-superseded requirements after the change is agreed.
+- [Build the generated specification](<../use-cases/build-generated-specification.use-case.spec-report.md>)
+- [Direct coding agents to the current specification](<../requirements/direct-coding-agents-to-the-current-specification.requirement.spec-report.md>)
+- [Get faster feedback on one edited requirement](<../requirements/get-faster-feedback-on-one-edited-requirement.requirement.spec-report.md>)
+- [Identify outdated specification reports](<../requirements/identify-outdated-specification-reports.requirement.spec-report.md>)
+- [Inspection preserves source material](<../requirements/inspection-preserves-source.requirement.spec-report.md>)
+- [Locate the editable source of a passage](<../requirements/locate-the-editable-source-of-a-passage.requirement.spec-report.md>)
+- [Reject initialization at an existing target](<../requirements/reject-existing-target.requirement.spec-report.md>)
+- [Resolve specification problems](<../use-cases/resolve-findings.use-case.spec-report.md>)
+- [Specification checks](<../features/specification-checks.feature.spec-report.md>)
+
+#### Applies to
+
+[Bring the affected work into agreement](<#bring-the-affected-work-into-agreement>).
 
 ## Evidence
 
-The map and outcomes are working hypotheses based on dotspec's
-intended purpose. No interview or outcome research has validated them yet.
-The map's completeness has not been established. It includes decisions and
-collaboration performed outside the CLI.
+The [proposed offer](<../../docs/cli-handbook/guides/build-your-first-specification.md#change-the-promise>) is a worked example. The risk of releasing a reservation is hypothetical. Ask a maintainer about the last change that surprised another team. Which earlier decision mattered, and how did they find it?
 
 ---
 
-[View source](<../../specs/jobs/manage-requirements.job.spec.md#manage-requirements>)
+[View source](<../../specs/jobs/manage-requirements.job.spec.md#change-a-product-without-losing-existing-commitments>)

@@ -11,6 +11,10 @@ verification:
 
 ## Applies to
 
+**Targets:** [Source inspection](../../../../internal/check/specs/source-inspection.component.spec.md).
+
+### Conditions
+
 Completed project-wide and focused specification checks using the same dotspec
 build, arguments, working directory, absolute project path, source tree, Git
 state, permissions, and environment. Source files and execution conditions
@@ -36,6 +40,10 @@ automation.
 
 ## Related specifications
 
-[Specification Inspection](../../../concepts/specification-inspection.concept.spec.md)
+[Specification inspection](../../../concepts/specification-inspection.concept.spec.md)
 describes inspection. The [check report contract](../../../../docs/reference/inspection.md#check-specifications)
 defines report fields and their ordering rules.
+
+## Supports
+
+[Fewer conflicting interpretations](../../../jobs/develop-requirements.job.spec.md#fewer-conflicting-interpretations).

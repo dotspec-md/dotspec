@@ -93,7 +93,7 @@ I can set a deadline before or after starting the wait. The list needs both an e
 
 **Feature**
 
-- [Keep track of replies](<../features/keep-track-of-replies.feature.spec-report.md>)
+- [Follow-ups](<../features/follow-ups.feature.spec-report.md>)
 
 ---
 

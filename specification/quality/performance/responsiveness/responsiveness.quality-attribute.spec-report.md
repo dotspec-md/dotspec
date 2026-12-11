@@ -9,12 +9,13 @@ source: "../../../../specs/quality/performance/responsiveness/responsiveness.qua
 
 ## Definition
 
-The elapsed time before an operation delivers its result.
-
-No responsiveness target has been adopted. Selecting one requires representative
-workloads, defined measurement conditions, and baseline measurements.
+How long someone waits from requesting an operation to receiving a usable result. A contributor editing one promise needs feedback on that change more often than a complete check of the publication.
 
 ## Related specifications
+
+**Classifies**
+
+- [Get faster feedback on one edited requirement](<../../../requirements/get-faster-feedback-on-one-edited-requirement.requirement.spec-report.md>)
 
 **Parent attribute**
 

@@ -38,7 +38,7 @@ I may remember the parcel long after I’ve forgotten whether I filed it with my
 
 **Feature**
 
-- [Find a task again](<../features/find-a-task-again.feature.spec-report.md>)
+- [Task search](<../features/task-search.feature.spec-report.md>)
 
 ---
 

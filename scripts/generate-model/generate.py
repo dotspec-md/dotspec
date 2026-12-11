@@ -358,8 +358,9 @@ def glossary_markdown(catalog: dict[str, Any]) -> bytes:
             if "Use case" in members:
                 examples = "../../../examples/todo/specs"
                 lines.extend(["### Example", "",
-                              f"[Finish and resume work]({examples}/features/finish.feature.spec.md) "
-                              f"groups the [Work through a list and pick up where I stopped]({examples}/use-cases/work-through-list.use-case.spec.md) use case.", ""])
+                              f"[Task search]({examples}/features/find.feature.spec.md) "
+                              f"groups the [Find a task I filed earlier]({examples}/use-cases/find-task.use-case.spec.md) use case "
+                              f"and the [Find tasks across lists]({examples}/requirements/search.requirement.spec.md) requirement.", ""])
     return "\n".join(lines).encode()
 
 

@@ -110,7 +110,7 @@ I can stop after any saved change. The next time I open the list, I see that cha
 
 **Feature**
 
-- [Finish and resume work](<../features/finish-and-resume-work.feature.spec-report.md>)
+- [Task completion](<../features/task-completion.feature.spec-report.md>)
 
 ---
 

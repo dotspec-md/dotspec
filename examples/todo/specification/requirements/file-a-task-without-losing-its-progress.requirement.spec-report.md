@@ -35,7 +35,7 @@ The owner may have time to jot down an errand before they know where to file it.
 
 **Feature**
 
-- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
+- [Inbox and lists](<../features/inbox-and-lists.feature.spec-report.md>)
 
 **Refined by**
 

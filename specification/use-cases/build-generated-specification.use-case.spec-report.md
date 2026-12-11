@@ -35,8 +35,7 @@ The contributor works in a project declared with `dotspec.yaml`.
    [check](<check-specifications.use-case.spec-report.md>) would.
 3. Dotspec writes the reports and updates the agent instruction links, removes
    obsolete generated pages, and reports what changed.
-4. The contributor reads the result from the entry point named in the output and commits it with its
-   sources.
+4. The contributor reads the result from the entry point named in the output and checks the published account against the intended change.
 
 ## Extensions
 
@@ -103,7 +102,7 @@ generated files as they are and reports that nothing was written or removed.
 ## Success guarantees
 
 The generated specification presents every specification in the project as the
-[generated specification requirement](<../requirements/read-and-verify-the-generated-requirements-specification.requirement.spec-report.md>)
+[generated specification requirement](<../requirements/navigate-the-generated-specification.requirement.spec-report.md>)
 describes, and a whole-project check confirms that it is current.
 
 ## Minimal guarantees
@@ -118,7 +117,11 @@ The dotspec CLI reading every specification in a project declared with
 
 ## Goal level
 
-User task (sea level).
+Subfunction (fish level) of [preparing a change for review](<prepare-specifications.use-case.spec-report.md>).
+
+## Supports
+
+[Less work based on superseded decisions](<../jobs/manage-requirements.job.spec-report.md#less-work-based-on-superseded-decisions>). Rebuilding after a revision gives readers a current account of the decisions in the project.
 
 ## Sequence
 
@@ -134,6 +137,12 @@ generated specification requirement define command behavior.
 ## Verification
 
 - [Rebuilding the To-do generated specification and following its links](<../../scripts/check-example/check.py>)
+
+## Related specifications
+
+**Feature**
+
+- [Specification reports](<../features/specification-reports.feature.spec-report.md>)
 
 ---
 

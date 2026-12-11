@@ -22,11 +22,19 @@ return the highest exit code.
 
 ## Applies to
 
+**Targets:** [Source inspection](<../components/source-inspection/source-inspection.component.spec-report.md>) and [Command line adapter](<../components/command-line-adapter/command-line-adapter.component.spec-report.md>).
+
+### Conditions
+
 Workspace-aware discovery and System context in checks, source inventories and
-snapshot exports; CLI project selection by directory (`dotspec -C <dir>`); and the
+snapshot exports, CLI project selection by directory (`dotspec -C <dir>`) and the
 workspace-wide check (`dotspec check --all`), the only workspace-wide
 inspection. Repositories without project manifests retain their existing
 discovery behavior.
+
+## Criterion
+
+Place a second project under the first and introduce an error only in the nested project. The outer project passes independently. A workspace check identifies the failing project, reports both results and returns the highest exit status.
 
 ## Rationale
 
@@ -37,6 +45,21 @@ explicit domain assertions, independent of tooling partitions.
 ## Evidence
 
 Checks for this requirement include [discovery tests](<../../internal/specfile/workspace_test.go>), [CLI scenarios](<../../internal/cli/workspace_test.go>).
+
+## Supports
+
+[Fewer overlooked dependencies](<../jobs/manage-requirements.job.spec-report.md#fewer-overlooked-dependencies>).
+
+## Verification
+
+- [Select a workspace and check projects independently](<../../internal/cli/workspace_test.go#L35>)
+
+## Related specifications
+
+**Feature**
+
+- [Model export](<../features/model-export.feature.spec-report.md>)
+- [Specification catalog](<../features/specification-catalog.feature.spec-report.md>)
 
 ---
 

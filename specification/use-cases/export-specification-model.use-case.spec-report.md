@@ -14,29 +14,29 @@ review or consumption by another tool.
 
 ## Primary actor
 
-A contributor preparing specification material for review or tool integration.
+A [tool integrator](<../dotspec.system.spec-report.md#tool-integrator>) preparing a review tool to consume specification material.
 
 ## Trigger
 
-The contributor requests a specification snapshot export.
+A review tool needs to show a revised policy beside the requirements that cite it.
 
 ## Preconditions
 
-The contributor has selected an existing project directory. Reading files and
+The integrator has selected an existing project directory. Reading files and
 repository discovery may still fail; those outcomes are handled below.
 
 ## Main success scenario
 
 <!-- dotspec-doc {"type":"scenario-spec-report","documents":"../../specs/use-cases/export-specification-model.use-case.spec.md#main-success-scenario"} -->
 
-1. The contributor selects a project subtree and requests a snapshot export.
+1. The integrator selects the relevant project scope and requests a snapshot export.
 2. Dotspec discovers specifications and their required enclosing context and
    records normalized Markdown and reference identities.
 3. Dotspec represents ordered document content, maps explicit domain structures,
    and inspects direct references within the declared boundary.
 4. Dotspec writes the snapshot with provenance, diagnostics and operation
    completion information.
-5. The contributor saves or passes the snapshot to another tool and validates its
+5. The integrator saves or passes the snapshot to another tool and validates its
    representation when needed.
 
 ## Extensions
@@ -74,7 +74,7 @@ step 4. Do not invent missing behavior or claim stakeholder adequacy.
 During step 3, a target cannot be resolved or lies outside the traversal boundary.
 Retain the occurrence and its resolution state. External resources are not
 fetched, and links within direct targets do not trigger a recursive scan.
-Continue to step 4 so the contributor can inspect the result.
+Continue to step 4 so the integrator can inspect the result.
 
 ### Unreadable input or failed discovery
 
@@ -85,7 +85,7 @@ Continue to step 4 so the contributor can inspect the result.
 During steps 2–3, an operational failure prevents completion. Retain acquired
 material, identify the failed source or operation, and report an incomplete
 snapshot when one is available. End without achieving the complete-snapshot
-goal; the contributor can repair access and retry.
+goal; the integrator can repair access and retry.
 
 ### Empty scope
 
@@ -104,16 +104,16 @@ completed empty snapshot at step 4. This is an alternative successful outcome.
 
 At step 5, validation finds a malformed representation, invalid source location,
 invalid reference or invalid source range. Report the contract findings
-without changing the snapshot or its source files. The contributor repairs or
+without changing the snapshot or its source files. The integrator repairs or
 regenerates the representation before relying on it.
 
 ## Success guarantees
 
-The contributor receives a complete snapshot for the selected scope, with normalized
+The integrator receives a complete snapshot for the selected scope, with normalized
 Markdown and native reference identities, ordered document content, named domain mappings,
 located relationship occurrences, resolutions and diagnostics. Structural findings
 about authored specifications can be part of this successful information-gathering
-outcome. The contributor can validate the saved representation without rereading
+outcome. The integrator can validate the saved representation without rereading
 its original source paths.
 
 The [model contract](<../../docs/reference/specification-model.md>) defines command output,
@@ -149,6 +149,10 @@ need explicit domain roles, provenance, and visible unresolved or uninterpreted
 content. Integrators need a checkable representation and an honest account of
 which scope was inspected.
 
+## Supports
+
+[Fewer overlooked dependencies](<../jobs/manage-requirements.job.spec-report.md#fewer-overlooked-dependencies>). A review tool can retain the relationships and flag unexamined material.
+
 ## Sequence
 
 Representative. The source-fidelity requirement and model contract govern
@@ -162,9 +166,13 @@ defines named mappings.
 
 ## Related specifications
 
-[Specification Inspection](<../concepts/specification-inspection.concept.spec-report.md>)
+[Specification inspection](<../concepts/specification-inspection.concept.spec-report.md>)
 provides the existing inspection context. The source, document-content and domain
 layers are explained in [Specification model](<../../docs/reference/specification-model.md>).
+
+**Feature**
+
+- [Model export](<../features/model-export.feature.spec-report.md>)
 
 ## Requirements
 

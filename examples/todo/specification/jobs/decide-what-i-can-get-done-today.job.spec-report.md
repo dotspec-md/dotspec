@@ -72,6 +72,7 @@ Reduce the chance that I discover a deadline too late to do anything about it.
 
 **Supported by**
 
+- [Deadlines](<../features/deadlines.feature.spec-report.md>)
 - [Review dated tasks in order](<../requirements/review-dated-tasks-in-order.requirement.spec-report.md>)
 - [Set or change a task deadline](<../requirements/set-or-change-a-task-deadline.requirement.spec-report.md>)
 
@@ -92,6 +93,7 @@ Reduce the time it takes to decide what to keep and what to leave for later when
 - [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>)
 - [Resurface unfinished work for a fresh decision](<../requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>)
 - [See appointments alongside today’s choices](<../requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>)
+- [Today’s plan](<../features/today-s-plan.feature.spec-report.md>)
 
 #### Applies to
 

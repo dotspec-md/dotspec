@@ -19,11 +19,19 @@ The dotspec CLI and its creation of a specification file in the selected project
 
 ## Primary actor
 
-A contributor beginning a behavioral account.
+A [contributor](../dotspec.system.spec.md#contributor) beginning a behavioral account.
 
 ## Goal level
 
-User task (sea).
+Subfunction (fish level) of [documenting a decision](document-decision.use-case.spec.md).
+
+## Trigger
+
+The contributor has a new decision to record and wants prompts for that kind of specification.
+
+## Preconditions
+
+The contributor can write to the selected directory.
 
 ## Success guarantees
 
@@ -63,6 +71,10 @@ its ID and optionally copied from a quality model. Continue with
 
 At step 2, the target exists. Dotspec refuses to overwrite it. This creation attempt
 ends without a new draft; the contributor can edit the existing source instead.
+
+## Supports
+
+[Describe an acceptable result](../jobs/develop-requirements.job.spec.md#describe-an-acceptable-result). Prompts remind the contributor to describe when a promise applies.
 
 ## Sequence
 

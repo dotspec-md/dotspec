@@ -17,6 +17,10 @@ that later checks and builds know which specifications belong together.
 A [contributor](<../dotspec.system.spec-report.md#contributor>) beginning the
 specifications for a product, or for a separately maintained part of one.
 
+## Trigger
+
+A team wants to keep its product decisions in a project it can inspect and publish independently.
+
 ## Preconditions
 
 The contributor works in the directory that will own the project.
@@ -92,6 +96,10 @@ project manifest, `dotspec.yaml`, and the root system specification.
 
 User task (sea level).
 
+## Supports
+
+[Draw the boundary](<../jobs/develop-requirements.job.spec-report.md#draw-the-boundary>). The named system gives contributors a common starting point.
+
 ## Sequence
 
 Representative. A contributor can also write the manifest by hand; the project
@@ -107,6 +115,12 @@ requirements define command behavior.
 ### Linked
 
 - [Starting a project, refusing to overwrite, and starting one inside another](<../../internal/integration/testdata/init.txtar>)
+
+## Related specifications
+
+**Feature**
+
+- [Specification templates](<../features/specification-templates.feature.spec-report.md>)
 
 ---
 

@@ -42,7 +42,7 @@ I need time to chase the plumber before the date I promised my guest. Seeing bot
 
 **Feature**
 
-- [Stay ahead of deadlines](<../features/stay-ahead-of-deadlines.feature.spec-report.md>)
+- [Deadlines](<../features/deadlines.feature.spec-report.md>)
 
 ---
 

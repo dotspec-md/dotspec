@@ -21,6 +21,10 @@ retain the available text and findings without acquiring a fabricated domain rec
 
 ## Applies to
 
+**Targets:** [Specification model](<../components/specification-model/specification-model.component.spec-report.md>).
+
+### Conditions
+
 Snapshot exports and validation of saved snapshots, including
 all supported specification types, malformed specifications, directly
 consulted Markdown, and other acquired reference targets.
@@ -41,6 +45,10 @@ qualifications and unresolved decisions. Source ranges let consumers trace each 
 
 Checks for this requirement include [content tests](<../../internal/model/content_test.go>), [export tests](<../../internal/model/export_test.go>), [export conformance tests](<../../internal/model/export_conformance_test.go>), [CLI snapshot tests](<../../internal/cli/snapshot_test.go>).
 
+## Supports
+
+[Fewer missed obligations](<../jobs/work-out-which-behavior-to-implement.job.spec-report.md#fewer-missed-obligations>).
+
 ## Related specifications
 
 [Inspection preserves source material](<inspection-preserves-source.requirement.spec-report.md>)
@@ -48,15 +56,23 @@ defines the existing source-preservation quality requirement.
 [Continue checking after a structural error](<continue-after-invalid-spec.requirement.spec-report.md>)
 defines continued inspection. The
 [export use case](<../use-cases/export-specification-model.use-case.spec-report.md>)
-places these requirements in the contributor's interaction.
+places these requirements in the tool integrator’s workflow.
 
 The [specification model documentation](<../../docs/reference/specification-model.md>) and
 [Markdown mapping profile](<../../model/markdown-mapping.md>) describe the
 representation and named mappings.
 
+**Feature**
+
+- [Model export](<../features/model-export.feature.spec-report.md>)
+
 **Quality attribute**
 
-- [Source preservation](<../quality/reliability/source-preservation/source-preservation.quality-attribute.spec-report.md>)
+- [Source fidelity](<../quality/reliability/source-fidelity/source-fidelity.quality-attribute.spec-report.md>)
+
+## Verification
+
+- [Export and validate source-backed content](<../../internal/cli/snapshot_test.go#L15>)
 
 ---
 

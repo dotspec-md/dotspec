@@ -40,7 +40,7 @@ The library sets the date the books are due. Changing the day I plan to visit le
 
 **Feature**
 
-- [Stay ahead of deadlines](<../features/stay-ahead-of-deadlines.feature.spec-report.md>)
+- [Deadlines](<../features/deadlines.feature.spec-report.md>)
 
 ---
 

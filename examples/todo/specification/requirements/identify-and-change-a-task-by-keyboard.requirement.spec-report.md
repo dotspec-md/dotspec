@@ -44,7 +44,7 @@ In Search, completing the Work task changed its action to “Reopen · Mail parc
 
 **Feature**
 
-- [Find a task again](<../features/find-a-task-again.feature.spec-report.md>)
+- [Task search](<../features/task-search.feature.spec-report.md>)
 
 **Quality attribute**
 

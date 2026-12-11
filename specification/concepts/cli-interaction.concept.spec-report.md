@@ -5,7 +5,7 @@ source: "../../internal/integration/specs/concepts/cli-interaction.concept.spec.
 ---
 [dotspec](<../dotspec.system.spec-report.md>) › [Concepts](<../dotspec.system.spec-report.md#concepts>)
 
-# Command Invocation
+# Command invocation
 
 ## Purpose
 

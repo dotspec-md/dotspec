@@ -40,7 +40,7 @@ Once I’ve made the call, I should be able to put the repair aside and still kn
 
 **Feature**
 
-- [Keep track of replies](<../features/keep-track-of-replies.feature.spec-report.md>)
+- [Follow-ups](<../features/follow-ups.feature.spec-report.md>)
 
 ---
 

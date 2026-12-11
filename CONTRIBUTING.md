@@ -165,7 +165,7 @@ come from the type packages. Edit those sources, then run `mise run generate`.
 
 ## Specification tests and implementation tests
 
-Each product decision has one governing source. When a CLI example introduces required behavior, declare where that decision lives. The scripts in `internal/integration/testdata/*.txtar` own their example inputs, commands and expected observations. A subject can name a suite under `specifications` with its category and source. Other subjects can link to the same declaration or to a specific native definition. The [Command Invocation concept](internal/integration/specs/concepts/cli-interaction.concept.spec.md) links additional scripts beside the sources they exercise.
+Each product decision has one governing source. When a CLI example introduces required behavior, declare where that decision lives. The scripts in `internal/integration/testdata/*.txtar` own their example inputs, commands and expected observations. A subject can name a suite under `specifications` with its category and source. Other subjects can link to the same declaration or to a specific native definition. The [Command invocation concept](internal/integration/specs/concepts/cli-interaction.concept.spec.md) links additional scripts beside the sources they exercise.
 
 Declare a test that assesses an existing promise under `verification`. For example, the [repeatable-inspection requirement](specs/quality/reliability/repeatability/repeatable-inspection.requirement.spec.md) names the corresponding function in `internal/cli/quality_contracts_test.go`. A verification result records a run against an identified revision and conditions. Implementation tests may change with private parser decisions or regressions while preserving the specified behavior.
 

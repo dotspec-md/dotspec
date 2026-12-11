@@ -39,7 +39,7 @@ An empty shopping list is ready for the next trip. Giving it a clearer name shou
 
 **Feature**
 
-- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
+- [Inbox and lists](<../features/inbox-and-lists.feature.spec-report.md>)
 
 ---
 

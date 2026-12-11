@@ -34,6 +34,21 @@ stderr 'refusing to overwrite'
 ! stdout .
 status 2 dotspec new job ../escape
 ! stdout .
+exec dotspec new feature task-search
+stdout '^Authoring guide: dotspec docs specifications/features#define-a-feature$'
+exec cat specs/features/task-search.feature.spec.md
+stdout '^# Task search$'
+stdout '^## Description$'
+stdout '^## Purpose$'
+stdout '^## Groups$'
+stdout '^## Supports$'
+exec dotspec check specs/features/task-search.feature.spec.md
+stdout '0 errors, 0 advisories'
+exec dotspec docs specifications/features#define-a-feature
+stdout 'Choose a feature name'
+stdout 'Task search'
+exec dotspec docs feature
+stdout 'Task search \(Example\)'
 status 2 dotspec unknown
 ! stdout .
 -- created.txt --

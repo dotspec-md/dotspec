@@ -3,7 +3,7 @@ type: concept-spec
 id: specification-inspection
 ---
 
-# Specification Inspection
+# Specification inspection
 
 ## Purpose
 
@@ -17,8 +17,7 @@ discovery mode, examined-file counts, additional context sources, diagnostics,
 and whether the scan completed. Diagnostics distinguish structural errors from
 writing advice and locate the relevant source where possible.
 
-This is the state of one run. A later run produces a new report from its inputs;
-there is no stored finding lifecycle or acknowledgement state. The
+Each run calculates the findings anew. When an author corrects a broken reference, the next run can show the change without anyone closing a finding. The
 [check report contract](../../docs/reference/inspection.md#check-specifications) defines report
 fields, diagnostic identifiers, and exit statuses.
 

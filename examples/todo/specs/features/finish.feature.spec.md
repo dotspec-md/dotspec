@@ -1,11 +1,11 @@
 ---
 type: feature-spec
 ---
-# Finish and resume work
+# Task completion
 
 ## Description
 
-Check off work, correct a mistake and pick up a partly finished list after a break.
+Check off tasks, review completed work and reopen a task checked off by mistake.
 
 ## Purpose
 
@@ -17,3 +17,7 @@ A phone call interrupts my shopping. When I come back, I can see what is already
 - [Resume a partly finished list](../requirements/resume-list.requirement.spec.md).
 - [Review the current task after a stale action](../requirements/stale-task-state.requirement.spec.md).
 - [Preserve tasks across restart](../requirements/restart.requirement.spec.md).
+
+## Supports
+
+[Less reconstruction](../jobs/pick-up-work.job.spec.md#less-reconstruction).

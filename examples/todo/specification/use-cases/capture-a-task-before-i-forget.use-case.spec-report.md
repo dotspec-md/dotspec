@@ -93,7 +93,7 @@ I can capture a task before I know where it belongs or when to do it. I can rely
 
 **Feature**
 
-- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
+- [Quick capture](<../features/quick-capture.feature.spec-report.md>)
 
 ---
 

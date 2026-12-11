@@ -8,10 +8,17 @@ specifications:
   - name: Help, redirected output, completions and manual
     defines: requirements
     source: ../../internal/integration/testdata/help.txtar
+verification:
+  - name: Follow handbook links outside the checkout
+    source: ../../internal/integration/handbook_test.go
 ---
 # Find authoring guidance in the installed CLI
 
 ## Applies to
+
+**Targets:** [Authoring tools](../../internal/guide/specs/authoring-tools.component.spec.md).
+
+### Conditions
 
 Contributors using an installed version of dotspec, including in an empty directory without a project or network connection.
 
@@ -46,3 +53,7 @@ The [handbook reader exercise](../../docs/maintainers/handbook.md#try-the-guidan
 ## Rationale
 
 A structurally complete draft can still leave the reader guessing about the performer’s circumstances. Authors need guidance while they are writing.
+
+## Supports
+
+[Fewer conflicting interpretations](../jobs/develop-requirements.job.spec.md#fewer-conflicting-interpretations).

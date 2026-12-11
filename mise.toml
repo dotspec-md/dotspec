@@ -65,7 +65,7 @@ run = "python scripts/generate-model/run.py test"
 
 [tasks.spec-check]
 description = "Check this repository's specifications"
-run = "go run . check --all"
+run = ["go run . check --all", "python -I scripts/check-specification/reader.py"]
 
 [tasks.spec-sources-check]
 description = "Verify that designated specification tests are discoverable"

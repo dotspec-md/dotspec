@@ -22,11 +22,27 @@ The dotspec CLI reading the selected project scope and direct reference targets.
 
 ## Primary actor
 
-A contributor assembling material for review.
+A [contributor](../dotspec.system.spec.md#contributor) assembling material for review.
 
 ## Goal level
 
-User task (sea).
+Subfunction (fish level) of [preparing a change for review](prepare-specifications.use-case.spec.md).
+
+## Supports
+
+[Less time finding affected decisions](../jobs/manage-requirements.job.spec.md#less-time-finding-affected-decisions). When a contract changes, the contributor can start with the declarations that refer to it and investigate what else depends on them.
+
+## Trigger
+
+The contributor needs to know which sources refer to a shared decision.
+
+## Preconditions
+
+The contributor can identify the project or source to inspect.
+
+## Minimal guarantees
+
+The inventory leaves the sources intact and identifies any interruption that kept the scan from finishing.
 
 ## Success guarantees
 
@@ -42,6 +58,12 @@ follow the reported paths to consult the original files in their native form.
 3. Dotspec reports the source inventory and findings for the contributor to inspect.
 
 ## Extensions
+
+### Find who refers to a file
+
+#### Handling
+
+At step 1, the contributor names an existing file. Dotspec consults the [project inventory](../requirements/incoming-references.requirement.spec.md) and selects the references to that file. At step 3 the contributor opens the indicated passages.
 
 ### Unresolved reference
 

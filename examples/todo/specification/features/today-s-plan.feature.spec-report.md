@@ -25,6 +25,10 @@ At breakfast I have two errands and a dentist appointment. I can choose the libr
 - [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>).
 - [Capture a task and open Today promptly](<../requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>).
 
+## Supports
+
+[Less time deciding what still fits](<../jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits>).
+
 ---
 
 [View source](<../../specs/features/plan-today.feature.spec.md#todays-plan>)

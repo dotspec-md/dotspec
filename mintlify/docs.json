@@ -105,11 +105,12 @@
               {
                 "group": "Features",
                 "pages": [
-                  "examples/todo/features/capture-and-organize-tasks",
-                  "examples/todo/features/find-a-task-again",
-                  "examples/todo/features/finish-and-resume-work",
-                  "examples/todo/features/keep-track-of-replies",
-                  "examples/todo/features/stay-ahead-of-deadlines",
+                  "examples/todo/features/deadlines",
+                  "examples/todo/features/follow-ups",
+                  "examples/todo/features/inbox-and-lists",
+                  "examples/todo/features/quick-capture",
+                  "examples/todo/features/task-completion",
+                  "examples/todo/features/task-search",
                   "examples/todo/features/today-s-plan"
                 ]
               },

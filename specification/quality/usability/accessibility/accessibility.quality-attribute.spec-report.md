@@ -9,14 +9,14 @@ source: "../../../../specs/quality/usability/accessibility/accessibility.quality
 
 ## Definition
 
-How effectively people with differing abilities and ways of accessing output
-can use dotspec.
+How effectively people can read and navigate the specification and interpret command results with different ways of accessing text, including a keyboard, screen reader or unstyled terminal.
 
 ## Related specifications
 
 **Classifies**
 
 - [Diagnostic severity is available without styling](<../../../requirements/diagnostic-severity.requirement.spec-report.md>)
+- [Find a decision without knowing the repository layout](<../../../requirements/find-a-decision-without-knowing-the-repository-layout.requirement.spec-report.md>)
 
 **Parent attribute**
 

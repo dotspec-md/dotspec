@@ -13,7 +13,15 @@ Find specification files and their directly linked context for review.
 
 ## Primary actor
 
-A contributor assembling material for review.
+A [contributor](<../dotspec.system.spec-report.md#contributor>) assembling material for review.
+
+## Trigger
+
+The contributor needs to know which sources refer to a shared decision.
+
+## Preconditions
+
+The contributor can identify the project or source to inspect.
 
 ## Main success scenario
 
@@ -25,7 +33,15 @@ A contributor assembling material for review.
 
 ## Extensions
 
-[Unresolved reference](<#unresolved-reference>) · [Operational failure](<#operational-failure>) · [List specifications of one kind by system](<#list-specifications-of-one-kind-by-system>) · [Two sources have the same slug](<#two-sources-have-the-same-slug>)
+[Find who refers to a file](<#find-who-refers-to-a-file>) · [Unresolved reference](<#unresolved-reference>) · [Operational failure](<#operational-failure>) · [List specifications of one kind by system](<#list-specifications-of-one-kind-by-system>) · [Two sources have the same slug](<#two-sources-have-the-same-slug>)
+
+### Find who refers to a file
+
+<!-- dotspec-doc {"type":"use-case-extension-spec-report","documents":"../../specs/use-cases/discover-specification-sources.use-case.spec.md#find-who-refers-to-a-file"} -->
+
+#### Handling
+
+At step 1, the contributor names an existing file. Dotspec consults the [project inventory](<../requirements/find-direct-references-to-a-source.requirement.spec-report.md>) and selects the references to that file. At step 3 the contributor opens the indicated passages.
 
 ### Unresolved reference
 
@@ -77,13 +93,21 @@ including findings about unresolved references and the locations and names of
 declarations and procedures that point to each file. They can
 follow the reported paths to consult the original files in their native form.
 
+## Minimal guarantees
+
+The inventory leaves the sources intact and identifies any interruption that kept the scan from finishing.
+
 ## System boundary
 
 The dotspec CLI reading the selected project scope and direct reference targets.
 
 ## Goal level
 
-User task (sea).
+Subfunction (fish level) of [preparing a change for review](<prepare-specifications.use-case.spec-report.md>).
+
+## Supports
+
+[Less time finding affected decisions](<../jobs/manage-requirements.job.spec-report.md#less-time-finding-affected-decisions>). When a contract changes, the contributor can start with the declarations that refer to it and investigate what else depends on them.
 
 ## Sequence
 
@@ -106,6 +130,12 @@ this project assigns roles to those sources.
 ## Verification
 
 - [Lists of every specification kind, grouped by system](<../../internal/cli/kinds_test.go>)
+
+## Related specifications
+
+**Feature**
+
+- [Specification catalog](<../features/specification-catalog.feature.spec-report.md>)
 
 ---
 

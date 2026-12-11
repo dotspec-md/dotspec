@@ -17,7 +17,7 @@ ACCEPTANCE = Path("tests/acceptance.py")
 TYPES = {
     "system": ("", "Personal task list"),
     "domain": ("daily-planning", "Daily planning"),
-    "feature": ("capture", "Capture and organize tasks"),
+    "feature": ("capture", "Quick capture"),
     "rule": ("completion", "Keep completed tasks until the owner removes them"),
     "job": ("plan-my-day", "Decide what I can get done today"),
     "use-case": ("work-through-list", "Work through a list and pick up where I stopped"),
@@ -347,7 +347,7 @@ def spec_journey(cli, tmp):
         ("Use cases", "Work through a list and pick up where I stopped", "use-cases"),
         ("Components", "Task application", "components"),
         ("Interfaces", "Task list forms", "interfaces"),
-        ("Features", "Capture and organize tasks", "features"),
+        ("Features", "Quick capture", "features"),
         ("Concepts", "My tasks", "concepts"),
         ("Concepts", "Task", "concepts"),
         ("Quality attributes", "Durability", "quality-attributes"),
@@ -356,11 +356,11 @@ def spec_journey(cli, tmp):
         assert not (root.parent / f"{filename}.md").exists()
         assert any(label == collection and target == root and anchor == fragment
                    for label, target, anchor, _ in markdown_links(follow(root, name)))
-    feature = follow(root, "Capture and organize tasks")
+    feature = follow(root, "Quick capture")
     promise = follow(feature, "Preserve tasks across restart")
     for name, (collection, source) in {
         "Personal task list": (None, "specs/personal-task-list.system.spec.md"),
-        "Capture and organize tasks": ("Features", "specs/features/capture.feature.spec.md"),
+        "Quick capture": ("Features", "specs/features/capture.feature.spec.md"),
         "Task application": ("Components", "app/internal/application/specs/task-application.component.spec.md"),
         "My tasks": ("Concepts", "specs/personal-task-list.system.spec.md"),
     }.items():
@@ -417,9 +417,9 @@ def spec_journey(cli, tmp):
     statement = acknowledgement.read_text(encoding="utf-8").split("## Statement\n\n", 1)[1].split("\n\n", 1)[0]
     assert component_requirements.read_text(encoding="utf-8").count(statement) == 1
     assert follow(feature, "Capture a task before I forget") == follow(root, "Capture a task before I forget")
-    remaining = follow(follow(root, "Finish and resume work"), "Work through a list and pick up where I stopped")
+    remaining = follow(follow(root, "Task completion"), "Work through a list and pick up where I stopped")
     assert follow(remaining, "Resume a partly finished list") == follow(root, "Resume a partly finished list")
-    follow_up = follow(root, "Keep track of replies")
+    follow_up = follow(root, "Follow-ups")
     use_case = remaining
     review_reply = follow(follow_up, "Follow up on an expected reply")
     assert follow(follow_up, "Record a reply I’m waiting for") == follow(root, "Record a reply I’m waiting for")
@@ -494,7 +494,13 @@ def spec_journey(cli, tmp):
     assert follow(scenario, "adjust my plan") == revised
     assert follow(revised, "Choose and revise today’s tasks") == plan
     assert "### My original plan still works" in revised.read_text(encoding="utf-8")
-    assert follow(feature, "Sort out the tasks I’ve collected") == follow(root, "Sort out the tasks I’ve collected")
+    lists = follow(root, "Inbox and lists")
+    assert follow(lists, "Sort out the tasks I’ve collected") == follow(root, "Sort out the tasks I’ve collected")
+    assert follow(lists, "Preserve tasks across restart") == promise
+    search = follow(root, "Task search")
+    for member in ("Find a task I filed earlier", "Find tasks across lists", "Identify and change a task by keyboard"):
+        assert follow(search, member) == follow(root, member)
+    assert follow(search, "Less reconstruction") == follow(root, "Pick up where I left off")
     requirements = overview.split("\n## Requirements\n", 1)[1].split("\n## ", 1)[0].strip().splitlines()
     assert follow(follow(root, "Calendar dates accepted for follow-up"), "Calendar dates accepted for follow-up") == project / "app/internal/tasklists/follow_up_date_test.go"
     assert follow(follow_up, "Calendar dates accepted for follow-up") == project / "app/internal/tasklists/follow_up_date_test.go"

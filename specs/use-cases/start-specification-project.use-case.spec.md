@@ -28,6 +28,10 @@ specifications for a product, or for a separately maintained part of one.
 
 User task (sea level).
 
+## Trigger
+
+A team wants to keep its product decisions in a project it can inspect and publish independently.
+
 ## Preconditions
 
 The contributor works in the directory that will own the project.
@@ -83,6 +87,10 @@ project and names the enclosing one, whose discovery now stops at the new
 manifest under the
 [project isolation requirement](../requirements/specification-project-isolation.requirement.spec.md).
 Continue at step 3.
+
+## Supports
+
+[Draw the boundary](../jobs/develop-requirements.job.spec.md#draw-the-boundary). The named system gives contributors a common starting point.
 
 ## Sequence
 

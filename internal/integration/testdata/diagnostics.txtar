@@ -26,7 +26,7 @@ status 2 dotspec new job Bad--Slug
 stderr '^dotspec: invalid job slug "Bad--Slug": use lowercase letters or digits separated by single hyphens \(for example, develop-requirements\)$'
 status 2 dotspec new feature Bad--Slug
 ! stdout .
-stderr '^dotspec: invalid feature slug "Bad--Slug": use lowercase letters or digits separated by single hyphens \(for example, resume-work\)$'
+stderr '^dotspec: invalid feature slug "Bad--Slug": use lowercase letters or digits separated by single hyphens \(for example, task-search\)$'
 cp specs/jobs/draft.job.spec.md specs/jobs/Bad--Slug.job.spec.md
 status 1 dotspec check specs/jobs/Bad--Slug.job.spec.md
 stdout 'Bad--Slug\.job\.spec\.md'

@@ -13,7 +13,15 @@ Obtain an editable starting document for a selected kind of specification.
 
 ## Primary actor
 
-A contributor beginning a behavioral account.
+A [contributor](<../dotspec.system.spec-report.md#contributor>) beginning a behavioral account.
+
+## Trigger
+
+The contributor has a new decision to record and wants prompts for that kind of specification.
+
+## Preconditions
+
+The contributor can write to the selected directory.
 
 ## Main success scenario
 
@@ -70,7 +78,11 @@ The dotspec CLI and its creation of a specification file in the selected project
 
 ## Goal level
 
-User task (sea).
+Subfunction (fish level) of [documenting a decision](<document-decision.use-case.spec-report.md>).
+
+## Supports
+
+[Describe an acceptable result](<../jobs/develop-requirements.job.spec-report.md#describe-an-acceptable-result>). Prompts remind the contributor to describe when a promise applies.
 
 ## Sequence
 
@@ -88,6 +100,12 @@ The [`init`](<../../docs/reference/cli.md#dotspec-init>) and [`new`](<../../docs
 ### Linked
 
 - [Create and inspect](<../../internal/integration/testdata/workflow.txtar>)
+
+## Related specifications
+
+**Feature**
+
+- [Specification templates](<../features/specification-templates.feature.spec-report.md>)
 
 ---
 

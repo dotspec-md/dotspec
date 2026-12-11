@@ -46,8 +46,8 @@ Missing Monday’s library visit is a reason to reconsider the books when I retu
 
 **Feature**
 
-- [Keep track of replies](<../features/keep-track-of-replies.feature.spec-report.md>)
-- [Stay ahead of deadlines](<../features/stay-ahead-of-deadlines.feature.spec-report.md>)
+- [Deadlines](<../features/deadlines.feature.spec-report.md>)
+- [Follow-ups](<../features/follow-ups.feature.spec-report.md>)
 - [Today’s plan](<../features/today-s-plan.feature.spec-report.md>)
 
 **Refined by**

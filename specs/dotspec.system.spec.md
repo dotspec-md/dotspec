@@ -8,57 +8,106 @@ glossary_sources:
 
 ## Description
 
-dotspec is a requirements framework and CLI for teams that record product decisions in Markdown, formal models, executable examples, diagrams, and native contracts. Its generated report brings those decisions together as one product specification.
+dotspec is a requirements framework and command-line tool for teams that keep their product specification alongside their code. Its generated specification brings together decisions recorded in Markdown, contracts, models and executable examples.
 
 ## Purpose
 
-Help teams elicit, analyze, specify, validate, verify, and maintain requirements alongside their code. The goal is to make it inexpensive to confirm that a promise meets a stakeholder’s need, verify that an implementation keeps it, and revise it when the need changes.
+Help teams agree on what their software must do and why, preserve those decisions as the software changes, and judge whether it serves the people who rely on it.
 
 ## Overview
 
-A product’s intent layer records what the software must do and why. It consists of the decisions that would have to survive if the implementation were discarded and rebuilt.
+A hotel has confirmed Room 12 for a guest. Someone else requests the same room for the same night. “Prevent double bookings” sounds clear. Would it be acceptable to cancel the first reservation and give the room to the second guest?
 
-A specification records product intent for one independently maintained subject. Each `*.spec.md` file declares one root subject and owns its parts. A use case owns its steps and extensions. A requirement that several use cases rely on has its own declaration.
+In the [booking desk example](../docs/cli-handbook/guides/build-your-first-specification.md), the desk must decline the second request **and keep the original reservation**. The hotel can add an offer to check another room for the second guest while keeping its promise to the first.
 
-The specifications in product scope and the relationships among them compose the product specification that dotspec manages. Authors can develop it incrementally and keep each declaration alongside the product or component it describes. The generated specification lets people and agents read those decisions together.
+The decisions a team would keep if it rebuilt the software form the product’s **intent layer**. A team can start with one requirement, the reason for it and a case that would show a violation. As the specification grows, each independently maintained subject has a Markdown entry point. Several features can rely on the same promise. Its [governing source](concepts/governing-source.concept.spec.md) can be the Markdown itself, a contract, a model or an executable example.
 
-Authors designate one governing source for each decision. A Markdown declaration can name a schema that defines an interface, a state diagram that defines permitted transitions, or an executable example that defines behavior. An author can also cite a diagram to explain a transition or a procedure to assess a promise. The declaration tells readers which role the artifact plays.
+People and coding agents can follow the [generated specification](features/specification-reports.feature.spec.md) back to the source of each decision. A reviewer can compare the promise with the procedure for checking it and any results recorded for the revision under review. If the test stops when the second guest sees a decline, the reviewer knows to ask for one more check. Is the first guest still booked?
 
 ### Inspiration
 
-Chad Fowler’s writing on regenerative software inspires dotspec’s practice of
-recording which behaviors a component’s replacement must preserve. A team can
-return to those requirements when it rewrites the component.
-[The Phoenix Architecture](https://chadfowler.com/regenerative-software/)
+[Joel Spolsky](https://www.joelonsoftware.com/2000/10/02/painless-functional-specifications-part-1-why-bother/) makes the case for describing behavior while it is still cheap to question. [Hillel Wayne](https://buttondown.com/hillelwayne/archive/a-sufficiently-comprehensive-spec-is-not/) offers a test for sufficient detail. Could an implementation satisfy the wording and still disappoint the people it serves? [Chad Fowler’s work on regenerative software](https://chadfowler.com/regenerative-software/) asks which decisions should survive the replacement of an implementation.
 
-Joel Spolsky’s case for functional specifications motivates dotspec’s use of
-ordinary prose. Describing a feature gives teammates and customers something
-concrete to question while the design is still cheap to change.
-[Painless Functional Specifications – Part 1: Why Bother?](https://www.joelonsoftware.com/2000/10/02/painless-functional-specifications-part-1-why-bother/)
+## Goals
 
-Hillel Wayne explains how several implementations can satisfy the same
-specification. This gives dotspec authors a way to judge when a requirement
-needs more detail. If a reasonable implementation could satisfy the wording
-and still disappoint its users, refine the requirement. When the remaining
-choices all meet the need, leave them to the implementer.
-[A sufficiently comprehensive spec is not (necessarily) code](https://buttondown.com/hillelwayne/archive/a-sufficiently-comprehensive-spec-is-not/)
+### Catch misunderstandings before building
+
+People who depend on the product and people building it can compare what they expect in the same situation and settle differences while the design is easy to change.
+
+### Make the agreed behavior easy to find
+
+Someone new to a change can find the decision that governs it, understand why it matters and tell which choices the team has left open.
+
+### Preserve commitments through change
+
+A team revising a feature or replacing a component can identify which promises must still hold and make any change to those promises explicit.
+
+### Know what the evidence establishes
+
+A team can tell which expectations were checked, on which revision and under what conditions. It can identify what still needs a test or a conversation with the people affected.
 
 ## Stakeholders
 
+### Product stakeholder
+
+Someone who relies on the product needs to recognize their situation in the proposed behavior and explain what would go wrong. A hotel clerk can explain what a guest understands a confirmation to mean.
+
 ### Contributor
 
-A contributor authors or changes specifications and needs findings that identify the passage to revise.
+The person writing or revising a specification needs to bring the right people into a decision, record what they agreed and flag what remains uncertain. When a check finds a problem, the contributor needs to know where to correct it.
+
+### Implementer
+
+The person building a change needs to know which behavior is required and where they can exercise judgment. They need to be able to give a colleague or a coding agent the same account of the work.
 
 ### Reviewer
 
-A reviewer examines a proposed change and needs to know which sources were inspected and where the evidence for a requirement comes from.
+The person assessing a proposed change needs to know whose interests are at stake, which sources were considered and what the available evidence supports. They may need to ask for a clearer decision, a different implementation or another check.
+
+### Tool integrator
+
+Someone connecting dotspec to a review tool or build pipeline needs a faithful account of the selected material, its sources, the findings and any gaps. A pipeline must be able to tell whether inspection finished before publishing a result.
 
 ## Scope
 
 dotspec covers the authoring framework, the Markdown declarations teams maintain alongside their code, and the CLI that catalogs their governing sources, checks the declarations and references, and builds the navigable specification. Teams keep native specifications in their own formats and use their own tools to assess them. dotspec records the procedures and observations they supply.
+
+## Out of scope
+
+The team decides what to promise and whether to release a change. External tools run tests and evaluate models. A link to a contract establishes where to look. Reading it and deciding whether the implementation conforms require separate work.
 
 ## Environment
 
 Contributors edit Markdown in ordinary text editors. Git repositories provide
 version history and discovery rules. The CLI communicates through process
 arguments, standard streams, and exit statuses.
+
+People read generated Markdown in their repository or editor. A build pipeline can consume a [specification snapshot](features/model-export.feature.spec.md). Evidence producers supply the results of tests and manual reviews for a selected revision.
+
+## Provided interfaces
+
+### Command line
+
+People and scripts select a project and operation, then read the output, diagnostics and exit status. A caller can distinguish findings from an interrupted inspection.
+
+#### Contracts
+
+The [command reference](../docs/reference/cli.md) defines the operations. [Output and automation](../docs/reference/inspection.md#output-and-automation) defines what consumers can rely on.
+
+### Specification snapshot
+
+Tools can read a structured account of the selected sources, their relationships and any gaps in the inspection.
+
+#### Contracts
+
+The [specification model](../docs/reference/specification-model.md) describes the representation and the [snapshot schema](../model/generated/schema.json) defines its shape.
+
+## Required interfaces
+
+### Verification observations
+
+An evidence producer can supply a selection and the outcomes of individual procedures for a build. Each observation identifies the subject and the conditions of the run.
+
+#### Contracts
+
+The [results format](../docs/reference/generated-specification.md#record-verification-results) specifies the project-relative addresses and the fields used for comparison.

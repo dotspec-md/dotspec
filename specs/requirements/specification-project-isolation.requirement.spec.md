@@ -1,7 +1,22 @@
 ---
 type: requirement-spec
+verification:
+  - name: Select a workspace and check projects independently
+    source: ../../internal/cli/workspace_test.go#TestChdirSelectsProjectAndSeparateWorkspaceResults
 ---
 # Isolate specification projects in a workspace
+
+## Applies to
+
+**Targets:** [Source inspection](../../internal/check/specs/source-inspection.component.spec.md) and [Command line adapter](../../internal/cli/specs/command-line-adapter.component.spec.md).
+
+### Conditions
+
+Workspace-aware discovery and System context in checks, source inventories and
+snapshot exports, CLI project selection by directory (`dotspec -C <dir>`) and the
+workspace-wide check (`dotspec check --all`), the only workspace-wide
+inspection. Repositories without project manifests retain their existing
+discovery behavior.
 
 ## Statement
 
@@ -16,20 +31,20 @@ including when the worktree root has no manifest. A workspace-wide check must
 preserve project identity, check every discovered project separately, and
 return the highest exit code.
 
+## Criterion
+
+Place a second project under the first and introduce an error only in the nested project. The outer project passes independently. A workspace check identifies the failing project, reports both results and returns the highest exit status.
+
 ## Rationale
 
 A reference app or unrelated monorepo product must not become part of dotspec's own
 specification collection because of directory nesting. System relationships remain
 explicit domain assertions, independent of tooling partitions.
 
-## Applies to
-
-Workspace-aware discovery and System context in checks, source inventories and
-snapshot exports; CLI project selection by directory (`dotspec -C <dir>`); and the
-workspace-wide check (`dotspec check --all`), the only workspace-wide
-inspection. Repositories without project manifests retain their existing
-discovery behavior.
-
 ## Evidence
 
 Checks for this requirement include [discovery tests](../../internal/specfile/workspace_test.go), [CLI scenarios](../../internal/cli/workspace_test.go).
+
+## Supports
+
+[Fewer overlooked dependencies](../jobs/manage-requirements.job.spec.md#fewer-overlooked-dependencies).

@@ -93,7 +93,7 @@ I can create an empty list in advance or name it while filing the first task. I 
 
 **Feature**
 
-- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
+- [Inbox and lists](<../features/inbox-and-lists.feature.spec-report.md>)
 
 ---
 

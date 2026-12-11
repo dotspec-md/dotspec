@@ -94,7 +94,7 @@ I can complete or revise an overdue task directly. Choosing it for Today is opti
 
 **Feature**
 
-- [Stay ahead of deadlines](<../features/stay-ahead-of-deadlines.feature.spec-report.md>)
+- [Deadlines](<../features/deadlines.feature.spec-report.md>)
 
 ---
 

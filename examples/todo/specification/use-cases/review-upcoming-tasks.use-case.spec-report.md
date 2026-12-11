@@ -94,7 +94,7 @@ I can review the dates before or after making a plan. The earliest active date d
 
 **Feature**
 
-- [Stay ahead of deadlines](<../features/stay-ahead-of-deadlines.feature.spec-report.md>)
+- [Deadlines](<../features/deadlines.feature.spec-report.md>)
 
 ---
 

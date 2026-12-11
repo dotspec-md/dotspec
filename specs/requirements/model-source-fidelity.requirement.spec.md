@@ -1,12 +1,19 @@
 ---
 type: requirement-spec
 id: model-source-fidelity
-quality_attributes: [source-preservation]
+quality_attributes: [source-fidelity]
+verification:
+  - name: Export and validate source-backed content
+    source: ../../internal/cli/snapshot_test.go#TestSnapshotExportValidationAndSourcePreservation
 ---
 
 # Preserve source and represented content in specification snapshots
 
 ## Applies to
+
+**Targets:** [Specification model](../../internal/model/specs/specification-model.component.spec.md).
+
+### Conditions
 
 Snapshot exports and validation of saved snapshots, including
 all supported specification types, malformed specifications, directly
@@ -47,8 +54,12 @@ defines the existing source-preservation quality requirement.
 [Continue checking after a structural error](continue-after-invalid-spec.requirement.spec.md)
 defines continued inspection. The
 [export use case](../use-cases/export-specification-model.use-case.spec.md)
-places these requirements in the contributor's interaction.
+places these requirements in the tool integrator’s workflow.
 
 The [specification model documentation](../../docs/reference/specification-model.md) and
 [Markdown mapping profile](../../model/markdown-mapping.md) describe the
 representation and named mappings.
+
+## Supports
+
+[Fewer missed obligations](../jobs/interpret-requirements.job.spec.md#fewer-missed-obligations).

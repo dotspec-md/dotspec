@@ -25,7 +25,11 @@ for readers.
 
 ## Goal level
 
-User task (sea level).
+Subfunction (fish level) of [preparing a change for review](prepare-specifications.use-case.spec.md).
+
+## Supports
+
+[Less work based on superseded decisions](../jobs/manage-requirements.job.spec.md#less-work-based-on-superseded-decisions). Rebuilding after a revision gives readers a current account of the decisions in the project.
 
 ## Trigger
 
@@ -54,8 +58,7 @@ describes, and a whole-project check confirms that it is current.
    [check](check-specifications.use-case.spec.md) would.
 3. Dotspec writes the reports and updates the agent instruction links, removes
    obsolete generated pages, and reports what changed.
-4. The contributor reads the result from the entry point named in the output and commits it with its
-   sources.
+4. The contributor reads the result from the entry point named in the output and checks the published account against the intended change.
 
 ## Extensions
 

@@ -39,7 +39,7 @@ The list can be open twice on one computer. Finding the current task lets the ow
 
 **Feature**
 
-- [Finish and resume work](<../features/finish-and-resume-work.feature.spec-report.md>)
+- [Task completion](<../features/task-completion.feature.spec-report.md>)
 
 **Quality attribute**
 

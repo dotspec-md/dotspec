@@ -70,7 +70,7 @@ Completing a waiting task clears its reply and daily selection in the same trans
 
 Start in the [system report](specification/personal-task-list.system.spec-report.md) under **Goals**. Open **Help me make a realistic plan for today** and follow **Supported by** to **Decide what I can get done today**. Find the outcome **Less time deciding what still fits**. Follow **Choose and revise today’s tasks** to see why removing the library books from Today leaves them open in Errands.
 
-Would clearing completed tasks overnight work? Open **Finish and resume work**, then **Work through a list and pick up where I stopped**. Follow step 1 to **Resume a partly finished list**. Its **Derived from** link leads to the rule about who decides when to discard a task. A returning shopper needs a record of purchases and a way to reopen an item checked off by mistake. The [restart refinement](specs/requirements/restart.requirement.spec.md) gives you a way to check the difference.
+Would clearing completed tasks overnight work? Open **Task completion**, then **Work through a list and pick up where I stopped**. Follow step 1 to **Resume a partly finished list**. Its **Derived from** link leads to the rule about who decides when to discard a task. A returning shopper needs a record of purchases and a way to reopen an item checked off by mistake. The [restart refinement](specs/requirements/restart.requirement.spec.md) gives you a way to check the difference.
 
 ## Find the governing source
 

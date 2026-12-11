@@ -52,7 +52,7 @@ The [form acceptance test](<../../tests/acceptance.py>) checks the reply, date a
 
 **Feature**
 
-- [Keep track of replies](<../features/keep-track-of-replies.feature.spec-report.md>)
+- [Follow-ups](<../features/follow-ups.feature.spec-report.md>)
 
 ---
 

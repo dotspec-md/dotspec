@@ -107,7 +107,7 @@ I can act on a reply before the follow-up day. [Reaching that day](<../rules/che
 
 **Feature**
 
-- [Keep track of replies](<../features/keep-track-of-replies.feature.spec-report.md>)
+- [Follow-ups](<../features/follow-ups.feature.spec-report.md>)
 
 ---
 

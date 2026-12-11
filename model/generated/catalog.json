@@ -5837,7 +5837,7 @@
         "Record"
       ],
       "annotations": {},
-      "description": "A recognizable grouping of specified product behavior valued by stakeholders, independent of component structure. Membership does not duplicate or own requirements.",
+      "description": "A product capability or characteristic that stakeholders recognize and value. A feature groups the specifications that describe its behavior independently of component structure. Grouping does not transfer ownership or duplicate the specifications.",
       "is_a": "SystemContextSpecification",
       "mixins": [],
       "rules": [],
@@ -18759,7 +18759,7 @@
   },
   "representation_version": "0.4.0",
   "schema_id": "https://github.com/dotspec-md/dotspec/model/metamodel.yaml",
-  "source_sha256": "4623d403f046483a2556d0e1a309e3e17c3f8f691da7b81dd68d09203ca40059",
+  "source_sha256": "b38b2d218d824f8d6b68e4e1331c30ee630e790b6ebd232cd64e70babd75e248",
   "subsets": {
     "business-requirements": {
       "classification": "core",

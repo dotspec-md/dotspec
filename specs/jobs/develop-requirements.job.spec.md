@@ -2,188 +2,82 @@
 type: job-spec
 id: develop-requirements
 ---
-
-# Develop Requirements
+# Agree on what a change should do
 
 ## Job
 
-Define an agreed set of requirements for a proposed software change, from
-understanding the intended change to making an agreed baseline available.
+Reach an agreement that lets the people affected and the people building the change predict the same results for the cases that matter.
 
 ## Performer
 
-The person responsible for defining the change, working with affected stakeholders.
+A [contributor](../dotspec.system.spec.md#contributor) working with [product stakeholders](../dotspec.system.spec.md#product-stakeholder) and [implementers](../dotspec.system.spec.md#implementer).
 
 ## Situation
 
-I’m defining a new product or changing an existing capability.
+A hotel asks us to prevent double bookings. Everyone agrees that two guests cannot have the same room. We haven’t discussed what to tell the second guest or what happens to the first guest’s confirmation.
 
-## Motivation
+## Supports
 
-I want to turn stakeholder needs and product intent into clear requirements.
-
-## Intended progress
-
-The team can agree on what to build and how to determine whether it meets
-those needs.
-
-## Outcomes
-
-### Early discovery of stakeholder needs
-
-**ID:** OUT-001
-
-Minimize the likelihood that an important stakeholder need is
-discovered only after implementation begins.
-
-### Timely agreement on the proposed change
-
-**ID:** OUT-002
-
-Minimize the time needed to reach agreement on requirements for
-a proposed change.
+[Catch misunderstandings before building](../dotspec.system.spec.md#catch-misunderstandings-before-building).
 
 ## Steps
 
-### Determine the scope
+### Find out whose problem we are solving
 
-**ID:** determine-scope
-**Stage:** define
+Ask the clerk to walk through the last time two guests wanted the same room. What had the hotel already promised? Who had to put things right?
 
-Establish the change's boundaries and the decisions the requirements must support.
+### Draw the boundary
 
-#### Outcomes
+Choose a case we can decide now. One guest has received confirmation before the second request arrives. Two requests arriving at the same instant raise a separate question.
 
-##### Shared scope
+### Describe an acceptable result
 
-**ID:** OUT-003
-
-Minimize the likelihood that stakeholders interpret the boundaries
-of the proposed change differently.
-
-### Identify stakeholders and sources
-
-**ID:** identify-stakeholders
-**Stage:** locate
-
-Identify affected people and sources of relevant needs, constraints, and evidence.
-
-#### Outcomes
-
-##### Stakeholder discovery time
-
-**ID:** OUT-004
-
-Minimize the time needed to identify affected stakeholders.
-
-##### Coverage of stakeholders
-
-**ID:** OUT-005
-
-Minimize the likelihood of overlooking a stakeholder with a
-relevant constraint.
-
-### Organize the available information
-
-**ID:** organize-information
-**Stage:** prepare
-
-Organize needs, evidence, constraints, and assumptions so they can be considered together.
-
-#### Outcomes
-
-##### Evidence retrieval time
-
-**ID:** OUT-006
-
-Minimize the time needed to find evidence supporting a stated need.
-
-### Establish readiness to specify
-
-**ID:** establish-readiness
-**Stage:** confirm
-
-Determine whether enough information is available to formulate requirements
-and identify any assumptions that must remain explicit.
-
-#### Outcomes
-
-##### Explicit unresolved assumptions
-
-**ID:** OUT-007
-
-Minimize the likelihood of treating an unresolved assumption as
-an agreed stakeholder need.
-
-### Formulate the requirements
-
-**ID:** formulate-requirements
-**Stage:** execute
-
-Express the intended behavior and constraints in terms the team can understand
-and assess.
-
-#### Outcomes
-
-##### Consistent interpretations
-
-**ID:** OUT-008
-
-Minimize the likelihood that a requirement admits conflicting
-interpretations of the intended behavior.
+State what each guest can expect. Identify something we can observe afterward. The second guest gets a decline and the reservation list still contains the first guest’s booking.
 
 ### Evaluate the requirements
 
-**ID:** evaluate-requirements
-**Stage:** monitor
+Ask the clerk and the implementer independently what the desk should do. Try an alternative that could satisfy the words and still leave a guest stranded. Check other policies for conflicting instructions.
 
-Assess whether the set accurately represents stakeholder needs and is consistent,
-complete enough for the change, and possible to verify.
+### Settle differences and share the decision
 
-#### Outcomes
+Agree on the response and what must remain true afterward. Leave an unanswered question with the person who can settle it. Make clear whether work can proceed while that question is open.
 
-##### Detection of conflicts
+## Outcomes
+
+### Earlier discovery of missing needs
+
+Reduce the chance that the team first learns about an affected person’s needs after implementation has begun.
+
+#### Applies to
+
+[Find out whose problem we are solving](#find-out-whose-problem-we-are-solving) and [Draw the boundary](#draw-the-boundary).
+
+### Fewer conflicting interpretations
+
+Reduce the chance that two people working from the same agreement predict different results for the same case.
+
+#### Applies to
+
+[Describe an acceptable result](#describe-an-acceptable-result) and [Evaluate the requirements](#evaluate-the-requirements).
+
+### Earlier detection of conflicts
 
 **ID:** OUT-009
 
-Minimize the likelihood that conflicting requirements remain undetected.
+Reduce the chance that the team starts work with two commitments it cannot keep together.
 
-### Resolve gaps and disagreements
+#### Applies to
 
-**ID:** resolve-gaps
-**Stage:** modify
+[Evaluate the requirements](#evaluate-the-requirements) and [Settle differences and share the decision](#settle-differences-and-share-the-decision).
 
-Work with stakeholders to resolve missing information, ambiguity, and conflicts.
-Revisit earlier steps as needed.
+### Fewer assumptions mistaken for decisions
 
-#### Outcomes
+Reduce the chance that someone starts work believing the team settled a question it left open.
 
-##### Time to resolve disagreements
+#### Applies to
 
-**ID:** OUT-010
-
-Minimize the time needed to resolve a disagreement about intended behavior.
-
-### Establish the agreed baseline
-
-**ID:** establish-baseline
-**Stage:** conclude
-
-Make the agreed requirements and remaining assumptions available to the people
-responsible for implementation and verification.
-
-#### Outcomes
-
-##### Baseline retrieval time
-
-**ID:** OUT-011
-
-Minimize the time needed to identify the agreed requirements
-applicable to the proposed change.
+[Draw the boundary](#draw-the-boundary) and [Settle differences and share the decision](#settle-differences-and-share-the-decision).
 
 ## Evidence
 
-This job map and its outcomes are working hypotheses based on the intended
-purpose of dotspec. They have not been validated through interviews or outcome
-research, and the map's completeness has not been established. The proposed
-steps include collaboration and judgment that dotspec may only support.
+The [booking desk exercise](../../docs/cli-handbook/guides/write-a-booking-requirement.md) illustrates the job. The steps and outcomes are hypotheses. Ask a contributor about the last request two people interpreted differently. When did they notice, and what helped them reach agreement?

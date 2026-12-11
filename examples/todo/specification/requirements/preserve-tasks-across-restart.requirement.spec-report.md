@@ -68,9 +68,10 @@ A list that loses track of earlier decisions forces the person to reconstruct th
 
 **Feature**
 
-- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
-- [Finish and resume work](<../features/finish-and-resume-work.feature.spec-report.md>)
-- [Keep track of replies](<../features/keep-track-of-replies.feature.spec-report.md>)
+- [Follow-ups](<../features/follow-ups.feature.spec-report.md>)
+- [Inbox and lists](<../features/inbox-and-lists.feature.spec-report.md>)
+- [Quick capture](<../features/quick-capture.feature.spec-report.md>)
+- [Task completion](<../features/task-completion.feature.spec-report.md>)
 
 **Quality attribute**
 

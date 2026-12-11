@@ -16,7 +16,9 @@ reports.
 
 **Classifies**
 
-- [Read and verify the generated requirements specification](<../../../requirements/read-and-verify-the-generated-requirements-specification.requirement.spec-report.md>)
+- [Distinguish applicable verification results](<../../../requirements/distinguish-applicable-verification-results.requirement.spec-report.md>)
+- [Identify outdated specification reports](<../../../requirements/identify-outdated-specification-reports.requirement.spec-report.md>)
+- [Navigate the generated specification](<../../../requirements/navigate-the-generated-specification.requirement.spec-report.md>)
 - [Repeated inspections produce equivalent reports](<../../../requirements/repeatable-inspection.requirement.spec-report.md>)
 
 **Parent attribute**

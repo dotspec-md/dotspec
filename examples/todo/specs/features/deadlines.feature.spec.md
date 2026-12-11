@@ -1,11 +1,11 @@
 ---
 type: feature-spec
 ---
-# Stay ahead of deadlines
+# Deadlines
 
 ## Description
 
-See what is due, what is overdue and which replies to check first.
+Set due dates and review upcoming and overdue work alongside replies to check.
 
 ## Purpose
 
@@ -18,3 +18,7 @@ The library books and the repair are both due on Friday. Seeing Wednesday’s ca
 - [Set or change a task deadline](../requirements/deadline.requirement.spec.md).
 - [Review dated tasks in order](../requirements/upcoming.requirement.spec.md).
 - [Resurface unfinished work for a fresh decision](../requirements/resurface.requirement.spec.md).
+
+## Supports
+
+[Fewer missed deadlines](../jobs/plan-my-day.job.spec.md#fewer-missed-deadlines).

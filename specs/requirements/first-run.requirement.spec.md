@@ -14,6 +14,10 @@ specifications:
 
 ## Applies to
 
+**Targets:** [Authoring tools](../../internal/guide/specs/authoring-tools.component.spec.md) and [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
+
+### Conditions
+
 First-time contributors using a public standalone installer and a new project directory.
 
 ## Statement
@@ -33,3 +37,7 @@ The [quickstart check](../../scripts/check-release/quickstart.py) runs the websi
 ## Rationale
 
 A visitor following the public quickstart needs instructions that work with the binary they receive even as the repository handbook moves on.
+
+## Supports
+
+[Earlier discovery of missing needs](../jobs/develop-requirements.job.spec.md#earlier-discovery-of-missing-needs).

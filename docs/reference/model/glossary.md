@@ -24,7 +24,7 @@ A behavior-bearing concept described by purpose, abstract state, actions and an 
 
 ## Feature
 
-A recognizable grouping of specified product behavior valued by stakeholders, independent of component structure. Membership does not duplicate or own requirements.
+A product capability or characteristic that stakeholders recognize and value. A feature groups the specifications that describe its behavior independently of component structure. Grouping does not transfer ownership or duplicate the specifications.
 
 [Model reference](index.md#feature)
 
@@ -40,7 +40,7 @@ A recognizable grouping of specified product behavior valued by stakeholders, in
 
 ### Example
 
-[Finish and resume work](../../../examples/todo/specs/features/finish.feature.spec.md) groups the [Work through a list and pick up where I stopped](../../../examples/todo/specs/use-cases/work-through-list.use-case.spec.md) use case.
+[Task search](../../../examples/todo/specs/features/find.feature.spec.md) groups the [Find a task I filed earlier](../../../examples/todo/specs/use-cases/find-task.use-case.spec.md) use case and the [Find tasks across lists](../../../examples/todo/specs/requirements/search.requirement.spec.md) requirement.
 
 ## Job
 

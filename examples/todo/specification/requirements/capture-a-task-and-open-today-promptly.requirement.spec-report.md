@@ -49,6 +49,7 @@ On 2026-12-11 two runs of the [browser procedure](<../../tests/browser_quality.p
 
 **Feature**
 
+- [Quick capture](<../features/quick-capture.feature.spec-report.md>)
 - [Today’s plan](<../features/today-s-plan.feature.spec-report.md>)
 
 **Quality attribute**

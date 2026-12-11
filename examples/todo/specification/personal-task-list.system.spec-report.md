@@ -138,11 +138,12 @@ The owner learns about commitments and replies outside the app. The library sets
 
 ## Features
 
-- [Capture and organize tasks](<features/capture-and-organize-tasks.feature.spec-report.md>) — Put a task down quickly, then give it a name and a home I’ll recognize.
-- [Find a task again](<features/find-a-task-again.feature.spec-report.md>) — Find work by the words I remember, even when I’ve forgotten where I filed it.
-- [Finish and resume work](<features/finish-and-resume-work.feature.spec-report.md>) — Check off work, correct a mistake and pick up a partly finished list after a break.
-- [Keep track of replies](<features/keep-track-of-replies.feature.spec-report.md>) — Remember the answer I need, when to check back and who can act next.
-- [Stay ahead of deadlines](<features/stay-ahead-of-deadlines.feature.spec-report.md>) — See what is due, what is overdue and which replies to check first.
+- [Deadlines](<features/deadlines.feature.spec-report.md>) — Set due dates and review upcoming and overdue work alongside replies to check.
+- [Follow-ups](<features/follow-ups.feature.spec-report.md>) — Record the reply I expect, choose when to check back and see which replies need attention.
+- [Inbox and lists](<features/inbox-and-lists.feature.spec-report.md>) — Review tasks in Inbox, create and rename lists, and move tasks between them without losing progress.
+- [Quick capture](<features/quick-capture.feature.spec-report.md>) — Save a task with just a title from any task view.
+- [Task completion](<features/task-completion.feature.spec-report.md>) — Check off tasks, review completed work and reopen a task checked off by mistake.
+- [Task search](<features/task-search.feature.spec-report.md>) — Find open, waiting and completed tasks across lists by part of their title.
 - [Today’s plan](<features/today-s-plan.feature.spec-report.md>) — Consider appointments, deadlines and replies, then choose what fits the day.
 
 ## Use cases
@@ -199,7 +200,7 @@ The owner learns about commitments and replies outside the app. The library sets
 
 ### Linked
 
-- [Calendar dates accepted for follow-up](<features/keep-track-of-replies.feature.sources.md#calendar-dates-accepted-for-follow-up>)
+- [Calendar dates accepted for follow-up](<features/follow-ups.feature.sources.md#calendar-dates-accepted-for-follow-up>)
 - [Saved follow-up dates across time zones](<quality/durability/durability.quality-attribute.sources.md#saved-follow-up-dates-across-time-zones>)
 
 ## Concepts

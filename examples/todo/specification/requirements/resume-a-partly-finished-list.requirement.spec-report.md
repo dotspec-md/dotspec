@@ -46,7 +46,7 @@ The [form acceptance test](<../../tests/acceptance.py>) returns to Open, Waiting
 
 **Feature**
 
-- [Finish and resume work](<../features/finish-and-resume-work.feature.spec-report.md>)
+- [Task completion](<../features/task-completion.feature.spec-report.md>)
 
 **Refined by**
 

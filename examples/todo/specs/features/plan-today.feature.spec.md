@@ -20,3 +20,7 @@ At breakfast I have two errands and a dentist appointment. I can choose the libr
 - [See appointments alongside today’s choices](../requirements/appointments.requirement.spec.md).
 - [Recognize today’s commitments](../requirements/recognize-plan.requirement.spec.md).
 - [Capture a task and open Today promptly](../requirements/response-time.requirement.spec.md).
+
+## Supports
+
+[Less time deciding what still fits](../jobs/plan-my-day.job.spec.md#less-time-deciding-what-still-fits).

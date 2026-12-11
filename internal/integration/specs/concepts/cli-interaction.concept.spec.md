@@ -3,7 +3,7 @@ type: concept-spec
 id: cli-interaction
 ---
 
-# Command Invocation
+# Command invocation
 
 ## Purpose
 

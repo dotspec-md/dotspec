@@ -38,7 +38,7 @@ At breakfast I may only have time to jot down the errand before I forget it.
 
 **Feature**
 
-- [Capture and organize tasks](<../features/capture-and-organize-tasks.feature.spec-report.md>)
+- [Quick capture](<../features/quick-capture.feature.spec-report.md>)
 
 **Quality attribute**
 

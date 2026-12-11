@@ -33,6 +33,10 @@ of one system.
 
 User task (sea level).
 
+## Trigger
+
+The team needs to express a quality in its own terms before classifying a requirement.
+
 ## Preconditions
 
 The working directory lies inside the system that will own the attributes.
@@ -104,6 +108,10 @@ model and repeats step 1, or omits the model to start from a blank definition.
 At step 2, no system encloses the working directory. Dotspec writes nothing and
 reports how to start one. The contributor selects a directory inside a system
 and repeats step 1.
+
+## Supports
+
+[Describe an acceptable result](../jobs/develop-requirements.job.spec.md#describe-an-acceptable-result). A shared definition gives the team a basis for choosing a measure.
 
 ## Sequence
 

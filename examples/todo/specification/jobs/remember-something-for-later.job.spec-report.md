@@ -70,6 +70,7 @@ Reduce the time between remembering a task and getting back to what I was doing.
 - [Capture a task with just a title](<../requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>)
 - [Correct an invalid entry without losing the draft](<../requirements/correct-an-invalid-entry-without-losing-the-draft.requirement.spec-report.md>)
 - [Identify and change a task by keyboard](<../requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md>)
+- [Quick capture](<../features/quick-capture.feature.spec-report.md>)
 
 #### Applies to
 
@@ -86,6 +87,8 @@ Reduce the chance that an errand slips my mind before I next have a chance to do
 - [Create and rename a list](<../requirements/create-and-rename-a-list.requirement.spec-report.md>)
 - [File a task without losing its progress](<../requirements/file-a-task-without-losing-its-progress.requirement.spec-report.md>)
 - [Find tasks across lists](<../requirements/find-tasks-across-lists.requirement.spec-report.md>)
+- [Inbox and lists](<../features/inbox-and-lists.feature.spec-report.md>)
+- [Task search](<../features/task-search.feature.spec-report.md>)
 
 #### Applies to
 

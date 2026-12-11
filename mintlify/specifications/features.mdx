@@ -5,19 +5,58 @@ sidebarTitle: "Feature"
 
 {/* Generated from docs/cli-handbook/specifications/features.md by mise run generate. */}
 
-What makes several behaviors one feature? Someone with a stake in the product can recognize what those behaviors let them do together. In To-do, **Finish and resume work** lets me pick up the errands I left unfinished yesterday. Saving the parcel would do little good if it disappeared when I closed the list. Showing yesterday’s tasks would give me the wrong answer if the books I crossed off still appeared in Open. [Finish and resume work](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/features/finish.feature.spec.md#groups>).
+**Name the capability. Describe what it enables. Explain why it matters.**
 
-That gives the feature a scope a reader can question. Suppose the team adds a count of open tasks to the same screen. A count of three helps someone judge their workload. They could still have no idea which errand they were working on. If selecting the count brought back their last unfinished errand, that behavior would help them resume it. Sharing a screen tells us where the change lives. Its contribution to the returning person’s task tells us whether it belongs in this feature.
-
-IREB's glossary describes features in terms of stakeholder value and explains why one feature can span several requirements. Paschen and Fuchs give a fleet-management example where searching by vehicle category and searching by location belong together because they help someone find a vehicle. Their table also records the increment in which each ability appears. In dotspec, **Groups** records which specifications describe the benefit. The author can link to the same restart requirement from every feature that relies on it, so a change to the guarantee has one place to be made. [IREB, *Glossary of Requirements Engineering Terminology*, v2.2.0, “Feature”](https://cpre.ireb.org/en/downloads-and-resources/glossary?first-letter=F&tag=cpre-glossary) · [Paschen and Fuchs, “Bridging communication gaps with a Feature Tree” (2015), table 2](https://re-magazine.ireb.org/articles/feature-tree) · [To-do restart guarantee](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/restart.requirement.spec.md#statement>).
+A feature is a capability or characteristic of a product that stakeholders recognize and value. In To-do, **Task search** lets the owner find tasks across lists. At the post office, that means being able to tell which of two parcels still needs mailing.
 
 ## Define a feature
 
-From the owning system or component directory, run `dotspec new feature resume-work`, substituting a slug for your feature. Name the benefit in the title. For **Finish and resume work**, a returning owner should recognize the errand that still needs attention.
+From the owning system or component directory, run `dotspec new feature task-search`, substituting a slug for your feature. Open the file the command prints. Start with a situation in which someone would miss this capability if it disappeared.
 
-Under **Groups**, link to the use cases and requirements that deliver that benefit. Saving the parcel and recovering it tomorrow both contribute. For each candidate, ask what the owner would lose if that behavior disappeared. An open-task count can be useful and still belong to a different feature.
+### Choose a feature name
 
-From the project root, run `dotspec build` and open the feature report in `specification/features/`. Follow the grouped links and try one case that depends on two members at once. [Worked feature](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/features/finish.feature.spec.md#groups>) · [Review a set of requirements](</guides/review-a-set-of-requirements>)
+Use the words someone would look for in the product’s feature list. Prefer a short noun phrase in sentence case. A concrete action such as **Export to CSV** also works when that is what people call the capability. This is an authoring preference. The checker accepts either form.
+
+| Candidate | What it tells the reader | Where it fits |
+| --- | --- | --- |
+| Remember something for later | What I need to accomplish, even with a paper list | [Job](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/jobs/remember-for-later.job.spec.md>) |
+| Fewer forgotten tasks | How I judge success | [Desired outcome](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/jobs/remember-for-later.job.spec.md#fewer-forgotten-tasks>) |
+| Task search | What the product offers | [Feature](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/features/find.feature.spec.md>) |
+| Find a task I filed earlier | What I set out to do with the product on this occasion | [Use case](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/use-cases/find-task.use-case.spec.md>) |
+| Find tasks across lists | Which matches the product must return | [Requirement](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/search.requirement.spec.md#statement>) |
+
+**Task management** could cover almost the entire app. **Search box** names one way to enter a query. **Task search** tells the owner where to look and still fits if the team adds filters or replaces the search box. The title leaves room for the purpose to explain why finding a task matters.
+
+### Write the feature
+
+| Part | What to record | Example for Task search |
+| --- | --- | --- |
+| Description | What someone can do. Make the first sentence useful beside the name in the system report. | Find open, waiting and completed tasks across lists by part of their title. |
+| Purpose | Why someone values that ability in a particular situation. | I can check which parcel still needs mailing even when I forget where I filed the task. |
+| Groups | Link the specifications that together deliver the capability. | The search use case, the matching requirement and the requirement for distinguishing tasks by keyboard. |
+| Supports | Link the goal, job, step or outcome the feature serves. | [Fewer forgotten tasks](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/jobs/remember-for-later.job.spec.md#fewer-forgotten-tasks>) and [Less reconstruction](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/jobs/pick-up-work.job.spec.md#less-reconstruction>). |
+
+Open the [Task search source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/features/find.feature.spec.md>) to see the Markdown. Follow **Groups** to ask what the product owes the user. Follow **Supports** to ask why the team offers it. Keep the exact matching rules in the requirement so every feature that relies on them can link to the same decision.
+
+### Decide what belongs together
+
+Ask what the user would lose if you removed one behavior. If two results both say “Mail parcel”, a keyboard user needs to tell which task each Complete button affects. That is why Task search includes the keyboard requirement. A count of open tasks on the same screen would answer a separate question about how much work remains.
+
+Consider splitting a feature when each part is valuable on its own. **Quick capture** lets me jot down an errand with just a title. **Inbox and lists** lets me sort my errands later. Both rely on [Preserve tasks across restart](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/restart.requirement.spec.md>). A feature groups specifications without taking ownership of them.
+
+### Review the feature list
+
+Run `dotspec build` and `dotspec check` from the project root. Open **Features** in the [system report](</examples/todo/personal-task-list#features>).
+
+1. Read just the titles. Can a stakeholder pick where to look for each capability?
+2. Compare neighboring entries. If two names seem interchangeable, explain which behavior belongs to each. If one covers most of the list, narrow it or reconsider the grouping.
+3. Open a feature and follow two grouped links. Try a case that needs both behaviors. Can you tell what the user should experience? [Review a set of requirements](</guides/review-a-set-of-requirements>)
+
+## Why these conventions?
+
+[IREB’s CPRE glossary, “Feature”](https://cpre.ireb.org/en/downloads-and-resources/glossary?first-letter=F&tag=cpre-glossary) grounds features in stakeholder value. [Paschen and Fuchs, table 2](https://re-magazine.ireb.org/articles/feature-tree) show fleet management evolving from separate searches by category and place to a combined search. A feature can keep its identity across releases. In dotspec, **Groups** records membership independently of release plans and component boundaries.
+
+[ReqView’s example, §2.4.2](https://www.reqview.com/papers/ReqView-Example_User_Stories_Specification_Document.pdf#page=3) names the Traceability Browser separately from the reviewer’s reason for using it. [Wiegers and Hokanson, practice 6, table 3.2](https://www.informit.com/articles/article.aspx?p=3172445) use action verbs for use-case goals. The noun preference helps distinguish adjacent feature and use-case lists in dotspec. [Productboard’s naming guidance](https://support.productboard.com/hc/en-us/articles/360056347054-Naming-and-defining-feature-ideas) explains when an action communicates more clearly than an abstract noun.
 
 ## Format reference
 
@@ -27,7 +66,7 @@ From the project root, run `dotspec build` and open the feature report in `speci
 | Required frontmatter | `type: feature-spec` |
 | Optional frontmatter keys | `id`, `specifications`, `verification` |
 | Title | One nonempty level-one heading before the sections |
-| Level-two headings from `dotspec new feature` | `Description`, `Groups` |
-| Other recognized level-two headings | `Adopts`, `Authority`, `Derived from`, `Evidence`, `Open questions`, `Overview`, `Purpose`, `Related specifications`, `Relies on`, `Specification system`, `Supports` |
+| Level-two headings from `dotspec new feature` | `Description`, `Purpose`, `Groups`, `Supports` |
+| Other recognized level-two headings | `Adopts`, `Authority`, `Derived from`, `Evidence`, `Open questions`, `Overview`, `Related specifications`, `Relies on`, `Specification system` |
 
 All level-two headings are optional for parsing. Run `dotspec check` for advice about missing content.

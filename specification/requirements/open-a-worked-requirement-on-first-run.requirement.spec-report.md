@@ -13,6 +13,10 @@ A contributor on macOS, Linux or Windows must be able to install the native CLI 
 
 ## Applies to
 
+**Targets:** [Authoring tools](<../components/authoring-tools/authoring-tools.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+
+### Conditions
+
 First-time contributors using a public standalone installer and a new project directory.
 
 ## Criterion
@@ -29,6 +33,10 @@ The [quickstart check](<../../scripts/check-release/quickstart.py>) runs the web
 
 A visitor following the public quickstart needs instructions that work with the binary they receive even as the repository handbook moves on.
 
+## Supports
+
+[Earlier discovery of missing needs](<../jobs/develop-requirements.job.spec-report.md#earlier-discovery-of-missing-needs>).
+
 ## Requirements
 
 ### Linked
@@ -40,6 +48,10 @@ A visitor following the public quickstart needs instructions that work with the 
 - [Published quickstart](<../../scripts/check-release/quickstart.py#L33>)
 
 ## Related specifications
+
+**Feature**
+
+- [Authoring handbook](<../features/authoring-handbook.feature.spec-report.md>)
 
 **Quality attribute**
 

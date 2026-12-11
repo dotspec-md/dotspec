@@ -14,6 +14,10 @@ of terminal styling.
 
 ## Applies to
 
+**Targets:** [Command line adapter](<../components/command-line-adapter/command-line-adapter.component.spec-report.md>).
+
+### Conditions
+
 Human-readable reports from project-wide and focused specification checks.
 
 ## Criterion
@@ -25,14 +29,22 @@ defined by the [check report contract](<../../docs/reference/inspection.md#check
 
 Contributors need to distinguish diagnostic severities when reading plain-text
 logs or using tools that do not convey color. This criterion addresses that
-specific need; it does not establish overall accessibility.
+specific need. Other accessibility concerns require separate checks.
+
+## Supports
+
+[Less time finding affected decisions](<../jobs/manage-requirements.job.spec-report.md#less-time-finding-affected-decisions>).
 
 ## Related specifications
 
-[Specification Inspection](<../concepts/specification-inspection.concept.spec-report.md>)
+[Specification inspection](<../concepts/specification-inspection.concept.spec-report.md>)
 describes the report and inspection behavior. The
 [check report contract](<../../docs/reference/inspection.md#check-specifications>) defines the
 supported severity values and report structure.
+
+**Feature**
+
+- [Specification checks](<../features/specification-checks.feature.spec-report.md>)
 
 **Quality attribute**
 

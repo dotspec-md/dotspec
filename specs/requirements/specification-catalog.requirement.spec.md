@@ -4,27 +4,38 @@ quality_attributes: [usability]
 verification:
   - name: Catalog a suite and resolve its declarations
     source: ../../internal/integration/testdata/catalog.txtar
+  - name: Publish native sources under their declared categories
+    source: ../../internal/specdoc/catalog_test.go#TestNativeSpecificationCategories
 ---
-# Find the governing source of a product decision
 
-## Statement
-
-An author must be able to specify behavior in Markdown or name the source that governs it in its native form. A declaration on the relevant subject gives the source a name, states what it defines and addresses a file or an exact definition. One declaration may cover a suite of requirements. Other subjects can cite the declaration or a native definition. An author can associate verification procedures with either form of specification. Contextual links supply examples and explanation.
+# Identify the governing source of a decision
 
 ## Applies to
 
-Specification frontmatter, inspection, source inventory, snapshot export and generated specifications.
+**Targets:** [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
+
+### Conditions
+
+Published Markdown subjects and native sources declared under `specifications`. A declaration names what the source defines and addresses a file or an exact definition.
+
+## Statement
+
+Readers must be able to reach the decision from the declaring subject and from the applicable directory, whether it lives in authored Markdown or a native contract, model or executable suite.
 
 ## Criterion
 
-A reader can explain the promised behavior from the declaring subject’s Markdown and follow its link to the native source that governs the decision. When a particular definition governs the decision, the link identifies that definition.
+From a feature and the system’s Requirements directory, reach the suite it declares. From its inventory entry, find the declaration. Adding a case inside the same suite requires no Markdown edit. Where the author names a particular definition, follow the link to that definition.
 
-From a feature and the requirements index a reader can reach its named executable suite. From the suite's inventory entry a reader can locate the feature that declared it. Adding another governing case in the suite requires no Markdown edit. Renaming a cited scenario produces a finding at the referring occurrence. A report distinguishes a procedure from an observation and can show a run of the suite itself for the recorded revision and conditions.
-
-A passing bounded model check supports a claim about the model at the recorded revision, within the checked bounds and conditions. A claim that the running implementation conforms to that model requires evidence connecting the implementation to the model.
-
-A whole-project check identifies candidate artifacts using recognized formats and project-selected patterns. The declaration establishes authority. Inspection establishes addressability within the supported formats. The snapshot preserves the declaration, its owner and source, verification procedures and contextual references.
+The outermost system’s Specifications index includes both forms. Each populated category lists ordinary subjects first, then a **Linked** group of declarations in alphabetical order, even when declarations are the only members. On the owner’s report the link opens the native source. Elsewhere in scope it opens the owner’s declaration entry, which links to the definition and its category. Changing a procedure leaves that entry’s address intact.
 
 ## Rationale
 
-Maintaining the same decision in prose and in executable cases creates two places to edit and review. Naming the governing source lets a reader find it from the product specification while the team changes each decision in one place.
+The booking rule can change in one place while several features continue to rely on it.
+
+## Supports
+
+[Less time finding the governing source](../jobs/interpret-requirements.job.spec.md#less-time-finding-the-governing-source) and [Fewer accidental constraints](../jobs/interpret-requirements.job.spec.md#fewer-accidental-constraints).
+
+## Related specifications
+
+[Governing source](../concepts/governing-source.concept.spec.md) explains the author’s choice. [Reference roles](reference-roles.requirement.spec.md) distinguishes a declaration from an example or a check.

@@ -99,10 +99,18 @@
   {
     "topic": "feature",
     "title": "Features",
-    "description": "Group the behaviors that together deliver a benefit a stakeholder can recognize.",
+    "synonyms": [
+      "features",
+      "feature names",
+      "naming features"
+    ],
+    "description": "Name a capability stakeholders recognize, explain its value and group the behaviors that deliver it.",
     "pages": [
       {
         "page": "docs/cli-handbook/specifications/features.md"
+      },
+      {
+        "page": "examples/todo/specs/features/find.feature.spec.md"
       }
     ],
     "authoring_section": "define-a-feature"

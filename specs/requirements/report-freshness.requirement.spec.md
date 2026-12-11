@@ -1,0 +1,41 @@
+---
+type: requirement-spec
+quality_attributes: [repeatability, source-preservation]
+verification:
+  - name: Detect missing and misdirected content
+    source: ../../internal/specdoc/files_test.go#TestCheckRenderedSourceAndRoutes
+  - name: Preserve authored documents
+    source: ../../internal/specdoc/files_test.go#TestWritePreservesAuthoredFiles
+  - name: State exactly which checks ran
+    source: ../../internal/cli/check_test.go#TestCheckTextStatesGeneratedSpecificationScope
+  - name: Follow published routes and detect regressions
+    source: ../../scripts/check-example/check.py
+---
+
+# Identify outdated specification reports
+
+## Applies to
+
+**Targets:** [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
+
+### Conditions
+
+Whole-project checks and builds with reporting enabled. A focused or subtree check excludes generated output.
+
+## Statement
+
+Compare the generated specification with the expected output from the current sources without changing files during a check. Report drift separately from an inspection that could not finish.
+
+## Criterion
+
+Alter an authored condition, remove a report link, move a member to the wrong directory or change a displayed observation. A project check identifies drift in each case. Rebuild to restore the expected output and retire obsolete generated pages, including a generated root `SPEC.md`. Preserve authored files, including an authored `SPEC.md`. Identical inputs produce identical files on a second build.
+
+If source errors prevent planning, leave the last publication in place. Distinguish checked, blocked, out-of-scope and incomplete inspections as defined by [the check contract](../../docs/reference/inspection.md#check-the-generated-requirements-specification). A completed comparison can still find stale pages.
+
+## Rationale
+
+A reviewer who reads an earlier rule could accept a change the team has since ruled out.
+
+## Supports
+
+[Less work based on superseded decisions](../jobs/manage-requirements.job.spec.md#less-work-based-on-superseded-decisions).

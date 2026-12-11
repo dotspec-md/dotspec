@@ -1,86 +1,47 @@
 ---
 type: requirement-spec
 quality_attributes: [usability, repeatability]
+verification:
+  - name: Follow a promise from feature and system indexes
+    source: ../../scripts/check-example/check.py
+  - name: Check rendered source attribution and routes
+    source: ../../internal/specdoc/files_test.go#TestCheckRenderedSourceAndRoutes
+  - name: Generate a specification with multiple roots
+    source: ../../internal/cli/build_test.go#TestGeneratedSpecificationMultipleRoots
+  - name: Read a reference-only catalog
+    source: ../../internal/cli/product_test.go#TestReferenceOnlyCatalog
 ---
-# Read and verify the generated requirements specification
+
+# Navigate the generated specification
 
 ## Applies to
 
-Whole-project builds and checks for projects declared with `dotspec.yaml`. The generated specification is enabled by default. A project can opt out by setting `build.enabled` to `false`.
+**Targets:** [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
+
+### Conditions
+
+Whole-project builds with reporting enabled. The default is enabled. A project can opt out with `build.enabled` set to `false`.
 
 ## Statement
 
-For a project with one root system and the generated specification enabled, contributors must be able to generate a deterministic Markdown requirements specification and check its fidelity, navigation, and freshness with the project-wide check. A reader must be able to reach each authored promise in scope, read its qualifications, follow its declared relationships and supporting references, and locate the editable source.
-
-The overview explains the system in the project’s own terms. An index gives readers enough context to choose a subject. At a requirement’s canonical page or passage, readers can read its statement, conditions, and acceptance criteria together and follow its declared governing source and verification procedures. Related pages introduce the promise in the author’s terms and link directly to its full detail.
+Publish a deterministic Markdown specification with one entry point. A reader must be able to reach every generated page, choose a subject from its authored preview and open the same promise through any directory that includes it.
 
 ## Criterion
 
-Build names the system report at `specification/<name>.system.spec-report.md` as the entry point. A project with multiple root systems, external-system specifications or only a reference catalog starts at `specification/README.md`. Every generated page is reachable from the entry point. Build retires a generated root `SPEC.md` and preserves an authored one. By default the project's agent instructions include a “System specification” section. It links to the entry point and directs agents to the relevant requirement, its governing source and any verification procedures. The section explains where to record behavior changes, how to rebuild and check edited specifications from the project root, and how to open the offline authoring handbook. The manifest can select specific instruction files or disable the pointer. Build refreshes only the marked section, preserves symlinks and authored instructions, and removes obsolete blocks. Check reports pending changes without writing. Each system and component report uses the basename of its named source with `.spec.md` changed to `.spec-report.md`. Standalone collection indexes sit beside the report and use plural names such as `goals.md` or `assumptions.md`. An index entry links to the subject and includes its authored goal, statement, or description when available. Empty collections produce no index. From the system report, reach the same promise through its feature and through the system’s requirements index. Both routes lead to its canonical page or passage. The statement, conditions and criterion agree with the authored text. Editing a condition only in the generated spec or removing the feature link produces a check finding. A second build over identical inputs produces identical files.
+For one named root system, announce `specification/<name>.system.spec-report.md`. For multiple root systems, external-system specifications or a reference-only catalog, announce `specification/README.md`. System and component reports replace the source suffix `.spec.md` with `.spec-report.md`. Standalone collections sit beside the owner’s report and use plural names such as `goals.md`. Omit empty indexes.
 
-System and component reports open with their subject name and authored description. When authored, Overview follows Purpose on system, component and feature reports. Readers can expand On this page for the populated body sections in reading order, or Browse specifications for an alphabetical list of collections that require a separate browsing destination. Both panels start collapsed. Authored stakeholder needs stay in the body.
+Open the same requirement from its feature and the system’s Requirements directory. Both routes arrive at its canonical page or passage. Breadcrumbs on subjects and collections lead through the owners in order. The final subject breadcrumb opens its collection, using the relevant section when it lives on a system or component page. Collection citations follow the same rule.
 
-Every generated directory for choosing a dotspec subject lists those subjects alphabetically within their specification type. Each entry links the title to its canonical detail report and includes a short excerpt of its authored preview when available. An ellipsis marks shortened wording. A title alone suffices when the preview is absent. This applies to inline directories on system and component reports, standalone indexes and directories on other subject reports.
-
-A system directory includes specifications in its system and component hierarchy, stopping at a separately specified subsystem. A component directory covers its own component hierarchy. Explicit applicability also establishes membership. A specification reached through multiple paths appears once. Distinct specifications with the same title have separate entries, with stable ordering. Ownership, applicability and refinement are explained on the relevant subject reports. Authored citations, evidence and diagrams stay with the subject or passage they explain.
-
-The system’s On this page groups links in body order. Intent covers Purpose, Overview, Goals, Domain responsibilities, Stakeholders and Jobs. Context covers Scope, Domains, Environment, Assumptions, Constraints and Rules. Behavior covers Features and Use cases. Quality Attributes and Requirements each have a direct link on its own line. Design covers Concepts, Synchronizations and Architecture. Each populated group has a plain label above a row of links that can wrap. Empty groups are omitted. The labels appear only in navigation. Additional populated top-level sections follow as direct links.
-
-System reports present populated Rules, Jobs, Requirements and Use cases directories as sections. A collection with a home on a system or component report uses that section as the destination for member breadcrumbs and collection citations. Standalone indexes provide the same direct member links. For To-do, the system’s Requirements section includes the component-owned Acknowledge after commit alongside the system’s behavioral and quality requirements, ordered by title. Task application also leads to Acknowledge after commit. The restart report identifies the promise it refines.
-
-The Domains section presents a system’s assessments in source order. Each heading links to the independent domain and gives the role for this system, including Unassessed when omitted. Readers see the business activity, rationale and the assessing system’s own responsibilities as prose. Assessment links use the rendered heading’s native Markdown fragment. A responsibility shared across assessments has one full-text home and the others link to it. The canonical domain report includes its optional glossary and links to the systems and components doing the work across the selected project. Other specifications can cite a domain or term without declaring a responsibility. The [dispatch example](../../internal/integration/testdata/domain-strategy.txtar) exercises independent assessments and explicit links.
-
-Architecture shows immediate parts inside a labeled boundary and identifies declared external interaction partners. When both endpoints are visible, the diagram connects direct peers that explicitly interact. A reciprocal interaction appears once. A part’s Contracts link to an interface declaration in the diagram produces a contract edge. A mention elsewhere in prose carries no such claim. When both are present, separate structure and context diagrams explain decomposition and interactions. Subsystems, Components and Interfaces each have a directory when populated. In the Components and Subsystems listings, each part’s description is followed by its explicitly declared domain responsibilities, when present. Each domain link carries the role assessed by the reporting system, or Unassessed when that system has no role for the domain. A subsystem’s report shows the contributions of its own parts. The diagrams show structure and interactions without strategic annotations. Interface details identify the subject that provides or requires the interface. Authored component Architecture content leads the view.
-
-Between Stakeholders and Architecture, the system report presents Scope, Domains, Environment, Assumptions and Constraints in that order as populated. Scope presents the authored scope text followed by an Out of scope subsection for explicit exclusions. When exclusions are the only boundary content, Scope opens directly with that subsection. When both fields are empty, the report omits Scope. On this page links once to each visible top-level section. Citations to exclusions lead directly to Out of scope, and local subheadings retain their hierarchy within each passage.
-
-System and component reports present Concepts and Synchronizations as separate directories. Concepts includes definitions declared in scope and external definitions referenced by scoped uses, and nests each named use beneath its definition, introduced by a Uses label at the end of the definition’s entry. External definitions without a local report retain their authored destination. A use awaiting a definition appears in Concepts by its own title and is marked as having no definition. A concept report lists its named uses under Used as. Each use report's breadcrumb returns to Concepts, and the report identifies its resolved definition under Uses.
-
-The system report has one Quality Attributes section when attributes are declared. Each attribute appears once, including an attribute with multiple parents. Its page links to parent and child attributes and classified requirements. A footer link opens the quality model catalog when present.
-
-System and component reports introduce named goals and assumptions
-with a linked title and an authored statement preview when available. Each link
-opens the exact entry in the owner's collection. On system reports these entry links provide access to the detail page. Readers can follow a relationship
-in either direction from the passages it connects. The detail entry keeps its
-qualifications and supporting references together. A citation in prose leads
-back to the citing passage through a “Referenced by” link. Collection entries come from declared members.
-The report selects authored fields, and inspection identifies misplaced collection prose and unrecognized sections at their source locations. The component’s
-requirements index lists each explicitly applicable requirement once. Its report
-keeps authored citations beside the responsibilities they explain.
-
-Across subject reports, body sections describe the project using authored content,
-specific subjects, or declared relationships. Collection links that only serve
-navigation belong in the section map or page navigation. Definitions of dotspec
-categories belong in the handbook.
-
-A reader can look up a term from an inline or imported glossary and follow it
-to its defining heading. The topic index links to native Markdown headings. A term’s definition leads into a single line with its plain topic labels, model reference when supplied, and the source link when this is the first term from its file. When two
-contexts define the same word, each entry names its context. A relationship
-between terms links in both reading directions, with the original statement
-and examples available in the declaring entry.
-
-When any subject in the project records an open question, the root system’s
-section map links to `specification/open-questions.md`. Each entry shows the
-authored question, names its subject and links to the passage where it appears.
-Resolving the last question removes the index and its navigation link on rebuild.
-
-The outermost system’s Specifications index includes authored Markdown subjects and declared native specifications. On each subject report, the category named by `defines` lists its ordinary dotspec subjects first. When the category contains declarations from `specifications:`, a **Linked** subheading lists them alphabetically by authored name as plain bullet links. A category containing only declarations still shows **Linked**. Contextual references stay in their authored passages. On the declaring report each bullet opens the native file or definition. In-scope reports link to an individual entry in the owner’s declaration index, whose address is independent of verification. Each entry links to the governing definition and its owning category. A report shows **Verification** only for procedures or recorded observations. A subject-level procedure appears by name. A linked specification and its single procedure share one bullet, while multiple procedures are nested beneath the specification. Observations appear beside the procedure they concern. A missing-result message identifies the explicitly selected revision and appears only when no observation matches its assessment context. Project-wide checks verify list membership, placement and navigation.
-
-Each subject report identifies its authored file and heading once in the YAML
-`source` field using a URI relative to the report. This field supplies the
-source attribution for the page and its passages.
-Each authored subject report ends with one **View source** link in the footer that opens that exact heading. This footer covers all embedded declarations and passages from its file. Each embedded declaration records its exact authored heading in its report metadata.
-On every report or index, the first full passage from each additional authored file introduces one visible source link. Headings within the same resolved file share that link. Linked previews lead to their subject reports. Authored citations, evidence and relationship links remain beside the content they support.
-Above each subject or collection title, the breadcrumb links to its owners in order. A subject’s final breadcrumb opens its collection. The root system is the starting point.
-A use case with multiple extensions links to each named extension under Extensions. Concepts and quality models provide the same navigation for their named actions and attributes.
-Readers can follow supporting references beside the content they supply.
-The project check identifies duplicate page claims and missing or misdirected
-source metadata.
-
-## Evidence
-
-Checks for this requirement include [To-do reader journey and regression probes](../../scripts/check-example/check.py), [generated specification guide](../../docs/reference/generated-specification.md).
+Offer links to each named extension of a use case with several extensions. Provide the same navigation for concept actions and quality model attributes.
 
 ## Rationale
 
-Reviewers can inspect product intent in Git and follow a promise to its context and evidence without learning the repository layout.
+The clerk starts with a feature. An implementer may know only the promise. Both need the same decision.
+
+## Supports
+
+[Less time finding the governing source](../jobs/interpret-requirements.job.spec.md#less-time-finding-the-governing-source) and [Fewer missed obligations](../jobs/interpret-requirements.job.spec.md#fewer-missed-obligations).
+
+## Related specifications
+
+[Reading order](report-layout.requirement.spec.md), [directory membership](report-directories.requirement.spec.md), [preserved meaning](preserve-meaning.requirement.spec.md) and [source links](editable-sources.requirement.spec.md) govern the pages along the way. A [project check](report-freshness.requirement.spec.md) detects drift.

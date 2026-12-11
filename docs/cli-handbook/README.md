@@ -50,9 +50,10 @@ Map a functional job and its success criteria, investigate switching, and connec
 
 ### Features
 
-Group the behaviors that together deliver a benefit a stakeholder can recognize. Run `dotspec docs feature`.
+Name a capability stakeholders recognize, explain its value and group the behaviors that deliver it. Run `dotspec docs feature`.
 
 - [Features](specifications/features.md) (Specification)
+- [Task search](../../examples/todo/specs/features/find.feature.spec.md) (Example)
 
 ### Rules
 

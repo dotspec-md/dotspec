@@ -2,183 +2,68 @@
 type: job-spec
 id: manage-requirements
 ---
-
-# Manage Requirements
+# Change a product without losing existing commitments
 
 ## Job
 
-Keep an agreed requirements set aligned with a proposed product change, from
-identifying the change's implications to communicating an updated baseline.
+Identify what a proposal affects and agree with the people who rely on the product about which promises to revise and which to keep.
 
 ## Performer
 
-The person responsible for maintaining the requirements, working with
-stakeholders, implementers, and reviewers affected by the change.
+A [contributor](../dotspec.system.spec.md#contributor) responsible for keeping the product’s commitments current.
 
 ## Situation
 
-The product, its implementation, or stakeholder needs are changing.
+The hotel wants the desk to offer to check another room when it declines a request. Someone suggests reusing the process for moving a guest to a different room. That process can release a reservation. Whose room would it release here?
 
-## Motivation
+## Supports
 
-I want to understand which requirements are affected and keep them consistent
-and current.
-
-## Intended progress
-
-The team can make changes while preserving its commitments and continue
-to trust the requirements.
-
-## Outcomes
-
-### Preservation of applicable commitments
-
-**ID:** OUT-001
-
-Minimize the likelihood that a product change violates a
-commitment that remains applicable.
-
-### Time to align requirements
-
-**ID:** OUT-002
-
-Minimize the time needed to bring the agreed requirements into
-alignment with an approved product change.
+[Preserve commitments through change](../dotspec.system.spec.md#preserve-commitments-through-change).
 
 ## Steps
 
-### Determine the change to assess
+### Establish what holds today
 
-**ID:** determine-change
-**Stage:** define
+Find the current policy for declining a request, who depends on it and the reason for protecting the confirmed reservation. Check that the policy applies to the version we are changing.
 
-Establish what is changing and the decisions needed about existing requirements.
+### Follow the consequences
 
-#### Outcomes
+Identify the other situations that rely on that policy. Compare a second guest asking for a room with the original guest asking to move. Find out who can authorize a release in each case.
 
-##### Agreement on the intended change
+### Decide what changes
 
-**ID:** OUT-003
+Review the proposal with the clerk. Offering to look for another room changes the response to the second guest. The first guest keeps the original reservation. If we replace the booking software, both commitments still apply.
 
-Minimize the likelihood of assessing a different change from the
-one stakeholders intend.
+### Bring the affected work into agreement
 
-### Locate affected requirements
+Revise the decision where it is made. Check the other instructions and examples that rely on it. Make the revised agreement and any unresolved effects available to implementers and reviewers.
 
-**ID:** locate-requirements
-**Stage:** locate
+## Outcomes
 
-Identify relevant requirements, commitments, rationale, and supporting evidence.
+### Less time finding affected decisions
 
-#### Outcomes
+Reduce the time it takes to locate the current commitments that a proposed change could affect.
 
-##### Discovery of affected requirements
+#### Applies to
 
-**ID:** OUT-004
+[Establish what holds today](#establish-what-holds-today) and [Follow the consequences](#follow-the-consequences).
 
-Minimize the time needed to find requirements affected by a proposed change.
+### Fewer overlooked dependencies
 
-### Assemble the change context
+Reduce the chance that a change breaks a promise in another situation that relies on the same decision.
 
-**ID:** assemble-context
-**Stage:** prepare
+#### Applies to
 
-Bring together the current baseline, proposed change, dependencies, and open questions.
+[Follow the consequences](#follow-the-consequences) and [Decide what changes](#decide-what-changes).
 
-#### Outcomes
+### Less work based on superseded decisions
 
-##### Use of the current baseline
+Reduce the chance that someone implements or reviews the change using an agreement the team has replaced.
 
-**ID:** OUT-005
+#### Applies to
 
-Minimize the likelihood of assessing impact using an outdated baseline.
-
-### Confirm applicable commitments
-
-**ID:** confirm-commitments
-**Stage:** confirm
-
-Establish which commitments remain applicable and who must participate in decisions.
-
-#### Outcomes
-
-##### Participation in change decisions
-
-**ID:** OUT-006
-
-Minimize the likelihood that an affected stakeholder is omitted
-from a decision about changing a commitment.
-
-### Assess impact and update requirements
-
-**ID:** update-requirements
-**Stage:** execute
-
-Determine how the change affects the requirements and propose the necessary revisions.
-
-#### Outcomes
-
-##### Detection of affected dependencies
-
-**ID:** OUT-007
-
-Minimize the likelihood of overlooking a dependency affected by
-a requirements revision.
-
-### Check alignment
-
-**ID:** check-alignment
-**Stage:** monitor
-
-Evaluate whether the revised set is internally consistent and reflects the
-agreed product change.
-
-#### Outcomes
-
-##### Consistency with existing commitments
-
-**ID:** OUT-008
-
-Minimize the likelihood that the revised requirements conflict
-with commitments that remain applicable.
-
-### Resolve discrepancies
-
-**ID:** resolve-discrepancies
-**Stage:** modify
-
-Resolve inconsistencies and open questions with the relevant stakeholders,
-revisiting the impact assessment when needed.
-
-#### Outcomes
-
-##### Time to resolve discrepancies
-
-**ID:** OUT-009
-
-Minimize the time needed to resolve a discrepancy between the
-agreed change and the revised requirements.
-
-### Communicate the updated baseline
-
-**ID:** communicate-baseline
-**Stage:** conclude
-
-Make the updated requirements, decisions, and remaining assumptions available
-to the affected people.
-
-#### Outcomes
-
-##### Use of the revised requirements
-
-**ID:** OUT-010
-
-Minimize the likelihood that affected people continue to use
-superseded requirements after the change is agreed.
+[Bring the affected work into agreement](#bring-the-affected-work-into-agreement).
 
 ## Evidence
 
-The map and outcomes are working hypotheses based on dotspec's
-intended purpose. No interview or outcome research has validated them yet.
-The map's completeness has not been established. It includes decisions and
-collaboration performed outside the CLI.
+The [proposed offer](../../docs/cli-handbook/guides/build-your-first-specification.md#change-the-promise) is a worked example. The risk of releasing a reservation is hypothetical. Ask a maintainer about the last change that surprised another team. Which earlier decision mattered, and how did they find it?

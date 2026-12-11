@@ -9,13 +9,12 @@ generated_by: dotspec
 - [Acknowledge after commit](<components/task-application/requirements/acknowledge-after-commit.requirement.spec-report.md>) *(Requirements)*
 - [Adjust my plan when the day changes](<use-cases/adjust-my-plan-when-the-day-changes.use-case.spec-report.md>) *(Use cases)*
 - [Appointment reader](<components/appointment-reader/appointment-reader.component.spec-report.md>) *(Components)*
-- [Calendar dates accepted for follow-up](<features/keep-track-of-replies.feature.sources.md#calendar-dates-accepted-for-follow-up>) *(Keep track of replies)*
+- [Calendar dates accepted for follow-up](<features/follow-ups.feature.sources.md#calendar-dates-accepted-for-follow-up>) *(Follow-ups)*
 - [Calendar export format](<personal-task-list.system.sources.md#calendar-export-format>) *(Personal task list)*
 - [Calendaring](<domains/calendaring.domain.spec-report.md>) *(Domains)*
 - [Capture a task and open Today promptly](<requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>) *(Requirements)*
 - [Capture a task before I forget](<use-cases/capture-a-task-before-i-forget.use-case.spec-report.md>) *(Use cases)*
 - [Capture a task with just a title](<requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>) *(Requirements)*
-- [Capture and organize tasks](<features/capture-and-organize-tasks.feature.spec-report.md>) *(Features)*
 - [Check for a reply from the chosen follow-up day onward](<rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.spec-report.md>) *(Rules)*
 - [Choose and revise today’s tasks](<requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>) *(Requirements)*
 - [Correct an invalid entry without losing the draft](<requirements/correct-an-invalid-entry-without-losing-the-draft.requirement.spec-report.md>) *(Requirements)*
@@ -24,29 +23,30 @@ generated_by: dotspec
 - [Daily planning](<domains/daily-planning.domain.spec-report.md>) *(Domains)*
 - [Day plan](<concepts/day-plan.concept.spec-report.md>) *(Concepts)*
 - [Deadline](<concepts/deadline.concept.spec-report.md>) *(Concepts)*
+- [Deadlines](<features/deadlines.feature.spec-report.md>) *(Features)*
 - [Decide what I can get done today](<jobs/decide-what-i-can-get-done-today.job.spec-report.md>) *(Jobs)*
 - [Decide what to do about an overdue task](<use-cases/decide-what-to-do-about-an-overdue-task.use-case.spec-report.md>) *(Use cases)*
 - [Distinguish an empty day from an unavailable calendar](<components/appointment-reader/requirements/distinguish-an-empty-day-from-an-unavailable-calendar.requirement.spec-report.md>) *(Requirements)*
 - [Durability](<quality/durability/durability.quality-attribute.spec-report.md>) *(Quality attributes)*
 - [Fault tolerance](<quality/fault-tolerance/fault-tolerance.quality-attribute.spec-report.md>) *(Quality attributes)*
 - [File a task without losing its progress](<requirements/file-a-task-without-losing-its-progress.requirement.spec-report.md>) *(Requirements)*
-- [Find a task again](<features/find-a-task-again.feature.spec-report.md>) *(Features)*
 - [Find a task I filed earlier](<use-cases/find-a-task-i-filed-earlier.use-case.spec-report.md>) *(Use cases)*
 - [Find tasks across lists](<requirements/find-tasks-across-lists.requirement.spec-report.md>) *(Requirements)*
-- [Finish and resume work](<features/finish-and-resume-work.feature.spec-report.md>) *(Features)*
 - [Follow up on an expected reply](<use-cases/follow-up-on-an-expected-reply.use-case.spec-report.md>) *(Use cases)*
 - [Follow-up](<concepts/follow-up.concept.spec-report.md>) *(Concepts)*
 - [Follow-up decision table](<rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.sources.md#follow-up-decision-table>) *(Check for a reply from the chosen follow-up day onward)*
+- [Follow-ups](<features/follow-ups.feature.spec-report.md>) *(Features)*
 - [Identify and change a task by keyboard](<requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md>) *(Requirements)*
+- [Inbox and lists](<features/inbox-and-lists.feature.spec-report.md>) *(Features)*
 - [Keep a task’s identity and progress when filing](<components/task-lists/requirements/keep-a-task-s-identity-and-progress-when-filing.requirement.spec-report.md>) *(Requirements)*
 - [Keep completed tasks until the owner removes them](<rules/keep-completed-tasks-until-the-owner-removes-them.rule.spec-report.md>) *(Rules)*
-- [Keep track of replies](<features/keep-track-of-replies.feature.spec-report.md>) *(Features)*
 - [Offer each candidate once](<components/daily-planner/requirements/offer-each-candidate-once.requirement.spec-report.md>) *(Requirements)*
 - [Organize a list](<use-cases/organize-a-list.use-case.spec-report.md>) *(Use cases)*
 - [Personal task list](<personal-task-list.system.spec-report.md>) *(Systems)*
 - [Pick up where I left off](<jobs/pick-up-where-i-left-off.job.spec-report.md>) *(Jobs)*
 - [Plan my day](<use-cases/plan-my-day.use-case.spec-report.md>) *(Use cases)*
 - [Preserve tasks across restart](<requirements/preserve-tasks-across-restart.requirement.spec-report.md>) *(Requirements)*
+- [Quick capture](<features/quick-capture.feature.spec-report.md>) *(Features)*
 - [Recognize today’s commitments](<requirements/recognize-today-s-commitments.requirement.spec-report.md>) *(Requirements)*
 - [Record a reply I’m waiting for](<use-cases/record-a-reply-i-m-waiting-for.use-case.spec-report.md>) *(Use cases)*
 - [Record an expected reply and check-back day](<requirements/record-an-expected-reply-and-check-back-day.requirement.spec-report.md>) *(Requirements)*
@@ -65,13 +65,14 @@ generated_by: dotspec
 - [See appointments alongside today’s choices](<requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>) *(Requirements)*
 - [Set or change a task deadline](<requirements/set-or-change-a-task-deadline.requirement.spec-report.md>) *(Requirements)*
 - [Sort out the tasks I’ve collected](<use-cases/sort-out-the-tasks-i-ve-collected.use-case.spec-report.md>) *(Use cases)*
-- [Stay ahead of deadlines](<features/stay-ahead-of-deadlines.feature.spec-report.md>) *(Features)*
 - [Task](<concepts/task.concept.spec-report.md>) *(Concepts)*
 - [Task application](<components/task-application/task-application.component.spec-report.md>) *(Components)*
+- [Task completion](<features/task-completion.feature.spec-report.md>) *(Features)*
 - [Task form actions and fields](<components/task-application/task-application.component.sources.md#task-form-actions-and-fields>) *(Task application)*
 - [Task list](<concepts/task-list.concept.spec-report.md>) *(Concepts)*
 - [Task lists](<components/task-lists/task-lists.component.spec-report.md>) *(Components)*
 - [Task lists](<domains/task-lists.domain.spec-report.md>) *(Domains)*
+- [Task search](<features/task-search.feature.spec-report.md>) *(Features)*
 - [The owner chooses the day’s plan](<rules/the-owner-chooses-the-day-s-plan.rule.spec-report.md>) *(Rules)*
 - [Today decision table](<rules/what-needs-attention-today.rule.sources.md#today-decision-table>) *(What needs attention today)*
 - [Today’s plan](<features/today-s-plan.feature.spec-report.md>) *(Features)*

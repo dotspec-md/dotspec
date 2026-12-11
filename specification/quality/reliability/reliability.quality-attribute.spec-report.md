@@ -17,6 +17,7 @@ conditions.
 **Subattributes**
 
 - [Repeatability](<repeatability/repeatability.quality-attribute.spec-report.md>)
+- [Source fidelity](<source-fidelity/source-fidelity.quality-attribute.spec-report.md>)
 - [Source preservation](<source-preservation/source-preservation.quality-attribute.spec-report.md>)
 
 ---

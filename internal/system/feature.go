@@ -6,7 +6,7 @@ import (
 	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
-var FeatureLayout = specfile.Layout{Kind: "feature", Collection: "features", Suffix: ".feature.spec.md", SlugExample: "resume-work"}
+var FeatureLayout = specfile.Layout{Kind: "feature", Collection: "features", Suffix: ".feature.spec.md", SlugExample: "task-search"}
 
 var FeatureForm = specfile.Form[*metadata](FeatureLayout.Kind)
 
@@ -68,11 +68,19 @@ type: feature-spec
 
 ## Description
 
-Describe what a stakeholder can do.
+Describe what someone can do with this capability.
+
+## Purpose
+
+Explain why someone values it in a specific situation.
 
 ## Groups
 
-Link to the specifications that define this behavior.
+Link to the specifications that together deliver this capability.
+
+## Supports
+
+Link to the goal, job, step or outcome this feature serves.
 `
 	return FeatureLayout.Create(path, slug, draft)
 }

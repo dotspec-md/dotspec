@@ -59,6 +59,7 @@ Reduce the time a task goes unattended after the day I chose to check for a repl
 
 **Supported by**
 
+- [Follow-ups](<../features/follow-ups.feature.spec-report.md>)
 - [Record an expected reply and check-back day](<../requirements/record-an-expected-reply-and-check-back-day.requirement.spec-report.md>)
 - [Review a task that is waiting for a reply](<../requirements/review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>)
 - [Review dated tasks in order](<../requirements/review-dated-tasks-in-order.requirement.spec-report.md>)
@@ -87,6 +88,8 @@ Reduce the time it takes after an interruption to identify the next outstanding 
 - [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>)
 - [Resume a partly finished list](<../requirements/resume-a-partly-finished-list.requirement.spec-report.md>)
 - [Review the current task after a stale action](<../requirements/review-the-current-task-after-a-stale-action.requirement.spec-report.md>)
+- [Task completion](<../features/task-completion.feature.spec-report.md>)
+- [Task search](<../features/task-search.feature.spec-report.md>)
 
 #### Applies to
 

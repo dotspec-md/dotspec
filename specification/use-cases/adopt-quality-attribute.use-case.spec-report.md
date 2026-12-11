@@ -18,6 +18,10 @@ quality means for this system.
 A [contributor](<../dotspec.system.spec-report.md#contributor>) specifying the qualities
 of one system.
 
+## Trigger
+
+The team needs to express a quality in its own terms before classifying a requirement.
+
 ## Preconditions
 
 The working directory lies inside the system that will own the attributes.
@@ -114,6 +118,10 @@ declarations into that system.
 
 User task (sea level).
 
+## Supports
+
+[Describe an acceptable result](<../jobs/develop-requirements.job.spec-report.md#describe-an-acceptable-result>). A shared definition gives the team a basis for choosing a measure.
+
 ## Sequence
 
 Representative. A contributor can also write a quality attribute declaration
@@ -131,6 +139,12 @@ and the linked requirements define command behavior.
 
 - [Adoption into the nearest system, refusal of a declared attribute and parent reuse](<../../internal/integration/testdata/quality-convention.txtar>)
 - [Preview, bundled and local models, and a term with two parents](<../../internal/integration/testdata/quality-models.txtar>)
+
+## Related specifications
+
+**Feature**
+
+- [Quality models](<../features/quality-models.feature.spec-report.md>)
 
 ---
 

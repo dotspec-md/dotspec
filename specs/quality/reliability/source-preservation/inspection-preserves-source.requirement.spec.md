@@ -11,6 +11,10 @@ verification:
 
 ## Applies to
 
+**Targets:** [Source inspection](../../../../internal/check/specs/source-inspection.component.spec.md).
+
+### Conditions
+
 Project-wide and focused specification checks, including runs that report
 structural errors, writing advice, or operational failures. Source material
 includes specifications, consulted system context, and other existing project
@@ -35,6 +39,10 @@ changing the material they are reviewing.
 
 ## Related specifications
 
-[Specification Inspection](../../../concepts/specification-inspection.concept.spec.md)
-describes the read-and-report operation. File creation belongs to the separate
-`init` commands.
+[Specification inspection](../../../concepts/specification-inspection.concept.spec.md)
+describes the read-and-report operation. File creation belongs to separate
+initialization and drafting commands.
+
+## Supports
+
+[Less work based on superseded decisions](../../../jobs/manage-requirements.job.spec.md#less-work-based-on-superseded-decisions).

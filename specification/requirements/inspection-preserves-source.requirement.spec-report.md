@@ -14,6 +14,10 @@ creating, deleting, or renaming source files.
 
 ## Applies to
 
+**Targets:** [Source inspection](<../components/source-inspection/source-inspection.component.spec-report.md>).
+
+### Conditions
+
 Project-wide and focused specification checks, including runs that report
 structural errors, writing advice, or operational failures. Source material
 includes specifications, consulted system context, and other existing project
@@ -31,11 +35,19 @@ contents or paths.
 Contributors must be able to inspect unfinished work without inspection
 changing the material they are reviewing.
 
+## Supports
+
+[Less work based on superseded decisions](<../jobs/manage-requirements.job.spec-report.md#less-work-based-on-superseded-decisions>).
+
 ## Related specifications
 
-[Specification Inspection](<../concepts/specification-inspection.concept.spec-report.md>)
-describes the read-and-report operation. File creation belongs to the separate
-`init` commands.
+[Specification inspection](<../concepts/specification-inspection.concept.spec-report.md>)
+describes the read-and-report operation. File creation belongs to separate
+initialization and drafting commands.
+
+**Feature**
+
+- [Specification checks](<../features/specification-checks.feature.spec-report.md>)
 
 **Quality attribute**
 

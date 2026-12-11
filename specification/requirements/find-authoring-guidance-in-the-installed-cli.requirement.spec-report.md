@@ -13,6 +13,10 @@ A contributor must be able to reach the relevant versioned guidance from a speci
 
 ## Applies to
 
+**Targets:** [Authoring tools](<../components/authoring-tools/authoring-tools.component.spec-report.md>).
+
+### Conditions
+
 Contributors using an installed version of dotspec, including in an empty directory without a project or network connection.
 
 ## Criterion
@@ -43,6 +47,10 @@ The [handbook reader exercise](<../../docs/maintainers/handbook.md#try-the-guida
 
 A structurally complete draft can still leave the reader guessing about the performer’s circumstances. Authors need guidance while they are writing.
 
+## Supports
+
+[Fewer conflicting interpretations](<../jobs/develop-requirements.job.spec-report.md#fewer-conflicting-interpretations>).
+
 ## Requirements
 
 ### Linked
@@ -50,7 +58,15 @@ A structurally complete draft can still leave the reader guessing about the perf
 - [Help, redirected output, completions and manual](<../../internal/integration/testdata/help.txtar>)
 - [Offline guidance](<../../internal/integration/testdata/docs.txtar>)
 
+## Verification
+
+- [Follow handbook links outside the checkout](<../../internal/integration/handbook_test.go>)
+
 ## Related specifications
+
+**Feature**
+
+- [Authoring handbook](<../features/authoring-handbook.feature.spec-report.md>)
 
 **Quality attribute**
 
