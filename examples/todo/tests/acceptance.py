@@ -334,8 +334,36 @@ def verify_daily_plan(binary, db):
         submit(base, page(base, "/completed"), books + "/reopen")
         assert books not in page(base, "/").entries()
         current = submit(base, current, parcel + "/plan")
+        assert parcel + "/unplan" in current.forms and parcel in page(base, "/waiting").entries()
+        current = submit(base, current, parcel + "/unplan")
+        assert "Follow-up due" in current.text_for(parcel) and parcel + "/plan" in current.forms
         submit(base, current, parcel + "/delete")
         assert page(base, "/").entries() == {} and page(base, "/waiting").entries() == {}
+
+
+def verify_plan_after_absence(binary, db):
+    with running(binary, db) as base:
+        current, books = add(base, "Return library books")
+        current, parcel = add(base, "Mail parcel")
+        current = submit(base, current, books + "/plan")
+        submit(base, current, parcel + "/plan")
+        current = submit(base, page(base, "/"), parcel + "/unplan")
+        assert current.entries() == {books: "Return library books"}
+
+    # Represent three days away by aging the saved selection while the service is stopped.
+    with closing(sqlite3.connect(db)) as connection:
+        connection.execute("UPDATE task_plan SET day = date(day, '-3 days')")
+        connection.commit()
+
+    with running(binary, db) as base:
+        today = page(base, "/")
+        assert "No tasks chosen for today." in today.body
+        assert today.entries() == {books: "Return library books"}
+        assert "Unfinished from an earlier plan" in today.text_for(books)
+        assert books + "/plan" in today.forms
+        assert page(base, "/lists").entries() == page(base, "/open").entries() == {
+            books: "Return library books", parcel: "Mail parcel"
+        }
 
 
 def verify_changed_day(binary, db):
@@ -390,6 +418,7 @@ def run(app):
         subprocess.run(["go", "build", "-mod=readonly", "-o", binary, "."], cwd=app, check=True)
         subprocess.run(["go", "test", "-mod=readonly", "-run", "^TestFollowUpDate", "."], cwd=app, check=True)
         verify_errands(binary, Path(tmp) / "errands.sqlite")
+        verify_plan_after_absence(binary, Path(tmp) / "absent.sqlite")
         verify(binary, Path(tmp) / "tasks.sqlite")
         verify_follow_up_calendar(binary, Path(tmp) / "dates.sqlite")
         # Complete fails at its second write, after the waiting details were removed in the same transaction.

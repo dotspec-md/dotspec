@@ -9,7 +9,7 @@ source: "../../specs/requirements/follow-up.requirement.spec.md#show-which-repli
 
 ## Statement
 
-Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded [follow-up date](<../domains/daily-planning.domain.spec-report.md#follow-up-day>) and whether follow-up is due under the [follow-up policy](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>).
+Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded [follow-up date](<../domains/task-lists.domain.spec-report.md#follow-up-day>) and whether follow-up is due under the [follow-up policy](<../rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.spec-report.md>).
 
 ## Applies to
 
@@ -25,11 +25,11 @@ For an entry marked for Friday, Thursday’s view reads **Upcoming**. Friday’s
 
 ## Supports
 
-[Notice a stalled errand](<../jobs/see-personal-commitments-through.job.spec-report.md#notice-a-stalled-errand>).
+[Notice a stalled errand](<../jobs/pick-up-where-i-left-off.job.spec-report.md#notice-a-stalled-errand>).
 
 ## Derived from
 
-[When a reply needs chasing](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>).
+[Check for a reply from the chosen follow-up day onward](<../rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.spec-report.md>).
 
 ## Rationale
 

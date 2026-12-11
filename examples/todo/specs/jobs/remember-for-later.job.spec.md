@@ -1,0 +1,44 @@
+---
+type: job-spec
+---
+# Remember something for later
+
+## Job
+
+Put something I need to do somewhere I’ll find it again, so I can go back to what I was doing. I can leave the decision about when to do it for later.
+
+## Performer
+
+[List owner](../personal-task-list.system.spec.md#list-owner).
+
+## Situation
+
+While I’m making breakfast I remember the parcel I need to mail. I could put it by the door or write “Mail the parcel” on my list. Either would let me get on with breakfast.
+
+## Supports
+
+[Make tasks easy to capture and find again](../personal-task-list.system.spec.md#make-tasks-easy-to-capture-and-find-again).
+
+## Steps
+
+### Name what I need to remember
+
+Leave enough detail that I’ll recognize the task later. “Mail the parcel” tells me more than “Parcel.”
+
+### Leave myself a cue
+
+Choose somewhere I will look again and put the task there. Once I trust I can find it, I can turn back to breakfast.
+
+## Outcomes
+
+### Less interruption
+
+Reduce the time between remembering a task and getting back to what I was doing.
+
+### Fewer forgotten tasks
+
+Reduce the chance that an errand slips my mind before I next have a chance to do it.
+
+## Evidence
+
+Ask someone about the last task they remembered in the middle of something else. Where did they leave it, and how did they find it again? The [capture scenario](../use-cases/save-errand.use-case.spec.md) is a worked example.

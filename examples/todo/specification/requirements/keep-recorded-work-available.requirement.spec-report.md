@@ -21,11 +21,11 @@ If the books are completed and the parcel is open, returning to Open shows just 
 
 ## Supports
 
-[Less time retracing my steps](<../jobs/take-care-of-an-errand-i-have-to-leave-for-later.job.spec-report.md#less-time-retracing-my-steps>).
+[Less reconstruction](<../jobs/pick-up-where-i-left-off.job.spec-report.md#less-reconstruction>).
 
 ## Derived from
 
-[Keep completed tasks until I remove them](<../rules/keep-completed-tasks-until-i-remove-them.rule.spec-report.md>).
+[Keep completed tasks until the owner removes them](<../rules/keep-completed-tasks-until-the-owner-removes-them.rule.spec-report.md>).
 
 ## Rationale
 
@@ -45,7 +45,7 @@ The [form acceptance test](<../../tests/acceptance.py>) returns to Open, Waiting
 **Feature**
 
 - [Follow up when someone owes me a reply](<../features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>)
-- [Pick up where I left off](<../features/pick-up-where-i-left-off.feature.spec-report.md>)
+- [Save and review errands](<../features/save-and-review-errands.feature.spec-report.md>)
 
 **Refined by**
 

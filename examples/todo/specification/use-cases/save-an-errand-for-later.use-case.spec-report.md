@@ -20,7 +20,7 @@ Put an errand down so I can get back to what I was doing.
 <!-- dotspec-doc {"type":"scenario-spec-report","documents":"../../specs/use-cases/save-errand.use-case.spec.md#main-success-scenario"} -->
 
 1. At breakfast I add “Mail the parcel” with just its title.
-2. The list shows the new task in Open.
+2. I find the new task in Inbox. It is open and I can decide later when to do it.
    - **Illustrates:** [Add](<../concepts/checklist.concept.spec-report.md#add>).
 
 ## Extensions
@@ -52,7 +52,7 @@ User task.
 
 ## Supports
 
-[Take care of an errand I have to leave for later](<../jobs/take-care-of-an-errand-i-have-to-leave-for-later.job.spec-report.md>).
+[Remember something for later](<../jobs/remember-something-for-later.job.spec-report.md>).
 
 ## Sequence
 
@@ -62,7 +62,7 @@ The person can add errands in whichever order they remember them.
 
 **Feature**
 
-- [Pick up where I left off](<../features/pick-up-where-i-left-off.feature.spec-report.md>)
+- [Save and review errands](<../features/save-and-review-errands.feature.spec-report.md>)
 
 ---
 

@@ -66,7 +66,7 @@ User task.
 
 ## Supports
 
-[Take care of an errand I have to leave for later](<../jobs/take-care-of-an-errand-i-have-to-leave-for-later.job.spec-report.md>).
+[Pick up where I left off](<../jobs/pick-up-where-i-left-off.job.spec-report.md>).
 
 ## Sequence
 
@@ -76,7 +76,7 @@ I can consult Open or Completed first, depending on whether I want to find unfin
 
 **Feature**
 
-- [Pick up where I left off](<../features/pick-up-where-i-left-off.feature.spec-report.md>)
+- [Save and review errands](<../features/save-and-review-errands.feature.spec-report.md>)
 
 ---
 

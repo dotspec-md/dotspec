@@ -109,7 +109,7 @@ Calls and replies happen outside the list. The person interprets what they hear 
 
 ## Supports
 
-[See personal commitments through](<../jobs/see-personal-commitments-through.job.spec-report.md>).
+[Pick up where I left off](<../jobs/pick-up-where-i-left-off.job.spec-report.md>).
 
 ## Involves
 
@@ -117,7 +117,7 @@ Calls and replies happen outside the list. The person interprets what they hear 
 
 ## Sequence
 
-The person can act on a reply as soon as it arrives. Their chosen day governs when to chase an unanswered message. [When a reply needs chasing](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>).
+The person can act on a reply as soon as it arrives. Their chosen day governs when to chase an unanswered message. [Check for a reply from the chosen follow-up day onward](<../rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.spec-report.md>).
 
 ## Related specifications
 

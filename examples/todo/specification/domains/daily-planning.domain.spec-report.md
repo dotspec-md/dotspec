@@ -11,7 +11,7 @@ Choosing which unfinished tasks to take on today, given the appointments already
 
 **Systems and components**
 
-- [Personal task list](<../personal-task-list.system.spec-report.md#daily-planning--core>) — Today shows the tasks the owner chose alongside appointments and offers unfinished work for reconsideration.
+- [Personal task list](<../personal-task-list.system.spec-report.md#daily-planning--core>) — The owner chooses which suggestions to add to the day’s plan.
 - [Task service](<../components/task-service/task-service.component.spec-report.md#domain-responsibilities>) — The service remembers the tasks chosen for each day and suggests unfinished selections and replies due for follow-up.
 
 ## Glossary
@@ -21,12 +21,6 @@ Choosing which unfinished tasks to take on today, given the appointments already
 <!-- dotspec-doc {"type":"glossary-term-spec-report","documents":"../../specs/domains/daily-planning.domain.spec.md#day-plan"} -->
 
 The tasks the owner has chosen for one local calendar day. A suggestion becomes part of the plan when the owner chooses it.
-
-### Follow-up day
-
-<!-- dotspec-doc {"type":"glossary-term-spec-report","documents":"../../specs/domains/daily-planning.domain.spec.md#follow-up-day"} -->
-
-The day the owner plans to check for an expected reply. The other person may have promised a different date.
 
 ---
 

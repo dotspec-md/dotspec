@@ -85,10 +85,13 @@
         }
       },
       {
-        "page": "examples/todo/specs/jobs/errands.job.spec.md"
+        "page": "examples/todo/specs/jobs/plan-my-day.job.spec.md"
       },
       {
-        "page": "examples/todo/specs/jobs/personal-commitments.job.spec.md"
+        "page": "examples/todo/specs/jobs/remember-for-later.job.spec.md"
+      },
+      {
+        "page": "examples/todo/specs/jobs/pick-up-work.job.spec.md"
       }
     ],
     "authoring_section": "write-a-job"

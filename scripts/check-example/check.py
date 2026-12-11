@@ -17,9 +17,9 @@ ACCEPTANCE = Path("tests/acceptance.py")
 TYPES = {
     "system": ("", "Personal task list"),
     "domain": ("daily-planning", "Daily planning"),
-    "feature": ("pick-up-where-i-left-off", "Pick up where I left off"),
-    "rule": ("completion", "Keep completed tasks until I remove them"),
-    "job": ("personal-commitments", "See personal commitments through"),
+    "feature": ("save-and-review-errands", "Save and review errands"),
+    "rule": ("completion", "Keep completed tasks until the owner removes them"),
+    "job": ("plan-my-day", "Decide what I can get done today"),
     "use-case": ("resume-list", "Decide what to do about a waiting errand"),
     "concept": ("checklist", "Checklist"),
     "requirement": ("restart", "Preserve tasks across restart"),
@@ -33,15 +33,15 @@ REPORTS = [
      "[Preserve tasks across restart](<requirements/preserve-tasks-across-restart.requirement.spec-report.md>)"),
     ("personal-task-list.system.spec-report.md",
      "### [Daily planning](<domains/daily-planning.domain.spec-report.md>) · Core"),
-    ("personal-task-list.system.spec-report.md", "Today shows the tasks the owner chose alongside appointments and offers unfinished work for reconsideration."),
+    ("personal-task-list.system.spec-report.md", "The owner chooses which suggestions to add to the day’s plan."),
     ("components/task-service/task-service.component.spec-report.md",
      "[remembers the tasks chosen for each day](<../../domains/daily-planning.domain.spec-report.md>)"),
     ("interfaces/task-list-forms.interface.spec-report.md",
      "## Adopts\n\n### Redirect after an accepted form submission"),
     ("requirements/preserve-tasks-across-restart.requirement.spec-report.md",
      "## Refines\n\n[Keep recorded work available]"),
-    ("jobs/see-personal-commitments-through.job.spec-report.md", "### Recall outstanding work"),
-    ("jobs/see-personal-commitments-through.job.spec-report.md", "### Less reconstruction"),
+    ("jobs/pick-up-where-i-left-off.job.spec-report.md", "### Recall outstanding work"),
+    ("jobs/pick-up-where-i-left-off.job.spec-report.md", "### Less reconstruction"),
     ("use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md", "**Illustrates:** [Complete]"),
 ]
 
@@ -120,7 +120,7 @@ def check_project(cli, project, tmp):
     assert targets(supporting, "assessed_domain") == {lists["id"]}
     assessment = one("DomainAssessment", strategic_role="core")
     assert targets(assessment, "assessed_domain") == {domain["id"]}
-    assert len(domain["glossary"]) == 2
+    assert len(domain["glossary"]) == 1 and len(lists["glossary"]) == 3
     system = one("System")
     assert assessment["owner"] == system["id"] and system["domain_strategy"] == [assessment["id"], supporting["id"], generic["id"]]
     assert targets(system, "domain_responsibilities") == {domain["id"]}
@@ -134,7 +134,7 @@ def check_project(cli, project, tmp):
                and ref["resolution"]["status"] == "resolved"
                for ref in model["references"]), "restart requirement must list the acceptance procedure"
     use = one("UseCase", slug="resume-list")
-    job = one("Job", slug="personal-commitments")
+    job = one("Job", slug="pick-up-work")
     availability = one("Requirement", slug="availability", authored_id="keep-recorded-work-available")
     assert availability["id"] in targets(requirement, "refines"), "missing restart refinement"
     assert one("Rule", slug="completion")["id"] in targets(availability, "derived_from")
@@ -227,7 +227,7 @@ def spec_journey(cli, tmp):
     assert re.findall(r"^## (.+)$", overview, re.M) == sections
     scope = overview.split("\n## Scope\n", 1)[1].split("\n## ", 1)[0]
     included, excluded = scope.split("\n### Out of scope\n")
-    assert "One person records commitments" in included and "Sending reminders" in excluded
+    assert "choose work for the current day" in included and "tracking task deadlines" in excluded
     navigation = overview.split("\n## Purpose\n", 1)[0]
     panels = re.findall(r"<details>\n<summary>([^<]+)</summary>\n\n(.+?)\n\n</details>", navigation, re.S)
     assert [label for label, _ in panels] == ["On this page", "Browse specifications"]
@@ -243,7 +243,6 @@ def spec_journey(cli, tmp):
         declaring_page = follow(root.parent / "specifications.md", label)
         assert follow(declaring_page, label) == project / source
 
-    root_source = project / "specs/personal-task-list.system.spec.md"
     for category, title, label, filename in [
         ("Use cases", "Returning to errands between visits", "library and parcel scenario", "return-to-errands.feature"),
         ("Contracts", "Return destinations after a task update", "return destinations", "return-views.csv"),
@@ -252,7 +251,8 @@ def spec_journey(cli, tmp):
         ordinary, linked = section.split("\n### Linked\n")
         assert title not in ordinary and f"- [{title}](<../specs/{filename}>)" in linked.splitlines()
         assert all(line.startswith("- [") for line in linked.strip().splitlines())
-        assert follow(root_source, label) == follow(root, title) == project / "specs" / filename
+        governing_source = project / ("specs/requirements/restart.requirement.spec.md" if category == "Use cases" else "specs/personal-task-list.system.spec.md")
+        assert follow(governing_source, label) == follow(root, title) == project / "specs" / filename
 
     contracts = overview.split("\n## Contracts\n", 1)[1].split("\n## ", 1)[0]
     label = "Task form actions and fields"
@@ -269,24 +269,25 @@ def spec_journey(cli, tmp):
         blocks.append(f"**{group}**\\\n{links}" if group else links)
     assert local.split("\n\n") == blocks
     goals = overview.split("\n## Goals\n", 1)[1].split("\n## ", 1)[0]
-    assert "Reduce the effort of working out what still needs attention." in goals
+    assert "After a break the owner can tell what is finished" in goals
     assert "**Supported by**" not in goals and "**Relied on by**" not in overview
     for title, collection, anchor, related, inverse in (
-        ("Resume unfinished work", "goals", "resume-unfinished-work", "See personal commitments through", "Supported by"),
-        ("Same local storage", "assumptions", "same-local-storage", "Preserve tasks across restart", "Relied on by"),
+        ("Reduce the effort of figuring out what still needs attention", "goals", "reduce-the-effort-of-figuring-out-what-still-needs-attention", "Pick up where I left off", "Supported by"),
+        ("The owner returns to the same saved list", "assumptions", "the-owner-returns-to-the-same-saved-list", "Preserve tasks across restart", "Relied on by"),
     ):
         detail = follow(root, title)
         assert detail == root.parent / f"{collection}.md"
         assert f"## {title}\n" in detail.read_text(encoding="utf-8")
         assert f"**{inverse}**\n\n- [{related}]" in detail.read_text(encoding="utf-8")
-        citations = detail.read_text(encoding="utf-8").partition("**Referenced by**")[2].split("**", 1)[0].strip()
+        entry = detail.read_text(encoding="utf-8").split(f"\n## {title}\n", 1)[1].split("\n## ", 1)[0]
+        citations = entry.partition("**Referenced by**")[2].split("**", 1)[0].strip()
         if collection == "goals":
             assert citations == "- [Personal task list · Daily planning](<personal-task-list.system.spec-report.md#daily-planning--core>)"
         else:
             assert not citations
         for page in (root, follow(detail, related)):
             assert any(target == detail and fragment == anchor for _, target, fragment, _ in markdown_links(page))
-    rule = follow(root, "Keep completed tasks until I remove them")
+    rule = follow(root, "Keep completed tasks until the owner removes them")
     statement = rule.read_text(encoding="utf-8").split("## Statement\n\n", 1)[1].split("\n\n", 1)[0]
     assert statement in overview.split("\n## Rules\n", 1)[1].split("\n## ", 1)[0]
     stakeholders = overview.split("## Stakeholders\n", 1)[1].split("\n## ", 1)[0]
@@ -302,7 +303,7 @@ def spec_journey(cli, tmp):
     service = follow(root, "Task service").read_text(encoding="utf-8")
     declaration = overview.split("\n### [Daily planning]", 1)[1].split("\n## ", 1)[0]
     assert "Core for Personal task list" not in declaration and "(<#daily-planning>)" not in declaration
-    assert overview.count("Today shows the tasks the owner chose") == 1
+    assert overview.count("The owner chooses which suggestions") == 1
     assert "Systems and components" not in declaration and "[Task service]" not in declaration
     assert '<a id="domain.' not in overview
     assert "### [Calendaring](<domains/calendaring.domain.spec-report.md>) · Generic" in overview
@@ -316,13 +317,13 @@ def spec_journey(cli, tmp):
     assert "\n  - [My checklist](<concept-uses/my-checklist.concept-use.spec-report.md>)" in concepts
     assert follow(root, "Checklist") == follow(follow(root, "My checklist"), "Checklist")
     for collection, name, fragment in (
-        ("Rules", "Keep completed tasks until I remove them", "rules"),
-        ("Jobs", "See personal commitments through", "jobs"),
+        ("Rules", "Keep completed tasks until the owner removes them", "rules"),
+        ("Jobs", "Pick up where I left off", "jobs"),
         ("Requirements", "Preserve tasks across restart", "requirements"),
         ("Use cases", "Decide what to do about a waiting errand", "use-cases"),
         ("Components", "Task service", "components"),
         ("Interfaces", "Task list forms", "interfaces"),
-        ("Features", "Pick up where I left off", "features"),
+        ("Features", "Save and review errands", "features"),
         ("Concepts", "My checklist", "concepts"),
         ("Concepts", "Checklist", "concepts"),
         ("Quality attributes", "Durability", "quality-attributes"),
@@ -331,11 +332,11 @@ def spec_journey(cli, tmp):
         assert not (root.parent / f"{filename}.md").exists()
         assert any(label == collection and target == root and anchor == fragment
                    for label, target, anchor, _ in markdown_links(follow(root, name)))
-    feature = follow(root, "Pick up where I left off")
+    feature = follow(root, "Save and review errands")
     promise = follow(feature, "Preserve tasks across restart")
     for name, (collection, source) in {
         "Personal task list": (None, "specs/personal-task-list.system.spec.md"),
-        "Pick up where I left off": ("Features", "specs/features/pick-up-where-i-left-off.feature.spec.md"),
+        "Save and review errands": ("Features", "specs/features/save-and-review-errands.feature.spec.md"),
         "Task service": ("Components", "app/specs/task-service.component.spec.md"),
         "My checklist": ("Concepts", "specs/personal-task-list.system.spec.md"),
     }.items():
@@ -435,17 +436,26 @@ def spec_journey(cli, tmp):
         assert phrase in text, phrase
     assert follow(promise, "restart acceptance test") == project / ACCEPTANCE
     cue = follow(use_case, "Show which replies need follow-up")
-    job = follow(root, "See personal commitments through")
+    job = follow(root, "Pick up where I left off")
     job_text = job.read_text(encoding="utf-8")
     for outcome, title, requirement in (("Notice a stalled errand", "Show which replies need follow-up", cue),
                                         ("Less reconstruction", "Preserve tasks across restart", promise)):
         section = job_text.split(f" {outcome}\n", 1)[1].split("\n#", 1)[0]
-        assert f"**Supported by**\n\n- [{title}]" in section
+        assert f"[{title}]" in section.split("**Supported by**", 1)[1]
         assert follow(job, title) == requirement
     assert follow(component, "Preserve tasks across restart") == promise
     assert follow(follow_up, "Show which replies need follow-up") == cue
-    assert follow(cue, "When a reply needs chasing") == follow(root, "When a reply needs chasing")
+    assert follow(cue, "Check for a reply from the chosen follow-up day onward") == follow(root, "Check for a reply from the chosen follow-up day onward")
     assert follow(cue, "form acceptance test") == project / ACCEPTANCE
+    planning = follow(root, "Decide what I can get done today")
+    plan = follow(planning, "Keep Today an explicit choice")
+    scenario = follow(root, "Choose errands for today")
+    assert follow(plan, "The owner chooses the day’s plan") == follow(root, "The owner chooses the day’s plan")
+    outcome = "less-time-deciding-what-still-fits"
+    for page in (plan, scenario):
+        assert any(target == planning and fragment == outcome for _, target, fragment, _ in markdown_links(page))
+    change = scenario.read_text(encoding="utf-8").split("### The appointment changes", 1)[1]
+    assert f"#{outcome}>" in change and "Keep Today an explicit choice" in change
     requirements = overview.split("\n## Requirements\n", 1)[1].split("\n## ", 1)[0].strip().splitlines()
     assert follow(follow(root, "Calendar dates accepted for follow-up"), "Calendar dates accepted for follow-up") == project / "app/follow_up_date_test.go"
     assert follow(follow_up, "Calendar dates accepted for follow-up") == project / "app/follow_up_date_test.go"
@@ -459,7 +469,7 @@ def spec_journey(cli, tmp):
     assert "## Refines\n\n[Keep recorded work available]" in promise.read_text(encoding="utf-8")
     assert follow(root, "Decide what to do about a waiting errand") == use_case
     assert not (component.parent / "use-cases.md").exists()
-    root.write_text(overview.replace("Today shows the tasks the owner chose",
+    root.write_text(overview.replace("The owner chooses which suggestions",
                                      "Today records all calendar events as tasks"), encoding="utf-8")
     report = json.loads(cli("check", "--json", cwd=project, status=1))
     assert "spec.content" in {item["rule"] for item in report["diagnostics"]}, report
@@ -520,7 +530,7 @@ def inspect(cli):
     assert "Preserve tasks across restart" in cli("list requirement", cwd=TODO / "app")
     assert "Snapshot" in json.loads(cli("snapshot schema"))["$defs"]
     assert "Jobs to be done" in cli("docs")
-    assert "examples/todo/specs/jobs/personal-commitments.job.spec.md" in cli("docs", "job")
+    assert "examples/todo/specs/jobs/plan-my-day.job.spec.md" in cli("docs", "job")
     catalog = json.loads((ROOT / "docs/cli-handbook/topics.json").read_bytes())
     coverage = (TODO / "COVERAGE.md").read_text(encoding="utf-8")
     exercises = coverage.split("## Handbook and authoring exercises", 1)[1].split("## Field inventory", 1)[0]
@@ -618,7 +628,7 @@ def author(cli, tmp):
     # A concept cannot be what a requirement supports, so the export records a
     # relationship finding against the requirement itself.
     source = (project / REQUIREMENT).read_text(encoding="utf-8")
-    outcome = "[Less reconstruction](../jobs/personal-commitments.job.spec.md#less-reconstruction)"
+    outcome = "[Less reconstruction](../jobs/pick-up-work.job.spec.md#less-reconstruction)"
     assert source.count(outcome) == 1, "update the supports regression fixture"
     (project / REQUIREMENT).write_text(source.replace(outcome, "[Checklist](../concepts/checklist.concept.spec.md)"),
                                       encoding="utf-8")

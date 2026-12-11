@@ -112,15 +112,15 @@ to `.spec-report.md`. For example, the Task service report lives at
 holds its local requirements, interfaces, and child components. The optional source
 `id` provides an anchor. The subject name determines the report filename.
 
-System reports introduce named goals and assumptions with their title and first authored paragraph. Follow a title to read its qualifications and supporting references in `goals.md` or `assumptions.md`. For example, follow **Same local storage** to see which requirement relies on that assumption.
+System reports introduce named goals and assumptions with their title and first authored paragraph. Follow a title to read its qualifications and supporting references in `goals.md` or `assumptions.md`. For example, follow **The owner returns to the same saved list** to see which requirement relies on that assumption.
 The requirement links back to the same entry. A **Referenced by** link returns
 to an authored passage that cites the entry in prose. [Task-list assumptions](../../examples/todo/specification/assumptions.md)
 
 Use **On this page → Quality Attributes** to browse every system quality attribute. The **Quality attributes** breadcrumb on an attribute report returns to this directory. Follow **Quality models** beside **View source** to browse reusable models. This link is available when the system has a model catalog, even if it has yet to declare an attribute. Select an attribute to see its definition and relationships. Attribute reports nest beneath their first declared parent in the system’s `quality/` directory. Requirement reports live under their owner’s `requirements/` folder. Each attribute page links to requirements that name it. On a requirement page, read the statement, applicability and criterion together. Links beside the requirement lead back to the precise attribute or use-case passage.
 
-For example, [Pick up where I left off](../../examples/todo/specification/features/pick-up-where-i-left-off.feature.spec-report.md) opens with its authored description of the behavior it offers. Follow the interaction to see how the person resumes work, or follow the restart requirement to find what must survive and how the acceptance test checks it.
+For example, [Save and review errands](../../examples/todo/specification/features/save-and-review-errands.feature.spec-report.md) opens with its authored description of the behavior it offers. Follow the interaction to see how the person resumes work, or follow the restart requirement to find what must survive and how the acceptance test checks it.
 
-A job report presents its steps in authored order. Each step shows the outcomes it declares and, under **Applies here**, the shared outcomes that apply to it. A job without steps says “No steps recorded.” [To-do job steps](../../examples/todo/specification/jobs/see-personal-commitments-through.job.spec-report.md#steps)
+A job report presents its steps in authored order. Each step shows the outcomes it declares and, under **Applies here**, the shared outcomes that apply to it. A job without steps says “No steps recorded.” [To-do job steps](../../examples/todo/specification/jobs/pick-up-where-i-left-off.job.spec-report.md#steps)
 
 A system, component, feature, or concept use can supply a short
 Description. System and component reports use the description as their lead. Other subject reports open with the Description section. A feature report follows it with Purpose and then Overview when they are authored. The index entry reuses

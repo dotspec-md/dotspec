@@ -2,7 +2,7 @@
 
 A rule states what counts, what is allowed, or what must happen in a particular situation. Often called a *business rule*, it governs the decision however people or software carry out the work.
 
-On a personal task list, a rule can say that a reply is due for follow-up when the chosen day arrives. The person can use the same rule with a paper list. A separate requirement says which replies the app must show. [When a reply needs chasing](../../../examples/todo/specs/rules/follow-up.rule.spec.md) · [Show which replies need follow-up](../../../examples/todo/specs/requirements/follow-up.requirement.spec.md).
+On a personal task list, a rule can say that a reply is due for follow-up when the chosen day arrives. The person can use the same rule with a paper list. A separate requirement says which replies the app must show. [Check for a reply from the chosen follow-up day onward](../../../examples/todo/specs/rules/follow-up.rule.spec.md) · [Show which replies need follow-up](../../../examples/todo/specs/requirements/follow-up.requirement.spec.md).
 
 Suppose Finance requires independent approval before a refund above USD 500 can be paid. Would the same decision apply if staff issued refunds by hand? Yes. The policy still requires someone other than the requester to approve the refund. The source of the constraint helps distinguish a rule from a physical limit or an engineering decision. [Meyer, *Handbook of Requirements and Business Analysis* (2022), §1.7.2](https://doi.org/10.1007/978-3-031-06739-6).
 

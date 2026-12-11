@@ -5,13 +5,23 @@ generated_by: dotspec
 
 # Goals
 
-## Choose what to do today
+## Make tasks easy to capture and find again
 
-<!-- dotspec-doc {"type":"goal-spec-report","documents":"../specs/personal-task-list.system.spec.md#choose-what-to-do-today"} -->
+<!-- dotspec-doc {"type":"goal-spec-report","documents":"../specs/personal-task-list.system.spec.md#make-tasks-easy-to-capture-and-find-again"} -->
 
-[View section source](<../specs/personal-task-list.system.spec.md#choose-what-to-do-today>)
+[View section source](<../specs/personal-task-list.system.spec.md#make-tasks-easy-to-capture-and-find-again>)
 
-Help the owner make a fresh choice about unfinished tasks in the time available.
+The owner can put an errand down while it is fresh and find it later, even before deciding where it belongs or when to do it.
+
+**Supported by**
+
+- [Remember something for later](<jobs/remember-something-for-later.job.spec-report.md>)
+
+## Help me make a realistic plan for today
+
+<!-- dotspec-doc {"type":"goal-spec-report","documents":"../specs/personal-task-list.system.spec.md#help-me-make-a-realistic-plan-for-today"} -->
+
+The owner can choose what fits around appointments, leave other work for later, and change their mind when the day changes.
 
 **Referenced by**
 
@@ -19,13 +29,13 @@ Help the owner make a fresh choice about unfinished tasks in the time available.
 
 **Supported by**
 
-- [Take care of an errand I have to leave for later](<jobs/take-care-of-an-errand-i-have-to-leave-for-later.job.spec-report.md>)
+- [Decide what I can get done today](<jobs/decide-what-i-can-get-done-today.job.spec-report.md>)
 
-## Resume unfinished work
+## Reduce the effort of figuring out what still needs attention
 
-<!-- dotspec-doc {"type":"goal-spec-report","documents":"../specs/personal-task-list.system.spec.md#resume-unfinished-work"} -->
+<!-- dotspec-doc {"type":"goal-spec-report","documents":"../specs/personal-task-list.system.spec.md#reduce-the-effort-of-figuring-out-what-still-needs-attention"} -->
 
-Reduce the effort of working out what still needs attention.
+After a break the owner can tell what is finished, what they can act on, and which reply they are waiting for.
 
 **Referenced by**
 
@@ -33,5 +43,4 @@ Reduce the effort of working out what still needs attention.
 
 **Supported by**
 
-- [See personal commitments through](<jobs/see-personal-commitments-through.job.spec-report.md>)
-- [Take care of an errand I have to leave for later](<jobs/take-care-of-an-errand-i-have-to-leave-for-later.job.spec-report.md>)
+- [Pick up where I left off](<jobs/pick-up-where-i-left-off.job.spec-report.md>)

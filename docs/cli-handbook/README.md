@@ -44,8 +44,9 @@ Identify the part responsible for a behavior, its parent and its contracts. Run 
 Map a functional job and its success criteria, investigate switching, and connect user needs to product behavior. Run `dotspec docs job`.
 
 - [Jobs to be done](specifications/jobs-to-be-done.md) (Specification)
-- [Take care of an errand I have to leave for later](../../examples/todo/specs/jobs/errands.job.spec.md) (Example)
-- [See personal commitments through](../../examples/todo/specs/jobs/personal-commitments.job.spec.md) (Example)
+- [Decide what I can get done today](../../examples/todo/specs/jobs/plan-my-day.job.spec.md) (Example)
+- [Remember something for later](../../examples/todo/specs/jobs/remember-for-later.job.spec.md) (Example)
+- [Pick up where I left off](../../examples/todo/specs/jobs/pick-up-work.job.spec.md) (Example)
 
 ### Features
 

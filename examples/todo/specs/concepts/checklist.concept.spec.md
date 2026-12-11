@@ -31,7 +31,7 @@ A new list has no entries.
 ### Invariants
 
 - Each entry appears in exactly one of Open, Waiting and Completed. The same entry also has a home list and can be selected for Today. [Filing a task](../requirements/filing.requirement.spec.md) and [choosing a day plan](../requirements/day-plan.requirement.spec.md) govern those independent choices.
-- Every Waiting entry carries both an expected reply and a follow-up day. Open and Completed entries carry neither. The day determines when to check back under [When a reply needs chasing](../rules/follow-up.rule.spec.md).
+- Every Waiting entry carries both an expected reply and a follow-up day. Open and Completed entries carry neither. The day determines when to check back under [Check for a reply from the chosen follow-up day onward](../rules/follow-up.rule.spec.md).
 - Actions select entries by identity. Two errands can have the same title. Acting on one leaves the other alone.
 
 ## Actions

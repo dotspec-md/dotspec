@@ -23,7 +23,7 @@ Calls and replies happen outside the list. The person interprets what they hear 
 
 ## Supports
 
-[See personal commitments through](../jobs/personal-commitments.job.spec.md).
+[Pick up where I left off](../jobs/pick-up-work.job.spec.md).
 
 ## Involves
 
@@ -52,7 +52,7 @@ While the errand remains in Waiting, the person can identify the outstanding rep
 
 ## Sequence
 
-The person can act on a reply as soon as it arrives. Their chosen day governs when to chase an unanswered message. [When a reply needs chasing](../rules/follow-up.rule.spec.md).
+The person can act on a reply as soon as it arrives. Their chosen day governs when to chase an unanswered message. [Check for a reply from the chosen follow-up day onward](../rules/follow-up.rule.spec.md).
 
 ## Extensions
 

@@ -1,11 +1,11 @@
 ---
 generated_by: dotspec
 type: feature-spec-report
-source: "../../specs/features/pick-up-where-i-left-off.feature.spec.md#pick-up-where-i-left-off"
+source: "../../specs/features/save-and-review-errands.feature.spec.md#save-and-review-errands"
 ---
 [Personal task list](<../personal-task-list.system.spec-report.md>) › [Features](<../personal-task-list.system.spec-report.md#features>)
 
-# Pick up where I left off
+# Save and review errands
 
 ## Description
 
@@ -24,4 +24,4 @@ I can return to breakfast knowing that tomorrow I can find the parcel I still ne
 
 ---
 
-[View source](<../../specs/features/pick-up-where-i-left-off.feature.spec.md#pick-up-where-i-left-off>)
+[View source](<../../specs/features/save-and-review-errands.feature.spec.md#save-and-review-errands>)

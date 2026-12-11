@@ -15,7 +15,7 @@ When the person returns to the same local database, each saved entry must appear
 
 ## Supports
 
-[Less time retracing my steps](../jobs/errands.job.spec.md#less-time-retracing-my-steps).
+[Less reconstruction](../jobs/pick-up-work.job.spec.md#less-reconstruction).
 
 ## Criterion
 
@@ -27,7 +27,7 @@ If the books are completed and the parcel is open, returning to Open shows just 
 
 ## Derived from
 
-[Keep completed tasks until I remove them](../rules/completion.rule.spec.md).
+[Keep completed tasks until the owner removes them](../rules/completion.rule.spec.md).
 
 ## Rationale
 

@@ -56,13 +56,13 @@ stdout '^### Record steps and shared outcomes'
 stdout '#### Applies to'
 ! stdout '^### Connect a need'
 exec dotspec docs job
-stdout 'examples/todo/specs/jobs/personal-commitments.job.spec.md'
-exec dotspec docs examples/todo/specs/jobs/personal-commitments.job.spec.md
+stdout 'examples/todo/specs/jobs/plan-my-day.job.spec.md'
+exec dotspec docs examples/todo/specs/jobs/plan-my-day.job.spec.md
 stdout '^type: job-spec'
 stdout '## Evidence'
 ! stdout 'Read linked pages'
 cp stdout saved
-exec dotspec docs examples/todo/specs/jobs/personal-commitments.job.spec.md
+exec dotspec docs examples/todo/specs/jobs/plan-my-day.job.spec.md
 cmp stdout saved
 
 # A finding keeps its stable ID and the plain text guidance leads to the section.
@@ -105,14 +105,14 @@ status 2 dotspec docs 'Snapshot builds never publish'
 # Bundled reading needs no project. A consumer inspects files in their own project.
 mkdir reader
 cd reader
-exec dotspec docs 'examples/todo/specs/jobs/personal-commitments.job.spec.md#job'
+exec dotspec docs 'examples/todo/specs/jobs/plan-my-day.job.spec.md#job'
 stdout '^## Job$'
 ! stdout '^## Performer'
 exec dotspec docs 'specifications/jobs-to-be-done#connect-a-need-to-product-behavior'
-stdout '`dotspec build` from your project root'
-stdout '`dotspec docs examples/todo/specification/jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction`'
-exec dotspec docs 'examples/todo/specification/jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction'
-stdout '^### Less reconstruction$'
+stdout '`dotspec check` from your project root'
+stdout '`dotspec docs examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits`'
+exec dotspec docs 'examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits'
+stdout '^### Less time deciding what still fits$'
 stdout '\*\*Supported by\*\*'
 cp ../manifest dotspec.yaml
 mkdir specs

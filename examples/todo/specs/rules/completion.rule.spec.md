@@ -1,7 +1,7 @@
 ---
 type: rule-spec
 ---
-# Keep completed tasks until I remove them
+# Keep completed tasks until the owner removes them
 
 ## Statement
 
@@ -19,7 +19,7 @@ The recordkeeping policy chosen for this worked example. The person who keeps th
 
 ## Rationale
 
-If I find a library book in my bag tomorrow, I can reopen the errand I crossed off yesterday. Clearing completed tasks overnight would take that option away.
+If I find a library book in my bag tomorrow, I can reopen the errand I crossed off yesterday and choose whether to put it in my day’s plan again. Clearing completed tasks overnight would take that option away.
 
 ## Related specifications
 

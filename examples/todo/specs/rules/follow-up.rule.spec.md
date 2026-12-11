@@ -5,21 +5,21 @@ specifications:
     defines: rules
     source: follow-up.csv
 ---
-# When a reply needs chasing
+# Check for a reply from the chosen follow-up day onward
 
 ## Statement
 
-For a reply the person is still waiting for, the [follow-up decision table](#specification.follow-up-decision-table) determines whether to chase it by comparing today with the chosen day.
+An expected reply is due for follow-up on the chosen day and each day afterward while the owner is still waiting.
 
 ## Applies to
 
 **Targets:** [My checklist](../personal-task-list.system.spec.md#my-checklist).
 
-The person chooses a day to check back for each reply they are waiting for. Reaching that day leaves the commitment waiting. The person decides whether to chase the reply, take up the work again or mark it settled.
+The person chooses a day to check back for each reply they are waiting for. Reaching that day leaves the commitment waiting. The owner can choose to follow up today while the task stays in Waiting. When a reply arrives, the owner decides whether to resume or complete the task.
 
 ## Authority
 
-The worked example sets the policy for when follow-up becomes due. The person keeping the list chooses the date for each outstanding reply.
+The [follow-up decision table](#specification.follow-up-decision-table) defines the date comparison for this example. The person keeping the list chooses the date for each outstanding reply.
 
 ## Rationale
 

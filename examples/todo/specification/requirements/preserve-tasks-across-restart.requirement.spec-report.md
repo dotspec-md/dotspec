@@ -37,13 +37,15 @@ Zero discrepancies across Open, Waiting and Completed, in list membership and in
 
 ## Relies on
 
-[Same local storage](<../assumptions.md#same-local-storage>).
+[The owner returns to the same saved list](<../assumptions.md#the-owner-returns-to-the-same-saved-list>).
 
 ## Supports
 
-[Less reconstruction](<../jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction>).
+[Less reconstruction](<../jobs/pick-up-where-i-left-off.job.spec-report.md#less-reconstruction>).
 
 ## Evidence
+
+The [library and parcel scenario](<../../specs/return-to-errands.feature>) specifies what remains after restarting and reopening a completed errand.
 
 The [restart acceptance test](<../../tests/acceptance.py>) records entries in Open, Waiting and Completed through the forms, kills the service process without a clean shutdown and starts it again on the same database. It compares each view’s identities and titles with the acknowledged list. A missing, duplicated or unexpected entry fails the run, as would the return of either entry deleted before the stop. For both waiting entries it also compares the expected reply and follow-up date. The test does not stop the service during a change or simulate a power loss.
 
@@ -65,7 +67,7 @@ A list that loses track of earlier decisions forces the person to reconstruct th
 **Feature**
 
 - [Follow up when someone owes me a reply](<../features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>)
-- [Pick up where I left off](<../features/pick-up-where-i-left-off.feature.spec-report.md>)
+- [Save and review errands](<../features/save-and-review-errands.feature.spec-report.md>)
 
 **Quality attribute**
 

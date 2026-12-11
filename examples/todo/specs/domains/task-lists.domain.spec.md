@@ -15,3 +15,7 @@ The list that holds a newly captured task until the owner files it elsewhere.
 ### Expected reply
 
 The response the owner is waiting for before they can take the next action.
+
+### Follow-up day
+
+The day the owner plans to check for an expected reply. The other person may have promised a different date.

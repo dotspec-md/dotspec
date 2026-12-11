@@ -19,6 +19,10 @@ A title must suffice to capture an open task in [Inbox](<../domains/task-lists.d
 
 File the selected library task in Errands. It disappears from Inbox, remains selected in Today, and appears under the same identity in Errands. The unselected parcel stays in Inbox.
 
+## Supports
+
+[Less interruption](<../jobs/remember-something-for-later.job.spec-report.md#less-interruption>).
+
 ## Rationale
 
 The owner may have time to jot down an errand before they know where to file it. Tidying the Inbox later should preserve the decision they already made about today.

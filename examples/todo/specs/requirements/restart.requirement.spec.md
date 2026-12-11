@@ -20,11 +20,11 @@ database must preserve each surviving entry’s identity, title and state. Its f
 
 ## Relies on
 
-[Same local storage](../personal-task-list.system.spec.md#same-local-storage).
+[The owner returns to the same saved list](../personal-task-list.system.spec.md#the-owner-returns-to-the-same-saved-list).
 
 ## Supports
 
-[Less reconstruction](../jobs/personal-commitments.job.spec.md#less-reconstruction).
+[Less reconstruction](../jobs/pick-up-work.job.spec.md#less-reconstruction).
 
 ## Applies to
 
@@ -46,6 +46,8 @@ Use the acknowledged changes to establish which entries should survive and in wh
 Zero discrepancies across Open, Waiting and Completed, in list membership and in the saved selection day.
 
 ## Evidence
+
+The [library and parcel scenario](../return-to-errands.feature) specifies what remains after restarting and reopening a completed errand.
 
 The [restart acceptance test](../../tests/acceptance.py) records entries in Open, Waiting and Completed through the forms, kills the service process without a clean shutdown and starts it again on the same database. It compares each view’s identities and titles with the acknowledged list. A missing, duplicated or unexpected entry fails the run, as would the return of either entry deleted before the stop. For both waiting entries it also compares the expected reply and follow-up date. The test does not stop the service during a change or simulate a power loss.
 

@@ -17,16 +17,16 @@ I can cross off one errand, leave another open and put a task back if there is m
 
 ## Supports
 
-[Take care of an errand I have to leave for later](<../jobs/take-care-of-an-errand-i-have-to-leave-for-later.job.spec-report.md>) and [See personal commitments through](<../jobs/see-personal-commitments-through.job.spec-report.md>).
+[Remember something for later](<../jobs/remember-something-for-later.job.spec-report.md>) and [Pick up where I left off](<../jobs/pick-up-where-i-left-off.job.spec-report.md>).
 
 ## Related specifications
 
 **Applies here**
 
-- [Keep completed tasks until I remove them](<../rules/keep-completed-tasks-until-i-remove-them.rule.spec-report.md>)
+- [Check for a reply from the chosen follow-up day onward](<../rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.spec-report.md>)
+- [Keep completed tasks until the owner removes them](<../rules/keep-completed-tasks-until-the-owner-removes-them.rule.spec-report.md>)
 - [Keep recorded work available](<../requirements/keep-recorded-work-available.requirement.spec-report.md>)
 - [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>)
-- [When a reply needs chasing](<../rules/when-a-reply-needs-chasing.rule.spec-report.md>)
 
 **Used in**
 

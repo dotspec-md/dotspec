@@ -21,12 +21,12 @@ User task.
 
 ## Supports
 
-[Take care of an errand I have to leave for later](../jobs/errands.job.spec.md).
+[Remember something for later](../jobs/remember-for-later.job.spec.md).
 
 ## Main success scenario
 
 1. At breakfast I add “Mail the parcel” with just its title.
-2. The list shows the new task in Open.
+2. I find the new task in Inbox. It is open and I can decide later when to do it.
    - **Illustrates:** [Add](../concepts/checklist.concept.spec.md#add).
 
 ## Success guarantees

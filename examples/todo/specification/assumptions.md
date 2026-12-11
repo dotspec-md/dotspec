@@ -5,11 +5,11 @@ generated_by: dotspec
 
 # Assumptions
 
-## Same local storage
+## The owner returns to the same saved list
 
-<!-- dotspec-doc {"type":"assumption-spec-report","documents":"../specs/personal-task-list.system.spec.md#same-local-storage"} -->
+<!-- dotspec-doc {"type":"assumption-spec-report","documents":"../specs/personal-task-list.system.spec.md#the-owner-returns-to-the-same-saved-list"} -->
 
-[View section source](<../specs/personal-task-list.system.spec.md#same-local-storage>)
+[View section source](<../specs/personal-task-list.system.spec.md#the-owner-returns-to-the-same-saved-list>)
 
 The person returns to the same writable database file.
 
@@ -19,7 +19,7 @@ The person returns to the same writable database file.
 
 ### Basis
 
-The owner names the database file when starting the service, or accepts `todo.sqlite` in its working directory. Starting it again the same way reopens the same list. Another path opens a different list, which the restart requirement does not cover.
+The owner names the database file when starting the service, or accepts `todo.sqlite` in its working directory. Reopening that file brings back the saved list. Starting with a new database file opens an empty list.
 
 ### Applicability
 

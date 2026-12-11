@@ -73,8 +73,9 @@
               {
                 "group": "Jobs",
                 "pages": [
-                  "examples/todo/jobs/see-personal-commitments-through",
-                  "examples/todo/jobs/take-care-of-an-errand-i-have-to-leave-for-later"
+                  "examples/todo/jobs/decide-what-i-can-get-done-today",
+                  "examples/todo/jobs/pick-up-where-i-left-off",
+                  "examples/todo/jobs/remember-something-for-later"
                 ]
               },
               {
@@ -98,8 +99,8 @@
                 "group": "Features",
                 "pages": [
                   "examples/todo/features/follow-up-when-someone-owes-me-a-reply",
-                  "examples/todo/features/pick-up-where-i-left-off",
-                  "examples/todo/features/plan-my-day"
+                  "examples/todo/features/plan-my-day",
+                  "examples/todo/features/save-and-review-errands"
                 ]
               },
               {
@@ -116,8 +117,9 @@
               {
                 "group": "Rules",
                 "pages": [
-                  "examples/todo/rules/keep-completed-tasks-until-i-remove-them",
-                  "examples/todo/rules/when-a-reply-needs-chasing"
+                  "examples/todo/rules/check-for-a-reply-from-the-chosen-follow-up-day-onward",
+                  "examples/todo/rules/keep-completed-tasks-until-the-owner-removes-them",
+                  "examples/todo/rules/the-owner-chooses-the-day-s-plan"
                 ]
               },
               {

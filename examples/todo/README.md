@@ -26,7 +26,7 @@ The [system’s domain strategy](specs/personal-task-list.system.spec.md#domain-
 
 ## Would clearing completed tasks overnight work?
 
-In the [system report](specification/personal-task-list.system.spec-report.md), open **Pick up where I left off**, then **See what is left to do**. Follow step 2 to **Keep recorded work available**. Its **Derived from** link leads to the rule about who decides when to discard a task. Clearing Completed overnight would leave Open looking right but take away your ability to recover the books. Choosing to delete the task yourself fits the rule.
+In the [system report](specification/personal-task-list.system.spec-report.md), open **Save and review errands**, then **See what is left to do**. Follow step 2 to **Keep recorded work available**. Its **Derived from** link leads to the rule about who decides when to discard a task. Clearing Completed overnight would leave Open looking right but take away your ability to recover the books. Choosing to delete the task yourself fits the rule.
 
 The [restart refinement](specs/requirements/restart.requirement.spec.md) gives a reviewer a way to check the difference. Compare which tasks appear in each view after restarting on the same database.
 
@@ -42,9 +42,9 @@ Try this [second feature](specs/features/follow-up.feature.spec.md) on a fresh l
 
 ## Follow one decision
 
-Start at the [system specification](specification/personal-task-list.system.spec-report.md). Under **Goals**, open **Resume unfinished work**. Under **Supported by**, choose the job **See personal commitments through**. In the job’s **Evidence** section, follow the **return scenario**. At step 2, open **Show which replies need follow-up**. Its **Derived from** link takes you to the rule that explains why an unanswered errand is still yours after the day passes. Its **Evidence** link takes you to the test that reads the cue on the rendered form.
+Start in the [system report](specification/personal-task-list.system.spec-report.md) under **Goals**. Open **Help me make a realistic plan for today** and follow **Supported by** to **Decide what I can get done today**. Find the outcome **Less time deciding what still fits**. Its supporting requirement explains why removing the library books from Today leaves them open in Errands. The [appointment change](specs/use-cases/plan-today.use-case.spec.md#the-appointment-changes) illustrates the owner making that choice.
 
-For the distinction between facts the owner saved and a cue that can change overnight, start with the restart requirement. Try predicting Friday’s screen from Thursday’s saved entry before reading the test. The feature groups the promises, and the handbook shows how to review them together. [Follow up when someone owes me a reply](specs/features/follow-up.feature.spec.md) · [Preserve tasks across restart](specs/requirements/restart.requirement.spec.md) · [Review a set of requirements](../../docs/cli-handbook/guides/review-a-set-of-requirements.md).
+For a different decision, suppose the plumber replies while you are out. The [return scenario](specs/use-cases/resume-list.use-case.spec.md) shows when to send a photo and when to mark the repair complete. The [follow-up rule](specs/rules/follow-up.rule.spec.md) explains what happens if there is still no reply.
 
 ## Find the governing source
 
@@ -75,4 +75,6 @@ To follow the specifications with an installed CLI, run `dotspec docs job` from 
 
 ## Try the workflow with a participant
 
-Ask someone to recall the last errand they had to put off. What brought it back to mind? How did they know what was still left to do? Invite them to use a fresh list for two errands, mark one finished, take a break and return. Ask which errand they would do next. With their consent, record what they consulted and what they had to reconstruct. The restart test checks the software. Their experience helps assess the [proposed outcomes](specs/jobs/errands.job.spec.md#outcomes).
+Ask, “Tell me about the last day when you planned three things and only had time for one. How did you choose, and what happened to the other two?” Let the person describe what actually happened. Ask what changed, what they consulted and how they remembered the tasks they left for later.
+
+Then invite them to try the books, parcel and dentist example. Change the appointment time while they are planning. Ask what they would keep or drop, and where they expect to find the other task tomorrow. With their consent, record their words and where they had to stop and work something out. Compare that observation with the [proposed planning outcome](specs/jobs/plan-my-day.job.spec.md#less-time-deciding-what-still-fits). The form test checks what the app saves. The interview and exercise investigate whether the owner can make the choice more easily.

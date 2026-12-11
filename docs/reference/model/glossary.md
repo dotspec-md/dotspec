@@ -40,7 +40,7 @@ A recognizable grouping of specified product behavior valued by stakeholders, in
 
 ### Example
 
-[Pick up where I left off](../../../examples/todo/specs/features/pick-up-where-i-left-off.feature.spec.md) groups the [See what is left to do](../../../examples/todo/specs/use-cases/see-remaining.use-case.spec.md) use case.
+[Save and review errands](../../../examples/todo/specs/features/save-and-review-errands.feature.spec.md) groups the [See what is left to do](../../../examples/todo/specs/use-cases/see-remaining.use-case.spec.md) use case.
 
 ## Job
 

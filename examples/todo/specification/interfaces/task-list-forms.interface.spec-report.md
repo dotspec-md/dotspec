@@ -13,7 +13,7 @@ Inbox accepts a title. Named lists keep tasks together across days. Today presen
 
 ## Contracts
 
-[Form template](<../../app/list.html>) supplies the actions and fields.
+[Form template](<../../app/list.html>) supplies the actions and fields. The [return destinations](<../../specs/return-views.csv>) give the browser address after an accepted change.
 
 ## Adopts
 

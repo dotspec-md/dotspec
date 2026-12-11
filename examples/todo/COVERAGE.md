@@ -23,9 +23,10 @@ The generated specification presents the relationships the authored specificatio
 | --- | --- |
 | [Domain strategy](specification/personal-task-list.system.spec-report.md#domains) | Daily planning is Core for Personal task list. Task lists is Supporting and Calendaring is Generic. Follow a domain heading to see which parts do the work. |
 | [System architecture](specification/personal-task-list.system.spec-report.md#interfaces) | The system provides Task list forms. |
-| [System rules](specification/personal-task-list.system.spec-report.md#rules) | The follow-up policy says who still owns a result when the chosen day passes. |
-| [Job steps](specification/jobs/see-personal-commitments-through.job.spec-report.md#steps) | The steps appear in authored order. Recall outstanding work lists Less reconstruction under **Applies here**. |
-| [Job outcomes](specification/jobs/see-personal-commitments-through.job.spec-report.md#less-reconstruction) | Less reconstruction appears as a desired outcome, with a link to the restart requirement that supports it. |
+| [System rules](specification/personal-task-list.system.spec-report.md#rules) | The day-plan rule distinguishes choosing a task from seeing a suggestion. The follow-up rule explains why a task stays waiting when its follow-up day arrives. |
+| [Planning outcome](specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits) | Follow the outcome to Keep Today an explicit choice, then find the same decision in the appointment-change scenario. |
+| [Job steps](specification/jobs/pick-up-where-i-left-off.job.spec-report.md#steps) | The steps appear in authored order. Recall outstanding work lists Less reconstruction under **Applies here**. |
+| [Job outcomes](specification/jobs/pick-up-where-i-left-off.job.spec-report.md#less-reconstruction) | Less reconstruction appears as a desired outcome, with a link to the restart requirement that supports it. |
 | [Restart requirement](specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#refines) | The restart requirement refines the standalone availability requirement. |
 | [Return scenario](specification/use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md) | The return scenario illustrates Resume after a request for a photo, and Complete when a reply settles the commitment. |
 
@@ -38,9 +39,9 @@ Each case changes one fact from the walkthrough. The answers come from the autho
 | Kind | Case | Answer and source |
 | --- | --- | --- |
 | `quickstart` | The booking desk starts offering another room when it declines a request. Where do you record that decision, and where can a teammate read it? | Edit the requirement’s criterion, rebuild, and open the requirement report printed by the CLI. [Build your first specification](../../docs/cli-handbook/guides/build-your-first-specification.md#change-the-promise) |
-| `job` | A neighbor agrees to collect a parcel. Have I finished the job of getting it to my guest? | Only if the guest has received it or somebody has accepted responsibility for the remaining result. I might establish that by phone even if I never open the list. [Job endpoint](specs/jobs/personal-commitments.job.spec.md#settle-the-commitment) |
+| `job` | The dentist moves my appointment and only one errand still fits. Have I finished planning before I go out? | Yes, once I have decided what to keep and what can wait. [Planning job](specs/jobs/plan-my-day.job.spec.md#job) |
 | `system` | The courier emails a delivery receipt. Does the entry move? | The owner reads the message elsewhere and decides what to record. The task Inbox accepts errands entered by the owner. [Scope](specs/personal-task-list.system.spec.md#scope) |
-| `domain` | The shop promises a reply on Saturday. Can the owner choose Thursday for a follow-up? | Yes. Follow-up day records when the owner plans to check. [Domain glossary](specs/domains/daily-planning.domain.spec.md#follow-up-day) |
+| `domain` | The shop promises a reply on Saturday. Can the owner choose Thursday for a follow-up? | Yes. Follow-up day records when the owner plans to check. [Domain glossary](specs/domains/task-lists.domain.spec.md#follow-up-day) |
 | `feature` | I closed my laptop while waiting on three shops. Which behavior helps me pick one to chase? | I can see which replies I’m still waiting for and which are due for follow-up. [Feature scope](specs/features/follow-up.feature.spec.md#groups) |
 | `rule` | I owe delivery on Saturday and planned to chase on Thursday. Where does the errand belong on Friday morning? | Still waiting, with follow-up due. Saturday is the promise to the recipient. Thursday is my decision about when to act on silence. [Follow-up rule](specs/rules/follow-up.rule.spec.md#statement) |
 | `use-case` | Two couriers reply. One asks for the door code. The other confirms delivery, which I verify. | Resume the first errand to supply the code. Complete the second. Receiving a message alone settles neither decision. [Return paths](specs/use-cases/resume-list.use-case.spec.md#main-success-scenario) |
@@ -72,7 +73,7 @@ These are the review assignments for fields that currently have no populated wit
 | Missing fields | Where to exercise the distinction |
 | --- | --- |
 | `SystemQualityAttribute.derived_from`, `SystemQualityAttribute.relies_on`, `SystemQualityAttribute.supports` | Give a proposed quality attribute a research basis, identify an assumption it relies on, and trace the goal it supports. |
-| `Rule.refines`, `Rule.refines_content` | In a scratch copy, add a retention rule that refines *Keep completed tasks until I remove them*. Check that its Refines endpoint is the general rule. |
+| `Rule.refines`, `Rule.refines_content` | In a scratch copy, add a retention rule that refines *Keep completed tasks until the owner removes them*. Check that its Refines endpoint is the general rule. |
 | `Component.concept_uses`, `Component.synchronizations` | In a scratch copy, declare a local feature under Task service. Link a pair of local concept uses through a synchronization and trace their owners. |
 | `Component.interacts_with`, `Component.interacts_with_content`, `Component.required_interfaces`, `Component.out_of_scope` | In a scratch copy, add an external clock. Compare interaction and interface direction in the overview. |
 | `GlossaryTerm.related_terms`, `System.constraints` | In a scratch copy, add a system constraint and a glossary cross-reference using a Markdown reference definition. Inspect original text, occurrence and resolved target. |

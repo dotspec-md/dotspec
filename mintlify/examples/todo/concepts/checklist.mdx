@@ -25,7 +25,7 @@ A new list has no entries.
 ### Invariants
 
 - Each entry appears in exactly one of Open, Waiting and Completed. The same entry also has a home list and can be selected for Today. [Filing a task](</examples/todo/requirements/file-a-task-without-changing-its-plan>) and [choosing a day plan](</examples/todo/requirements/keep-today-an-explicit-choice>) govern those independent choices.
-- Every Waiting entry carries both an expected reply and a follow-up day. Open and Completed entries carry neither. The day determines when to check back under [When a reply needs chasing](</examples/todo/rules/when-a-reply-needs-chasing>).
+- Every Waiting entry carries both an expected reply and a follow-up day. Open and Completed entries carry neither. The day determines when to check back under [Check for a reply from the chosen follow-up day onward](</examples/todo/rules/check-for-a-reply-from-the-chosen-follow-up-day-onward>).
 - Actions select entries by identity. Two errands can have the same title. Acting on one leaves the other alone.
 
 ## Actions
@@ -81,7 +81,7 @@ Take back the next action on a waiting commitment when the person can move the w
 ### Complete
 
 
-Mark an open or waiting commitment settled. If the person selected Complete in Open and the entry is now Waiting, reject the old action. They can still choose Complete from Waiting. See the [shared check for actions on an entry](<#effects-table>) and the [completion rule](</examples/todo/rules/keep-completed-tasks-until-i-remove-them>).
+Mark an open or waiting commitment settled. If the person selected Complete in Open and the entry is now Waiting, reject the old action. They can still choose Complete from Waiting. See the [shared check for actions on an entry](<#effects-table>) and the [completion rule](</examples/todo/rules/keep-completed-tasks-until-the-owner-removes-them>).
 
 ### Reopen
 

@@ -21,7 +21,7 @@ User task.
 
 ## Supports
 
-[Take care of an errand I have to leave for later](../jobs/errands.job.spec.md).
+[Pick up where I left off](../jobs/pick-up-work.job.spec.md).
 
 ## Main success scenario
 

@@ -1,0 +1,105 @@
+---
+generated_by: dotspec
+type: job-spec-report
+source: "../../specs/jobs/pick-up-work.job.spec.md#pick-up-where-i-left-off"
+---
+[Personal task list](<../personal-task-list.system.spec-report.md>) › [Jobs](<../personal-task-list.system.spec-report.md#jobs>)
+
+# Pick up where I left off
+
+## Job
+
+After a break, work out what I finished, what I can act on, and what I’m waiting for. I can get going again when I know my next action.
+
+## Performer
+
+[List owner](<../personal-task-list.system.spec-report.md#list-owner>).
+
+## Situation
+
+Yesterday I went to the library and left the parcel by the door. Before I go out again, I want to know which errand is still mine to do. Sometimes I need to check a reply too. If the plumber asks for a photo, it’s my turn. If they confirm the repair and the sink works, I can cross it off.
+
+## Supports
+
+[Reduce the effort of figuring out what still needs attention](<../goals.md#reduce-the-effort-of-figuring-out-what-still-needs-attention>).
+
+## Steps
+
+### Recall outstanding work
+
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/pick-up-work.job.spec.md#recall-outstanding-work"} -->
+
+**Stage:** locate
+
+Find the errands I left open and any replies I was expecting. My notes, a parcel by the door, or a message from the plumber might jog my memory.
+
+**Applies here**
+
+- [Less reconstruction](<#less-reconstruction>)
+
+### Check what remains
+
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/pick-up-work.job.spec.md#check-what-remains"} -->
+
+**Stage:** monitor
+
+Compare what I last recorded with what actually happened. I returned the books, but the parcel still needs mailing. If I’m waiting for a reply, check whether it’s time to follow up.
+
+**Applies here**
+
+- [Less reconstruction](<#less-reconstruction>)
+
+#### Outcomes
+
+##### Notice a stalled errand
+
+<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/pick-up-work.job.spec.md#notice-a-stalled-errand"} -->
+
+Reduce the time a task goes unattended after the day I chose to check for a reply.
+
+**Supported by**
+
+- [Show which replies need follow-up](<../requirements/show-which-replies-need-follow-up.requirement.spec-report.md>)
+
+### Identify my next action
+
+<!-- dotspec-doc {"type":"job-step-spec-report","documents":"../../specs/jobs/pick-up-work.job.spec.md#identify-my-next-action"} -->
+
+**Stage:** confirm
+
+Decide what I can take up now. If the plumber needs a photo, I can send one. If the repair is finished, I can turn to the parcel.
+
+## Outcomes
+
+### Less reconstruction
+
+<!-- dotspec-doc {"type":"desired-outcome-spec-report","documents":"../../specs/jobs/pick-up-work.job.spec.md#less-reconstruction"} -->
+
+**ID:** less-reconstruction
+
+Reduce the time it takes after an interruption to identify the next outstanding action.
+
+**Supported by**
+
+- [Keep recorded work available](<../requirements/keep-recorded-work-available.requirement.spec-report.md>)
+- [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>)
+
+#### Applies to
+
+[Recall outstanding work](<#recall-outstanding-work>) and [Check what remains](<#check-what-remains>).
+
+## Evidence
+
+Ask someone who resumed a task after a break what they consulted and how they knew whose turn it was. The [return scenario](<../use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md>) illustrates how a reply can change their next action.
+
+## Related specifications
+
+**Supported by**
+
+- [Decide what to do about a waiting errand](<../use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md>)
+- [My checklist](<../concept-uses/my-checklist.concept-use.spec-report.md>)
+- [See what is left to do](<../use-cases/see-what-is-left-to-do.use-case.spec-report.md>)
+
+---
+
+[View source](<../../specs/jobs/pick-up-work.job.spec.md#pick-up-where-i-left-off>)

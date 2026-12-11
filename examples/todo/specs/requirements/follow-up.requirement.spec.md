@@ -5,11 +5,11 @@ type: requirement-spec
 
 ## Statement
 
-Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded [follow-up date](../domains/daily-planning.domain.spec.md#follow-up-day) and whether follow-up is due under the [follow-up policy](../rules/follow-up.rule.spec.md).
+Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded [follow-up date](../domains/task-lists.domain.spec.md#follow-up-day) and whether follow-up is due under the [follow-up policy](../rules/follow-up.rule.spec.md).
 
 ## Supports
 
-[Notice a stalled errand](../jobs/personal-commitments.job.spec.md#notice-a-stalled-errand).
+[Notice a stalled errand](../jobs/pick-up-work.job.spec.md#notice-a-stalled-errand).
 
 ## Applies to
 
@@ -25,7 +25,7 @@ For an entry marked for Friday, Thursday’s view reads **Upcoming**. Friday’s
 
 ## Derived from
 
-[When a reply needs chasing](../rules/follow-up.rule.spec.md).
+[Check for a reply from the chosen follow-up day onward](../rules/follow-up.rule.spec.md).
 
 ## Rationale
 

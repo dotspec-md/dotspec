@@ -6,7 +6,7 @@ Yesterday you returned the library books. You still have a parcel to mail. When 
 
 ## From a feature to its requirements
 
-The feature **Pick up where I left off** describes the benefit of the list. You can put an errand aside and find it again when you have time. Two use cases describe the interactions that make that possible. A requirement records a promise you depend on even if the service stops overnight. [Read the feature](../../../examples/todo/specification/features/pick-up-where-i-left-off.feature.spec-report.md)
+The feature **Save and review errands** describes the benefit of the list. You can put an errand aside and find it again when you have time. Two use cases describe the interactions that make that possible. A requirement records a promise you depend on even if the service stops overnight. [Read the feature](../../../examples/todo/specification/features/save-and-review-errands.feature.spec-report.md)
 
 ### Save an errand
 

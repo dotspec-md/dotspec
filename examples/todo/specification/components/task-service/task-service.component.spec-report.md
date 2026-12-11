@@ -39,7 +39,7 @@ The service supplies the current local day when it prepares the Waiting view. [A
 
 The service [remembers the tasks chosen for each day](<../../domains/daily-planning.domain.spec-report.md>) and suggests unfinished selections and replies due for follow-up.
 
-The service [files each task and records its status](<../../domains/task-lists.domain.spec-report.md>), including an expected reply while it is waiting.
+The service [files each task and records its status](<../../domains/task-lists.domain.spec-report.md>), including the expected reply and the day to check back while it is waiting.
 
 The service [reads the current appointment schedule](<../../domains/calendaring.domain.spec-report.md>) when preparing Today.
 
