@@ -35,7 +35,7 @@ The owner may have time to jot down an errand before they know where to file it.
 
 **Feature**
 
-- [Plan my day](<../features/plan-my-day.feature.spec-report.md>)
+- [Today’s plan](<../features/today-s-plan.feature.spec-report.md>)
 
 ---
 

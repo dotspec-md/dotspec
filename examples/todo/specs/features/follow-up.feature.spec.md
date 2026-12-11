@@ -20,7 +20,7 @@ Someone can finish making calls for the day while still owing several results. W
 
 ## Groups
 
-- [Decide what to do about a waiting errand](../use-cases/resume-list.use-case.spec.md) shows how the owner decides whether to take up the work, keep waiting or mark the errand settled.
+- [Work through a list and pick up where I stopped](../use-cases/work-through-list.use-case.spec.md) includes the case where the owner returns to a repair, checks for a reply and decides whether to resume, keep waiting or mark it complete.
 - [Show which replies need follow-up](../requirements/follow-up.requirement.spec.md) specifies the cue for deciding where to act.
 - [Keep recorded work available](../requirements/availability.requirement.spec.md) lets the owner find each errand in the view for its recorded state when they come back.
 - [Preserve tasks across restart](../requirements/restart.requirement.spec.md) covers returning after the service itself has stopped.

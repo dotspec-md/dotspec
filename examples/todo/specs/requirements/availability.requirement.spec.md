@@ -11,7 +11,7 @@ verification:
 
 ## Statement
 
-When the person returns to the same local database, each saved entry must appear once in the view for its recorded state (Open, Waiting or Completed). An intentionally deleted entry must remain absent from every view.
+When the person returns to the same local database, each saved entry must appear once in the view for its recorded state (Open, Waiting or Completed). When reviewing a named list, the owner must be able to distinguish completed entries from the ones still to do. An intentionally deleted entry must remain absent from every view.
 
 ## Supports
 

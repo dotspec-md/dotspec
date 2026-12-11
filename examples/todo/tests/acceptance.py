@@ -305,7 +305,15 @@ def verify_daily_plan(binary, db):
         calendar.write_text(f"date,time,title\n{west_day},15:30,Dentist\n", encoding="utf-8")
         current = page(base, "/")
         assert "15:30</time> · Dentist" in current.body and "14:00" not in current.body
+        # Keeping the original plan is a complete response to the changed appointment.
+        assert current.entries() == {books: "Return library books"}
+        assert page(base, "/").entries() == current.entries()
         assert submit(base, current, books + "/unplan").entries() == {}
+        submit(base, page(base, "/lists"), parcel + "/plan")
+        revised = page(base, "/")
+        assert revised.entries() == {parcel: "Mail parcel"}
+        assert "15:30</time> · Dentist" in revised.body
+        submit(base, revised, parcel + "/unplan")
         assert page(base, named).entries() == {books: "Return library books"}
         submit(base, page(base, named), books + "/plan")
         calendar.write_text("date,time,title\n", encoding="utf-8")
@@ -339,6 +347,47 @@ def verify_daily_plan(binary, db):
         assert "Follow-up due" in current.text_for(parcel) and parcel + "/plan" in current.forms
         submit(base, current, parcel + "/delete")
         assert page(base, "/").entries() == {} and page(base, "/waiting").entries() == {}
+
+
+def verify_inbox_review(binary, db):
+    with running(binary, db) as base:
+        for title in ("Parcel", "Library books", "Ask Sam", "Weekend"):
+            submit(base, page(base, "/lists"), "/tasks", title=title)
+        inbox = page(base, "/lists")
+        ids = {title: entry for entry, title in inbox.entries().items()}
+        inbox = submit(base, inbox, ids["Parcel"] + "/rename", title="Mail the return parcel")
+        inbox = submit(base, inbox, ids["Library books"] + "/move", list="Errands")
+        inbox = submit(base, inbox, ids["Ask Sam"] + "/delete")
+        assert inbox.entries() == {ids["Parcel"]: "Mail the return parcel", ids["Weekend"]: "Weekend"}
+        assert page(base, "/lists?name=Errands").entries() == {ids["Library books"]: "Library books"}
+        assert page(base, "/").entries() == {}
+
+
+def verify_grocery_trip(binary, db):
+    groceries = "/lists?name=Groceries"
+    with running(binary, db) as base:
+        ids = {}
+        for title in ("Milk", "Bread", "Apples", "Soap", "Coffee"):
+            current, entry = add(base, title)
+            submit(base, current, entry + "/move", list="Groceries")
+            ids[title] = entry
+        current = page(base, groceries)
+        for title in ("Milk", "Bread"):
+            current = submit(base, current, ids[title] + "/complete")
+
+    with running(binary, db) as base:
+        current = page(base, groceries)
+        assert current.entries() == {entry: title for title, entry in ids.items()}
+        for title, entry in ids.items():
+            assert ("Completed" in current.text_for(entry)) == (title in ("Milk", "Bread"))
+        for title in ("Apples", "Coffee", "Soap"):
+            current = submit(base, current, ids[title] + "/complete")
+        current = submit(base, current, ids["Coffee"] + "/reopen")
+        assert "Completed" not in current.text_for(ids["Coffee"])
+        assert page(base, "/open").entries() == {ids["Coffee"]: "Coffee"}
+        assert page(base, "/completed").entries() == {
+            entry: title for title, entry in ids.items() if title != "Coffee"
+        }
 
 
 def verify_plan_after_absence(binary, db):
@@ -418,6 +467,8 @@ def run(app):
         subprocess.run(["go", "build", "-mod=readonly", "-o", binary, "."], cwd=app, check=True)
         subprocess.run(["go", "test", "-mod=readonly", "-run", "^TestFollowUpDate", "."], cwd=app, check=True)
         verify_errands(binary, Path(tmp) / "errands.sqlite")
+        verify_inbox_review(binary, Path(tmp) / "inbox.sqlite")
+        verify_grocery_trip(binary, Path(tmp) / "groceries.sqlite")
         verify_plan_after_absence(binary, Path(tmp) / "absent.sqlite")
         verify(binary, Path(tmp) / "tasks.sqlite")
         verify_follow_up_calendar(binary, Path(tmp) / "dates.sqlite")

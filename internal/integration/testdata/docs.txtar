@@ -36,7 +36,7 @@ stdout 'dotspec overview'
 stdout 'Build your first specification'
 exec dotspec docs explanations/overview#save-an-errand
 stdout '^### Save an errand'
-stdout 'dotspec docs examples/todo/specification/use-cases/save-an-errand-for-later.use-case.spec-report.md'
+stdout 'dotspec docs examples/todo/specification/use-cases/capture-a-task-before-i-forget.use-case.spec-report.md'
 exec dotspec docs guides/build-your-first-specification
 stdout 'dotspec init --example booking-desk'
 ! stdout 'InstallAlpha'

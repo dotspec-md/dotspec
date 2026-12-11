@@ -1,6 +1,6 @@
 # To-do
 
-You have library books to return, a parcel to mail, and a dentist appointment at 14:00. Which errands fit today? The [day-planning scenario](specs/use-cases/plan-today.use-case.spec.md) follows that choice across two mornings.
+You have library books to return, a parcel to mail, and a dentist appointment at 14:00. Which errands fit today? The [day-planning scenario](specs/use-cases/plan-today.use-case.spec.md) ends when you have chosen what fits. If the appointment moves later, [adjust the plan](specs/use-cases/adjust-plan.use-case.spec.md).
 
 ## Run the app
 
@@ -19,14 +19,14 @@ Open the address printed in the terminal. **Today** shows the dentist appointmen
 
 1. In **Inbox**, add **Return the library books** and **Mail the parcel**. Each takes just a title.
 2. Choose **Add to Today** for the books. Under **Edit task**, move them to **Errands**. Today still shows the books. Inbox holds the parcel.
-3. Change the time in the calendar file to 15:30 and refresh Today. The appointment moves and the chosen errand stays. **Remove from Today** leaves the books open in Errands.
-4. Add the books to Today again. Stop the service and rerun the same command. The books are still selected that day. On a later day, unfinished books appear in **Suggestions** until you choose them again. Completing the books removes them from Today and puts them in **Completed**.
+3. Change the calendar time to 15:30 and refresh Today. If you can still visit the library, leave the plan alone. Otherwise choose **Remove from Today** for the books and **Add to Today** for the parcel in Inbox. Today shows your revised plan and the books stay open in Errands.
+4. Stop the service and rerun the same command. The errand you kept is still selected that day. On a later day, a selection left unfinished appears under **Suggestions**.
 
 The [system’s domain strategy](specs/personal-task-list.system.spec.md#domain-strategy) explains why the product invests in Daily planning, tailors Task lists to remember waiting work, and reads appointments from an existing calendar.
 
 ## Would clearing completed tasks overnight work?
 
-In the [system report](specification/personal-task-list.system.spec-report.md), open **Save and review errands**, then **See what is left to do**. Follow step 2 to **Keep recorded work available**. Its **Derived from** link leads to the rule about who decides when to discard a task. Clearing Completed overnight would leave Open looking right but take away your ability to recover the books. Choosing to delete the task yourself fits the rule.
+In the [system report](specification/personal-task-list.system.spec-report.md), open **Save and review errands**, then **Work through a list and pick up where I stopped**. Follow step 2 to **Keep recorded work available**. Its **Derived from** link leads to the rule about who decides when to discard a task. Clearing completed groceries overnight would take away the record of what you bought and the option to reopen an item checked off by mistake. Choosing to delete the task yourself fits the rule.
 
 The [restart refinement](specs/requirements/restart.requirement.spec.md) gives a reviewer a way to check the difference. Compare which tasks appear in each view after restarting on the same database.
 
@@ -42,9 +42,9 @@ Try this [second feature](specs/features/follow-up.feature.spec.md) on a fresh l
 
 ## Follow one decision
 
-Start in the [system report](specification/personal-task-list.system.spec-report.md) under **Goals**. Open **Help me make a realistic plan for today** and follow **Supported by** to **Decide what I can get done today**. Find the outcome **Less time deciding what still fits**. Its supporting requirement explains why removing the library books from Today leaves them open in Errands. The [appointment change](specs/use-cases/plan-today.use-case.spec.md#the-appointment-changes) illustrates the owner making that choice.
+Start in the [system report](specification/personal-task-list.system.spec-report.md) under **Goals**. Open **Help me make a realistic plan for today** and follow **Supported by** to **Decide what I can get done today**. Find the outcome **Less time deciding what still fits**. Its supporting requirement explains why removing the library books from Today leaves them open in Errands. The [appointment change](specs/use-cases/adjust-plan.use-case.spec.md) illustrates the owner making that choice.
 
-For a different decision, suppose the plumber replies while you are out. The [return scenario](specs/use-cases/resume-list.use-case.spec.md) shows when to send a photo and when to mark the repair complete. The [follow-up rule](specs/rules/follow-up.rule.spec.md) explains what happens if there is still no reply.
+For a different decision, suppose the plumber replies while you are out. The [return scenario](specs/use-cases/work-through-list.use-case.spec.md#i-come-back-to-a-task-waiting-for-a-reply) shows when to send a photo and when to mark the repair complete. The [follow-up rule](specs/rules/follow-up.rule.spec.md) explains what happens if there is still no reply.
 
 ## Find the governing source
 

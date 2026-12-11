@@ -31,7 +31,7 @@ A changed appointment can free up an afternoon or use it up. The owner needs the
 
 **Feature**
 
-- [Plan my day](<../features/plan-my-day.feature.spec-report.md>)
+- [Today’s plan](<../features/today-s-plan.feature.spec-report.md>)
 
 ---
 

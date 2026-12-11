@@ -104,7 +104,7 @@ unknown prose and distinguish draft omissions from structural errors.
 
 ### Follow an authored link into a report
 
-The **Illustrates** field in the To-do use case links a scenario step to the availability requirement. To follow that link through the CLI, start with the [authored step](examples/todo/specs/use-cases/resume-list.use-case.spec.md#main-success-scenario).
+The **Illustrates** field in the To-do use case links a scenario step to the availability requirement. To follow that link through the CLI, start with the [authored step](examples/todo/specs/use-cases/work-through-list.use-case.spec.md#main-success-scenario).
 
 1. `check.InspectSources` discovers the selected layouts, acquires the Markdown in a `specfile.SourceSet`, and runs the use-case inspector. The shared Markdown parser preserves source positions. The use-case parser interprets the scenario structure. The checker follows direct references within the repository and records the target file in its inventory.
 2. `model.ExportInspection` takes that inventory, including the type registrations used during discovery. The mapper associates the link occurrence and its source span with the scenario step. Resolution identifies the target, and the generated slot contract determines whether the step may illustrate it. A saved snapshot carries the authored evidence for offline validation.

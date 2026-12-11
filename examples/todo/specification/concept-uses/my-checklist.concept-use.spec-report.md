@@ -30,7 +30,7 @@ I can cross off one errand, leave another open and put a task back if there is m
 
 **Used in**
 
-- [Decide what to do about a waiting errand](<../use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md>)
+- [Work through a list and pick up where I stopped](<../use-cases/work-through-a-list-and-pick-up-where-i-stopped.use-case.spec-report.md>)
 
 ---
 

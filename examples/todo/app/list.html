@@ -58,6 +58,7 @@ details form { margin-top: .5rem }
 </main></body></html>
 {{define "task"}}<li>
   <p class="task">{{.Title}}</p>
+  {{if and (eq .State "completed") (ne .From "/completed")}}<p>Completed</p>{{end}}
   {{if .Suggestion}}<p>{{.Suggestion}}</p>{{end}}
   {{if eq .From "/"}}<p>List · {{.ListName}}</p>{{end}}
   {{if eq .State "waiting"}}

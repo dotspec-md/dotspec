@@ -1,7 +1,7 @@
 ---
 type: feature-spec
 ---
-# Plan my day
+# Today’s plan
 
 ## Description
 
@@ -13,7 +13,8 @@ At breakfast I have two errands and a dentist appointment. I can choose the libr
 
 ## Groups
 
-- [Choose errands for today](../use-cases/plan-today.use-case.spec.md).
+- [Plan my day](../use-cases/plan-today.use-case.spec.md).
+- [Adjust my plan when the day changes](../use-cases/adjust-plan.use-case.spec.md).
 - [Keep Today an explicit choice](../requirements/day-plan.requirement.spec.md).
 - [File a task without changing its plan](../requirements/filing.requirement.spec.md).
 - [Read appointments alongside the plan](../requirements/appointments.requirement.spec.md).

@@ -1,7 +1,10 @@
 ---
 type: use-case-spec
+verification:
+  - name: Capture a task by title in Inbox
+    source: ../../tests/acceptance.py#verify_inbox_review
 ---
-# Save an errand for later
+# Capture a task before I forget
 
 ## Goal
 
@@ -31,7 +34,7 @@ User task.
 
 ## Success guarantees
 
-I can find the errand when I next review my list.
+I can return to breakfast. The parcel is saved in Inbox, ready to [sort out later](sort-inbox.use-case.spec.md), with no day chosen.
 
 ## Extensions
 
@@ -45,7 +48,3 @@ At step 1 the title contains only spaces.
 
 1. The list asks for a task name and leaves my tasks as they were. I can enter the title and try again.
    - **Illustrates:** [Add](../concepts/checklist.concept.spec.md#add).
-
-## Sequence
-
-The person can add errands in whichever order they remember them.

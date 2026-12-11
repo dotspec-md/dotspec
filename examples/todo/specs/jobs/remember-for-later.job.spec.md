@@ -41,4 +41,4 @@ Reduce the chance that an errand slips my mind before I next have a chance to do
 
 ## Evidence
 
-Ask someone about the last task they remembered in the middle of something else. Where did they leave it, and how did they find it again? The [capture scenario](../use-cases/save-errand.use-case.spec.md) is a worked example.
+Ask someone about the last task they remembered in the middle of something else. Where did they leave it, and how did they find it again? The [capture scenario](../use-cases/capture-task.use-case.spec.md) illustrates putting an errand down. The [Inbox review](../use-cases/sort-inbox.use-case.spec.md) shows what happens when I return later to clarify or file it.

@@ -6,19 +6,19 @@ Yesterday you returned the library books. You still have a parcel to mail. When 
 
 ## From a feature to its requirements
 
-The feature **Save and review errands** describes the benefit of the list. You can put an errand aside and find it again when you have time. Two use cases describe the interactions that make that possible. A requirement records a promise you depend on even if the service stops overnight. [Read the feature](../../../examples/todo/specification/features/save-and-review-errands.feature.spec-report.md)
+The feature **Save and review errands** describes the benefit of the list. You can put an errand aside and find it again when you have time. You can capture a task while it’s fresh, sort out what you collected, and return to a list you’ve partly finished. A requirement records a promise you depend on even if the service stops overnight. [Read the feature](../../../examples/todo/specification/features/save-and-review-errands.feature.spec-report.md)
 
 ### Save an errand
 
-In **Save an errand for later**, you enter the parcel and submit it. The use case follows that interaction through to an outcome you can see. Open it when deciding what should happen if you submit an empty title.
+In **Capture a task before I forget**, you enter the parcel and submit it. The use case follows that interaction through to an outcome you can see. Open it when deciding what should happen if you submit an empty title.
 
-[Read the use case](../../../examples/todo/specification/use-cases/save-an-errand-for-later.use-case.spec-report.md)
+[Read the use case](../../../examples/todo/specification/use-cases/capture-a-task-before-i-forget.use-case.spec-report.md)
 
 ### Return to the list
 
-In **See what is left to do**, you open the list and see the parcel in Open. The books you returned appear in Completed. Open this use case when deciding how a person finds their unfinished work.
+In **Work through a list and pick up where I stopped**, you return to a grocery list after a phone call. Milk and bread are checked off, so you can see what you still need to buy. Open this use case when deciding how a person finds their unfinished work.
 
-[Read the use case](../../../examples/todo/specification/use-cases/see-what-is-left-to-do.use-case.spec-report.md)
+[Read the use case](../../../examples/todo/specification/use-cases/work-through-a-list-and-pick-up-where-i-stopped.use-case.spec-report.md)
 
 ### Restart the service
 

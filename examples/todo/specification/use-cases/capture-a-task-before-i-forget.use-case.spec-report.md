@@ -1,11 +1,11 @@
 ---
 generated_by: dotspec
 type: use-case-spec-report
-source: "../../specs/use-cases/save-errand.use-case.spec.md#save-an-errand-for-later"
+source: "../../specs/use-cases/capture-task.use-case.spec.md#capture-a-task-before-i-forget"
 ---
 [Personal task list](<../personal-task-list.system.spec-report.md>) › [Use cases](<../personal-task-list.system.spec-report.md#use-cases>)
 
-# Save an errand for later
+# Capture a task before I forget
 
 ## Goal
 
@@ -17,7 +17,7 @@ Put an errand down so I can get back to what I was doing.
 
 ## Main success scenario
 
-<!-- dotspec-doc {"type":"scenario-spec-report","documents":"../../specs/use-cases/save-errand.use-case.spec.md#main-success-scenario"} -->
+<!-- dotspec-doc {"type":"scenario-spec-report","documents":"../../specs/use-cases/capture-task.use-case.spec.md#main-success-scenario"} -->
 
 1. At breakfast I add “Mail the parcel” with just its title.
 2. I find the new task in Inbox. It is open and I can decide later when to do it.
@@ -27,7 +27,7 @@ Put an errand down so I can get back to what I was doing.
 
 ### I submit an empty title
 
-<!-- dotspec-doc {"type":"use-case-extension-spec-report","documents":"../../specs/use-cases/save-errand.use-case.spec.md#i-submit-an-empty-title"} -->
+<!-- dotspec-doc {"type":"use-case-extension-spec-report","documents":"../../specs/use-cases/capture-task.use-case.spec.md#i-submit-an-empty-title"} -->
 
 #### Condition
 
@@ -40,7 +40,7 @@ At step 1 the title contains only spaces.
 
 ## Success guarantees
 
-I can find the errand when I next review my list.
+I can return to breakfast. The parcel is saved in Inbox, ready to [sort out later](<sort-out-the-tasks-i-ve-collected.use-case.spec-report.md>), with no day chosen.
 
 ## Goal level
 
@@ -54,9 +54,9 @@ User task.
 
 [Remember something for later](<../jobs/remember-something-for-later.job.spec-report.md>).
 
-## Sequence
+## Verification
 
-The person can add errands in whichever order they remember them.
+- [Capture a task by title in Inbox](<../../tests/acceptance.py#L352>)
 
 ## Related specifications
 
@@ -66,4 +66,4 @@ The person can add errands in whichever order they remember them.
 
 ---
 
-[View source](<../../specs/use-cases/save-errand.use-case.spec.md#save-an-errand-for-later>)
+[View source](<../../specs/use-cases/capture-task.use-case.spec.md#capture-a-task-before-i-forget>)

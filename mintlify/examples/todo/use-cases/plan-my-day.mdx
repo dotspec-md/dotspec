@@ -1,0 +1,98 @@
+---
+title: "Plan my day"
+---
+
+{/* Generated from examples/todo/specification/use-cases/plan-my-day.use-case.spec-report.md by mise run generate. */}
+
+## Goal
+
+Choose a realistic set of things to take on today and leave the rest where I can find them.
+
+## Primary actor
+
+[List owner](</examples/todo/personal-task-list#list-owner>).
+
+## Trigger
+
+At breakfast I have time for one stop around my dentist appointment. The books are due Friday and the parcel can wait.
+
+## Main success scenario
+
+
+1. I open Today. I see the dentist at 14:00 and what I have already chosen for today.
+   - **Illustrates:** [Read appointments alongside the plan](</examples/todo/requirements/read-appointments-alongside-the-plan>).
+2. I consider the library books in Errands and the return parcel in Inbox. The library is near the dentist, so I choose the books for today.
+3. I review my plan. It contains the books. The parcel is still open in Inbox for another day. I’m ready to get on with my morning.
+   - **Illustrates:** [Keep Today an explicit choice](</examples/todo/requirements/keep-today-an-explicit-choice>).
+
+## Extensions
+
+[I come back after missing the library](<#i-come-back-after-missing-the-library>) · [My appointments are unavailable](<#my-appointments-are-unavailable>)
+
+### I come back after missing the library
+
+
+#### Condition
+
+At step 1, I am starting a new local day. I had chosen the books on an earlier day and never returned them.
+
+#### Handling
+
+1. Today suggests the books. I can choose them again if there is time, or leave them open in Errands.
+   - **Illustrates:** [The owner chooses the day’s plan](</examples/todo/rules/the-owner-chooses-the-day-s-plan>).
+
+### My appointments are unavailable
+
+
+#### Condition
+
+At step 1 the configured calendar cannot be read.
+
+#### Handling
+
+1. Today tells me the calendar is unavailable. I can check the appointment elsewhere and still choose my errands.
+   - **Illustrates:** [Read appointments alongside the plan](</examples/todo/requirements/read-appointments-alongside-the-plan>).
+
+## Success guarantees
+
+I know what I chose and what I left for later. Neither errand has to be finished for my plan to be ready.
+
+## Goal level
+
+User task.
+
+## System boundary
+
+**Subject system:** [Personal task list](</examples/todo/personal-task-list>).
+
+## Supports
+
+<div className="spec-relation">
+
+[Decide what I can get done today](</examples/todo/jobs/decide-what-i-can-get-done-today>).
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+If my available time changes later, I can [adjust my plan](</examples/todo/use-cases/adjust-my-plan-when-the-day-changes>).
+
+**Feature**
+
+- [Today’s plan](</examples/todo/features/today-s-plan>)
+
+</div>
+
+## Verification
+
+<div className="spec-verification">
+
+- [Choose errands around an appointment](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L282>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/use-cases/plan-today.use-case.spec.md#plan-my-day>)

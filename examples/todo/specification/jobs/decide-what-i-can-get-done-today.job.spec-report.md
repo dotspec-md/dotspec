@@ -69,13 +69,14 @@ Reduce the time it takes to decide what to keep and what to leave for later when
 
 ## Evidence
 
-The [changed appointment](<../use-cases/choose-errands-for-today.use-case.spec-report.md#the-appointment-changes>) illustrates a choice to investigate. Microsoft To Do lets people choose tasks for My Day and reconsider unfinished ones tomorrow. Todoist describes rescheduling tasks when the day is too full. These are examples of product behavior. The [participant exercise](<../../README.md#try-the-workflow-with-a-participant>) asks how someone made that choice on a real day. [Microsoft My Day](<https://support.microsoft.com/en-us/todo/my-day-and-suggestions>) · [Todoist Today](<https://www.todoist.com/help/todoist/get-started/plan-your-day-with-the-today-view-UVUXaiSs>)
+The [changed appointment](<../use-cases/adjust-my-plan-when-the-day-changes.use-case.spec-report.md>) illustrates a choice to investigate. Microsoft To Do lets people choose tasks for My Day and reconsider unfinished ones tomorrow. Todoist describes rescheduling tasks when the day is too full. These are examples of product behavior. The [participant exercise](<../../README.md#try-the-workflow-with-a-participant>) asks how someone made that choice on a real day. [Microsoft My Day](<https://support.microsoft.com/en-us/todo/my-day-and-suggestions>) · [Todoist Today](<https://www.todoist.com/help/todoist/get-started/plan-your-day-with-the-today-view-UVUXaiSs>)
 
 ## Related specifications
 
 **Supported by**
 
-- [Choose errands for today](<../use-cases/choose-errands-for-today.use-case.spec-report.md>)
+- [Adjust my plan when the day changes](<../use-cases/adjust-my-plan-when-the-day-changes.use-case.spec-report.md>)
+- [Plan my day](<../use-cases/plan-my-day.use-case.spec-report.md>)
 
 ---
 

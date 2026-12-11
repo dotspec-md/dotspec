@@ -47,7 +47,7 @@ Help one person remember what needs doing, choose what fits today, and come back
 
 ## Overview
 
-At breakfast I remember the library books and the parcel I need to mail. I jot both down and get back to breakfast. My dentist appointment is at two. I’ll take the books to the library afterward and leave the parcel for another day. The appointment runs late and I miss the library. Tomorrow I can see that both errands are still open and choose what fits the new day. [Choose errands for today](<use-cases/choose-errands-for-today.use-case.spec-report.md>).
+At breakfast I remember the library books and the parcel I need to mail. I jot both down and get back to breakfast. My dentist appointment is at two. I’ll take the books to the library afterward and leave the parcel for another day. The appointment runs late and I miss the library. Tomorrow I can see that both errands are still open and choose what fits the new day. [Plan my day](<use-cases/plan-my-day.use-case.spec-report.md>).
 
 ## Goals
 
@@ -134,15 +134,16 @@ A reply can arrive while the app is closed. The owner can record what happened o
 ## Features
 
 - [Follow up when someone owes me a reply](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>) — Find an errand after a break, see whether a reply needs chasing and take up the work again when an answer arrives.
-- [Plan my day](<features/plan-my-day.feature.spec-report.md>) — Look at today's appointments and unfinished errands, then choose the tasks to take on.
 - [Save and review errands](<features/save-and-review-errands.feature.spec-report.md>) — Put an errand on my list while it is fresh in my mind and come back to see which tasks are still open.
+- [Today’s plan](<features/today-s-plan.feature.spec-report.md>) — Look at today's appointments and unfinished errands, then choose the tasks to take on.
 
 ## Use cases
 
-- [Choose errands for today](<use-cases/choose-errands-for-today.use-case.spec-report.md>) — Choose a manageable set of errands around the appointments already on my calendar.
-- [Decide what to do about a waiting errand](<use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md>) — Decide whether to take up a waiting errand, keep waiting or mark it settled, and see that decision reflected in my list.
-- [Save an errand for later](<use-cases/save-an-errand-for-later.use-case.spec-report.md>) — Put an errand down so I can get back to what I was doing.
-- [See what is left to do](<use-cases/see-what-is-left-to-do.use-case.spec-report.md>) — Work out which of my saved errands I still need to do.
+- [Adjust my plan when the day changes](<use-cases/adjust-my-plan-when-the-day-changes.use-case.spec-report.md>) — Decide what still fits today after my available time changes.
+- [Capture a task before I forget](<use-cases/capture-a-task-before-i-forget.use-case.spec-report.md>) — Put an errand down so I can get back to what I was doing.
+- [Plan my day](<use-cases/plan-my-day.use-case.spec-report.md>) — Choose a realistic set of things to take on today and leave the rest where I can find them.
+- [Sort out the tasks I’ve collected](<use-cases/sort-out-the-tasks-i-ve-collected.use-case.spec-report.md>) — Make sense of the things I jotted down so I can find the ones worth doing.
+- [Work through a list and pick up where I stopped](<use-cases/work-through-a-list-and-pick-up-where-i-stopped.use-case.spec-report.md>) — See which items I’ve finished and carry on with the ones that remain after an interruption.
 
 ### Linked
 

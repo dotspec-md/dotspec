@@ -1,11 +1,11 @@
 ---
 generated_by: dotspec
 type: feature-spec-report
-source: "../../specs/features/plan-today.feature.spec.md#plan-my-day"
+source: "../../specs/features/plan-today.feature.spec.md#todays-plan"
 ---
 [Personal task list](<../personal-task-list.system.spec-report.md>) › [Features](<../personal-task-list.system.spec-report.md#features>)
 
-# Plan my day
+# Today’s plan
 
 ## Description
 
@@ -17,11 +17,12 @@ At breakfast I have two errands and a dentist appointment. I can choose the libr
 
 ## Groups
 
-- [Choose errands for today](<../use-cases/choose-errands-for-today.use-case.spec-report.md>).
+- [Plan my day](<../use-cases/plan-my-day.use-case.spec-report.md>).
+- [Adjust my plan when the day changes](<../use-cases/adjust-my-plan-when-the-day-changes.use-case.spec-report.md>).
 - [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>).
 - [File a task without changing its plan](<../requirements/file-a-task-without-changing-its-plan.requirement.spec-report.md>).
 - [Read appointments alongside the plan](<../requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>).
 
 ---
 
-[View source](<../../specs/features/plan-today.feature.spec.md#plan-my-day>)
+[View source](<../../specs/features/plan-today.feature.spec.md#todays-plan>)

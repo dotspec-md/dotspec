@@ -13,7 +13,8 @@ I can return to breakfast knowing that tomorrow I can find the parcel I still ne
 
 ## Groups
 
-- [Save an errand for later](../use-cases/save-errand.use-case.spec.md).
-- [See what is left to do](../use-cases/see-remaining.use-case.spec.md).
+- [Capture a task before I forget](../use-cases/capture-task.use-case.spec.md).
+- [Sort out the tasks I’ve collected](../use-cases/sort-inbox.use-case.spec.md).
+- [Work through a list and pick up where I stopped](../use-cases/work-through-list.use-case.spec.md).
 - [Keep recorded work available](../requirements/availability.requirement.spec.md).
 - [Preserve tasks across restart](../requirements/restart.requirement.spec.md).

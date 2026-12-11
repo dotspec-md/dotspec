@@ -90,15 +90,14 @@ Reduce the time it takes after an interruption to identify the next outstanding 
 
 ## Evidence
 
-Ask someone who resumed a task after a break what they consulted and how they knew whose turn it was. The [return scenario](<../use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md>) illustrates how a reply can change their next action.
+Ask someone who resumed a task after a break what they consulted and how they knew whose turn it was. The [return scenario](<../use-cases/work-through-a-list-and-pick-up-where-i-stopped.use-case.spec-report.md#i-come-back-to-a-task-waiting-for-a-reply>) illustrates how a reply can change their next action.
 
 ## Related specifications
 
 **Supported by**
 
-- [Decide what to do about a waiting errand](<../use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md>)
 - [My checklist](<../concept-uses/my-checklist.concept-use.spec-report.md>)
-- [See what is left to do](<../use-cases/see-what-is-left-to-do.use-case.spec-report.md>)
+- [Work through a list and pick up where I stopped](<../use-cases/work-through-a-list-and-pick-up-where-i-stopped.use-case.spec-report.md>)
 
 ---
 

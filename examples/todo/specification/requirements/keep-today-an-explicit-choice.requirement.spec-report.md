@@ -40,13 +40,13 @@ Yesterday’s choice tells the owner what they meant to do then. Today they may 
 ## Verification
 
 - [Choose and revisit a day plan](<../../tests/acceptance.py#L282>)
-- [Return several days after choosing or removing a task](<../../tests/acceptance.py#L344>)
+- [Return several days after choosing or removing a task](<../../tests/acceptance.py#L393>)
 
 ## Related specifications
 
 **Feature**
 
-- [Plan my day](<../features/plan-my-day.feature.spec-report.md>)
+- [Today’s plan](<../features/today-s-plan.feature.spec-report.md>)
 
 ---
 

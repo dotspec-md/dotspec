@@ -20,7 +20,7 @@ TYPES = {
     "feature": ("save-and-review-errands", "Save and review errands"),
     "rule": ("completion", "Keep completed tasks until the owner removes them"),
     "job": ("plan-my-day", "Decide what I can get done today"),
-    "use-case": ("resume-list", "Decide what to do about a waiting errand"),
+    "use-case": ("work-through-list", "Work through a list and pick up where I stopped"),
     "concept": ("checklist", "Checklist"),
     "requirement": ("restart", "Preserve tasks across restart"),
     "quality-model": ("personal-data", "Personal data quality"),
@@ -42,7 +42,7 @@ REPORTS = [
      "## Refines\n\n[Keep recorded work available]"),
     ("jobs/pick-up-where-i-left-off.job.spec-report.md", "### Recall outstanding work"),
     ("jobs/pick-up-where-i-left-off.job.spec-report.md", "### Less reconstruction"),
-    ("use-cases/decide-what-to-do-about-a-waiting-errand.use-case.spec-report.md", "**Illustrates:** [Complete]"),
+    ("use-cases/work-through-a-list-and-pick-up-where-i-stopped.use-case.spec-report.md", "**Illustrates:** [Complete]"),
 ]
 
 
@@ -133,7 +133,7 @@ def check_project(cli, project, tmp):
     assert any(ref["id"] in procedures and ref["authored_target"] == "../../tests/acceptance.py#verify"
                and ref["resolution"]["status"] == "resolved"
                for ref in model["references"]), "restart requirement must list the acceptance procedure"
-    use = one("UseCase", slug="resume-list")
+    use = one("UseCase", slug="work-through-list")
     job = one("Job", slug="pick-up-work")
     availability = one("Requirement", slug="availability", authored_id="keep-recorded-work-available")
     assert availability["id"] in targets(requirement, "refines"), "missing restart refinement"
@@ -320,7 +320,7 @@ def spec_journey(cli, tmp):
         ("Rules", "Keep completed tasks until the owner removes them", "rules"),
         ("Jobs", "Pick up where I left off", "jobs"),
         ("Requirements", "Preserve tasks across restart", "requirements"),
-        ("Use cases", "Decide what to do about a waiting errand", "use-cases"),
+        ("Use cases", "Work through a list and pick up where I stopped", "use-cases"),
         ("Components", "Task service", "components"),
         ("Interfaces", "Task list forms", "interfaces"),
         ("Features", "Save and review errands", "features"),
@@ -392,13 +392,13 @@ def spec_journey(cli, tmp):
     assert follow(component, "Acknowledge after commit") == acknowledgement
     statement = acknowledgement.read_text(encoding="utf-8").split("## Statement\n\n", 1)[1].split("\n\n", 1)[0]
     assert component_requirements.read_text(encoding="utf-8").count(statement) == 1
-    assert follow(feature, "Save an errand for later") == follow(root, "Save an errand for later")
-    remaining = follow(feature, "See what is left to do")
+    assert follow(feature, "Capture a task before I forget") == follow(root, "Capture a task before I forget")
+    remaining = follow(feature, "Work through a list and pick up where I stopped")
     assert follow(remaining, "Keep recorded work available") == follow(root, "Keep recorded work available")
     follow_up = follow(root, "Follow up when someone owes me a reply")
-    use_case = follow(follow_up, "Decide what to do about a waiting errand")
+    use_case = follow(follow_up, "Work through a list and pick up where I stopped")
     assert "## Goal" in use_case.read_text(encoding="utf-8")
-    assert any(label == "The person who promised to get the errand done" and target == root
+    assert any(label == "List owner" and target == root
                and fragment == "list-owner" for label, target, fragment, _ in markdown_links(use_case))
     assert "## Stakeholders\n\n### List owner\n" in overview
     qualities = follow(root, "Durability")
@@ -449,13 +449,16 @@ def spec_journey(cli, tmp):
     assert follow(cue, "form acceptance test") == project / ACCEPTANCE
     planning = follow(root, "Decide what I can get done today")
     plan = follow(planning, "Keep Today an explicit choice")
-    scenario = follow(root, "Choose errands for today")
+    scenario = follow(root, "Plan my day")
     assert follow(plan, "The owner chooses the day’s plan") == follow(root, "The owner chooses the day’s plan")
     outcome = "less-time-deciding-what-still-fits"
-    for page in (plan, scenario):
+    for page in (plan, follow(root, "Adjust my plan when the day changes")):
         assert any(target == planning and fragment == outcome for _, target, fragment, _ in markdown_links(page))
-    change = scenario.read_text(encoding="utf-8").split("### The appointment changes", 1)[1]
-    assert f"#{outcome}>" in change and "Keep Today an explicit choice" in change
+    revised = follow(root, "Adjust my plan when the day changes")
+    assert follow(scenario, "adjust my plan") == revised
+    assert follow(revised, "Keep Today an explicit choice") == plan
+    assert "### My original plan still works" in revised.read_text(encoding="utf-8")
+    assert follow(feature, "Sort out the tasks I’ve collected") == follow(root, "Sort out the tasks I’ve collected")
     requirements = overview.split("\n## Requirements\n", 1)[1].split("\n## ", 1)[0].strip().splitlines()
     assert follow(follow(root, "Calendar dates accepted for follow-up"), "Calendar dates accepted for follow-up") == project / "app/follow_up_date_test.go"
     assert follow(follow_up, "Calendar dates accepted for follow-up") == project / "app/follow_up_date_test.go"
@@ -467,7 +470,7 @@ def spec_journey(cli, tmp):
         "Show which replies need follow-up"]
     assert follow(root, "Acknowledge after commit") == acknowledgement
     assert "## Refines\n\n[Keep recorded work available]" in promise.read_text(encoding="utf-8")
-    assert follow(root, "Decide what to do about a waiting errand") == use_case
+    assert follow(root, "Work through a list and pick up where I stopped") == use_case
     assert not (component.parent / "use-cases.md").exists()
     root.write_text(overview.replace("The owner chooses which suggestions",
                                      "Today records all calendar events as tasks"), encoding="utf-8")

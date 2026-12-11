@@ -81,10 +81,11 @@
               {
                 "group": "Use cases",
                 "pages": [
-                  "examples/todo/use-cases/choose-errands-for-today",
-                  "examples/todo/use-cases/decide-what-to-do-about-a-waiting-errand",
-                  "examples/todo/use-cases/save-an-errand-for-later",
-                  "examples/todo/use-cases/see-what-is-left-to-do"
+                  "examples/todo/use-cases/adjust-my-plan-when-the-day-changes",
+                  "examples/todo/use-cases/capture-a-task-before-i-forget",
+                  "examples/todo/use-cases/plan-my-day",
+                  "examples/todo/use-cases/sort-out-the-tasks-i-ve-collected",
+                  "examples/todo/use-cases/work-through-a-list-and-pick-up-where-i-stopped"
                 ]
               },
               {
@@ -99,8 +100,8 @@
                 "group": "Features",
                 "pages": [
                   "examples/todo/features/follow-up-when-someone-owes-me-a-reply",
-                  "examples/todo/features/plan-my-day",
-                  "examples/todo/features/save-and-review-errands"
+                  "examples/todo/features/save-and-review-errands",
+                  "examples/todo/features/today-s-plan"
                 ]
               },
               {

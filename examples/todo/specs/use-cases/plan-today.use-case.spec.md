@@ -1,11 +1,14 @@
 ---
 type: use-case-spec
+verification:
+  - name: Choose errands around an appointment
+    source: ../../tests/acceptance.py#verify_daily_plan
 ---
-# Choose errands for today
+# Plan my day
 
 ## Goal
 
-Choose a manageable set of errands around the appointments already on my calendar.
+Choose a realistic set of things to take on today and leave the rest where I can find them.
 
 ## Primary actor
 
@@ -19,40 +22,50 @@ User task.
 
 **Subject system:** [Personal task list](../personal-task-list.system.spec.md).
 
-The owner maintains appointments outside the task list.
-
 ## Supports
 
 [Decide what I can get done today](../jobs/plan-my-day.job.spec.md).
 
+## Trigger
+
+At breakfast I have time for one stop around my dentist appointment. The books are due Friday and the parcel can wait.
+
 ## Main success scenario
 
-1. I capture “Return the library books” and “Mail the parcel” in Inbox.
-2. I open Today and see my dentist appointment at 14:00. I have time to go to the library afterward.
+1. I open Today. I see the dentist at 14:00 and what I have already chosen for today.
    - **Illustrates:** [Read appointments alongside the plan](../requirements/appointments.requirement.spec.md).
-3. I add the books to Today and file them in Errands. The parcel stays in Inbox. The books still appear in Today.
-   - **Illustrates:** [File a task without changing its plan](../requirements/filing.requirement.spec.md).
-4. The appointment runs late and I miss the library. The next morning I find the books among the suggestions and choose whether to try again.
+2. I consider the library books in Errands and the return parcel in Inbox. The library is near the dentist, so I choose the books for today.
+3. I review my plan. It contains the books. The parcel is still open in Inbox for another day. I’m ready to get on with my morning.
    - **Illustrates:** [Keep Today an explicit choice](../requirements/day-plan.requirement.spec.md).
-
-## Success guarantees
-
-I can tell which errands I chose today, where each belongs, and what appointments I already have.
-
-## Sequence
-
-The owner can file an errand before or after adding it to Today. They can reopen Today whenever appointments change.
 
 ## Extensions
 
-### The appointment changes
+### I come back after missing the library
 
 #### Condition
 
-After step 3 the dentist moves the appointment to 15:30. The owner has to [decide what still fits](../jobs/plan-my-day.job.spec.md#less-time-deciding-what-still-fits).
+At step 1, I am starting a new local day. I had chosen the books on an earlier day and never returned them.
 
 #### Handling
 
-1. The owner refreshes Today and sees the new appointment time alongside the selected library errand.
-2. If the library visit no longer fits, the owner removes the books from Today. They remain open in Errands.
-   - **Illustrates:** [Keep Today an explicit choice](../requirements/day-plan.requirement.spec.md).
+1. Today suggests the books. I can choose them again if there is time, or leave them open in Errands.
+   - **Illustrates:** [The owner chooses the day’s plan](../rules/day-plan.rule.spec.md).
+
+### My appointments are unavailable
+
+#### Condition
+
+At step 1 the configured calendar cannot be read.
+
+#### Handling
+
+1. Today tells me the calendar is unavailable. I can check the appointment elsewhere and still choose my errands.
+   - **Illustrates:** [Read appointments alongside the plan](../requirements/appointments.requirement.spec.md).
+
+## Success guarantees
+
+I know what I chose and what I left for later. Neither errand has to be finished for my plan to be ready.
+
+## Related specifications
+
+If my available time changes later, I can [adjust my plan](adjust-plan.use-case.spec.md).

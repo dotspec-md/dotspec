@@ -59,4 +59,4 @@ Reduce the time it takes after an interruption to identify the next outstanding 
 
 ## Evidence
 
-Ask someone who resumed a task after a break what they consulted and how they knew whose turn it was. The [return scenario](../use-cases/resume-list.use-case.spec.md) illustrates how a reply can change their next action.
+Ask someone who resumed a task after a break what they consulted and how they knew whose turn it was. The [return scenario](../use-cases/work-through-list.use-case.spec.md#i-come-back-to-a-task-waiting-for-a-reply) illustrates how a reply can change their next action.

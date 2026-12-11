@@ -23,7 +23,7 @@ Help one person remember what needs doing, choose what fits today, and come back
 
 ## Overview
 
-At breakfast I remember the library books and the parcel I need to mail. I jot both down and get back to breakfast. My dentist appointment is at two. I’ll take the books to the library afterward and leave the parcel for another day. The appointment runs late and I miss the library. Tomorrow I can see that both errands are still open and choose what fits the new day. [Choose errands for today](use-cases/plan-today.use-case.spec.md).
+At breakfast I remember the library books and the parcel I need to mail. I jot both down and get back to breakfast. My dentist appointment is at two. I’ll take the books to the library afterward and leave the parcel for another day. The appointment runs late and I miss the library. Tomorrow I can see that both errands are still open and choose what fits the new day. [Plan my day](use-cases/plan-today.use-case.spec.md).
 
 ## Goals
 

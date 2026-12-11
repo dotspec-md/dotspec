@@ -57,14 +57,15 @@ Reduce the chance that an errand slips my mind before I next have a chance to do
 
 ## Evidence
 
-Ask someone about the last task they remembered in the middle of something else. Where did they leave it, and how did they find it again? The [capture scenario](<../use-cases/save-an-errand-for-later.use-case.spec-report.md>) is a worked example.
+Ask someone about the last task they remembered in the middle of something else. Where did they leave it, and how did they find it again? The [capture scenario](<../use-cases/capture-a-task-before-i-forget.use-case.spec-report.md>) illustrates putting an errand down. The [Inbox review](<../use-cases/sort-out-the-tasks-i-ve-collected.use-case.spec-report.md>) shows what happens when I return later to clarify or file it.
 
 ## Related specifications
 
 **Supported by**
 
+- [Capture a task before I forget](<../use-cases/capture-a-task-before-i-forget.use-case.spec-report.md>)
 - [My checklist](<../concept-uses/my-checklist.concept-use.spec-report.md>)
-- [Save an errand for later](<../use-cases/save-an-errand-for-later.use-case.spec-report.md>)
+- [Sort out the tasks I’ve collected](<../use-cases/sort-out-the-tasks-i-ve-collected.use-case.spec-report.md>)
 
 ---
 
