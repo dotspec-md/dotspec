@@ -23,7 +23,7 @@ The installer prints the installed version. From a directory where you keep proj
 dotspec init --example booking-desk
 ```
 
-Open the requirement report named in the output to see what the booking desk must do when two guests request the same room. [Change the criterion](https://dotspec.md/get-started/first-requirement#change-the-criterion) · [Preview the finished report](examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md) · [Other install methods and installer source](https://dotspec.md/get-started/install).
+Open the requirement report named in the output to see what the booking desk must do when two guests request the same room. [Change the requirement](https://dotspec.md/get-started/first-requirement#change-the-requirement) · [Preview the finished report](examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md) · [Other install methods and installer source](https://dotspec.md/get-started/install).
 
 Already have Node.js? Run `npx dotspec@alpha docs job` to try the embedded handbook.
 

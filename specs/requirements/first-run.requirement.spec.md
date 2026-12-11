@@ -28,11 +28,13 @@ A contributor on macOS, Linux or Windows must be able to install the native CLI 
 
 The public installer retrieves the release archive for x64 or Arm64, verifies its SHA-256 against the selected release, installs for the current user and reports the running version. The contributor can run `dotspec init --example booking-desk` without a checkout. It creates a new directory, builds the specification and identifies the report that explains the double-booking decision, its editable source and the rebuild command. An existing example directory is preserved.
 
-The website quickstart identifies the release selected by the public installers. Using that release, a contributor can edit the worked criterion, rebuild, check the project, and read the revision in the generated report.
+The website quickstart identifies the release selected by the public installers. On a first visit, the installer shows PowerShell on Windows and the shell command elsewhere. A contributor can switch methods, copy the selected command and keep that choice when both pages offer it. The installation guide gives a version check and a direct route to creating the example.
+
+Using the displayed release, a contributor can add the hotel’s offer to the Statement and its observable result to the Criterion, rebuild and check the example. The generated report must show each addition in the corresponding section and retain the original reservation guarantee.
 
 ## Evidence
 
-The [quickstart check](../../scripts/check-release/quickstart.py) runs the website instructions with the displayed release and compares the edited criterion with the rebuilt report.
+The [quickstart check](../../scripts/check-release/quickstart.py) runs the published commands with the displayed release. It checks the original and revised Statement and Criterion against the generated report.
 
 ## Rationale
 

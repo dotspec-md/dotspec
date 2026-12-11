@@ -63,7 +63,13 @@ uses GitHub OIDC and maps alpha versions to the npm `alpha` dist-tag.
 ## Promote the public installers
 
 After publication, update the temporary redirects for `/install.sh` and
-`/install.ps1` in `mintlify/docs.json` to the raw scripts at that tag and run `mise run generate` to refresh the quickstart version. The web docs workflow installs that release and exercises the quickstart before the redirects go live. Check
-that both public URLs return the tagged contents, then run
-`gh workflow run install-smoke.yml -f tag=vX.Y.Z`. Each runner uses the
-public installer and runs the quickstart through editing the criterion, rebuilding, checking, and reading the revised report.
+`/install.ps1` in `mintlify/docs.json` to the raw scripts at that tag. Update the
+tagged links and commands in `mintlify/get-started/install.mdx`. Run
+`mise run generate` to refresh the quickstart version and `mise run release-check`
+to exercise the published steps with the local CLI.
+
+The web docs workflow installs the tagged release and exercises the quickstart
+before the redirects go live. Check that both public URLs return the tagged
+contents, then run `gh workflow run install-smoke.yml -f tag=vX.Y.Z`. Each runner
+uses the public installer, edits the statement and criterion, rebuilds and
+checks the example, then verifies both changes in the report.

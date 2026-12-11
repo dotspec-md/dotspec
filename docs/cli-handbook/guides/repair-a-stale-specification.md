@@ -9,4 +9,4 @@ dotspec build
 dotspec check
 ```
 
-If the build reports a source error, fix the named file and repeat. Review the generated diff and commit the source and report together. In CI, run the check against the committed report before any rebuild so the job can detect stale output. To try the failure and recovery in a sample project, follow [Write a booking requirement from scratch](write-a-booking-requirement.md#fix-a-stale-report).
+If the build reports a source error, fix the named file and repeat. Review the generated diff and commit the source and report together. In CI, run the check against the committed report before any rebuild so the job can detect stale output. To try the failure and recovery in a sample project, follow [Fix a stale report](write-a-booking-requirement.md#fix-a-stale-report).

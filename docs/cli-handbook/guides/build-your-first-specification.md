@@ -1,30 +1,34 @@
 # Build your first specification
 
-## Open a worked requirement
+## Create the example
 
-With dotspec installed, open a directory where you keep projects. Choose one that does not already contain a `booking-desk` entry. Run the following command.
+In your terminal, open the directory where you want to create `booking-desk`.
 
-```sh
+```sh wrap
 dotspec init --example booking-desk
 ```
 
-Open the requirement report printed by the command. Under **Statement**, see what happens when two guests request the same room. Under **Criterion**, see which reservation must remain on the books.
+Read the report named in your terminal. When a second guest asks for Room 12, the desk must decline the request **and keep the first reservation**. [Preview the report](../../../examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md).
 
-## Change the criterion
+## Change the requirement
 
-Suppose the hotel now wants the desk to offer help finding another room. Open the source file printed by the command. Add the following sentence to **Statement**.
+The hotel now wants to help the second guest find a different room. Open the source file listed under **Edit**. Add one sentence to each section.
+
+**Statement**
 
 > After declining a second request, the desk must offer to check another room.
 
-Under **Criterion**, add what the second guest should see.
+**Criterion**
 
 > The second guest receives an offer to check another room.
 
-Save the file. From the directory that contains `booking-desk`, run the following commands.
+Save the file. From the folder that contains `booking-desk`, run these commands.
 
-```sh
+```sh wrap
 dotspec -C booking-desk build
 dotspec -C booking-desk check
 ```
 
-Reopen the report. Confirm the offer appears under both **Statement** and **Criterion** and the first guest still keeps Room 12. To start a project with your own system name, follow [Write a booking requirement from scratch](write-a-booking-requirement.md).
+Expect zero errors. Reopen the local report. Both sections should mention the offer, and the first guest should still have Room 12.
+
+[Start your own project](write-a-booking-requirement.md)

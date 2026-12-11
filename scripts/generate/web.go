@@ -98,17 +98,20 @@ func webPages(commands *cobra.Command, overrides map[string]string) ([]generated
 		case "handbook":
 			body = "This website follows the main branch. Run `dotspec docs` for the topics and reading commands available in your installed version.\n\n" + strings.TrimSpace(body)
 		case "get-started/first-requirement":
+			doc.title = "Quickstart"
 			body = fmt.Sprintf(`import InstallAlpha from "/snippets/install-alpha.mdx";
 
-## Install dotspec %s
+## Install the CLI
 
-Copy the block for your terminal. The installer prints the version when it is ready.
+<CodeGroup className="ds-installer">
 
 <InstallAlpha />
 
-[Other install methods](/get-started/install) · [Preview the finished report](/examples/booking-desk/requirements/prevent-a-second-reservation)
+</CodeGroup>
 
-%s`, strings.TrimPrefix(tag, "v"), strings.TrimSpace(body))
+%s · [Install options](/get-started/install)
+
+%s`, "`"+tag+"`", strings.TrimSpace(body))
 		case "troubleshooting/spec-stale":
 			body += "\n\n[See an actual failure and successful recheck](/cli/check#check-an-edited-project)."
 		}
@@ -299,9 +302,9 @@ func commandRoute(cmd *cobra.Command) string {
 
 // These handbook pages have a dedicated place in the website navigation.
 var handbookWebPages = map[string]struct{ route, label, description string }{
-	"explanations/overview":                 {"get-started/overview", "What is dotspec?", "Write requirements with your code and follow them through implementation and review."},
-	"guides/build-your-first-specification": {"get-started/first-requirement", "Build your first specification", "Change a booking requirement and confirm the generated report reflects the change."},
-	"guides/write-a-booking-requirement":    {"get-started/write-a-requirement", "Start a project from scratch", "Create a project, define what happens to a second reservation request and check the report."},
+	"explanations/overview":                 {"get-started/overview", "Overview", "Write requirements with your code and follow them through implementation and review."},
+	"guides/build-your-first-specification": {"get-started/first-requirement", "", "Generate a specification and revise a booking requirement."},
+	"guides/write-a-booking-requirement":    {"get-started/write-a-requirement", "", "Create a system, write a requirement and check the generated specification."},
 	"guides/repair-a-stale-specification":   {"troubleshooting/spec-stale", "Repair outdated reports", "Rebuild a report after changing a specification and confirm CI will see the same result."},
 	"guides/check-what-survives-a-restart":  {"examples/restart", "", "Follow two everyday errands from a durability requirement to the test that checks it."},
 }

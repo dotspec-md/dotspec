@@ -11,7 +11,7 @@ dotspec new requirement avoid-double-booking
 dotspec list requirement
 ```
 
-The last command should identify the new file under Booking desk. Open the path it prints. Keep the frontmatter, give the requirement a title that names the behavior and replace the starter content. [Write a booking requirement from scratch](write-a-booking-requirement.md) shows the completed file.
+The last command should identify the new file under Booking desk. Open the path it prints. Keep the frontmatter, give the requirement a title that names the behavior and replace the starter content. See the [completed requirement](write-a-booking-requirement.md#add-a-requirement).
 
 ## Confirm the owner
 

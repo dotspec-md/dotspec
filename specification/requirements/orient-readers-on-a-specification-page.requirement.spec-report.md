@@ -45,7 +45,7 @@ Readers can use a familiar route through a small specification or a large one.
 - [Read the system sections in order](<../../internal/cli/build_test.go#L419>)
 - [Read optional context sections](<../../internal/cli/build_test.go#L528>)
 - [Group system and component links with native sources](<../../internal/specdoc/catalog_test.go#L18>)
-- [Preserve the section map on the website](<../../scripts/generate/web_test.go#L146>)
+- [Preserve the section map on the website](<../../scripts/generate/web_test.go#L150>)
 - [Place feature overview after purpose](<../../internal/cli/build_test.go#L932>)
 
 ## Related specifications

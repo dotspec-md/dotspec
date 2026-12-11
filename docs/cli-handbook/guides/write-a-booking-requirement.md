@@ -1,6 +1,6 @@
-# Write a booking requirement from scratch
+# Start your own project
 
-With dotspec installed, open a fresh directory outside the worked example. Start a project for the front desk of a small hotel.
+Start in an empty directory. This guide uses a hotel booking desk as an example. Substitute your system’s name, follow the paths printed by the CLI and choose a decision your system needs to make.
 
 ```sh
 dotspec init "Booking desk"

@@ -35,8 +35,7 @@
             "pages": [
               "get-started/overview",
               "get-started/first-requirement",
-              "get-started/install",
-              "get-started/write-a-requirement"
+              "get-started/install"
             ]
           },
           {
@@ -54,6 +53,7 @@
           {
             "group": "Define requirements",
             "pages": [
+              "get-started/write-a-requirement",
               "guides/understand-stakeholder-needs",
               "guides/define-system-scope",
               "guides/describe-a-feature",

@@ -16,7 +16,7 @@ Build a worked specification, change a requirement, and see how the specificatio
 
 - [Build your first specification](guides/build-your-first-specification.md) (How-to)
 - [What is dotspec?](explanations/overview.md) (Explanation)
-- [Write a booking requirement from scratch](guides/write-a-booking-requirement.md) (How-to)
+- [Start your own project](guides/write-a-booking-requirement.md) (How-to)
 - [Choosing a specification type](guides/choose-a-specification-type.md) (How-to)
 
 ### How dotspec works

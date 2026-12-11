@@ -218,6 +218,16 @@ div:has(> #content-container .ds-home) { max-width: 70rem; }
   }
 }
 
+/* Keep the two installer commands on separate lines on narrow screens. */
+@media (width < 30rem) {
+  .ds-installer pre { margin-inline: -0.5rem; }
+  .ds-installer pre code {
+    font-size: 0.75rem;
+    line-height: 1.75;
+    letter-spacing: -0.03em;
+  }
+}
+
 /*
  * The floating assistant bar covers the bottom of the reading column, and the
  * per-code-block assistant button sits on top of long commands on small

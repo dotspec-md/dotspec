@@ -106,11 +106,12 @@ func TestPublishedSpecificationGroups(t *testing.T) {
 	}
 	want := []string{"Context", "Functionality", "Requirements", "Design"}
 	for path, expected := range map[string][]string{
-		"Handbook":               {"Authoring handbook", "Context", "Functionality", "Requirements", "Design", "Other sources"},
-		"Handbook/Context":       {"specifications/systems", "specifications/domains", "specifications/jobs-to-be-done", "specifications/rules"},
-		"Handbook/Functionality": {"specifications/features", "specifications/use-cases"},
-		"Handbook/Requirements":  {"specifications/requirements", "specifications/system-quality-attributes", "specifications/quality-models"},
-		"Handbook/Design":        {"specifications/concepts", "specifications/components"},
+		"Documentation/Get started": {"get-started/overview", "get-started/first-requirement", "get-started/install"},
+		"Handbook":                  {"Authoring handbook", "Context", "Functionality", "Requirements", "Design", "Other sources"},
+		"Handbook/Context":          {"specifications/systems", "specifications/domains", "specifications/jobs-to-be-done", "specifications/rules"},
+		"Handbook/Functionality":    {"specifications/features", "specifications/use-cases"},
+		"Handbook/Requirements":     {"specifications/requirements", "specifications/system-quality-attributes", "specifications/quality-models"},
+		"Handbook/Design":           {"specifications/concepts", "specifications/components"},
 		"Examples/Booking desk/Booking desk specification": {"Requirements", "examples/booking-desk/specifications"},
 		"Examples/To-do/To-do specification":               {"Context", "Functionality", "Requirements", "Design", "examples/todo/specifications"},
 		"Examples/To-do/To-do specification/Requirements":  {"Individual requirements", "Quality attributes", "Quality models"},
@@ -121,6 +122,9 @@ func TestPublishedSpecificationGroups(t *testing.T) {
 		if !slices.Equal(children[path], expected) {
 			t.Errorf("%s contains %v, want %v", path, children[path], expected)
 		}
+	}
+	if guides := children["Documentation/Define requirements"]; len(guides) == 0 || guides[0] != "get-started/write-a-requirement" {
+		t.Errorf("expected the project guide first in Define requirements, got %v", guides)
 	}
 	const requirements = "Examples/To-do/To-do specification/Requirements/Individual requirements"
 	const components = "Examples/To-do/To-do specification/Design/Components"
