@@ -1,20 +1,19 @@
 ---
-title: "Read appointments alongside the plan"
+generated_by: dotspec
+type: requirement-spec-report
+source: "../../specs/requirements/appointments.requirement.spec.md#see-appointments-alongside-todays-choices"
 ---
+[Personal task list](<../personal-task-list.system.spec-report.md>) › [Requirements](<../personal-task-list.system.spec-report.md#requirements>)
 
-{/* Generated from examples/todo/specification/requirements/read-appointments-alongside-the-plan.requirement.spec-report.md by mise run generate. */}
+# See appointments alongside today’s choices
 
 ## Statement
 
-<div className="spec-statement">
-
 When a calendar is configured, Today must show that local day's appointments in time order. The owner changes appointments in the external calendar. Refreshing Today reads the current schedule and preserves task selections.
-
-</div>
 
 ## Applies to
 
-**Targets:** [Task list forms](</examples/todo/interfaces/task-list-forms>).
+**Targets:** [Task list forms](<../interfaces/task-list-forms.interface.spec-report.md>).
 
 ## Criterion
 
@@ -26,26 +25,18 @@ A changed appointment can free up an afternoon or use it up. The owner needs the
 
 ## Verification
 
-<div className="spec-verification">
-
-- [Refresh the calendar during planning](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L295>)
-
-</div>
+- [Refresh the calendar during planning](<../../tests/acceptance.py#L295>)
 
 ## Related specifications
 
-<div className="spec-related">
-
 **Feature**
 
-- [Today’s plan](</examples/todo/features/today-s-plan>)
+- [Today’s plan](<../features/today-s-plan.feature.spec-report.md>)
 
 **Quality attribute**
 
-- [Fault tolerance](</examples/todo/quality/fault-tolerance/fault-tolerance>)
-
-</div>
+- [Fault tolerance](<../quality/fault-tolerance/fault-tolerance.quality-attribute.spec-report.md>)
 
 ---
 
-[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/appointments.requirement.spec.md#read-appointments-alongside-the-plan>)
+[View source](<../../specs/requirements/appointments.requirement.spec.md#see-appointments-alongside-todays-choices>)

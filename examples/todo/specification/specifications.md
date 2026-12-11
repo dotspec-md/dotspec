@@ -12,36 +12,41 @@ generated_by: dotspec
 - [Calendaring](<domains/calendaring.domain.spec-report.md>) *(Domains)*
 - [Capture a task and open Today promptly](<requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>) *(Requirements)*
 - [Capture a task before I forget](<use-cases/capture-a-task-before-i-forget.use-case.spec-report.md>) *(Use cases)*
+- [Capture a task with just a title](<requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>) *(Requirements)*
 - [Check for a reply from the chosen follow-up day onward](<rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.spec-report.md>) *(Rules)*
-- [Checklist](<concepts/checklist.concept.spec-report.md>) *(Concepts)*
+- [Choose and revise today’s tasks](<requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>) *(Requirements)*
 - [Daily planning](<domains/daily-planning.domain.spec-report.md>) *(Domains)*
+- [Day plan](<concepts/day-plan.concept.spec-report.md>) *(Concepts)*
 - [Decide what I can get done today](<jobs/decide-what-i-can-get-done-today.job.spec-report.md>) *(Jobs)*
 - [Durability](<quality/durability/durability.quality-attribute.spec-report.md>) *(Quality attributes)*
 - [Fault tolerance](<quality/fault-tolerance/fault-tolerance.quality-attribute.spec-report.md>) *(Quality attributes)*
-- [File a task without changing its plan](<requirements/file-a-task-without-changing-its-plan.requirement.spec-report.md>) *(Requirements)*
+- [File a task without losing its progress](<requirements/file-a-task-without-losing-its-progress.requirement.spec-report.md>) *(Requirements)*
 - [Follow up when someone owes me a reply](<features/follow-up-when-someone-owes-me-a-reply.feature.spec-report.md>) *(Features)*
+- [Follow-up](<concepts/follow-up.concept.spec-report.md>) *(Concepts)*
 - [Follow-up decision table](<rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.sources.md#follow-up-decision-table>) *(Check for a reply from the chosen follow-up day onward)*
 - [Identify and change a task by keyboard](<requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md>) *(Requirements)*
 - [Keep completed tasks until the owner removes them](<rules/keep-completed-tasks-until-the-owner-removes-them.rule.spec-report.md>) *(Rules)*
-- [Keep recorded work available](<requirements/keep-recorded-work-available.requirement.spec-report.md>) *(Requirements)*
-- [Keep Today an explicit choice](<requirements/keep-today-an-explicit-choice.requirement.spec-report.md>) *(Requirements)*
 - [Personal task list](<personal-task-list.system.spec-report.md>) *(Systems)*
 - [Pick up where I left off](<jobs/pick-up-where-i-left-off.job.spec-report.md>) *(Jobs)*
 - [Plan my day](<use-cases/plan-my-day.use-case.spec-report.md>) *(Use cases)*
 - [Preserve tasks across restart](<requirements/preserve-tasks-across-restart.requirement.spec-report.md>) *(Requirements)*
-- [Read appointments alongside the plan](<requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>) *(Requirements)*
 - [Recognize today’s commitments](<requirements/recognize-today-s-commitments.requirement.spec-report.md>) *(Requirements)*
 - [Remember something for later](<jobs/remember-something-for-later.job.spec-report.md>) *(Jobs)*
-- [Renaming an entry by identity](<concepts/checklist.concept.sources.md#renaming-an-entry-by-identity>) *(Checklist)*
+- [Renaming an entry by identity](<concepts/task.concept.sources.md#renaming-an-entry-by-identity>) *(Task)*
 - [Responsiveness](<quality/responsiveness/responsiveness.quality-attribute.spec-report.md>) *(Quality attributes)*
+- [Resume a partly finished list](<requirements/resume-a-partly-finished-list.requirement.spec-report.md>) *(Requirements)*
+- [Resurface unfinished work for a fresh decision](<requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>) *(Requirements)*
 - [Return destinations after a task update](<personal-task-list.system.sources.md#return-destinations-after-a-task-update>) *(Personal task list)*
 - [Returning to errands between visits](<personal-task-list.system.sources.md#returning-to-errands-between-visits>) *(Personal task list)*
+- [Review a task that is waiting for a reply](<requirements/review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>) *(Requirements)*
 - [Review the current task after a stale action](<requirements/review-the-current-task-after-a-stale-action.requirement.spec-report.md>) *(Requirements)*
 - [Save and review errands](<features/save-and-review-errands.feature.spec-report.md>) *(Features)*
 - [Saved follow-up dates across time zones](<quality/durability/durability.quality-attribute.sources.md#saved-follow-up-dates-across-time-zones>) *(Durability)*
-- [Show which replies need follow-up](<requirements/show-which-replies-need-follow-up.requirement.spec-report.md>) *(Requirements)*
+- [See appointments alongside today’s choices](<requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>) *(Requirements)*
 - [Sort out the tasks I’ve collected](<use-cases/sort-out-the-tasks-i-ve-collected.use-case.spec-report.md>) *(Use cases)*
+- [Task](<concepts/task.concept.spec-report.md>) *(Concepts)*
 - [Task form actions and fields](<components/task-service/task-service.component.sources.md#task-form-actions-and-fields>) *(Task service)*
+- [Task list](<concepts/task-list.concept.spec-report.md>) *(Concepts)*
 - [Task lists](<domains/task-lists.domain.spec-report.md>) *(Domains)*
 - [Task service](<components/task-service/task-service.component.spec-report.md>) *(Components)*
 - [The owner chooses the day’s plan](<rules/the-owner-chooses-the-day-s-plan.rule.spec-report.md>) *(Rules)*

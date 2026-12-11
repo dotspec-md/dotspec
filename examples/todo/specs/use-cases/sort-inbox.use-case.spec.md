@@ -22,6 +22,10 @@ User task.
 
 **Subject system:** [Personal task list](../personal-task-list.system.spec.md).
 
+## Involves
+
+[My lists](../personal-task-list.system.spec.md#my-lists), [My tasks](../personal-task-list.system.spec.md#my-tasks).
+
 ## Supports
 
 [Remember something for later](../jobs/remember-for-later.job.spec.md).
@@ -34,7 +38,7 @@ I have a few minutes to review my Inbox. It holds “Parcel”, “Library books
 
 1. I open Inbox and pick an item to review.
 2. I decide what to do with it. “Parcel” is too vague, so I rename it “Mail the return parcel.” Inbox shows the new title on the same task.
-   - **Illustrates:** [Rename](../concepts/checklist.concept.spec.md#rename).
+   - **Illustrates:** [Rename](../concepts/task.concept.spec.md#rename).
 3. I choose another item and repeat the review, or stop here. When I come back, I can see which items are still in Inbox.
 
 ## Extensions
@@ -48,7 +52,7 @@ At step 2 I know where I’ll look for the task next. I want “Library books”
 #### Handling
 
 1. I file the task in Errands. I find it there and it disappears from Inbox. I continue at step 3.
-   - **Illustrates:** [File a task without changing its plan](../requirements/filing.requirement.spec.md).
+   - **Illustrates:** [File a task without losing its progress](../requirements/filing.requirement.spec.md).
 
 ### I no longer need the task
 
@@ -59,7 +63,7 @@ At step 2 I realize I’ve already spoken to Sam.
 #### Handling
 
 1. I discard “Ask Sam”. It disappears from Inbox. I continue at step 3.
-   - **Illustrates:** [Delete](../concepts/checklist.concept.spec.md#delete).
+   - **Illustrates:** [Discard](../concepts/task.concept.spec.md#discard).
 
 ### I’m still unsure about an item
 

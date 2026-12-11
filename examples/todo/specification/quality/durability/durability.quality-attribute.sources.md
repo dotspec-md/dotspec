@@ -5,6 +5,6 @@ generated_by: dotspec
 
 # Linked specifications
 
-## [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L438>)
+## [Saved follow-up dates across time zones](<../../../tests/acceptance.py#L479>)
 
 [Durability · Requirements](<durability.quality-attribute.spec-report.md#linked>)

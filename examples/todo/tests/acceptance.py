@@ -1,8 +1,8 @@
 """Submit the task-list forms to one local database across independent processes.
 
-The actions follow specs/concepts/checklist.concept.spec.md. The cue shown on
+The actions combine Task, Task list, Day plan and Follow-up. The cue shown on
 each date comes from specs/requirements/follow-up.requirement.spec.md. The
-live and restarted list comparisons exercise specs/requirements/availability.requirement.spec.md
+live and restarted list comparisons exercise specs/requirements/resume-list.requirement.spec.md
 and specs/requirements/restart.requirement.spec.md. The failed saves exercise
 app/specs/requirements/acknowledge-after-commit.requirement.spec.md.
 """
@@ -369,6 +369,47 @@ def verify_daily_plan(binary, db):
         assert page(base, "/").entries() == {} and page(base, "/waiting").entries() == {}
 
 
+def verify_task_across_views(binary, db):
+    title = "Book the repair"
+    day = date.today().isoformat()
+    with running(binary, db) as base:
+        inbox = page(base, "/lists")
+        rejected(400, base, inbox, "/tasks", title="   ")
+        assert page(base, "/lists").entries() == {}
+        inbox = submit(base, inbox, "/tasks", title=title)
+        repair, = inbox.entries()
+        assert page(base).entries() == {repair: title}
+        assert page(base, "/waiting").entries() == page(base, "/").entries() == {}
+
+        inbox = submit(base, inbox, "/tasks", title=title)
+        other, = inbox.entries().keys() - {repair}
+        inbox = submit(base, inbox, repair + "/wait", waiting_for="Visit time", follow_up=day)
+        inbox = submit(base, inbox, repair + "/plan")
+        assert submit(base, inbox, repair + "/move", list="Home").entries() == {other: title}
+        home = "/lists?name=Home"
+        assert page(base, home).entries() == page(base, "/waiting").entries() == {repair: title}
+        today = page(base, "/")
+        assert today.entries() == {repair: title} and repair + "/unplan" in today.forms
+        expect_waiting(page(base, "/waiting"), repair, "Visit time", day, "Follow up now")
+
+        today = submit(base, today, repair + "/unplan")
+        assert repair + "/plan" in today.forms and "Follow-up due" in today.text_for(repair)
+        expect_waiting(page(base, "/waiting"), repair, "Visit time", day, "Follow up now")
+        today = submit(base, today, repair + "/plan")
+        assert submit(base, today, repair + "/complete").entries() == {}
+        assert page(base, "/waiting").entries() == {}
+        assert page(base, "/completed").entries() == {repair: title}
+        assert page(base).entries() == {other: title}
+        saved = page(base, home)
+        assert saved.entries() == {repair: title} and repair + "/reopen" in saved.forms
+        reopened = submit(base, saved, repair + "/reopen")
+        assert reopened.entries() == {repair: title} and repair + "/wait" in reopened.forms
+        assert reopened.forms[repair + "/wait"]["waiting_for"] == reopened.forms[repair + "/wait"]["follow_up"] == ""
+        assert page(base).entries() == {repair: title, other: title}
+        assert page(base, "/lists").entries() == {other: title}
+        assert page(base, "/").entries() == page(base, "/waiting").entries() == {}
+
+
 def verify_inbox_review(binary, db):
     with running(binary, db) as base:
         for title in ("Parcel", "Library books", "Ask Sam", "Weekend"):
@@ -465,6 +506,7 @@ def verify_failed_save(binary, db, decision, failing_write):
     with running(binary, db) as base:
         current, repair = add(base, "Book sink repair")
         submit(base, current, repair + "/wait", waiting_for="Visit time", follow_up=day)
+        submit(base, page(base, "/waiting"), repair + "/plan")
 
     with closing(sqlite3.connect(db)) as connection:
         connection.execute(f"""CREATE TRIGGER simulated_failure BEFORE {failing_write}
@@ -478,6 +520,7 @@ def verify_failed_save(binary, db, decision, failing_write):
         waiting = page(base, "/waiting")
         assert waiting.entries() == {repair: "Book sink repair"}
         expect_waiting(waiting, repair, "Visit time", day, "Follow up now")
+        assert repair + "/unplan" in page(base, "/").forms
         assert page(base).entries() == page(base, "/completed").entries() == {}
 
 
@@ -487,6 +530,7 @@ def run(app):
         subprocess.run(["go", "build", "-mod=readonly", "-o", binary, "."], cwd=app, check=True)
         subprocess.run(["go", "test", "-mod=readonly", "-run", "^TestFollowUpDate", "."], cwd=app, check=True)
         verify_errands(binary, Path(tmp) / "errands.sqlite")
+        verify_task_across_views(binary, Path(tmp) / "views.sqlite")
         verify_inbox_review(binary, Path(tmp) / "inbox.sqlite")
         verify_grocery_trip(binary, Path(tmp) / "groceries.sqlite")
         verify_plan_after_absence(binary, Path(tmp) / "absent.sqlite")

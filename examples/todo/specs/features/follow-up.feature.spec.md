@@ -21,6 +21,6 @@ Someone can finish making calls for the day while still owing several results. W
 ## Groups
 
 - [Work through a list and pick up where I stopped](../use-cases/work-through-list.use-case.spec.md) includes the case where the owner returns to a repair, checks for a reply and decides whether to resume, keep waiting or mark it complete.
-- [Show which replies need follow-up](../requirements/follow-up.requirement.spec.md) specifies the cue for deciding where to act.
-- [Keep recorded work available](../requirements/availability.requirement.spec.md) lets the owner find each errand in the view for its recorded state when they come back.
+- [Review a task that is waiting for a reply](../requirements/follow-up.requirement.spec.md) specifies the cue for deciding where to act.
+- [Resume a partly finished list](../requirements/resume-list.requirement.spec.md) lets the owner find each errand in the view for its recorded state when they come back.
 - [Preserve tasks across restart](../requirements/restart.requirement.spec.md) covers returning after the service itself has stopped.

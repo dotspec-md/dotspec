@@ -48,7 +48,8 @@ Reduce the time between remembering a task and getting back to what I was doing.
 **Supported by**
 
 - [Capture a task and open Today promptly](<../requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>)
-- [File a task without changing its plan](<../requirements/file-a-task-without-changing-its-plan.requirement.spec-report.md>)
+- [Capture a task with just a title](<../requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>)
+- [File a task without losing its progress](<../requirements/file-a-task-without-losing-its-progress.requirement.spec-report.md>)
 - [Identify and change a task by keyboard](<../requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md>)
 
 ### Fewer forgotten tasks
@@ -66,7 +67,7 @@ Ask someone about the last task they remembered in the middle of something else.
 **Supported by**
 
 - [Capture a task before I forget](<../use-cases/capture-a-task-before-i-forget.use-case.spec-report.md>)
-- [My checklist](<../concept-uses/my-checklist.concept-use.spec-report.md>)
+- [My tasks](<../concept-uses/my-tasks.concept-use.spec-report.md>)
 - [Sort out the tasks I’ve collected](<../use-cases/sort-out-the-tasks-i-ve-collected.use-case.spec-report.md>)
 
 ---

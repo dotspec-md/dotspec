@@ -21,7 +21,7 @@ Put an errand down so I can get back to what I was doing.
 
 1. At breakfast I add “Mail the parcel” with just its title.
 2. I find the new task in Inbox. It is open and I can decide later when to do it.
-   - **Illustrates:** [Add](<../concepts/checklist.concept.spec-report.md#add>).
+   - **Illustrates:** [Capture a task with just a title](<../requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>).
 
 ## Extensions
 
@@ -36,7 +36,7 @@ At step 1 the title contains only spaces.
 #### Handling
 
 1. The list asks for a task name and leaves my tasks as they were. I can enter the title and try again.
-   - **Illustrates:** [Add](<../concepts/checklist.concept.spec-report.md#add>).
+   - **Illustrates:** [Capture a task with just a title](<../requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>).
 
 ## Success guarantees
 
@@ -50,13 +50,17 @@ User task.
 
 **Subject system:** [Personal task list](<../personal-task-list.system.spec-report.md>).
 
+## Involves
+
+[My tasks](<../concept-uses/my-tasks.concept-use.spec-report.md>), [My lists](<../concept-uses/my-lists.concept-use.spec-report.md>).
+
 ## Supports
 
 [Remember something for later](<../jobs/remember-something-for-later.job.spec-report.md>).
 
 ## Verification
 
-- [Capture a task by title in Inbox](<../../tests/acceptance.py#L372>)
+- [Capture a task by title in Inbox](<../../tests/acceptance.py#L413>)
 
 ## Related specifications
 

@@ -108,15 +108,17 @@
                 "group": "Requirements",
                 "pages": [
                   "examples/todo/requirements/capture-a-task-and-open-today-promptly",
-                  "examples/todo/requirements/file-a-task-without-changing-its-plan",
+                  "examples/todo/requirements/capture-a-task-with-just-a-title",
+                  "examples/todo/requirements/choose-and-revise-today-s-tasks",
+                  "examples/todo/requirements/file-a-task-without-losing-its-progress",
                   "examples/todo/requirements/identify-and-change-a-task-by-keyboard",
-                  "examples/todo/requirements/keep-today-an-explicit-choice",
-                  "examples/todo/requirements/keep-recorded-work-available",
                   "examples/todo/requirements/preserve-tasks-across-restart",
-                  "examples/todo/requirements/read-appointments-alongside-the-plan",
                   "examples/todo/requirements/recognize-today-s-commitments",
+                  "examples/todo/requirements/resume-a-partly-finished-list",
+                  "examples/todo/requirements/resurface-unfinished-work-for-a-fresh-decision",
+                  "examples/todo/requirements/review-a-task-that-is-waiting-for-a-reply",
                   "examples/todo/requirements/review-the-current-task-after-a-stale-action",
-                  "examples/todo/requirements/show-which-replies-need-follow-up"
+                  "examples/todo/requirements/see-appointments-alongside-today-s-choices"
                 ]
               },
               {
@@ -130,13 +132,25 @@
               {
                 "group": "Concepts",
                 "pages": [
-                  "examples/todo/concepts/checklist"
+                  "examples/todo/concepts/day-plan",
+                  "examples/todo/concepts/follow-up",
+                  "examples/todo/concepts/task",
+                  "examples/todo/concepts/task-list"
                 ]
               },
               {
                 "group": "Concept uses",
                 "pages": [
-                  "examples/todo/concept-uses/my-checklist"
+                  "examples/todo/concept-uses/my-day-plan",
+                  "examples/todo/concept-uses/my-follow-ups",
+                  "examples/todo/concept-uses/my-lists",
+                  "examples/todo/concept-uses/my-tasks"
+                ]
+              },
+              {
+                "group": "Synchronizations",
+                "pages": [
+                  "examples/todo/synchronizations/settle-a-task-across-views"
                 ]
               },
               {

@@ -17,7 +17,7 @@ The ISO/IEC 25010:2023 interaction capability model includes self-descriptivenes
 
 **Classifies**
 
-- [File a task without changing its plan](<../../requirements/file-a-task-without-changing-its-plan.requirement.spec-report.md>)
+- [Capture a task with just a title](<../../requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>)
 - [Recognize today’s commitments](<../../requirements/recognize-today-s-commitments.requirement.spec-report.md>)
 
 ---

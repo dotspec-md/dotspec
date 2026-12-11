@@ -28,10 +28,10 @@ I have already made a plan for today.
 <!-- dotspec-doc {"type":"scenario-spec-report","documents":"../../specs/use-cases/adjust-plan.use-case.spec.md#main-success-scenario"} -->
 
 1. At lunchtime the dentist moves my appointment to 15:30. I reopen Today and see the new time alongside the library books I chose this morning.
-   - **Illustrates:** [Read appointments alongside the plan](<../requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>).
+   - **Illustrates:** [See appointments alongside today’s choices](<../requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>).
 2. The library will be closed afterward. I take the books off today’s plan. They remain open in Errands, with the next visit undecided.
 3. I can reach the post office before the appointment. I choose the parcel from Inbox and check Today again. My plan now shows the parcel alongside the updated time.
-   - **Illustrates:** [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>).
+   - **Illustrates:** [Choose and revise today’s tasks](<../requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>).
 
 ## Extensions
 
@@ -72,6 +72,10 @@ User task.
 ## System boundary
 
 **Subject system:** [Personal task list](<../personal-task-list.system.spec-report.md>).
+
+## Involves
+
+[My day plan](<../concept-uses/my-day-plan.concept-use.spec-report.md>).
 
 ## Supports
 

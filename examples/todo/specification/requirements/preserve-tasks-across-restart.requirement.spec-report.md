@@ -14,7 +14,7 @@ database must preserve each surviving entry’s identity, title and state. Its f
 
 ## Applies to
 
-**Targets:** [My checklist](<../concept-uses/my-checklist.concept-use.spec-report.md>).
+**Targets:** [My tasks](<../concept-uses/my-tasks.concept-use.spec-report.md>).
 
 ### Conditions
 
@@ -25,7 +25,7 @@ before the process stops.
 
 ### Measure
 
-Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. Compare the home list and selected day separately. A task can appear both in its home list and in Today. The cue for the saved date is assessed on the day of return under [Show which replies need follow-up](<show-which-replies-need-follow-up.requirement.spec-report.md>).
+Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. Compare the home list and selected day separately. A task can appear both in its home list and in Today. The cue for the saved date is assessed on the day of return under [Review a task that is waiting for a reply](<review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>).
 
 ### Target
 
@@ -33,7 +33,7 @@ Zero discrepancies across Open, Waiting and Completed, in list membership and in
 
 ## Refines
 
-[Keep recorded work available](<keep-recorded-work-available.requirement.spec-report.md>).
+[Resume a partly finished list](<resume-a-partly-finished-list.requirement.spec-report.md>).
 
 ## Relies on
 

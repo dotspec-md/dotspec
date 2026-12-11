@@ -1,0 +1,59 @@
+---
+title: "Capture a task with just a title"
+---
+
+{/* Generated from examples/todo/specification/requirements/capture-a-task-with-just-a-title.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+A nonblank title must suffice to save one unfinished task in Inbox. The owner can decide where to file it and when to do it on another visit.
+
+</div>
+
+## Applies to
+
+**Targets:** [My tasks](</examples/todo/concept-uses/my-tasks>) and [My lists](</examples/todo/concept-uses/my-lists>).
+
+## Criterion
+
+Capture “Book the repair” and return to Inbox. It appears once there and in Open under the same identity. Today has no selection and Waiting has no reply to chase. Submitting only spaces creates no task.
+
+## Supports
+
+<div className="spec-relation">
+
+[Less interruption](</examples/todo/jobs/remember-something-for-later#less-interruption>).
+
+</div>
+
+## Rationale
+
+At breakfast I may only have time to jot down the errand before I forget it.
+
+## Verification
+
+<div className="spec-verification">
+
+- [Capture by title and reject a blank submission](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L372>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Save and review errands](</examples/todo/features/save-and-review-errands>)
+
+**Quality attribute**
+
+- [Usability](</examples/todo/quality/usability/usability>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/capture.requirement.spec.md#capture-a-task-with-just-a-title>)

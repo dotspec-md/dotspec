@@ -25,7 +25,7 @@ A local task list for choosing today’s errands around appointments and keeping
 [Requirements](<#requirements>)
 
 **Design**\
-[Concepts](<#concepts>) · [Architecture](<#architecture>)
+[Concepts](<#concepts>) · [Synchronizations](<#synchronizations>) · [Architecture](<#architecture>)
 
 [Contracts](<#contracts>)
 
@@ -113,7 +113,7 @@ The owner’s existing calendar supplies the appointments that constrain the day
 
 ## Environment
 
-The computer serving the list supplies the local day. When the owner opens or refreshes Today, the list shows that day’s plan and reads the optional appointment schedule. If the dentist moves a visit, the new time appears on refresh. The owner decides whether the library errand still fits. If the calendar cannot be read, the owner can still use the plan and can distinguish the failure from a day with no appointments. [Read appointments alongside the plan](<requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>).
+The computer serving the list supplies the local day. When the owner opens or refreshes Today, the list shows that day’s plan and reads the optional appointment schedule. If the dentist moves a visit, the new time appears on refresh. The owner decides whether the library errand still fits. If the calendar cannot be read, the owner can still use the plan and can distinguish the failure from a day with no appointments. [See appointments alongside today’s choices](<requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>).
 
 A reply can arrive while the app is closed. The owner can record what happened on return. If they are still waiting, the [follow-up day](<domains/task-lists.domain.spec-report.md#follow-up-day>) tells them when to check back.
 
@@ -162,15 +162,17 @@ A reply can arrive while the app is closed. The owner can record what happened o
 
 - [Acknowledge after commit](<components/task-service/requirements/acknowledge-after-commit.requirement.spec-report.md>) — The task service must record each change in a single commit to the local database and acknowledge it to the browser only after that commit succeeds.
 - [Capture a task and open Today promptly](<requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>) — On the reference local workload, Inbox must show an acknowledged title and Today must become usable within their respective response-time budgets.
-- [File a task without changing its plan](<requirements/file-a-task-without-changing-its-plan.requirement.spec-report.md>) — A title must suffice to capture an open task in Inbox. …
+- [Capture a task with just a title](<requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>) — A nonblank title must suffice to save one unfinished task in Inbox. …
+- [Choose and revise today’s tasks](<requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>) — On Today, the day’s plan must contain only the unfinished tasks the owner chose for the current local day. …
+- [File a task without losing its progress](<requirements/file-a-task-without-losing-its-progress.requirement.spec-report.md>) — Each task must have one home list. Filing a task elsewhere must preserve its identity, completion state, active follow-up and selection for Today.
 - [Identify and change a task by keyboard](<requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md>) — The owner must be able to capture a task, choose it for Today, remove it from Today, and locate it again in Inbox using a keyboard. …
-- [Keep recorded work available](<requirements/keep-recorded-work-available.requirement.spec-report.md>) — When the person returns to the same local database, each saved entry must appear once in the view for its recorded state (Open, Waiting or Completed). …
-- [Keep Today an explicit choice](<requirements/keep-today-an-explicit-choice.requirement.spec-report.md>) — On Today, the day’s plan must contain only the unfinished tasks the owner chose for the current local day. …
 - [Preserve tasks across restart](<requirements/preserve-tasks-across-restart.requirement.spec-report.md>) — After the service acknowledges a change, stopping and restarting it on the same database must preserve each surviving entry’s identity, title and state. …
-- [Read appointments alongside the plan](<requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>) — When a calendar is configured, Today must show that local day's appointments in time order. …
 - [Recognize today’s commitments](<requirements/recognize-today-s-commitments.requirement.spec-report.md>) — On Today the owner must be able to identify the tasks they chose, suggestions they have yet to choose, and time already taken by appointments. …
+- [Resume a partly finished list](<requirements/resume-a-partly-finished-list.requirement.spec-report.md>) — When the owner returns to a partly finished list, it must show which items are complete and which still need attention. …
+- [Resurface unfinished work for a fresh decision](<requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>) — When the owner returns on a new local day, Today must offer unfinished earlier selections and due follow-ups for reconsideration. …
+- [Review a task that is waiting for a reply](<requirements/review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>) — Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded follow-up date and whether follow-up is due under the follow-up policy.
 - [Review the current task after a stale action](<requirements/review-the-current-task-after-a-stale-action.requirement.spec-report.md>) — When the owner submits a form for a task that has since changed between Open, Waiting or Completed, the list must reject the action, preserve the current decision, and give the owner a direct route to …
-- [Show which replies need follow-up](<requirements/show-which-replies-need-follow-up.requirement.spec-report.md>) — Each time the owner opens or refreshes Waiting, the list must show each waiting entry’s expected reply, recorded follow-up date and whether follow-up is due under the follow-up policy.
+- [See appointments alongside today’s choices](<requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>) — When a calendar is configured, Today must show that local day's appointments in time order. …
 
 ### Linked
 
@@ -179,12 +181,22 @@ A reply can arrive while the app is closed. The owner can record what happened o
 
 ## Concepts
 
-- [Checklist](<concepts/checklist.concept.spec-report.md>) — Keep track of what I still need to do and what I have already done. *Uses:*
-  - [My checklist](<concept-uses/my-checklist.concept-use.spec-report.md>) — I can cross off one errand, leave another open and put a task back if there is more to do. …
+- [Day plan](<concepts/day-plan.concept.spec-report.md>) — Choose the unfinished tasks to take on during one local calendar day. *Uses:*
+  - [My day plan](<concept-uses/my-day-plan.concept-use.spec-report.md>) — I choose which unfinished tasks fit today and can change those choices when an appointment moves.
+- [Follow-up](<concepts/follow-up.concept.spec-report.md>) — Remember whose reply I need and when I want to check back. *Uses:*
+  - [My follow-ups](<concept-uses/my-follow-ups.concept-use.spec-report.md>) — I record the reply I need and when to check back, then decide what to do when I hear from the other person.
+- [Task](<concepts/task.concept.spec-report.md>) — Remember one piece of work and tell whether it still needs doing. *Uses:*
+  - [My tasks](<concept-uses/my-tasks.concept-use.spec-report.md>) — I can capture, finish and reopen individual tasks, including two errands with the same title.
+- [Task list](<concepts/task-list.concept.spec-report.md>) — Give each task one place where its owner expects to find it again. *Uses:*
+  - [My lists](<concept-uses/my-lists.concept-use.spec-report.md>) — Inbox catches new tasks. I file the ones I want to find together in a named list such as Errands.
 
 ### Linked
 
-- [Renaming an entry by identity](<concepts/checklist.concept.sources.md#renaming-an-entry-by-identity>)
+- [Renaming an entry by identity](<concepts/task.concept.sources.md#renaming-an-entry-by-identity>)
+
+## Synchronizations
+
+- [Settle a task across views](<synchronizations/settle-a-task-across-views.synchronization.spec-report.md>) — Apply both effects to the same task as its completion. …
 
 ## Architecture
 

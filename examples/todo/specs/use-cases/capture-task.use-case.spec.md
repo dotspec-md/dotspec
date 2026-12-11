@@ -22,6 +22,10 @@ User task.
 
 **Subject system:** [Personal task list](../personal-task-list.system.spec.md).
 
+## Involves
+
+[My tasks](../personal-task-list.system.spec.md#my-tasks), [My lists](../personal-task-list.system.spec.md#my-lists).
+
 ## Supports
 
 [Remember something for later](../jobs/remember-for-later.job.spec.md).
@@ -30,7 +34,7 @@ User task.
 
 1. At breakfast I add “Mail the parcel” with just its title.
 2. I find the new task in Inbox. It is open and I can decide later when to do it.
-   - **Illustrates:** [Add](../concepts/checklist.concept.spec.md#add).
+   - **Illustrates:** [Capture a task with just a title](../requirements/capture.requirement.spec.md).
 
 ## Success guarantees
 
@@ -47,4 +51,4 @@ At step 1 the title contains only spaces.
 #### Handling
 
 1. The list asks for a task name and leaves my tasks as they were. I can enter the title and try again.
-   - **Illustrates:** [Add](../concepts/checklist.concept.spec.md#add).
+   - **Illustrates:** [Capture a task with just a title](../requirements/capture.requirement.spec.md).

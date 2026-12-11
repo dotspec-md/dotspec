@@ -13,7 +13,7 @@ An expected reply is due for follow-up on the chosen day and each day afterward 
 
 ## Applies to
 
-**Targets:** [My checklist](../personal-task-list.system.spec.md#my-checklist).
+**Targets:** [My follow-ups](../personal-task-list.system.spec.md#my-follow-ups).
 
 The person chooses a day to check back for each reply they are waiting for. Reaching that day leaves the commitment waiting. The owner can choose to follow up today while the task stays in Waiting. When a reply arrives, the owner decides whether to resume or complete the task.
 
@@ -27,4 +27,4 @@ Suppose my guest arrives on Friday. I choose Wednesday to chase the plumber so I
 
 ## Related specifications
 
-[Show which replies need follow-up](../requirements/follow-up.requirement.spec.md) sets the observable result when the person opens the list.
+[Review a task that is waiting for a reply](../requirements/follow-up.requirement.spec.md) sets the observable result when the person opens the list.

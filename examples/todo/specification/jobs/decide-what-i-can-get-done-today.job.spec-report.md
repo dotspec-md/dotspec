@@ -62,8 +62,9 @@ Reduce the time it takes to decide what to keep and what to leave for later when
 **Supported by**
 
 - [Capture a task and open Today promptly](<../requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>)
-- [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>)
+- [Choose and revise today’s tasks](<../requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>)
 - [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>)
+- [Resurface unfinished work for a fresh decision](<../requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>)
 
 #### Applies to
 
@@ -78,6 +79,7 @@ The [changed appointment](<../use-cases/adjust-my-plan-when-the-day-changes.use-
 **Supported by**
 
 - [Adjust my plan when the day changes](<../use-cases/adjust-my-plan-when-the-day-changes.use-case.spec-report.md>)
+- [My day plan](<../concept-uses/my-day-plan.concept-use.spec-report.md>)
 - [Plan my day](<../use-cases/plan-my-day.use-case.spec-report.md>)
 
 ---

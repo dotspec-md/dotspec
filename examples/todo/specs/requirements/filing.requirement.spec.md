@@ -1,19 +1,18 @@
 ---
 type: requirement-spec
-quality_attributes: [usability]
 verification:
   - name: File an errand while planning the day
-    source: ../../tests/acceptance.py#verify_daily_plan
+    source: ../../tests/acceptance.py#verify_task_across_views
 ---
-# File a task without changing its plan
+# File a task without losing its progress
 
 ## Statement
 
-A title must suffice to capture an open task in [Inbox](../domains/task-lists.domain.spec.md#inbox). Moving it to a named list must preserve its identity, status and membership in Today.
+Each task must have one home list. Filing a task elsewhere must preserve its identity, completion state, active follow-up and selection for Today.
 
 ## Criterion
 
-File the selected library task in Errands. It disappears from Inbox, remains selected in Today, and appears under the same identity in Errands. The unselected parcel stays in Inbox.
+Choose the waiting repair for Today and move it from Inbox to Home. It disappears from Inbox and appears in Home under its original identity. Today still contains it and Waiting still shows the same reply and check-back day.
 
 ## Supports
 

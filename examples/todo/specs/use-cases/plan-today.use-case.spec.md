@@ -22,6 +22,10 @@ User task.
 
 **Subject system:** [Personal task list](../personal-task-list.system.spec.md).
 
+## Involves
+
+[My day plan](../personal-task-list.system.spec.md#my-day-plan).
+
 ## Supports
 
 [Decide what I can get done today](../jobs/plan-my-day.job.spec.md).
@@ -33,10 +37,10 @@ At breakfast I have time for one stop around my dentist appointment. The books a
 ## Main success scenario
 
 1. I open Today. I see the dentist at 14:00 and what I have already chosen for today.
-   - **Illustrates:** [Read appointments alongside the plan](../requirements/appointments.requirement.spec.md).
+   - **Illustrates:** [See appointments alongside today’s choices](../requirements/appointments.requirement.spec.md).
 2. I consider the library books in Errands and the return parcel in Inbox. The library is near the dentist, so I choose the books for today.
 3. I review my plan. It contains the books. The parcel is still open in Inbox for another day. I’m ready to get on with my morning.
-   - **Illustrates:** [Keep Today an explicit choice](../requirements/day-plan.requirement.spec.md) and [Recognize today’s commitments](../requirements/recognize-plan.requirement.spec.md).
+   - **Illustrates:** [Choose and revise today’s tasks](../requirements/day-plan.requirement.spec.md) and [Recognize today’s commitments](../requirements/recognize-plan.requirement.spec.md).
 
 ## Extensions
 
@@ -49,7 +53,7 @@ At step 1, I am starting a new local day. I had chosen the books on an earlier d
 #### Handling
 
 1. Today suggests the books. I can choose them again if there is time, or leave them open in Errands.
-   - **Illustrates:** [The owner chooses the day’s plan](../rules/day-plan.rule.spec.md).
+   - **Illustrates:** [Resurface unfinished work for a fresh decision](../requirements/resurface.requirement.spec.md).
 
 ### My appointments are unavailable
 
@@ -60,7 +64,7 @@ At step 1 the configured calendar cannot be read.
 #### Handling
 
 1. Today tells me the calendar is unavailable. I can check the appointment elsewhere and still choose my errands.
-   - **Illustrates:** [Read appointments alongside the plan](../requirements/appointments.requirement.spec.md).
+   - **Illustrates:** [See appointments alongside today’s choices](../requirements/appointments.requirement.spec.md).
 
 ## Success guarantees
 

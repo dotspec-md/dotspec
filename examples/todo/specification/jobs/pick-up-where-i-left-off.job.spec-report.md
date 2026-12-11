@@ -59,7 +59,7 @@ Reduce the time a task goes unattended after the day I chose to check for a repl
 
 **Supported by**
 
-- [Show which replies need follow-up](<../requirements/show-which-replies-need-follow-up.requirement.spec-report.md>)
+- [Review a task that is waiting for a reply](<../requirements/review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>)
 
 ### Identify my next action
 
@@ -81,8 +81,8 @@ Reduce the time it takes after an interruption to identify the next outstanding 
 
 **Supported by**
 
-- [Keep recorded work available](<../requirements/keep-recorded-work-available.requirement.spec-report.md>)
 - [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>)
+- [Resume a partly finished list](<../requirements/resume-a-partly-finished-list.requirement.spec-report.md>)
 - [Review the current task after a stale action](<../requirements/review-the-current-task-after-a-stale-action.requirement.spec-report.md>)
 
 #### Applies to
@@ -97,7 +97,8 @@ Ask someone who resumed a task after a break what they consulted and how they kn
 
 **Supported by**
 
-- [My checklist](<../concept-uses/my-checklist.concept-use.spec-report.md>)
+- [My follow-ups](<../concept-uses/my-follow-ups.concept-use.spec-report.md>)
+- [My lists](<../concept-uses/my-lists.concept-use.spec-report.md>)
 - [Work through a list and pick up where I stopped](<../use-cases/work-through-a-list-and-pick-up-where-i-stopped.use-case.spec-report.md>)
 
 ---

@@ -17,7 +17,7 @@ This applies fault tolerance from ISO/IEC 25010:2023 to a failure of an optional
 
 **Classifies**
 
-- [Read appointments alongside the plan](<../../requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>)
+- [See appointments alongside today’s choices](<../../requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>)
 
 ---
 

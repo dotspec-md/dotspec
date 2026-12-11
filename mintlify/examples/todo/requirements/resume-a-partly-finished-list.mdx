@@ -1,22 +1,24 @@
 ---
-title: "Keep recorded work available"
+title: "Resume a partly finished list"
 ---
 
-{/* Generated from examples/todo/specification/requirements/keep-recorded-work-available.requirement.spec-report.md by mise run generate. */}
+{/* Generated from examples/todo/specification/requirements/resume-a-partly-finished-list.requirement.spec-report.md by mise run generate. */}
 
 ## Statement
 
 <div className="spec-statement">
 
-When the person returns to the same local database, each saved entry must appear once in the view for its recorded state (Open, Waiting or Completed). When reviewing a named list, the owner must be able to distinguish completed entries from the ones still to do. An intentionally deleted entry must remain absent from every view.
+When the owner returns to a partly finished list, it must show which items are complete and which still need attention. Correcting one item must preserve progress on the others. Across Open, Waiting and Completed each saved entry must appear once in the view for its recorded state. An intentionally deleted entry must remain absent from every view.
 
 </div>
 
 ## Applies to
 
-**Targets:** [My checklist](</examples/todo/concept-uses/my-checklist>).
+**Targets:** [My tasks](</examples/todo/concept-uses/my-tasks>).
 
 ## Criterion
+
+Return to Groceries after a break. Milk and bread are checked and coffee is still open. Reopening one item changes only that task, even when two tasks have the same title.
 
 If the books are completed and the parcel is open, returning to Open shows just the parcel. After completing the parcel too, Open reports that it has no tasks. A failed read must report the failure so the owner can distinguish it from an empty list.
 
@@ -49,7 +51,7 @@ The [form acceptance test](<https://github.com/dotspec-md/dotspec/blob/main/exam
 <div className="spec-verification">
 
 - [Review errands after a break and distinguish a failed read](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L152>)
-- [Exercise the forms across list views](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/README.md#run-the-app>)
+- [Return to a partially checked grocery list](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L427>)
 
 </div>
 
@@ -70,4 +72,4 @@ The [form acceptance test](<https://github.com/dotspec-md/dotspec/blob/main/exam
 
 ---
 
-[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/availability.requirement.spec.md#keep-recorded-work-available>)
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/resume-list.requirement.spec.md#resume-a-partly-finished-list>)

@@ -24,10 +24,10 @@ At breakfast I have time for one stop around my dentist appointment. The books a
 <!-- dotspec-doc {"type":"scenario-spec-report","documents":"../../specs/use-cases/plan-today.use-case.spec.md#main-success-scenario"} -->
 
 1. I open Today. I see the dentist at 14:00 and what I have already chosen for today.
-   - **Illustrates:** [Read appointments alongside the plan](<../requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>).
+   - **Illustrates:** [See appointments alongside today’s choices](<../requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>).
 2. I consider the library books in Errands and the return parcel in Inbox. The library is near the dentist, so I choose the books for today.
 3. I review my plan. It contains the books. The parcel is still open in Inbox for another day. I’m ready to get on with my morning.
-   - **Illustrates:** [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>) and [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>).
+   - **Illustrates:** [Choose and revise today’s tasks](<../requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>) and [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>).
 
 ## Extensions
 
@@ -44,7 +44,7 @@ At step 1, I am starting a new local day. I had chosen the books on an earlier d
 #### Handling
 
 1. Today suggests the books. I can choose them again if there is time, or leave them open in Errands.
-   - **Illustrates:** [The owner chooses the day’s plan](<../rules/the-owner-chooses-the-day-s-plan.rule.spec-report.md>).
+   - **Illustrates:** [Resurface unfinished work for a fresh decision](<../requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>).
 
 ### My appointments are unavailable
 
@@ -57,7 +57,7 @@ At step 1 the configured calendar cannot be read.
 #### Handling
 
 1. Today tells me the calendar is unavailable. I can check the appointment elsewhere and still choose my errands.
-   - **Illustrates:** [Read appointments alongside the plan](<../requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>).
+   - **Illustrates:** [See appointments alongside today’s choices](<../requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>).
 
 ## Success guarantees
 
@@ -70,6 +70,10 @@ User task.
 ## System boundary
 
 **Subject system:** [Personal task list](<../personal-task-list.system.spec-report.md>).
+
+## Involves
+
+[My day plan](<../concept-uses/my-day-plan.concept-use.spec-report.md>).
 
 ## Supports
 

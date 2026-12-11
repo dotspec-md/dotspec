@@ -46,4 +46,4 @@ class KnowledgePackageTest(unittest.TestCase):
                 guide = archive.read(root + source).decode()
                 self.assertIn(matches[0].split('specifications/')[1], guide)
                 todo = 'examples/todo/specs/requirements/restart.requirement.spec.md'
-                self.assertIn('Keep recorded work available', archive.read(root + todo).decode())
+                self.assertIn('Resume a partly finished list', archive.read(root + todo).decode())

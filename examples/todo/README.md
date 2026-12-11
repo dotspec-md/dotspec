@@ -26,7 +26,7 @@ The [system’s domain strategy](specs/personal-task-list.system.spec.md#domain-
 
 ## Would clearing completed tasks overnight work?
 
-In the [system report](specification/personal-task-list.system.spec-report.md), open **Save and review errands**, then **Work through a list and pick up where I stopped**. Follow step 2 to **Keep recorded work available**. Its **Derived from** link leads to the rule about who decides when to discard a task. Clearing completed groceries overnight would take away the record of what you bought and the option to reopen an item checked off by mistake. Choosing to delete the task yourself fits the rule.
+In the [system report](specification/personal-task-list.system.spec-report.md), open **Save and review errands**, then **Work through a list and pick up where I stopped**. Follow step 2 to **Resume a partly finished list**. Its **Derived from** link leads to the rule about who decides when to discard a task. Clearing completed groceries overnight would take away the record of what you bought and the option to reopen an item checked off by mistake. Choosing to delete the task yourself fits the rule.
 
 The [restart refinement](specs/requirements/restart.requirement.spec.md) gives a reviewer a way to check the difference. Compare which tasks appear in each view after restarting on the same database.
 
@@ -58,7 +58,7 @@ Open the [Specifications index](specification/specifications.md) and choose the 
 | What happens when I rename one of two identically titled errands? | The [`rename` predicate](specs/concepts/rename.als) defines the change by identity. The same file includes a bounded check for preservation of other titles. |
 | Which actions and fields does the browser submit? | The [HTML form template](app/list.html) is the contract. The interface separately names the external provision governing the redirect after submission. |
 
-The [repair diagram](specs/concepts/repair.md) illustrates one path through the checklist. The [restart requirement](specs/requirements/restart.requirement.spec.md) gives another relationship to executable code. Its promise lives in Markdown and its acceptance test checks the running service.
+The [repair diagram](specs/concepts/repair.md) illustrates how the owner resumes a task after a reply. The [restart requirement](specs/requirements/restart.requirement.spec.md) gives another relationship to executable code. Its promise lives in Markdown and its acceptance test checks the running service.
 
 ## Verify the example
 

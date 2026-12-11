@@ -5,7 +5,7 @@ verification:
   - name: Refresh the calendar during planning
     source: ../../tests/acceptance.py#verify_daily_plan
 ---
-# Read appointments alongside the plan
+# See appointments alongside today’s choices
 
 ## Statement
 

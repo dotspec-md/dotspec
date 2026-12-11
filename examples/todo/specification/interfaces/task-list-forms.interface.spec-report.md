@@ -36,13 +36,13 @@ After accepting a change through a task form, Task service redirects the browser
 **Applies here**
 
 - [Capture a task and open Today promptly](<../requirements/capture-a-task-and-open-today-promptly.requirement.spec-report.md>)
-- [File a task without changing its plan](<../requirements/file-a-task-without-changing-its-plan.requirement.spec-report.md>)
+- [Choose and revise today’s tasks](<../requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>)
+- [File a task without losing its progress](<../requirements/file-a-task-without-losing-its-progress.requirement.spec-report.md>)
 - [Identify and change a task by keyboard](<../requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md>)
-- [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>)
-- [Read appointments alongside the plan](<../requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>)
 - [Recognize today’s commitments](<../requirements/recognize-today-s-commitments.requirement.spec-report.md>)
+- [Review a task that is waiting for a reply](<../requirements/review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>)
 - [Review the current task after a stale action](<../requirements/review-the-current-task-after-a-stale-action.requirement.spec-report.md>)
-- [Show which replies need follow-up](<../requirements/show-which-replies-need-follow-up.requirement.spec-report.md>)
+- [See appointments alongside today’s choices](<../requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>)
 
 **Provided by**
 

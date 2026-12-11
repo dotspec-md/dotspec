@@ -20,7 +20,9 @@ I can return to breakfast knowing that tomorrow I can find the parcel I still ne
 - [Capture a task before I forget](<../use-cases/capture-a-task-before-i-forget.use-case.spec-report.md>).
 - [Sort out the tasks I’ve collected](<../use-cases/sort-out-the-tasks-i-ve-collected.use-case.spec-report.md>).
 - [Work through a list and pick up where I stopped](<../use-cases/work-through-a-list-and-pick-up-where-i-stopped.use-case.spec-report.md>).
-- [Keep recorded work available](<../requirements/keep-recorded-work-available.requirement.spec-report.md>).
+- [Capture a task with just a title](<../requirements/capture-a-task-with-just-a-title.requirement.spec-report.md>).
+- [File a task without losing its progress](<../requirements/file-a-task-without-losing-its-progress.requirement.spec-report.md>).
+- [Resume a partly finished list](<../requirements/resume-a-partly-finished-list.requirement.spec-report.md>).
 - [Preserve tasks across restart](<../requirements/preserve-tasks-across-restart.requirement.spec-report.md>).
 
 ---

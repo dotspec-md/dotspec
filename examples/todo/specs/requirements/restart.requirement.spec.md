@@ -16,7 +16,7 @@ database must preserve each surviving entry’s identity, title and state. Its f
 
 ## Refines
 
-[Keep recorded work available](availability.requirement.spec.md).
+[Resume a partly finished list](resume-list.requirement.spec.md).
 
 ## Relies on
 
@@ -28,7 +28,7 @@ database must preserve each surviving entry’s identity, title and state. Its f
 
 ## Applies to
 
-**Targets:** [My checklist](../personal-task-list.system.spec.md#my-checklist).
+**Targets:** [My tasks](../personal-task-list.system.spec.md#my-tasks).
 
 ### Conditions
 
@@ -39,7 +39,7 @@ before the process stops.
 
 ### Measure
 
-Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. Compare the home list and selected day separately. A task can appear both in its home list and in Today. The cue for the saved date is assessed on the day of return under [Show which replies need follow-up](follow-up.requirement.spec.md).
+Use the acknowledged changes to establish which entries should survive and in which view. Match each identity across all three views after restart. Count a discrepancy for each identity that is missing, appears unexpectedly or more than once, or has a different title, state or saved waiting detail. Compare the home list and selected day separately. A task can appear both in its home list and in Today. The cue for the saved date is assessed on the day of return under [Review a task that is waiting for a reply](follow-up.requirement.spec.md).
 
 ### Target
 

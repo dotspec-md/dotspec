@@ -19,9 +19,9 @@ At breakfast I have two errands and a dentist appointment. I can choose the libr
 
 - [Plan my day](<../use-cases/plan-my-day.use-case.spec-report.md>).
 - [Adjust my plan when the day changes](<../use-cases/adjust-my-plan-when-the-day-changes.use-case.spec-report.md>).
-- [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>).
-- [File a task without changing its plan](<../requirements/file-a-task-without-changing-its-plan.requirement.spec-report.md>).
-- [Read appointments alongside the plan](<../requirements/read-appointments-alongside-the-plan.requirement.spec-report.md>).
+- [Choose and revise today’s tasks](<../requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>).
+- [Resurface unfinished work for a fresh decision](<../requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>).
+- [See appointments alongside today’s choices](<../requirements/see-appointments-alongside-today-s-choices.requirement.spec-report.md>).
 
 ---
 

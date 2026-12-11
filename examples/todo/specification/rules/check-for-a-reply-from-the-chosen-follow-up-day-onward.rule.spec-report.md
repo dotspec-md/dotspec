@@ -13,7 +13,7 @@ An expected reply is due for follow-up on the chosen day and each day afterward 
 
 ## Applies to
 
-**Targets:** [My checklist](<../concept-uses/my-checklist.concept-use.spec-report.md>).
+**Targets:** [My follow-ups](<../concept-uses/my-follow-ups.concept-use.spec-report.md>).
 
 The person chooses a day to check back for each reply they are waiting for. Reaching that day leaves the commitment waiting. The owner can choose to follow up today while the task stays in Waiting. When a reply arrives, the owner decides whether to resume or complete the task.
 
@@ -27,11 +27,12 @@ Suppose my guest arrives on Friday. I choose Wednesday to chase the plumber so I
 
 ## Related specifications
 
-[Show which replies need follow-up](<../requirements/show-which-replies-need-follow-up.requirement.spec-report.md>) sets the observable result when the person opens the list.
+[Review a task that is waiting for a reply](<../requirements/review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>) sets the observable result when the person opens the list.
 
 **Basis for**
 
-- [Show which replies need follow-up](<../requirements/show-which-replies-need-follow-up.requirement.spec-report.md>)
+- [Resurface unfinished work for a fresh decision](<../requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>)
+- [Review a task that is waiting for a reply](<../requirements/review-a-task-that-is-waiting-for-a-reply.requirement.spec-report.md>)
 
 ## Rules
 

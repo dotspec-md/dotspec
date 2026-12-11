@@ -83,7 +83,7 @@ Today shows the [tasks chosen for the day](rules/day-plan.rule.spec.md), suggest
 
 ## Environment
 
-The computer serving the list supplies the local day. When the owner opens or refreshes Today, the list shows that day’s plan and reads the optional appointment schedule. If the dentist moves a visit, the new time appears on refresh. The owner decides whether the library errand still fits. If the calendar cannot be read, the owner can still use the plan and can distinguish the failure from a day with no appointments. [Read appointments alongside the plan](requirements/appointments.requirement.spec.md).
+The computer serving the list supplies the local day. When the owner opens or refreshes Today, the list shows that day’s plan and reads the optional appointment schedule. If the dentist moves a visit, the new time appears on refresh. The owner decides whether the library errand still fits. If the calendar cannot be read, the owner can still use the plan and can distinguish the failure from a day with no appointments. [See appointments alongside today’s choices](requirements/appointments.requirement.spec.md).
 
 A reply can arrive while the app is closed. The owner can record what happened on return. If they are still waiting, the [follow-up day](domains/task-lists.domain.spec.md#follow-up-day) tells them when to check back.
 
@@ -103,19 +103,88 @@ Each return to the list on the owner's computer, including after the service res
 
 ## Concept uses
 
-### My checklist
+### My tasks
 
 #### Description
 
-I can cross off one errand, leave another open and put a task back if there is more to do. Two errands with the same title can be at different stages.
+I can capture, finish and reopen individual tasks, including two errands with the same title.
 
 #### Definition
 
-[Checklist](concepts/checklist.concept.spec.md)
+[Task](concepts/task.concept.spec.md)
 
 #### Supports
 
-[Remember something for later](jobs/remember-for-later.job.spec.md) and [Pick up where I left off](jobs/pick-up-work.job.spec.md).
+[Remember something for later](jobs/remember-for-later.job.spec.md).
+
+### My lists
+
+#### Description
+
+Inbox catches new tasks. I file the ones I want to find together in a named list such as Errands.
+
+#### Definition
+
+[Task list](concepts/task-list.concept.spec.md)
+
+#### Supports
+
+[Pick up where I left off](jobs/pick-up-work.job.spec.md).
+
+### My day plan
+
+#### Description
+
+I choose which unfinished tasks fit today and can change those choices when an appointment moves.
+
+#### Definition
+
+[Day plan](concepts/day-plan.concept.spec.md)
+
+#### Supports
+
+[Decide what I can get done today](jobs/plan-my-day.job.spec.md).
+
+### My follow-ups
+
+#### Description
+
+I record the reply I need and when to check back, then decide what to do when I hear from the other person.
+
+#### Definition
+
+[Follow-up](concepts/follow-up.concept.spec.md)
+
+#### Supports
+
+[Pick up where I left off](jobs/pick-up-work.job.spec.md).
+
+## Synchronizations
+
+### Settle a task across views
+
+#### When
+
+##### Completed action
+
+**Concept use:** [My tasks](#my-tasks)
+**Action:** [Complete](concepts/task.concept.spec.md#complete)
+
+#### Then
+
+##### Remove the selection
+
+**Concept use:** [My day plan](#my-day-plan)
+**Action:** [Remove](concepts/day-plan.concept.spec.md#remove)
+
+##### Clear the outstanding reply
+
+**Concept use:** [My follow-ups](#my-follow-ups)
+**Action:** [Clear](concepts/follow-up.concept.spec.md#clear)
+
+#### Semantics
+
+Apply both effects to the same task as its completion. The owner can see the completed repair in its home list. Its selection and wait are cleared together, including when one was already absent. Reopening the repair keeps its identity and home and leaves it open for a fresh decision. If saving fails, all three decisions retain their previous values.
 
 ## Provided interfaces
 

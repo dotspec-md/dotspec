@@ -20,10 +20,10 @@ At breakfast I have time for one stop around my dentist appointment. The books a
 
 
 1. I open Today. I see the dentist at 14:00 and what I have already chosen for today.
-   - **Illustrates:** [Read appointments alongside the plan](</examples/todo/requirements/read-appointments-alongside-the-plan>).
+   - **Illustrates:** [See appointments alongside today’s choices](</examples/todo/requirements/see-appointments-alongside-today-s-choices>).
 2. I consider the library books in Errands and the return parcel in Inbox. The library is near the dentist, so I choose the books for today.
 3. I review my plan. It contains the books. The parcel is still open in Inbox for another day. I’m ready to get on with my morning.
-   - **Illustrates:** [Keep Today an explicit choice](</examples/todo/requirements/keep-today-an-explicit-choice>) and [Recognize today’s commitments](</examples/todo/requirements/recognize-today-s-commitments>).
+   - **Illustrates:** [Choose and revise today’s tasks](</examples/todo/requirements/choose-and-revise-today-s-tasks>) and [Recognize today’s commitments](</examples/todo/requirements/recognize-today-s-commitments>).
 
 ## Extensions
 
@@ -39,7 +39,7 @@ At step 1, I am starting a new local day. I had chosen the books on an earlier d
 #### Handling
 
 1. Today suggests the books. I can choose them again if there is time, or leave them open in Errands.
-   - **Illustrates:** [The owner chooses the day’s plan](</examples/todo/rules/the-owner-chooses-the-day-s-plan>).
+   - **Illustrates:** [Resurface unfinished work for a fresh decision](</examples/todo/requirements/resurface-unfinished-work-for-a-fresh-decision>).
 
 ### My appointments are unavailable
 
@@ -51,7 +51,7 @@ At step 1 the configured calendar cannot be read.
 #### Handling
 
 1. Today tells me the calendar is unavailable. I can check the appointment elsewhere and still choose my errands.
-   - **Illustrates:** [Read appointments alongside the plan](</examples/todo/requirements/read-appointments-alongside-the-plan>).
+   - **Illustrates:** [See appointments alongside today’s choices](</examples/todo/requirements/see-appointments-alongside-today-s-choices>).
 
 ## Success guarantees
 
@@ -64,6 +64,10 @@ User task.
 ## System boundary
 
 **Subject system:** [Personal task list](</examples/todo/personal-task-list>).
+
+## Involves
+
+[My day plan](</examples/todo/concept-uses/my-day-plan>).
 
 ## Supports
 

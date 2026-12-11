@@ -29,7 +29,8 @@ The library books can stay in Errands all week. Choosing them on Monday gives th
 
 **Basis for**
 
-- [Keep Today an explicit choice](<../requirements/keep-today-an-explicit-choice.requirement.spec-report.md>)
+- [Choose and revise today’s tasks](<../requirements/choose-and-revise-today-s-tasks.requirement.spec-report.md>)
+- [Resurface unfinished work for a fresh decision](<../requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md>)
 
 ---
 

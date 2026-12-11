@@ -1,0 +1,66 @@
+---
+title: "Resurface unfinished work for a fresh decision"
+---
+
+{/* Generated from examples/todo/specification/requirements/resurface-unfinished-work-for-a-fresh-decision.requirement.spec-report.md by mise run generate. */}
+
+## Statement
+
+<div className="spec-statement">
+
+When the owner returns on a new local day, Today must offer unfinished earlier selections and due follow-ups for reconsideration. Each suggestion must identify a reason it needs attention. Only a new choice places it in the current plan.
+
+</div>
+
+## Applies to
+
+**Targets:** [My day plan](</examples/todo/concept-uses/my-day-plan>).
+
+## Criterion
+
+Choose the books on Monday and return on Thursday with them unfinished. The books are suggested and the plan starts empty. If the owner removed them on Monday, that earlier choice supplies no suggestion. The books remain in their home list in both cases.
+
+A parcel with a due follow-up is still suggested after the owner removes it from Today. Choosing it again leaves the parcel waiting. Completing it removes both the selection and the follow-up.
+
+## Derived from
+
+<div className="spec-relation">
+
+[The owner chooses the day’s plan](</examples/todo/rules/the-owner-chooses-the-day-s-plan>) and [Check for a reply from the chosen follow-up day onward](</examples/todo/rules/check-for-a-reply-from-the-chosen-follow-up-day-onward>).
+
+</div>
+
+## Supports
+
+<div className="spec-relation">
+
+[Less time deciding what still fits](</examples/todo/jobs/decide-what-i-can-get-done-today#less-time-deciding-what-still-fits>).
+
+</div>
+
+## Rationale
+
+Missing Monday’s library visit is a reason to reconsider the books when I return. I still need to choose what fits Thursday.
+
+## Verification
+
+<div className="spec-verification">
+
+- [Reconsider unfinished work after several days](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L454>)
+- [Offer a due follow-up independently of an earlier selection](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L295>)
+
+</div>
+
+## Related specifications
+
+<div className="spec-related">
+
+**Feature**
+
+- [Today’s plan](</examples/todo/features/today-s-plan>)
+
+</div>
+
+---
+
+[View source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/resurface.requirement.spec.md#resurface-unfinished-work-for-a-fresh-decision>)

@@ -9,7 +9,7 @@ A completed task must stay on the person's list until they delete it.
 
 ## Applies to
 
-**Targets:** [My checklist](../personal-task-list.system.spec.md#my-checklist).
+**Targets:** [My tasks](../personal-task-list.system.spec.md#my-tasks).
 
 The rule applies whether the person did the last piece of work themselves or learned by reply that someone else had finished it.
 
@@ -23,4 +23,4 @@ If I find a library book in my bag tomorrow, I can reopen the errand I crossed o
 
 ## Related specifications
 
-[Keep recorded work available](../requirements/availability.requirement.spec.md) covers what the person can recover on their next visit.
+[Resume a partly finished list](../requirements/resume-list.requirement.spec.md) covers what the person can recover on their next visit.

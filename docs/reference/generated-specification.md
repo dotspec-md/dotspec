@@ -99,7 +99,7 @@ The **Architecture** diagram shows immediate parts inside the boundary and decla
 
 On the component report, under **Concepts**, select a definition for its state and actions, or a use nested beneath it for how this component applies it. A use awaiting a definition appears in the list by its own title, marked *(no definition)*. A use can also link to a definition in another project.
 
-For example, the To-do system’s **Requirements** section includes **Acknowledge after commit**, declared on Task service. Following that title from either the system or the component’s requirements opens the same report. Open **Preserve tasks across restart** to read its full statement, conditions and criterion. Its **Refines** section leads to **Keep recorded work available**. [To-do system report](../../examples/todo/specification/personal-task-list.system.spec-report.md#requirements)
+For example, the To-do system’s **Requirements** section includes **Acknowledge after commit**, declared on Task service. Following that title from either the system or the component’s requirements opens the same report. Open **Preserve tasks across restart** to read its full statement, conditions and criterion. Its **Refines** section leads to **Resume a partly finished list**. [To-do system report](../../examples/todo/specification/personal-task-list.system.spec-report.md#requirements)
 
 When the project has authored questions, **Open questions** opens their index from the root system’s section map. Run `dotspec check` for advisory findings.
 A child system has its own report showing the next level of detail.

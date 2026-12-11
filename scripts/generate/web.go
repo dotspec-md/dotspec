@@ -42,6 +42,7 @@ var exampleKinds = []struct{ dir, label string }{
 	{"rules", "Rules"},
 	{"concepts", "Concepts"},
 	{"concept-uses", "Concept uses"},
+	{"synchronizations", "Synchronizations"},
 	{"interfaces", "Interfaces"},
 	{"quality", "Quality attributes"},
 	{"quality-models", "Quality models"},

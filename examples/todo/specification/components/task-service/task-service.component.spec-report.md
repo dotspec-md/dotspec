@@ -29,7 +29,7 @@ Checks whether a submitted action still applies to the selected entry and record
 
 ## Responsibilities
 
-A browser tab can still show Open after the owner has moved an errand to Waiting in another tab. When the service receives the old form, it compares the state shown on the form with the entry’s current state. A mismatch leaves the entry as it was and the browser receives a conflict with a link to [review the current task](<../../requirements/review-the-current-task-after-a-stale-action.requirement.spec-report.md>). [Checklist action effects](<../../concepts/checklist.concept.spec-report.md#effects-table>).
+A browser tab can still show Open after the owner has moved an errand to Waiting in another tab. When the service receives the old form, it compares the state shown on the form with the entry’s current state. A mismatch leaves the entry as it was and the browser receives a conflict with a link to [review the current task](<../../requirements/review-the-current-task-after-a-stale-action.requirement.spec-report.md>).
 
 [Preserve tasks across restart](<../../requirements/preserve-tasks-across-restart.requirement.spec-report.md>) defines what the service retains between runs.
 

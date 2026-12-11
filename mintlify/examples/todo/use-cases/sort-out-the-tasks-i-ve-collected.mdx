@@ -21,7 +21,7 @@ I have a few minutes to review my Inbox. It holds “Parcel”, “Library books
 
 1. I open Inbox and pick an item to review.
 2. I decide what to do with it. “Parcel” is too vague, so I rename it “Mail the return parcel.” Inbox shows the new title on the same task.
-   - **Illustrates:** [Rename](</examples/todo/concepts/checklist#rename>).
+   - **Illustrates:** [Rename](</examples/todo/concepts/task#rename>).
 3. I choose another item and repeat the review, or stop here. When I come back, I can see which items are still in Inbox.
 
 ## Extensions
@@ -38,7 +38,7 @@ At step 2 I know where I’ll look for the task next. I want “Library books”
 #### Handling
 
 1. I file the task in Errands. I find it there and it disappears from Inbox. I continue at step 3.
-   - **Illustrates:** [File a task without changing its plan](</examples/todo/requirements/file-a-task-without-changing-its-plan>).
+   - **Illustrates:** [File a task without losing its progress](</examples/todo/requirements/file-a-task-without-losing-its-progress>).
 
 ### I no longer need the task
 
@@ -50,7 +50,7 @@ At step 2 I realize I’ve already spoken to Sam.
 #### Handling
 
 1. I discard “Ask Sam”. It disappears from Inbox. I continue at step 3.
-   - **Illustrates:** [Delete](</examples/todo/concepts/checklist#delete>).
+   - **Illustrates:** [Discard](</examples/todo/concepts/task#discard>).
 
 <a id="section-im-still-unsure-about-an-item"></a>
 
@@ -77,6 +77,10 @@ User task.
 
 **Subject system:** [Personal task list](</examples/todo/personal-task-list>).
 
+## Involves
+
+[My lists](</examples/todo/concept-uses/my-lists>), [My tasks](</examples/todo/concept-uses/my-tasks>).
+
 ## Supports
 
 <div className="spec-relation">
@@ -89,7 +93,7 @@ User task.
 
 <div className="spec-verification">
 
-- [Review captured tasks through the Inbox forms](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L372>)
+- [Review captured tasks through the Inbox forms](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/tests/acceptance.py#L413>)
 
 </div>
 
