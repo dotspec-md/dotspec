@@ -13,7 +13,7 @@ Show each procedure by name beside the promise it assesses and group observation
 
 ## Applies to
 
-**Targets:** [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+**Targets:** [Verification assessment](<../components/verification-assessment/verification-assessment.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
 
 ### Conditions
 
@@ -48,8 +48,9 @@ The [assessment](<../concepts/verification-assessment.concept.spec-report.md>) d
 
 ## Verification
 
+- [Compare declared procedures independently](<../../internal/verification/assessment_test.go#L10>)
 - [Catalog a suite and resolve its declarations](<../../internal/integration/testdata/catalog.txtar>)
-- [Compare observations across revisions and conditions](<../../internal/cli/product_test.go#L34>)
+- [Compare observations across revisions and conditions](<../../internal/cli/product_test.go#L35>)
 
 ---
 

@@ -2,25 +2,14 @@ package specdoc
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 
 	"github.com/dotspec-md/dotspec/internal/model"
+	"github.com/dotspec-md/dotspec/internal/verification"
 )
 
-func (p *planner) readEvidence() error {
-	evidence, err := model.ReadVerificationEvidence(p.root)
-	if err != nil {
-		return err
-	}
-	p.evidence = evidence
-	p.assessments, err = p.snapshot.Assessments(p.root, p.evidence)
-	return err
-}
-
 func (p *planner) showsAssessment(record model.Record) bool {
-	a := p.assessments[id(record)]
-	return a != nil && (len(a.Procedures) > 0 || len(a.Observations) > 0)
+	return len(p.assessment.Subjects[id(record)]) > 0
 }
 
 func (p *planner) renderVerification(w *writer, s *subject) {
@@ -36,7 +25,7 @@ func (p *planner) renderVerification(w *writer, s *subject) {
 	}
 	w.out.WriteByte('\n')
 	w.catalogHeading("verification", "## Verification")
-	selection := p.evidence.Selection
+	selection := p.assessment.Selection
 	if selection.ProductRevision != "" {
 		caption := "Selected revision " + inlineText(selection.ProductRevision) + " · " + inlineText(selection.Conditions)
 		if selection.SpecificationRevision != "" {
@@ -56,63 +45,40 @@ func (p *planner) renderVerification(w *writer, s *subject) {
 }
 
 func (p *planner) assessmentLines(s *subject, r model.Record, promise string) []string {
-	a := p.assessments[id(r)]
+	checks := p.assessment.Subjects[id(r)]
 	var lines []string
-	procedures := map[string]string{}
-	for _, key := range model.Strings(r["verification"]) {
-		proc := p.elements[key]
-		uri := a.ProcedureSources[key]
-		label := p.catalogLink(s, proc)
-		if previous := procedures[uri]; previous != "" {
-			label = previous + " / " + label
-		}
-		procedures[uri] = label
-	}
-	if a.UsedAsProcedure {
-		uri := a.ProcedureSources[id(r)]
-		if procedures[uri] == "" {
-			procedures[uri] = p.catalogLink(s, r)
-		}
-	}
-	ids := slices.Clone(a.Procedures)
-	for _, obs := range a.Observations {
-		if !slices.Contains(ids, obs.Procedure) {
-			ids = append(ids, obs.Procedure)
-		}
-	}
 	indent := ""
-	if promise != "" && len(ids) > 1 {
+	if promise != "" && len(checks) > 1 {
 		lines = append(lines, "- "+promise)
 		indent = "  "
 	}
-	for _, proc := range ids {
-		label := procedures[proc]
-		if label == "" {
-			label = inlineText(proc)
+	for _, proc := range checks {
+		var labels []string
+		for _, key := range proc.DeclarationIDs {
+			labels = append(labels, p.catalogLink(s, p.elements[key]))
 		}
-		if promise != "" && len(ids) == 1 && label != promise {
+		label := strings.Join(labels, " / ")
+		if label == "" {
+			label = inlineText(proc.URI)
+		}
+		if promise != "" && len(checks) == 1 && label != promise {
 			label = promise + " — " + label
 		}
 		lines = append(lines, indent+"- "+label)
-		matched := false
-		for _, obs := range a.Observations {
-			if obs.Procedure != proc {
-				continue
-			}
+		for _, obs := range proc.Observations {
 			scope := "Other recorded observation"
-			if p.evidence.Selection.Matches(obs.VerificationContext) && slices.Contains(a.Procedures, proc) {
-				matched = true
+			if obs.Matching {
 				scope = "Matching observation"
 			}
-			dest := p.documentLink(s.file, model.VerificationFile, obs.Observation)
+			dest := p.documentLink(s.file, verification.File, obs.Observation)
 			line := fmt.Sprintf("%s  - %s · %s · %s · %s · %s", indent, scope, inlineText(obs.Outcome), inlineText(obs.ProductRevision), inlineText(obs.Conditions), link("Observation", dest))
 			if obs.SpecificationRevision != "" {
 				line += " · specification " + inlineText(obs.SpecificationRevision)
 			}
 			lines = append(lines, line)
 		}
-		if !matched && p.evidence.Selection.ProductRevision != "" && slices.Contains(a.Procedures, proc) {
-			lines = append(lines, indent+"  - No matching result for revision "+inlineText(p.evidence.Selection.ProductRevision)+".")
+		if proc.Missing {
+			lines = append(lines, indent+"  - No matching result for revision "+inlineText(p.assessment.Selection.ProductRevision)+".")
 		}
 	}
 	return lines

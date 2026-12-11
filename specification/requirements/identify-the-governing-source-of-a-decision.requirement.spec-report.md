@@ -48,7 +48,7 @@ The booking rule can change in one place while several features continue to rely
 ## Verification
 
 - [Catalog a suite and resolve its declarations](<../../internal/integration/testdata/catalog.txtar>)
-- [Publish native sources under their declared categories](<../../internal/specdoc/catalog_test.go#L17>)
+- [Publish native sources under their declared categories](<../../internal/specdoc/catalog_test.go#L18>)
 
 ---
 

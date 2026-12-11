@@ -15,6 +15,7 @@ import (
 
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/specfile"
+	"github.com/dotspec-md/dotspec/internal/verification"
 )
 
 const projectIndex = "specification/README.md"
@@ -86,8 +87,8 @@ type subject struct {
 }
 
 type planner struct {
-	evidence          model.VerificationEvidence
-	assessments       map[string]*model.ProcedureAssessment
+	assessment        verification.Assessment
+	spec              *model.Specification
 	catalogReferences map[string]model.Record
 	root              string
 	snapshot          *model.Snapshot
@@ -123,16 +124,13 @@ var families = map[string]string{
 	"Job": "jobs", "UseCase": "use-cases", "Concept": "concepts",
 }
 
-func Generate(root string, snapshot *model.Snapshot) (*Plan, error) {
+func Generate(root string, snapshot *model.Snapshot, spec *model.Specification, assessment verification.Assessment) (*Plan, error) {
 	// Export resolves directory aliases (e.g. /var versus /private/var).
 	// All source locators are relative to that same canonical root.
 	if roots := model.Strings(snapshot.Scope["roots"]); len(roots) == 1 {
 		root = filepath.FromSlash(roots[0])
 	}
-	p := &planner{root: root, snapshot: snapshot, plan: &Plan{Pages: map[string]*Page{}}, sources: map[string]*sourceFile{}, nodes: map[string]model.Record{}, elements: map[string]model.Record{}, pages: map[string]*subject{}, targets: map[string]string{}, glossaryTargets: map[string]map[string]string{}}
-	if err := p.readEvidence(); err != nil {
-		return nil, err
-	}
+	p := &planner{spec: spec, assessment: assessment, root: root, snapshot: snapshot, plan: &Plan{Pages: map[string]*Page{}}, sources: map[string]*sourceFile{}, nodes: map[string]model.Record{}, elements: map[string]model.Record{}, pages: map[string]*subject{}, targets: map[string]string{}, glossaryTargets: map[string]map[string]string{}}
 	if err := p.read(); err != nil {
 		return nil, err
 	}

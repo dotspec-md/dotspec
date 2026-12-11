@@ -10,6 +10,7 @@ import (
 
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/speckinds"
+	"github.com/dotspec-md/dotspec/internal/verification"
 )
 
 // productOf composes the product specification the generated specification
@@ -84,10 +85,10 @@ func TestProductChangesAndVerificationObservations(t *testing.T) {
 	if !strings.Contains(read("specification/quality/continuity/continuity.quality-attribute.spec-report.md"), "recover.requirement.spec-report.md") {
 		t.Fatal("classified requirement missing from attribute")
 	}
-	ctx := model.VerificationContext{ProductRevision: "r2", Conditions: "local storage", SpecificationRevision: "v2"}
-	evidence := model.VerificationEvidence{Selection: ctx}
+	ctx := verification.Context{ProductRevision: "r2", Conditions: "local storage", SpecificationRevision: "v2"}
+	evidence := verification.Evidence{Selection: ctx}
 	for i, outcome := range []string{"fail", "pass", "fail", "pass", "inconclusive", "fail"} {
-		result := model.VerificationResult{VerificationContext: ctx, Subject: req, Procedure: "tests/restart.sh", Outcome: outcome, Observation: "https://example.test/observations/" + outcome}
+		result := verification.Result{Context: ctx, Subject: req, Procedure: "tests/restart.sh", Outcome: outcome, Observation: "https://example.test/observations/" + outcome}
 		switch i {
 		case 1:
 			result.Procedure = protocol + "#restart"

@@ -53,7 +53,7 @@ The clerk starts with a feature. An implementer may know only the promise. Both 
 - [Follow a promise from feature and system indexes](<../../scripts/check-example/check.py>)
 - [Check rendered source attribution and routes](<../../internal/specdoc/files_test.go#L50>)
 - [Generate a specification with multiple roots](<../../internal/cli/build_test.go#L74>)
-- [Read a reference-only catalog](<../../internal/cli/product_test.go#L125>)
+- [Read a reference-only catalog](<../../internal/cli/product_test.go#L126>)
 
 ---
 

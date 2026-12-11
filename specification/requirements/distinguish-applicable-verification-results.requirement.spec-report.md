@@ -13,7 +13,7 @@ Identify an observation as matching only when its procedure belongs to that subj
 
 ## Applies to
 
-**Targets:** [Specification model](<../components/specification-model/specification-model.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+**Targets:** [Verification assessment](<../components/verification-assessment/verification-assessment.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
 
 ### Conditions
 
@@ -47,7 +47,8 @@ The [verification assessment](<../concepts/verification-assessment.concept.spec-
 
 ## Verification
 
-- [Compare observations across revisions and conditions](<../../internal/cli/product_test.go#L34>)
+- [Compare declared procedures independently](<../../internal/verification/assessment_test.go#L10>)
+- [Compare observations across revisions and conditions](<../../internal/cli/product_test.go#L35>)
 - [Assess repeated checks of a booking](<../../internal/cli/booking_review_test.go#L14>)
 - [Catalog a suite and resolve its declarations](<../../internal/integration/testdata/catalog.txtar>)
 

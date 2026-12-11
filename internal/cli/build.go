@@ -7,13 +7,15 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/spf13/cobra"
+
 	"github.com/dotspec-md/dotspec/internal/check"
 	"github.com/dotspec-md/dotspec/internal/diagnostic"
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/specdoc"
 	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/dotspec-md/dotspec/internal/speckinds"
-	"github.com/spf13/cobra"
+	"github.com/dotspec-md/dotspec/internal/verification"
 )
 
 func newBuildCommand() *cobra.Command {
@@ -106,7 +108,7 @@ func planSpec(project *specfile.Project) (*specdoc.Plan, check.Report) {
 		report.Complete = exported.ExitCode != 2
 		return nil, report.WithFindings(modelErrors(exported.Snapshot, root)...)
 	}
-	plan, err := specdoc.Generate(root, exported.Snapshot)
+	plan, err := planPublication(root, exported.Snapshot)
 	if err != nil {
 		var finding *diagnostic.Diagnostic
 		if errors.As(err, &finding) {
@@ -137,4 +139,20 @@ func modelErrors(s *model.Snapshot, root string) []diagnostic.Diagnostic {
 		findings = append(findings, *diagnostic.Error(model.String(r, "code"), model.String(r, "message"), diagnostic.Location{Path: path, Line: model.Number(r["line"]), Column: model.Number(r["column"]), Element: model.String(r, "element")}))
 	}
 	return findings
+}
+
+func planPublication(root string, snapshot *model.Snapshot) (*specdoc.Plan, error) {
+	if roots := model.Strings(snapshot.Scope["roots"]); len(roots) == 1 {
+		root = filepath.FromSlash(roots[0])
+	}
+	spec := model.NewSpecification(snapshot)
+	evidence, err := verification.Read(root)
+	if err != nil {
+		return nil, err
+	}
+	assessment, err := verification.Assess(spec, root, evidence)
+	if err != nil {
+		return nil, err
+	}
+	return specdoc.Generate(root, snapshot, spec, assessment)
 }

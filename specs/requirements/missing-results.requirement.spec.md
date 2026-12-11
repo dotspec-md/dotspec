@@ -2,6 +2,8 @@
 type: requirement-spec
 quality_attributes: [usability]
 verification:
+  - name: Compare declared procedures independently
+    source: ../../internal/verification/assessment_test.go#TestAssessmentByProcedure
   - name: Assess repeated checks of a booking
     source: ../../internal/cli/booking_review_test.go#TestBookingReview
   - name: Catalog a suite and resolve its declarations
@@ -12,7 +14,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
+**Targets:** [Verification assessment](../../internal/verification/specs/verification-assessment.component.spec.md) and [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
 
 ### Conditions
 

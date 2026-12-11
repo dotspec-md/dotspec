@@ -35,7 +35,7 @@ A change to a contract affects callers that a containment diagram alone cannot i
 
 ## Verification
 
-- [Distinguish interactions and contract edges](<../../internal/specdoc/render_test.go#L15>)
+- [Distinguish interactions and contract edges](<../../internal/specdoc/render_test.go#L16>)
 - [Follow published routes and detect regressions](<../../scripts/check-example/check.py>)
 
 ## Related specifications

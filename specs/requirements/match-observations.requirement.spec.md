@@ -2,6 +2,8 @@
 type: requirement-spec
 quality_attributes: [repeatability]
 verification:
+  - name: Compare declared procedures independently
+    source: ../../internal/verification/assessment_test.go#TestAssessmentByProcedure
   - name: Compare observations across revisions and conditions
     source: ../../internal/cli/product_test.go#TestProductChangesAndVerificationObservations
   - name: Assess repeated checks of a booking
@@ -14,7 +16,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Specification model](../../internal/model/specs/specification-model.component.spec.md) and [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
+**Targets:** [Verification assessment](../../internal/verification/specs/verification-assessment.component.spec.md) and [Report publisher](../../internal/specdoc/specs/report-publisher.component.spec.md).
 
 ### Conditions
 

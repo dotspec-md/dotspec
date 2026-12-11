@@ -10,6 +10,7 @@ import (
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/requirement"
 	"github.com/dotspec-md/dotspec/internal/system"
+	"github.com/dotspec-md/dotspec/internal/verification"
 )
 
 func TestArchitectureConnectsOnlyVisiblePeersAndContracts(t *testing.T) {
@@ -65,7 +66,7 @@ func TestLiftedSectionPreservesAuthoredMarkdown(t *testing.T) {
 	if result.ExitCode != 0 {
 		t.Fatalf("source check: %v", result.Snapshot.Diagnostics)
 	}
-	plan, err := Generate(root, result.Snapshot)
+	plan, err := Generate(root, result.Snapshot, model.NewSpecification(result.Snapshot), verification.Assessment{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -157,7 +158,7 @@ func TestJobPageReportsAbsentSteps(t *testing.T) {
 	if result.ExitCode != 0 {
 		t.Fatalf("source check: %v", result.Snapshot.Diagnostics)
 	}
-	plan, err := Generate(root, result.Snapshot)
+	plan, err := Generate(root, result.Snapshot, model.NewSpecification(result.Snapshot), verification.Assessment{})
 	if err != nil {
 		t.Fatal(err)
 	}

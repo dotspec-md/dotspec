@@ -13,7 +13,7 @@ Retain every observation with its outcome, product revision, conditions, specifi
 
 ## Applies to
 
-**Targets:** [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+**Targets:** [Verification assessment](<../components/verification-assessment/verification-assessment.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
 
 ### Conditions
 
@@ -45,6 +45,7 @@ The reviewer [decides what the evidence supports](<../use-cases/review-change.us
 
 ## Verification
 
+- [Compare declared procedures independently](<../../internal/verification/assessment_test.go#L10>)
 - [Assess repeated checks of a booking](<../../internal/cli/booking_review_test.go#L14>)
 
 ---

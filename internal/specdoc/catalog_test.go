@@ -11,6 +11,7 @@ import (
 
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/speckinds"
+	"github.com/dotspec-md/dotspec/internal/verification"
 	schema "github.com/dotspec-md/dotspec/model"
 )
 
@@ -57,7 +58,7 @@ func TestNativeSpecificationCategories(t *testing.T) {
 	if result.ExitCode != 0 {
 		t.Fatalf("invalid fixture: %v", result.Snapshot.Diagnostics)
 	}
-	plan, err := Generate(root, result.Snapshot)
+	plan, err := Generate(root, result.Snapshot, model.NewSpecification(result.Snapshot), verification.Assessment{})
 	if err != nil {
 		t.Fatal(err)
 	}

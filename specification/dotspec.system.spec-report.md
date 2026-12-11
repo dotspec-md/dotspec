@@ -241,18 +241,21 @@ flowchart LR
         n3["Authoring tools"]
         n4["Specification model"]
         n5["Report publisher"]
-        n6(["Command line"])
-        n7(["Specification snapshot"])
-        n8(["Verification observations"])
+        n6["Verification assessment"]
+        n7(["Command line"])
+        n8(["Specification snapshot"])
+        n9(["Verification observations"])
         n2 ---|interacts with| n3
         n2 ---|interacts with| n1
         n2 ---|interacts with| n4
         n2 ---|interacts with| n5
-        n2 ---|contract| n6
+        n2 ---|contract| n7
         n4 ---|interacts with| n1
-        n4 ---|contract| n7
+        n4 ---|contract| n8
         n5 ---|interacts with| n4
-        n5 ---|contract| n8
+        n5 ---|interacts with| n6
+        n6 ---|interacts with| n4
+        n6 ---|contract| n9
     end
 ```
 
@@ -263,6 +266,7 @@ flowchart LR
 - [Report publisher](<components/report-publisher/report-publisher.component.spec-report.md>) — Builds linked Markdown reports and checks the published pages against the expected edition.
 - [Source inspection](<components/source-inspection/source-inspection.component.spec-report.md>) — Finds specifications in scope, checks their structure and records where each direct reference leads.
 - [Specification model](<components/specification-model/specification-model.component.spec-report.md>) — Represents inspected material as a source-backed snapshot and resolves the relationships needed for review.
+- [Verification assessment](<components/verification-assessment/verification-assessment.component.spec-report.md>) — Compares observations with the requested revision and conditions for each procedure that checks a promise.
 
 ### Interfaces
 

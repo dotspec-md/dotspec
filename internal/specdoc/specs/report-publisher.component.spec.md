@@ -17,15 +17,11 @@ Plan the [generated specification](../../../specs/concepts/generated-specificati
 
 ## Boundary
 
-The publisher consumes supplied observations. The producer runs the check and the reviewer judges its relevance.
+The publisher displays the assessment for each procedure. The producer runs the check and the reviewer judges its relevance.
 
 ## Interacts with
 
-Use the [Specification model](../../../internal/model/specs/specification-model.component.spec.md) to select subjects, resolve links and compare the context of supplied observations with the selection.
-
-## Contracts
-
-The [verification observations](../../../specs/dotspec.system.spec.md#verification-observations) supplied by an evidence producer can accompany the publication.
+Use the [Specification model](../../model/specs/specification-model.component.spec.md) to select subjects and resolve links. Present the results of [Verification assessment](../../verification/specs/verification-assessment.component.spec.md) beside their procedures.
 
 ## Implementation
 

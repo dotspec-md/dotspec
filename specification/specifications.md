@@ -105,6 +105,7 @@ generated_by: dotspec
 - [Starting a project, refusing to overwrite, and starting one inside another](<use-cases/start-specification-project.use-case.sources.md#starting-a-project-refusing-to-overwrite-and-starting-one-inside-another>) *(Start a specification project)*
 - [Surface unresolved decisions across the project](<requirements/surface-unresolved-decisions-across-the-project.requirement.spec-report.md>) *(Requirements)*
 - [Usability](<quality/usability/usability.quality-attribute.spec-report.md>) *(Quality attributes)*
+- [Verification assessment](<components/verification-assessment/verification-assessment.component.spec-report.md>) *(Components)*
 - [Verification assessment](<concepts/verification-assessment.concept.spec-report.md>) *(Concepts)*
 - [Verification results](<features/verification-results.feature.spec-report.md>) *(Features)*
 - [Work out which behavior to implement](<jobs/work-out-which-behavior-to-implement.job.spec-report.md>) *(Jobs)*

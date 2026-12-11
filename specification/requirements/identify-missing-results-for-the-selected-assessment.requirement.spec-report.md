@@ -13,7 +13,7 @@ Identify the selected revision beside each declared procedure that lacks a match
 
 ## Applies to
 
-**Targets:** [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
+**Targets:** [Verification assessment](<../components/verification-assessment/verification-assessment.component.spec-report.md>) and [Report publisher](<../components/report-publisher/report-publisher.component.spec-report.md>).
 
 ### Conditions
 
@@ -45,6 +45,7 @@ Use the [matching rules](<distinguish-applicable-verification-results.requiremen
 
 ## Verification
 
+- [Compare declared procedures independently](<../../internal/verification/assessment_test.go#L10>)
 - [Assess repeated checks of a booking](<../../internal/cli/booking_review_test.go#L14>)
 - [Catalog a suite and resolve its declarations](<../../internal/integration/testdata/catalog.txtar>)
 

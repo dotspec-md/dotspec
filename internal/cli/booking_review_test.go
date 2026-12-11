@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dotspec-md/dotspec/internal/model"
+	"github.com/dotspec-md/dotspec/internal/verification"
 )
 
 // TestBookingReview follows the published first-run example through a change
@@ -63,8 +63,8 @@ func TestBookingReview(t *testing.T) {
 	if strings.Contains(read(page), "No matching result") {
 		t.Fatal("a missing result was inferred without a selection")
 	}
-	ctx := model.VerificationContext{ProductRevision: "replacement", Conditions: "confirmed first", SpecificationRevision: "v2"}
-	evidence := model.VerificationEvidence{Selection: ctx, Results: []model.VerificationResult{}}
+	ctx := verification.Context{ProductRevision: "replacement", Conditions: "confirmed first", SpecificationRevision: "v2"}
+	evidence := verification.Evidence{Selection: ctx, Results: []verification.Result{}}
 	publish := func() string {
 		t.Helper()
 		for _, result := range evidence.Results {
@@ -82,11 +82,11 @@ func TestBookingReview(t *testing.T) {
 	if text := publish(); strings.Count(text, missing) != 2 {
 		t.Fatal(text)
 	}
-	reply := model.VerificationResult{Subject: req, Procedure: "review.md#reply", VerificationContext: ctx, Outcome: "pass", Observation: "reply.log"}
-	old := model.VerificationResult{Subject: req, Procedure: "review.md#reservation", VerificationContext: ctx, Outcome: "pass", Observation: "old.log"}
+	reply := verification.Result{Subject: req, Procedure: "review.md#reply", Context: ctx, Outcome: "pass", Observation: "reply.log"}
+	old := verification.Result{Subject: req, Procedure: "review.md#reservation", Context: ctx, Outcome: "pass", Observation: "old.log"}
 	old.ProductRevision = "previous"
 	other := old
-	other.VerificationContext = ctx
+	other.Context = ctx
 	other.Procedure, other.Observation = "review.md#unrelated", "unrelated.log"
 	evidence.Results = append(evidence.Results, reply, old, other)
 	text := publish()
@@ -95,14 +95,14 @@ func TestBookingReview(t *testing.T) {
 		t.Fatal(text)
 	}
 
-	results := []model.VerificationResult{}
+	results := []verification.Result{}
 	for _, outcome := range []string{"pass", "fail", "inconclusive"} {
 		result := old
-		result.VerificationContext, result.Outcome, result.Observation = ctx, outcome, outcome+".log"
+		result.Context, result.Outcome, result.Observation = ctx, outcome, outcome+".log"
 		results = append(results, result)
 	}
 	for range 2 {
-		evidence.Results = append([]model.VerificationResult{reply}, results...)
+		evidence.Results = append([]verification.Result{reply}, results...)
 		text = publish()
 		if strings.Contains(text, missing) || strings.Count(text, "Matching observation ·") != 4 {
 			t.Fatal(text)

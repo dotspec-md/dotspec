@@ -15,7 +15,6 @@ Builds linked Markdown reports and checks the published pages against the expect
 - [Responsibilities](<#responsibilities>)
 - [Scope](<#scope>)
 - [Architecture](<#architecture>)
-- [Contracts](<#contracts>)
 - [Implementation](<#implementation>)
 
 </details>
@@ -35,7 +34,7 @@ Plan the [generated specification](<../../concepts/generated-specification.conce
 
 ### Boundary
 
-The publisher consumes supplied observations. The producer runs the check and the reviewer judges its relevance.
+The publisher displays the assessment for each procedure. The producer runs the check and the reviewer judges its relevance.
 
 ## Architecture
 
@@ -49,15 +48,12 @@ The publisher consumes supplied observations. The producer runs the check and th
 flowchart LR
     owner["Report publisher"]
     owner ---|interacts with| n1["Specification model"]
+    owner ---|interacts with| n2["Verification assessment"]
 ```
 
 ### Interactions
 
-Use the [Specification model](<../specification-model/specification-model.component.spec-report.md>) to select subjects, resolve links and compare the context of supplied observations with the selection.
-
-## Contracts
-
-The [verification observations](<../../interfaces/verification-observations.interface.spec-report.md>) supplied by an evidence producer can accompany the publication.
+Use the [Specification model](<../specification-model/specification-model.component.spec-report.md>) to select subjects and resolve links. Present the results of [Verification assessment](<../verification-assessment/verification-assessment.component.spec-report.md>) beside their procedures.
 
 ## Implementation
 
