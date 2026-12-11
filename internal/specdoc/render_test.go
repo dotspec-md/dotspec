@@ -16,8 +16,9 @@ import (
 func TestArchitectureConnectsOnlyVisiblePeersAndContracts(t *testing.T) {
 	part := func(name string, peers ...string) *subject {
 		return &subject{
-			name: &heading{title: name},
-			r:    model.Record{"id": name, "interacts_with": peers},
+			name:         &heading{title: name},
+			r:            model.Record{"id": name},
+			interactions: peers,
 		}
 	}
 	shop := part("Shop", "Register", "Warehouse")

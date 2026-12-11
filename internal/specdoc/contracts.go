@@ -403,8 +403,8 @@ func (p *planner) requireDeclarations(page *Page, s *subject) {
 			target := p.plan.Pages[destPage]
 			dest := p.catalogDestination(s, r)
 			requireSectionRoute(target, anchor, dest)
-			for _, proc := range model.Strings(r["verification"]) {
-				requireSectionRoute(page, s.catalogFragments["verification"], p.catalogDestination(s, p.elements[proc]))
+			for _, proc := range p.spec.Procedures(id(r)) {
+				requireSectionRoute(page, s.catalogFragments["verification"], p.catalogDestination(s, p.elements[proc.ID]))
 			}
 		}
 	}

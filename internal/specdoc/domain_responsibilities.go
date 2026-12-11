@@ -150,7 +150,8 @@ func (p *planner) indexArchitectureContributions() {
 		}
 	}
 	for _, owner := range p.subjects {
-		perspective := attr(owner.r, "specification_system")
+		part, _ := p.spec.Subject(id(owner.r))
+		perspective := part.System
 		if owner.kind() == "System" {
 			perspective = id(owner.r)
 		}

@@ -7,16 +7,40 @@ import (
 	"html"
 	"strings"
 
-	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/yuin/goldmark/ast"
 	east "github.com/yuin/goldmark/extension/ast"
 	"github.com/yuin/goldmark/text"
+
+	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
 // ParseContent maps Markdown to normalized UTF-8 text and source locations. It performs no
 // I/O and imposes no dotspec authoring validity requirements on Markdown or YAML.
 func ParseContent(locator string, data []byte) *ParsedDocument {
 	return parseMarkdownContent(locator, data, true)
+}
+
+// MarkdownLink locates a link or image in the normalized source. Editors can
+// preserve the original label and all unrelated bytes, including code examples.
+type MarkdownLink struct {
+	Destination, Title string
+	Start, End         int
+}
+
+func (p *ParsedDocument) Links() []MarkdownLink {
+	var links []MarkdownLink
+	for _, n := range p.Nodes {
+		if n["node_kind"] != "link" && n["node_kind"] != "image" {
+			continue
+		}
+		dest, ok := n["destination"].(string)
+		if !ok {
+			continue
+		}
+		span := Object(n["span"])
+		links = append(links, MarkdownLink{Destination: dest, Title: String(n, "title"), Start: Number(span["start"]), End: Number(span["end"])})
+	}
+	return links
 }
 
 func parseMarkdownContent(locator string, data []byte, domain bool) *ParsedDocument {

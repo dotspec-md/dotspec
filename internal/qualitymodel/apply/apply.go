@@ -15,11 +15,12 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/rogpeppe/go-internal/lockedfile"
+
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/qualitymodel"
 	"github.com/dotspec-md/dotspec/internal/specfile"
 	"github.com/dotspec-md/dotspec/internal/system"
-	"github.com/rogpeppe/go-internal/lockedfile"
 )
 
 type Options struct {
@@ -412,22 +413,15 @@ func origin(source *qualitymodel.QualityModel, target, revision string, attribut
 // relocate rewrites only link suffix spans. Labels, formatting, code examples,
 // and unrelated source bytes are untouched. Nested image/link suffixes are disjoint.
 func relocate(source *qualitymodel.QualityModel, target string) ([]byte, error) {
-	data := specfile.Normalize(source.Data)
-	parsed := model.ParseContent(source.Path, data)
+	parsed := model.ParseContent(source.Path, source.Data)
+	data := parsed.Data
 	type edit struct {
 		start, end int
 		text       string
 	}
 	edits := []edit{}
-	for _, n := range parsed.Nodes {
-		kind := model.String(n, "node_kind")
-		if kind != "link" && kind != "image" {
-			continue
-		}
-		dest, has := n["destination"].(string)
-		if !has {
-			continue
-		}
+	for _, link := range parsed.Links() {
+		dest := link.Destination
 		u, err := url.Parse(dest)
 		if err != nil {
 			return nil, fmt.Errorf("invalid source link %q: %w", dest, err)
@@ -451,8 +445,7 @@ func relocate(source *qualitymodel.QualityModel, target string) ([]byte, error) 
 			u.RawPath = ""
 			dest = u.String()
 		}
-		span := model.Object(n["span"])
-		start, end := model.Number(span["start"]), model.Number(span["end"])
+		start, end := link.Start, link.End
 		if start < 0 || end > len(data) || start >= end {
 			return nil, fmt.Errorf("source link span is invalid")
 		}
@@ -466,7 +459,7 @@ func relocate(source *qualitymodel.QualityModel, target string) ([]byte, error) 
 			return nil, fmt.Errorf("cannot relocate source link %q", raw)
 		}
 		suffix := "(" + specfile.FormatDestination(dest)
-		if title := model.String(n, "title"); title != "" {
+		if title := link.Title; title != "" {
 			suffix += " " + specfile.FormatTitle(title)
 		}
 		suffix += ")"

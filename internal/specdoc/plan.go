@@ -72,6 +72,7 @@ type subject struct {
 	system              *subject
 	navigationParent    *subject
 	contributionBlocks  map[*heading][]*contributionBlock
+	interactions        []string
 	contractInterfaces  []string                  // interface declarations cited under Contracts
 	foldedContributions map[*heading]string       // source heading to its new home
 	domainLinks         map[string]string         // resolved domain ID to its first authored target
@@ -139,7 +140,6 @@ func Generate(spec *model.Specification, assessment verification.Assessment) (*P
 	if err := p.place(); err != nil {
 		return nil, err
 	}
-	p.indexInterfaceContracts()
 	p.indexTargets()
 	p.indexArchitectureContributions()
 	plan := p.render()
@@ -279,7 +279,7 @@ func (p *planner) read() error {
 		if sf == nil || family(attr(r, "kind")) == "" || h == nil {
 			continue
 		}
-		s := &subject{r: r, source: sf, name: h}
+		s := &subject{r: r, source: sf, name: h, interactions: p.spec.Interactions(id(r)), contractInterfaces: p.spec.ContractInterfaces(id(r))}
 		h.owner = s
 		p.pages[id(r)] = s
 		p.subjects = append(p.subjects, s)
@@ -349,7 +349,7 @@ func (p *planner) place() error {
 	var roots []*subject
 	members := map[string]string{}
 	for _, s := range p.subjects {
-		if s.kind() == "System" && p.pages[attr(s.r, "part_of")] == nil {
+		if s.kind() == "System" && p.pages[p.spec.Enclosing(id(s.r))] == nil {
 			roots = append(roots, s)
 			product, err := p.spec.Product(id(s.r))
 			if err != nil {
@@ -370,8 +370,9 @@ func (p *planner) place() error {
 	// Keep its report reachable at project level without enrolling it locally.
 	hasExternal := false
 	for _, s := range p.subjects {
-		system := attr(s.r, "specification_system")
-		if system != "" && p.pages[system] == nil && attr(p.elements[system], "kind") == "System" {
+		part, _ := p.spec.Subject(id(s.r))
+		system, _ := p.spec.Subject(part.System)
+		if system.Kind == "System" && p.pages[system.ID] == nil {
 			s.externalSystem = true
 			hasExternal = true
 		}
@@ -561,15 +562,14 @@ func (p *planner) indexTargets() {
 			p.planCollectionHomes(s)
 		}
 	}
-	rolePositions := map[string]int{}
-	for _, n := range p.material.ContentNodes {
-		if attr(n, "field_path") == "strategic_role" {
-			rolePositions[attr(n, "field_owner")] = position(n, "start")
-		}
-	}
+	// A fragment can denote a declaration without a rendered heading.
+	fragmentSubjects := map[string]string{}
 	for _, r := range p.material.Elements {
 		if dest := p.targets[nameNode(r)]; dest != "" {
 			p.targets[id(r)] = dest
+		}
+		if fragment := attr(r, "source_fragment"); fragment != "" && fragmentSubjects[fragment] == "" {
+			fragmentSubjects[fragment] = id(r)
 		}
 	}
 	// Question entries initially point at source headings. Their final fragments
@@ -588,18 +588,7 @@ func (p *planner) indexTargets() {
 		node := attr(f, "content_node")
 		dest := p.targets[node]
 		if dest == "" {
-			rolePositions := map[string]int{}
-			for _, n := range p.material.ContentNodes {
-				if attr(n, "field_path") == "strategic_role" {
-					rolePositions[attr(n, "field_owner")] = position(n, "start")
-				}
-			}
-			for _, r := range p.material.Elements {
-				if attr(r, "source_fragment") == id(f) {
-					dest = p.targets[id(r)]
-					break
-				}
-			}
+			dest = p.targets[fragmentSubjects[id(f)]]
 		}
 		if sf := p.sources[attr(f, "source")]; dest != "" && sf != nil {
 			anchor := attr(f, "generated_anchor")

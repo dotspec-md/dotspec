@@ -3,7 +3,6 @@ package specdoc
 import (
 	"strings"
 
-	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/text"
 )
@@ -144,8 +143,11 @@ func (p *planner) featureGoals(s *subject) []entry {
 		return nil
 	}
 	var idx collectionIndex
-	for _, id := range model.Strings(s.r["groups"]) {
-		member := p.pages[id]
+	for edge := range p.spec.Outgoing(id(s.r)) {
+		if edge.Projection != "Feature.groups" {
+			continue
+		}
+		member := p.pages[edge.Object]
 		if member == nil || member.kind() != "UseCase" {
 			continue
 		}

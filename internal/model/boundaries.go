@@ -55,6 +55,12 @@ func (g *Specification) ObligationScopes(id string) []string {
 	return scopes
 }
 
+// Interactions returns declared partners in authored order, including parts
+// that may be visible as peers inside a larger boundary.
+func (g *Specification) Interactions(id string) []string {
+	return slices.Clone(Strings(g.resolver.index[id]["interacts_with"]))
+}
+
 // Boundary opens one level of declared structure. Interactions inside this
 // boundary remain traceable but do not make a constituent an outside partner.
 type Boundary struct {
@@ -76,7 +82,7 @@ func (g *Specification) Boundary(id string) Boundary {
 			b.Components = append(b.Components, s.ID)
 		}
 	}
-	for _, target := range Strings(r["interacts_with"]) {
+	for _, target := range g.Interactions(id) {
 		if !g.Inside(target, id) {
 			b.Partners = append(b.Partners, target)
 		}

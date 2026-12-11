@@ -14,8 +14,8 @@ func (p *planner) showsAssessment(record model.Record) bool {
 
 func (p *planner) renderVerification(w *writer, s *subject) {
 	var rows []entry
-	for _, key := range model.Strings(s.r["specifications"]) {
-		r := p.elements[key]
+	for _, declaration := range p.spec.GoverningSources(id(s.r)) {
+		r := p.elements[declaration.ID]
 		if p.showsAssessment(r) {
 			rows = append(rows, entry{title: attr(p.nodes[nameNode(r)], "decoded_text"), declaration: r})
 		}

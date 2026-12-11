@@ -6,7 +6,6 @@ import (
 	"strings"
 
 	"github.com/dotspec-md/dotspec/internal/mermaid"
-	"github.com/dotspec-md/dotspec/internal/model"
 )
 
 // Each view opens one declared boundary. The file tree only determines where
@@ -16,12 +15,6 @@ type architectureView struct {
 	subsystems, components []*subject
 	provided, required     []*subject
 	partners               []string
-}
-
-func (p *planner) indexInterfaceContracts() {
-	for _, part := range p.subjects {
-		part.contractInterfaces = p.spec.ContractInterfaces(id(part.r))
-	}
 }
 
 func (p *planner) architecture(owner *subject) architectureView {
@@ -90,7 +83,7 @@ func (v architectureView) diagram(structure, boundary bool) string {
 	for _, group := range [][]*subject{v.subsystems, v.components} {
 		for _, part := range group {
 			from := nodes[id(part.r)]
-			for _, target := range model.Strings(part.r["interacts_with"]) {
+			for _, target := range part.interactions {
 				connect(from, nodes[target], "interacts with")
 			}
 			for _, target := range part.contractInterfaces {

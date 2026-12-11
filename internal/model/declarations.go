@@ -53,6 +53,11 @@ func (g *Specification) GoverningSources(id string) []Declaration {
 	return g.declarations(id, "specifications")
 }
 
+// Procedures retains all named checks, including aliases for the same run.
+func (g *Specification) Procedures(id string) []Declaration {
+	return g.declarations(id, "verification")
+}
+
 // VerificationSubjects translates document-relative sources to the project
 // addresses used by evidence producers. It works without Markdown syntax nodes.
 func (g *Specification) VerificationSubjects() ([]VerificationSubject, error) {
@@ -73,7 +78,7 @@ func (g *Specification) VerificationSubjects() ([]VerificationSubject, error) {
 		}
 		document := filepath.ToSlash(rel)
 		locator := url.URL{Path: document}
-		entry := VerificationSubject{ID: sub.ID, Procedures: g.declarations(sub.ID, "verification")}
+		entry := VerificationSubject{ID: sub.ID, Procedures: g.Procedures(sub.ID)}
 		if native {
 			locator.Fragment = String(r, "anchor")
 			entry.Native, err = procedureURI(document, String(g.resolver.index[String(r, "source")], "authored_target"))

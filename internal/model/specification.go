@@ -77,7 +77,7 @@ func (g *Specification) WholeProject() bool {
 		len(Strings(scope["selected_spec_types"])) == len(compiledModel().catalog.Enums["SpecificationType"])
 }
 
-// Inside tests physical containment, including the boundary itself.
+// Inside tests declared containment, including the boundary itself.
 func (g *Specification) Inside(target, owner string) bool {
 	seen := map[string]bool{}
 	for target != "" && !seen[target] {
