@@ -2,7 +2,7 @@
 # Fetch the binary from the release that published this installer.
 (
     set -eu
-    tag=v0.1.0-alpha.2
+    tag=v0.1.0-alpha.3
     case $(uname -s) in
         Darwin) platform=darwin ;;
         Linux) platform=linux ;;
