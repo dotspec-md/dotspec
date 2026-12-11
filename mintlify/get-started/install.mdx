@@ -20,7 +20,7 @@ npm install --global dotspec@alpha
 
 </CodeGroup>
 
-The [shell](https://github.com/dotspec-md/dotspec/blob/v0.1.0-alpha.2/install/install.sh) and [PowerShell](https://github.com/dotspec-md/dotspec/blob/v0.1.0-alpha.2/install/install.ps1) installers verify the download. For WSL, use the Linux command.
+The [shell](https://github.com/dotspec-md/dotspec/blob/v0.1.0-alpha.3/install/install.sh) and [PowerShell](https://github.com/dotspec-md/dotspec/blob/v0.1.0-alpha.3/install/install.ps1) installers verify the download. For WSL, use the Linux command.
 
 ## Check the installation
 
@@ -56,7 +56,7 @@ Use the same method you chose when installing dotspec.
 <Accordion title="Install with Go">
 
 ```sh wrap
-go install github.com/dotspec-md/dotspec@v0.1.0-alpha.2
+go install github.com/dotspec-md/dotspec@v0.1.0-alpha.3
 ```
 
 Add Go’s binary directory to your PATH. Run `go env GOBIN` to find it. If that prints an empty line, use the `bin` directory under `go env GOPATH`.
@@ -68,11 +68,11 @@ Choose a release archive for your computer. WSL uses a Linux archive.
 
 | Platform | x64 | Arm64 |
 | --- | --- | --- |
-| macOS | [Intel Mac](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_darwin_amd64.tar.gz) | [Apple silicon](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_darwin_arm64.tar.gz) |
-| Linux | [Linux x64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_linux_amd64.tar.gz) | [Linux Arm64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_linux_arm64.tar.gz) |
-| Windows | [Windows x64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_windows_amd64.zip) | [Windows Arm64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec_0.1.0-alpha.2_windows_arm64.zip) |
+| macOS | [Intel Mac](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.3/dotspec_0.1.0-alpha.3_darwin_amd64.tar.gz) | [Apple silicon](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.3/dotspec_0.1.0-alpha.3_darwin_arm64.tar.gz) |
+| Linux | [Linux x64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.3/dotspec_0.1.0-alpha.3_linux_amd64.tar.gz) | [Linux Arm64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.3/dotspec_0.1.0-alpha.3_linux_arm64.tar.gz) |
+| Windows | [Windows x64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.3/dotspec_0.1.0-alpha.3_windows_amd64.zip) | [Windows Arm64](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.3/dotspec_0.1.0-alpha.3_windows_arm64.zip) |
 
-Download [checksums.txt](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/checksums.txt) from the same release. Compare the digest for the archive filename with the output of `shasum -a 256 FILE` on macOS, `sha256sum FILE` on Linux, or `Get-FileHash FILE -Algorithm SHA256` in PowerShell. Substitute your downloaded filename for `FILE`.
+Download [checksums.txt](https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.3/checksums.txt) from the same release. Compare the digest for the archive filename with the output of `shasum -a 256 FILE` on macOS, `sha256sum FILE` on Linux, or `Get-FileHash FILE -Algorithm SHA256` in PowerShell. Substitute your downloaded filename for `FILE`.
 
 After the digests match, extract the archive. In the extracted directory run `./dotspec --version` or, on Windows, `.\dotspec.exe --version`. For regular use on macOS or Linux, run these commands from the extracted directory.
 
@@ -87,10 +87,10 @@ Add the export to your shell startup file if that directory is missing in new te
 </Accordion>
 <Accordion title="Pin a version in CI">
 
-Use an archive and its checksums from the same release. With Node.js, you can run the exact npm package for `v0.1.0-alpha.2`.
+Use an archive and its checksums from the same release. With Node.js, you can run the exact npm package for `v0.1.0-alpha.3`.
 
 ```sh wrap
-npx --yes --package=https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.2/dotspec-0.1.0-alpha.2.tgz dotspec --version
+npx --yes --package=https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.3/dotspec-0.1.0-alpha.3.tgz dotspec --version
 ```
 
 Record the version and run `dotspec check --all` in your checkout.

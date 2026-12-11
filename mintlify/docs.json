@@ -728,12 +728,12 @@
       "source": "/quickstart"
     },
     {
-      "destination": "https://raw.githubusercontent.com/dotspec-md/dotspec/v0.1.0-alpha.2/install/install.sh",
+      "destination": "https://raw.githubusercontent.com/dotspec-md/dotspec/v0.1.0-alpha.3/install/install.sh",
       "permanent": false,
       "source": "/install.sh"
     },
     {
-      "destination": "https://raw.githubusercontent.com/dotspec-md/dotspec/v0.1.0-alpha.2/install/install.ps1",
+      "destination": "https://raw.githubusercontent.com/dotspec-md/dotspec/v0.1.0-alpha.3/install/install.ps1",
       "permanent": false,
       "source": "/install.ps1"
     }
