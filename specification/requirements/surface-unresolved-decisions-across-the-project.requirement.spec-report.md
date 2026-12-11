@@ -33,7 +33,7 @@ A question about simultaneous requests should reach the clerk even when it was r
 
 ## Verification
 
-- [Add and resolve the last open question](<../../internal/cli/build_test.go#L312>)
+- [Add and resolve the last open question](<../../internal/cli/build_test.go#L317>)
 
 ## Related specifications
 

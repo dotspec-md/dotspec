@@ -39,10 +39,10 @@ Someone changing one component needs both its local promises and the shared requ
 
 ## Verification
 
-- [Inspect component and subsystem boundaries](<../../internal/cli/build_test.go#L86>)
-- [Keep definitions and named uses distinct](<../../internal/cli/build_test.go#L812>)
+- [Inspect component and subsystem boundaries](<../../internal/cli/build_test.go#L91>)
+- [Keep definitions and named uses distinct](<../../internal/cli/build_test.go#L817>)
 - [Verify scoped links and directory membership](<../../internal/specdoc/files_test.go#L161>)
-- [Show previews as collections grow](<../../internal/cli/build_test.go#L950>)
+- [Show previews as collections grow](<../../internal/cli/build_test.go#L955>)
 - [Follow a promise from feature and system indexes](<../../scripts/check-example/check.py>)
 
 ## Related specifications

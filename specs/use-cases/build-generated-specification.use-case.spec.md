@@ -2,6 +2,8 @@
 type: use-case-spec
 id: build-generated-specification
 verification:
+  - name: Build the enclosing project and reject a subtree operand
+    source: ../../internal/cli/build_test.go#TestGeneratedSpecificationWorkspaceAndScopes
   - name: Rebuilding the To-do generated specification and following its links
     source: ../../scripts/check-example/check.py
 ---
@@ -77,12 +79,17 @@ nothing and directs the contributor to
 At step 1, the manifest sets `build.enabled` to `false`. Dotspec writes nothing
 and names the setting.
 
-### Part of a project selected
+### Working inside a component
 
 #### Handling
 
-At step 1, the contributor selects a directory below the project root. Dotspec
-writes nothing and names the project, because a build covers the whole project.
+At step 1, the contributor starts the build in a subdirectory or selects it with `-C`. Dotspec finds the nearest enclosing project. Continue at step 2 with the entire project, including sibling components.
+
+### Partial build requested
+
+#### Handling
+
+At step 1, the contributor supplies a directory as a positional argument to `build`. Dotspec rejects the argument without writing. The contributor can omit the operand to build the project or [check a subtree](check-specifications.use-case.spec.md) for focused feedback.
 
 ### Source has error findings
 

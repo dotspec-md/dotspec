@@ -43,9 +43,9 @@ Readers can use a familiar route through a small specification or a large one.
 
 ## Verification
 
-- [Read the system sections in order](<../../internal/cli/build_test.go#L414>)
-- [Read optional context sections](<../../internal/cli/build_test.go#L523>)
-- [Place feature overview after purpose](<../../internal/cli/build_test.go#L927>)
+- [Read the system sections in order](<../../internal/cli/build_test.go#L419>)
+- [Read optional context sections](<../../internal/cli/build_test.go#L528>)
+- [Place feature overview after purpose](<../../internal/cli/build_test.go#L932>)
 
 ## Related specifications
 

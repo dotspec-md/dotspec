@@ -39,7 +39,7 @@ The contributor works in a project declared with `dotspec.yaml`.
 
 ## Extensions
 
-[No project declared](<#no-project-declared>) · [Generated specification turned off](<#generated-specification-turned-off>) · [Part of a project selected](<#part-of-a-project-selected>) · [Source has error findings](<#source-has-error-findings>) · [Authored file at a generated destination](<#authored-file-at-a-generated-destination>) · [Nothing changed](<#nothing-changed>)
+[No project declared](<#no-project-declared>) · [Generated specification turned off](<#generated-specification-turned-off>) · [Working inside a component](<#working-inside-a-component>) · [Partial build requested](<#partial-build-requested>) · [Source has error findings](<#source-has-error-findings>) · [Authored file at a generated destination](<#authored-file-at-a-generated-destination>) · [Nothing changed](<#nothing-changed>)
 
 ### No project declared
 
@@ -60,14 +60,21 @@ nothing and directs the contributor to
 At step 1, the manifest sets `build.enabled` to `false`. Dotspec writes nothing
 and names the setting.
 
-### Part of a project selected
+### Working inside a component
 
-<!-- dotspec-doc {"type":"use-case-extension-spec-report","documents":"../../specs/use-cases/build-generated-specification.use-case.spec.md#part-of-a-project-selected"} -->
+<!-- dotspec-doc {"type":"use-case-extension-spec-report","documents":"../../specs/use-cases/build-generated-specification.use-case.spec.md#working-inside-a-component"} -->
 
 #### Handling
 
-At step 1, the contributor selects a directory below the project root. Dotspec
-writes nothing and names the project, because a build covers the whole project.
+At step 1, the contributor starts the build in a subdirectory or selects it with `-C`. Dotspec finds the nearest enclosing project. Continue at step 2 with the entire project, including sibling components.
+
+### Partial build requested
+
+<!-- dotspec-doc {"type":"use-case-extension-spec-report","documents":"../../specs/use-cases/build-generated-specification.use-case.spec.md#partial-build-requested"} -->
+
+#### Handling
+
+At step 1, the contributor supplies a directory as a positional argument to `build`. Dotspec rejects the argument without writing. The contributor can omit the operand to build the project or [check a subtree](<check-specifications.use-case.spec-report.md>) for focused feedback.
 
 ### Source has error findings
 
@@ -136,6 +143,7 @@ generated specification requirement define command behavior.
 
 ## Verification
 
+- [Build the enclosing project and reject a subtree operand](<../../internal/cli/build_test.go#L15>)
 - [Rebuilding the To-do generated specification and following its links](<../../scripts/check-example/check.py>)
 
 ## Related specifications

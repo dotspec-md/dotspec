@@ -33,7 +33,12 @@ func TestGeneratedSpecificationWorkspaceAndScopes(t *testing.T) {
 	if code, _, errOut := invoke("build"); code != 2 || !strings.Contains(errOut, "build.enabled is false") {
 		t.Fatal(code, errOut)
 	}
-	// Build covers the enclosing project from any directory within it.
+	// A working directory selects an enclosing project. A positional path
+	// would request a partial build, which is never supported.
+	if code, _, errOut := invoke("-C", "apps/demo", "build", "internal"); code != 2 || !strings.Contains(errOut, "unexpected argument") {
+		t.Fatal(code, errOut)
+	}
+	readReport(1, "checked", "-C", "apps/demo", "check")
 	if code, out, errOut := invoke("-C", "apps/demo/internal", "build"); code != 0 || !strings.Contains(out, "specification/demo.system.spec-report.md") || errOut != "" {
 		t.Fatal(code, out, errOut)
 	}
