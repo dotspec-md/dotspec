@@ -90,7 +90,7 @@ Or run the command for your platform.
 		case "troubleshooting/spec-stale":
 			body += "\n\n[See an actual failure and successful recheck](/cli/check#check-an-edited-project)."
 		}
-		pages = append(pages, webPage(doc.route, doc.title, doc.file, body))
+		pages = append(pages, webPage(doc.route, doc.title, sidebarTitles[doc.route], doc.file, body))
 	}
 	walkthrough, err := checkWalkthrough()
 	if err != nil {
@@ -102,6 +102,8 @@ Or run the command for your platform.
 		var body strings.Builder
 		menu := writeCommandBody(&body, cmd, true)
 		switch route {
+		case "cli/docs":
+			body.WriteString("[Browse the complete handbook](/handbook) for the latest topics on the main branch.\n\n")
 		case "cli/check":
 			body.WriteString(walkthrough)
 		case "cli/build":
@@ -131,25 +133,27 @@ Or run the command for your platform.
 				children = append(children, visit(child))
 			}
 		}
-		pages = append(pages, webPage(route, cmd.CommandPath(), "Cobra command tree", body.String()))
+		label := ""
+		if cmd.Parent() == commands && len(children) == 0 {
+			label = cmd.Name()
+		}
+		pages = append(pages, webPage(route, cmd.CommandPath(), label, "Cobra command tree", body.String()))
 		if len(children) == 0 {
 			return route
 		}
-		label := cmd.Name()
+		label = cmd.Name()
 		if !cmd.HasParent() {
-			label = "CLI reference"
+			label = "Command reference"
 		}
 		return map[string]any{"group": label, "root": route, "pages": children}
 	}
 	cli := visit(commands).(map[string]any)
-	cli["expanded"] = false
 	example, err := site.homeExample()
 	if err != nil {
 		return nil, err
 	}
 	pages = append(pages, example)
-	groups := map[string]any{"CLI reference": cli}
-	config, err := navigationConfig(groups, handbookGroups())
+	config, err := navigationConfig(cli)
 	if err != nil {
 		return nil, err
 	}
@@ -251,8 +255,7 @@ var handbookWebPages = map[string]struct{ route, label, description string }{
 
 // Shorter sidebar labels for generated pages whose titles repeat their section.
 var sidebarTitles = map[string]string{
-	"handbook":                                 "Handbook index",
-	"cli/overview":                             "Overview",
+	"guides/choose-a-specification-type":       "Choose a specification type",
 	"examples/restart":                         "Verify behavior across a restart",
 	"reference/layout":                         "File formats and naming",
 	"reference/inspection":                     "Diagnostics and output",
@@ -261,9 +264,9 @@ var sidebarTitles = map[string]string{
 	"specifications/system-quality-attributes": "Quality attributes",
 }
 
-func webPage(route, title, source, body string) generatedFile {
+func webPage(route, title, label, source, body string) generatedFile {
 	front := fmt.Sprintf("title: %q\n", title)
-	if label, ok := sidebarTitles[route]; ok {
+	if label != "" {
 		front += fmt.Sprintf("sidebarTitle: %q\n", label)
 	}
 	if page, ok := handbookWebPages[strings.TrimSuffix(strings.TrimPrefix(source, handbookDir), ".md")]; ok {
@@ -439,8 +442,8 @@ func agentPrompts(body string) string {
 	return out.String()
 }
 
-func handbookGroups() []any {
-	groups := []any{map[string]any{"group": "Authoring handbook", "pages": []string{"guides/choose-a-specification-type", "handbook"}}}
+func specificationTypeGroups() []any {
+	groups := []any{map[string]any{"group": "Overview", "pages": []string{"guides/choose-a-specification-type"}}}
 	for _, section := range guide.AuthoringTopics() {
 		var pages []string
 		for _, topic := range section.Topics {
@@ -451,8 +454,8 @@ func handbookGroups() []any {
 	return append(groups, map[string]any{"group": "Other sources", "pages": []string{"guides/catalog-a-specification"}})
 }
 
-// Replace each generated group wherever the authored navigation places it.
-func navigationConfig(groups map[string]any, handbook []any) (generatedFile, error) {
+// Keep the authored tab order and regenerate the type catalog and command tree.
+func navigationConfig(cli map[string]any) (generatedFile, error) {
 	const config = "mintlify/docs.json"
 	data, err := os.ReadFile(config)
 	if err != nil {
@@ -462,44 +465,31 @@ func navigationConfig(groups map[string]any, handbook []any) (generatedFile, err
 	if err = json.Unmarshal(data, &site); err != nil {
 		return generatedFile{}, err
 	}
-	nav, ok := site["navigation"]
-	if !ok {
-		return generatedFile{}, errors.New("missing navigation in " + config)
-	}
-	found := map[string]bool{}
-	var replace func(any) any
-	replace = func(node any) any {
-		switch value := node.(type) {
-		case map[string]any:
-			if value["tab"] == "Handbook" {
-				value["groups"] = handbook
-				found["Handbook"] = true
-				return value
-			}
-			if name, ok := value["group"].(string); ok {
-				if group, ok := groups[name]; ok {
-					found[name] = true
-					return group
+	nav, _ := site["navigation"].(map[string]any)
+	tabs, _ := nav["tabs"].([]any)
+	var foundTypes, foundCommands bool
+	for _, item := range tabs {
+		tab, _ := item.(map[string]any)
+		switch tab["tab"] {
+		case "Specification types":
+			tab["groups"] = specificationTypeGroups()
+			foundTypes = true
+		case "CLI":
+			groups, _ := tab["groups"].([]any)
+			for i, item := range groups {
+				group, _ := item.(map[string]any)
+				if group["group"] == cli["group"] {
+					groups[i] = cli
+					foundCommands = true
 				}
 			}
-			for key, child := range value {
-				value[key] = replace(child)
-			}
-		case []any:
-			for i, child := range value {
-				value[i] = replace(child)
-			}
 		}
-		return node
 	}
-	site["navigation"] = replace(nav)
-	if !found["Handbook"] {
-		return generatedFile{}, errors.New("missing Handbook tab in " + config)
+	if !foundTypes {
+		return generatedFile{}, errors.New("missing Specification types tab in " + config)
 	}
-	for name := range groups {
-		if !found[name] {
-			return generatedFile{}, fmt.Errorf("missing %s navigation group in %s", name, config)
-		}
+	if !foundCommands {
+		return generatedFile{}, fmt.Errorf("missing %s navigation group in %s", cli["group"], config)
 	}
 	var out bytes.Buffer
 	encoder := json.NewEncoder(&out)

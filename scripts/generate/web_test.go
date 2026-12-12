@@ -105,27 +105,25 @@ func TestPublishedSpecificationGroups(t *testing.T) {
 		tabs = append(tabs, tab.Tab)
 		read(tab.Tab, tab.Groups)
 	}
-	if !slices.Equal(tabs, []string{"Documentation", "Handbook", "CLI", "Reference"}) {
+	if !slices.Equal(tabs, []string{"Guides", "Specification types", "CLI", "Reference"}) {
 		t.Errorf("unexpected tabs %v", tabs)
 	}
 	want := []string{"Context", "Functionality", "Requirements", "Design"}
 	for path, expected := range map[string][]string{
-		"Documentation/Get started":       {"get-started/overview", "get-started/first-requirement", "get-started/install"},
-		"Handbook":                        {"Authoring handbook", "Context", "Functionality", "Requirements", "Design", "Other sources"},
-		"Handbook/Context":                {"specifications/systems", "specifications/domains", "specifications/jobs-to-be-done", "specifications/rules"},
-		"Handbook/Functionality":          {"specifications/features", "specifications/use-cases"},
-		"Handbook/Requirements":           {"specifications/requirements", "specifications/system-quality-attributes", "specifications/quality-models"},
-		"Handbook/Design":                 {"specifications/concepts", "specifications/components"},
-		"Documentation/Worked examples":   {"guides/booking-desk-tour", "guides/todo-tour", "guides/trace-a-feature", "guides/change-a-business-rule", "examples/restart", "guides/dotspec-tour"},
-		"CLI/Commands/CLI reference/new":  want,
-		"CLI/Commands/CLI reference/list": want,
+		"Guides/Get started":                {"get-started/overview", "get-started/install", "get-started/first-requirement", "get-started/write-a-requirement"},
+		"Specification types":               {"Overview", "Context", "Functionality", "Requirements", "Design", "Other sources"},
+		"Specification types/Overview":      {"guides/choose-a-specification-type"},
+		"Specification types/Context":       {"specifications/systems", "specifications/domains", "specifications/jobs-to-be-done", "specifications/rules"},
+		"Specification types/Functionality": {"specifications/features", "specifications/use-cases"},
+		"Specification types/Requirements":  {"specifications/requirements", "specifications/system-quality-attributes", "specifications/quality-models"},
+		"Specification types/Design":        {"specifications/concepts", "specifications/components"},
+		"Guides/Worked examples":            {"guides/booking-desk-tour", "guides/todo-tour", "guides/trace-a-feature", "guides/change-a-business-rule", "examples/restart", "guides/dotspec-tour"},
+		"CLI/Command reference/new":         want,
+		"CLI/Command reference/list":        want,
 	} {
 		if !slices.Equal(children[path], expected) {
 			t.Errorf("%s contains %v, want %v", path, children[path], expected)
 		}
-	}
-	if guides := children["Documentation/Define requirements"]; len(guides) == 0 || guides[0] != "get-started/write-a-requirement" {
-		t.Errorf("expected the project guide first in Define requirements, got %v", guides)
 	}
 	for _, verb := range []string{"list", "new"} {
 		page, err := os.ReadFile("mintlify/cli/" + verb + ".mdx")
@@ -133,7 +131,7 @@ func TestPublishedSpecificationGroups(t *testing.T) {
 			t.Fatal(err)
 		}
 		for _, group := range want {
-			for _, route := range children["CLI/Commands/CLI reference/"+verb+"/"+group] {
+			for _, route := range children["CLI/Command reference/"+verb+"/"+group] {
 				if !strings.Contains(string(page), "(/"+route+")") {
 					t.Errorf("%s page has no link to %s", verb, route)
 				}

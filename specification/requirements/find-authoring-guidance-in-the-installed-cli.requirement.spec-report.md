@@ -75,9 +75,9 @@ A structurally complete draft can still leave the reader guessing about the perf
 
 - [Check reading order and coverage of authored document types](<../../scripts/generate-model/test_generate.py#L26>)
 - [Find each specification type in the published handbook](<../../scripts/generate/web_test.go#L71>)
-- [Compare inline examples with the checked specification sources](<../../scripts/generate/web_test.go#L189>)
+- [Compare inline examples with the checked specification sources](<../../scripts/generate/web_test.go#L187>)
 - [Follow handbook links outside the checkout](<../../internal/integration/handbook_test.go>)
-- [Check published guide steps, prompts and troubleshooting choices](<../../scripts/generate/web_test.go#L145>)
+- [Check published guide steps, prompts and troubleshooting choices](<../../scripts/generate/web_test.go#L143>)
 
 ## Related specifications
 

@@ -34,8 +34,9 @@
             "group": "Get started",
             "pages": [
               "get-started/overview",
+              "get-started/install",
               "get-started/first-requirement",
-              "get-started/install"
+              "get-started/write-a-requirement"
             ]
           },
           {
@@ -64,7 +65,6 @@
           {
             "group": "Define requirements",
             "pages": [
-              "get-started/write-a-requirement",
               "guides/understand-stakeholder-needs",
               "guides/define-system-scope",
               "guides/describe-a-feature",
@@ -117,15 +117,14 @@
             "searchable": true
           }
         ],
-        "tab": "Documentation"
+        "tab": "Guides"
       },
       {
         "groups": [
           {
-            "group": "Authoring handbook",
+            "group": "Overview",
             "pages": [
-              "guides/choose-a-specification-type",
-              "handbook"
+              "guides/choose-a-specification-type"
             ]
           },
           {
@@ -166,7 +165,7 @@
             ]
           }
         ],
-        "tab": "Handbook"
+        "tab": "Specification types"
       },
       {
         "groups": [
@@ -185,115 +184,109 @@
             ]
           },
           {
-            "group": "Commands",
+            "group": "Command reference",
             "pages": [
+              "cli/build",
+              "cli/check",
               {
-                "expanded": false,
-                "group": "CLI reference",
+                "group": "completion",
                 "pages": [
-                  "cli/build",
-                  "cli/check",
-                  {
-                    "group": "completion",
-                    "pages": [
-                      "cli/completion-bash",
-                      "cli/completion-fish",
-                      "cli/completion-powershell",
-                      "cli/completion-zsh"
-                    ],
-                    "root": "cli/completion"
-                  },
-                  "cli/docs",
-                  "cli/help",
-                  "cli/init",
-                  {
-                    "group": "list",
-                    "pages": [
-                      {
-                        "group": "Context",
-                        "pages": [
-                          "cli/list-system",
-                          "cli/list-domain",
-                          "cli/list-job",
-                          "cli/list-rule"
-                        ]
-                      },
-                      {
-                        "group": "Functionality",
-                        "pages": [
-                          "cli/list-feature",
-                          "cli/list-use-case"
-                        ]
-                      },
-                      {
-                        "group": "Requirements",
-                        "pages": [
-                          "cli/list-requirement",
-                          "cli/list-quality-attribute",
-                          "cli/list-quality-model"
-                        ]
-                      },
-                      {
-                        "group": "Design",
-                        "pages": [
-                          "cli/list-concept",
-                          "cli/list-component"
-                        ]
-                      }
-                    ],
-                    "root": "cli/list"
-                  },
-                  {
-                    "group": "new",
-                    "pages": [
-                      {
-                        "group": "Context",
-                        "pages": [
-                          "cli/new-system",
-                          "cli/new-domain",
-                          "cli/new-job",
-                          "cli/new-rule"
-                        ]
-                      },
-                      {
-                        "group": "Functionality",
-                        "pages": [
-                          "cli/new-feature",
-                          "cli/new-use-case"
-                        ]
-                      },
-                      {
-                        "group": "Requirements",
-                        "pages": [
-                          "cli/new-requirement",
-                          "cli/new-quality-attribute",
-                          "cli/new-quality-model"
-                        ]
-                      },
-                      {
-                        "group": "Design",
-                        "pages": [
-                          "cli/new-concept",
-                          "cli/new-component"
-                        ]
-                      }
-                    ],
-                    "root": "cli/new"
-                  },
-                  {
-                    "group": "snapshot",
-                    "pages": [
-                      "cli/snapshot-export",
-                      "cli/snapshot-schema",
-                      "cli/snapshot-validate"
-                    ],
-                    "root": "cli/snapshot"
-                  },
-                  "cli/sources"
+                  "cli/completion-bash",
+                  "cli/completion-fish",
+                  "cli/completion-powershell",
+                  "cli/completion-zsh"
                 ],
-                "root": "cli/overview"
-              }
-            ]
+                "root": "cli/completion"
+              },
+              "cli/docs",
+              "cli/help",
+              "cli/init",
+              {
+                "group": "list",
+                "pages": [
+                  {
+                    "group": "Context",
+                    "pages": [
+                      "cli/list-system",
+                      "cli/list-domain",
+                      "cli/list-job",
+                      "cli/list-rule"
+                    ]
+                  },
+                  {
+                    "group": "Functionality",
+                    "pages": [
+                      "cli/list-feature",
+                      "cli/list-use-case"
+                    ]
+                  },
+                  {
+                    "group": "Requirements",
+                    "pages": [
+                      "cli/list-requirement",
+                      "cli/list-quality-attribute",
+                      "cli/list-quality-model"
+                    ]
+                  },
+                  {
+                    "group": "Design",
+                    "pages": [
+                      "cli/list-concept",
+                      "cli/list-component"
+                    ]
+                  }
+                ],
+                "root": "cli/list"
+              },
+              {
+                "group": "new",
+                "pages": [
+                  {
+                    "group": "Context",
+                    "pages": [
+                      "cli/new-system",
+                      "cli/new-domain",
+                      "cli/new-job",
+                      "cli/new-rule"
+                    ]
+                  },
+                  {
+                    "group": "Functionality",
+                    "pages": [
+                      "cli/new-feature",
+                      "cli/new-use-case"
+                    ]
+                  },
+                  {
+                    "group": "Requirements",
+                    "pages": [
+                      "cli/new-requirement",
+                      "cli/new-quality-attribute",
+                      "cli/new-quality-model"
+                    ]
+                  },
+                  {
+                    "group": "Design",
+                    "pages": [
+                      "cli/new-concept",
+                      "cli/new-component"
+                    ]
+                  }
+                ],
+                "root": "cli/new"
+              },
+              {
+                "group": "snapshot",
+                "pages": [
+                  "cli/snapshot-export",
+                  "cli/snapshot-schema",
+                  "cli/snapshot-validate"
+                ],
+                "root": "cli/snapshot"
+              },
+              "cli/sources"
+            ],
+            "root": "cli/overview"
           },
           {
             "group": "Troubleshooting",
@@ -302,6 +295,14 @@
               "guides/repair-links",
               "troubleshooting/spec-stale"
             ]
+          },
+          {
+            "group": "Handbook",
+            "hidden": true,
+            "pages": [
+              "handbook"
+            ],
+            "searchable": true
           }
         ],
         "tab": "CLI"
