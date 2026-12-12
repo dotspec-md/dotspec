@@ -183,7 +183,7 @@ func TestSystemListNeedsOnlyDeclaredStructure(t *testing.T) {
 	}
 	for _, body := range []string{"broken", valid + "## Part of\n[Gone](gone.system.spec.md)\n", valid + "## Part of\n[Tool](tool.system.spec.md)\n"} {
 		writeFixture(t, source, body)
-		if code, out, errs := invoke("list", "system"); code == 0 || out != "" || !strings.Contains(errs, source) {
+		if code, out, errs := invoke("list", "system"); code == 0 || out != "" || !strings.Contains(filepath.ToSlash(errs), source) {
 			t.Fatal(body, code, out, errs)
 		}
 	}
