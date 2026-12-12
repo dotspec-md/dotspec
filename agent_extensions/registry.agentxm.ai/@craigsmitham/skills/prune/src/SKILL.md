@@ -4,36 +4,39 @@ description: Prune a codebase or a specified part by removing unnecessary elemen
 disable-model-invocation: true
 ---
 
-Prune the requested scope: remove elements that no longer serve its
-intended purpose or fulfill a live obligation, including supporting
-machinery made unnecessary by their removal.
+Prune within the requested scope so there is less to maintain and operate.
+Preserve required behavior and supported uses unless the user has authorized
+their retirement.
 
 For opportunity questions, assess candidates and their tradeoffs without
 implementing them. For change requests, carry the requested outcome through
 implementation and verification within the authorized scope.
 
-The result should be a smaller, coherent system that preserves required
-behavior and supported uses, with fewer elements to understand, maintain,
-and operate.
+Use whichever questions fit the scope to find candidates.
 
-Establish intended purpose, affected consumers, applicable requirements,
-and evidence that each candidate's obligation has ended or can be fulfilled
-by what remains. Account for dynamic use, external consumers, recovery paths,
-and compatibility commitments. Apparent disuse alone does not establish that
-an element is unnecessary. Retiring a supported capability requires that
-contraction to be within the user's intent and authority.
+- What remains from a retired feature or completed migration?
+- Which temporary workarounds have become permanent by default?
+- What do we maintain ourselves that something we already use now provides?
+- Which choices do we still configure, test, or document when only one behavior is supported?
+- If a candidate goes away, what else loses its only reason to exist?
 
-Choose a bounded removal whose benefit justifies transition and ongoing costs,
-including work shifted elsewhere. Establish sufficient confidence in retained
-behavior before consequential removal. Complete necessary consumer migration
-before deleting compatibility paths; identify remaining consumers and exit
-conditions when a transition must stay open.
+For each candidate, ask what would break if it disappeared and who still
+relies on it. Explain which obligations have ended and how the remaining
+system meets any that still apply. Weigh the upkeep saved against transition
+costs and work shifted elsewhere.
 
-Remove exclusively supporting dependencies, configuration, tests, documentation,
-and delivery machinery whose obligations have also ended. Preserve shared
-support still needed by retained capabilities and update affected guidance.
+Match the evidence to the consequences of being wrong. Checking how the test
+runner discovers fixtures may settle whether a private fixture is expendable.
+A public entry point can still have external callers even when a repository
+search finds none.
 
-Report what became unnecessary, the evidence that obligations remain fulfilled,
-and material costs or uncertainty. Reduced line count alone does not establish
-reduced burden. Where justified, address the cause of recurring accumulation.
-A scope with nothing expendable needs no change.
+When removal depends on migration, verify that consumers have switched
+and the replacement covers their supported uses, including recovery.
+If that remains uncertain or incomplete, keep the old path. Identify who
+may still need it and what would make removal safe.
+
+When removing an element, clean up anything that existed solely to support
+it. Preserve shared resources and tests of retained behavior. Verify that
+supported uses still work and the identified upkeep is gone. Report the
+evidence and any material uncertainty. A scope with nothing expendable
+needs no change.

@@ -2,12 +2,12 @@
 
 Generalize a codebase or a specified part to support a broader, coherent family of cases.
 
-A concise, reusable prompt that defines the desired outcome and leaves the
-method to the caller and model. The [skill](src/SKILL.md) emphasizes essential
-properties, required behavior for existing cases, simplicity of use, and an
-extent of generality determined by intended reuse. Suitable existing
-capabilities can supply that generality; case-specific policy remains with
-its owning integrations.
+The skill helps identify the assumption that makes an intended case hard to
+express. For example, monthly and quarterly billing share the concept of a
+billing period. A fixed one-month interval can prevent the same operation
+from serving both. Weigh the benefit of supporting both schedules against
+what callers would need to configure, then verify a change by exercising
+both schedules through their usual entry points. [Skill instructions](src/SKILL.md)
 
 ## Usage
 
@@ -59,8 +59,8 @@ quotation or a prescribed implementation of any one author's method:
   This informs the requirement that the family of cases be coherent.
 
 These perspectives differ in how much generality they encourage. The skill
-leaves that judgment to the caller and model, along with techniques,
-sequencing, and verification.
+leaves the choice of abstraction and implementation technique to the caller
+and model.
 
 ## Maintenance companion
 

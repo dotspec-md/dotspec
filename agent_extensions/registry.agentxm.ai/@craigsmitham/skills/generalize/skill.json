@@ -3,7 +3,7 @@
   "owner": "@craigsmitham",
   "type": "skill",
   "name": "generalize",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Generalize a codebase or a specified part to support a broader, coherent family of cases.",
   "keywords": [
     "generalization",

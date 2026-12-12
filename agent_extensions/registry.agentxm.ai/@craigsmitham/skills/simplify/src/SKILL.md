@@ -1,42 +1,56 @@
 ---
 name: simplify
-description: Simplify retained software capabilities through more direct implementation, suitable reuse, and appropriate consolidation.
+description: Simplify a supported capability by reducing the concepts a contributor must understand and the decisions they must change in multiple places.
 disable-model-invocation: true
 ---
 
-Reduce the total maintenance burden of retained capabilities in the requested
-scope. Establish their intended purpose, live obligations, affected consumers,
-and the concrete burden that a change would reduce.
+For an opportunity question, explain options and tradeoffs without editing.
+For a change request, implement and verify the worthwhile simplification.
+Stay within the requested scope. Mention a neighboring defect only when it
+affects the decision.
 
-For opportunity questions, assess candidates and their tradeoffs without
-implementing them. For change requests, carry the requested outcome through
-implementation and verification within the authorized scope.
+## Trace one change
 
-Consider more direct implementation, removal of unnecessary indirection,
-suitable capabilities in the codebase or platform, and consolidation of
-genuinely shared knowledge. An abstraction may need to be inlined or narrowed;
-useful duplication and independent policies can remain. Similar implementations
-do not necessarily express the same rule, and recency or frequency does not
-establish the authority of conflicting representations.
+Pick a real change a contributor would make. Follow it through callers,
+state, side effects and recovery. Where must someone know the same fact
+twice or edit several places to change one policy? Look especially at
+flags that suppress another step, parallel paths, handoffs, duplicated
+state and recurring fixes.
 
-Judge alternatives against actual contracts, operational guarantees, and
-intended uses. Account for adoption, migration, coupling, operating costs,
-and ongoing ownership, including burden shifted to consumers. Verify capability
-claims against authoritative information for the relevant versions. An upgrade
-or new dependency has its own transition and support costs.
+## Challenge the design
 
-Choose a bounded intervention with a worthwhile net benefit over retention.
-Preserve required behavior and justified variation, keep case-specific policy
-with its owners, and maintain evidence sufficient for the proposed change.
-Fewer lines, files, or dependencies alone do not establish simplification.
+Given all supported cases today, how would you design this from scratch?
+Use that answer to find the smallest useful change to the existing system.
 
-Leave a coherent integration with obsolete supporting machinery removed and
-affected configuration, tests, documentation, and operational guidance updated.
-When a migration is incomplete, name what remains and its exit condition.
-Prevent recurrence where a proportionate change addresses its cause, without
-adding machinery whose upkeep exceeds the benefit.
+- Can a decision disappear? Change the representation so an invalid
+  combination cannot arise, or derive the answer from authoritative state.
+- Can the existing owner or platform do the work? Check the version in use
+  and which guarantees callers still need.
+- Can one owner replace several implementations? Find a case where their
+  answers should differ. Keep independent policies, trust checks, lifetimes
+  and failure boundaries separate where that case requires it.
+- Before adding an abstraction, try removing or narrowing one. What could
+  you delete if responsibility moved to its natural owner?
 
-Explain what became easier to understand, maintain, or operate and the evidence
-for that claim. Distinguish demonstrated gains from expectations and report
-material costs and uncertainty. Make no change when a suitable alternative
-offers no worthwhile benefit; do not broaden applicability speculatively.
+For example, if three writers must produce one index per transaction, try
+having the transaction publish it once. Test two independent transactions
+that write the same path. Each must still be able to commit or fail alone.
+
+Compare the best alternative with keeping the current design. Include
+migration, operations, dependency costs and work shifted to callers.
+Keep the current design if the saving does not justify the change.
+
+## Verify the simplification
+
+Preserve supported behavior, safety, recovery and performance. After a change,
+exercise the affected callers and a case that would expose a mistake in the
+new design. For example, if you split a shared implementation, check a rule
+both paths must still honor. Follow deletions through callers, tests, fixtures,
+diagnostics and docs. Remove machinery whose last obligation ended.
+
+Trace the same maintenance task through the proposed or implemented design.
+Show what the next contributor can ignore, which edits disappear and what
+complexity remains necessary. Compare counts of decisions, handoffs, modes
+or coordinated edits when they help explain the saving. Account for added
+complexity with a concrete requirement or counterexample. Distinguish
+expected savings from those you verified.
