@@ -81,14 +81,14 @@ uses GitHub OIDC and maps alpha versions to the npm `alpha` dist-tag.
 After publication, update the temporary redirects for `/install.sh` and
 `/install.ps1` in `mintlify/docs.json` to the raw scripts at that tag. Update the
 tagged links and commands in `mintlify/get-started/install.mdx`. Run
-`mise run generate` to refresh the quickstart version and `mise run release-check`
+`mise run generate` to refresh the quickstart and the `/cli-version` redirect, then run `mise run release-check`
 to exercise the published steps with the local CLI.
 
 The web docs workflow installs the tagged release and exercises the quickstart
 before the redirects go live. The [agent guide](../../mintlify/install.mdx)
 includes the same [installer commands](../../mintlify/snippets/install-alpha.mdx)
 as the manual options. After deployment, check that both installer URLs return
-the tagged contents, then run `gh workflow run install-smoke.yml -f tag=vX.Y.Z`.
+the tagged contents and `curl -fsSL https://dotspec.md/cli-version` prints the tag, then run `gh workflow run install-smoke.yml -f tag=vX.Y.Z`.
 Each runner uses the public installer and checks that
 `https://dotspec.md/install.md` includes both commands and the version check.
 It then edits the statement and criterion, rebuilds and checks the example,

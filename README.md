@@ -29,6 +29,10 @@ irm https://dotspec.md/install.ps1 | iex
 
 The installer prints the installed version. [Other installation methods](https://dotspec.md/get-started/install#manual-installation)
 
+## Upgrade
+
+Run `dotspec upgrade --dry-run` to see which installation you are using and how to update it. Run `dotspec upgrade` to update the standalone CLI and embedded handbook. If your version predates this command, use your original installation method once.
+
 ## Try the Booking desk example
 
 From a directory where you keep projects, build your first specification.

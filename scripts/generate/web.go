@@ -153,7 +153,7 @@ Or run the command for your platform.
 		return nil, err
 	}
 	pages = append(pages, example)
-	config, err := navigationConfig(cli)
+	config, err := navigationConfig(cli, tag)
 	if err != nil {
 		return nil, err
 	}
@@ -455,7 +455,7 @@ func specificationTypeGroups() []any {
 }
 
 // Keep the authored tab order and regenerate the type catalog and command tree.
-func navigationConfig(cli map[string]any) (generatedFile, error) {
+func navigationConfig(cli map[string]any, tag string) (generatedFile, error) {
 	const config = "mintlify/docs.json"
 	data, err := os.ReadFile(config)
 	if err != nil {
@@ -465,6 +465,19 @@ func navigationConfig(cli map[string]any) (generatedFile, error) {
 	if err = json.Unmarshal(data, &site); err != nil {
 		return generatedFile{}, err
 	}
+	// Standalone upgrades follow the same promotion as a new installation.
+	redirects, _ := site["redirects"].([]any)
+	kept := redirects[:0]
+	for _, item := range redirects {
+		redirect, _ := item.(map[string]any)
+		if redirect["source"] != "/cli-version" {
+			kept = append(kept, item)
+		}
+	}
+	site["redirects"] = append(kept, map[string]any{
+		"source": "/cli-version", "permanent": false,
+		"destination": "https://github.com/dotspec-md/dotspec/releases/download/" + tag + "/version.txt",
+	})
 	nav, _ := site["navigation"].(map[string]any)
 	tabs, _ := nav["tabs"].([]any)
 	var foundTypes, foundCommands bool
