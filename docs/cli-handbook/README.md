@@ -4,7 +4,7 @@
 
 ## What am I trying to specify?
 
-[Choose a specification type](guides/choose-a-specification-type.md) to decide where to record a new decision. Each type has one page with an explanation, an authoring guide and the file format.
+[Choose a specification type](guides/choose-a-specification-type.md) to decide where to record a new decision. Each type has one page with an explanation, a worked Markdown example, an authoring guide and the file format.
 
 If you already have a specification, [find a requirement](guides/find-a-requirement.md), [assess a change](guides/identify-affected-requirements.md) or [review the evidence](guides/interpret-results.md).
 

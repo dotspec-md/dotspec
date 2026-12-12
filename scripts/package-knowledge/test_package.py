@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -41,12 +42,13 @@ class KnowledgePackageTest(unittest.TestCase):
                     self.assertNotIn('/plans/', name)
                     self.assertNotEqual(Path(name).name, 'AGENTS.md')
                 source = 'docs/cli-handbook/specifications/jobs-to-be-done.md'
-                sample = (ROOT / source).read_text().split('```markdown\n')[1].split('```')[0]
+                samples = re.findall(r'^```markdown[^\n]*\n(.*?)^```$', (ROOT / source).read_text(), re.M | re.S)
                 matches = [name for name in archive.namelist()
                            if name.startswith(root + 'docs/cli-handbook/specifications/samples/jobs-to-be-done-')]
-                self.assertEqual(len(matches), 1)
-                self.assertEqual(archive.read(matches[0]).decode(), sample)
+                self.assertEqual(len(samples), 2)
+                self.assertCountEqual([archive.read(name).decode() for name in matches], samples)
                 guide = archive.read(root + source).decode()
-                self.assertIn(matches[0].split('specifications/')[1], guide)
+                for name in matches:
+                    self.assertIn(name.split('specifications/')[1], guide)
                 todo = 'examples/todo/specs/requirements/restart.requirement.spec.md'
                 self.assertIn('Resume a partly finished list', archive.read(root + todo).decode())

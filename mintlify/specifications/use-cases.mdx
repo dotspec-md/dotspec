@@ -8,6 +8,57 @@ A reviewer declines a refund. Did the interaction succeed? If the goal was *Deci
 
 A **scenario** follows one path through an interaction. A **use case** gathers the paths by which a particular actor pursues a goal with a particular system, including alternative successes and failures. The agreed account gives the people requesting, building, testing, and operating the system a way to spot different expectations about its behavior. Cockburn puts that agreement first in *The Mini-Book on Use Cases*, v1.1b, §§2.1–2.3. [Jacobson and Cockburn, *Use-Case Foundation*, v1.1, pp. 1–3](https://alistaircockburn.com/Use%20Case%20Foundation.pdf).
 
+## Worked example
+
+In this excerpt from To-do, the owner finds two identical titles at the post office. The successful path ends when the owner can see which task changed. Stopping at the search results would leave that decision open.
+
+```markdown find-task.use-case.spec.md wrap
+---
+type: use-case-spec
+verification:
+  - name: Find a task I filed earlier
+    source: ../../tests/acceptance.py#verify_search
+---
+# Find a task I filed earlier
+
+## Goal
+
+Find the right task when I remember some words but have forgotten where I put it.
+
+## Primary actor
+
+[List owner](../personal-task-list.system.spec.md#list-owner).
+
+## Goal level
+
+User task.
+
+## System boundary
+
+**Subject system:** [Personal task list](../personal-task-list.system.spec.md).
+
+## Involves
+
+[My tasks](../personal-task-list.system.spec.md#my-tasks), [My lists](../personal-task-list.system.spec.md#my-lists).
+
+## Supports
+
+[Remember something for later](../jobs/remember-for-later.job.spec.md).
+
+## Trigger
+
+I’m at the post office and want to know which parcel I still have to mail.
+
+## Main success scenario
+
+1. I search for “parcel”. I see two tasks named “Mail parcel”, one completed in Work and one open in Errands.
+   - **Illustrates:** [Find tasks across lists](../requirements/search.requirement.spec.md).
+2. I identify the Errands task, mail that parcel and mark only that task complete.
+3. I see the results for my original search again. Both tasks are now complete.
+```
+
+[View complete source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/use-cases/find-task.use-case.spec.md>) · [View generated report](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/use-cases/find-a-task-i-filed-earlier.use-case.spec-report.md>)
+
 ## Whose goal belongs at this boundary?
 
 A customer might seek to recover the cost of an incorrect charge through a merchant, a bank, or another route. A job can describe that progress across those alternatives. A use case selects a system and asks what someone can accomplish with it. In *Decide a refund request*, the primary actor is the independent reviewer, the system is the finance application, and the task ends when the reviewer can establish which decision was recorded. Settling the payment belongs to the wider refund process. Verifying the reviewer’s identity might be one step within the task. Cockburn uses goal levels to distinguish a wider undertaking, a user task, and a subfunction. [JTBD perspectives](</specifications/jobs-to-be-done#choose-a-useful-perspective>) · [Cockburn, *The Mini-Book on Use Cases*, v1.1b, §§1.1 and 2.4](https://alistaircockburn.com/Books).

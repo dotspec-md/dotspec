@@ -25,12 +25,12 @@ jobs:
           export PATH="$HOME/.dotspec/bin:$PATH"
           curl -fsSL https://dotspec.md/install.sh | sh
           dotspec --version | grep -F "dotspec ${TAG#v} ("
-          python3 scripts/check-release/quickstart.py
+          python3 scripts/check-release/quickstart.py --agent-guide
       - name: Install and open the booking desk specification
         if: runner.os == 'Windows'
         shell: powershell
         run: |
           irm https://dotspec.md/install.ps1 | iex
           if (!(dotspec --version).StartsWith("dotspec $($env:TAG.Substring(1)) (")) { throw 'Unexpected version' }
-          python scripts/check-release/quickstart.py
+          python scripts/check-release/quickstart.py --agent-guide
           exit $LASTEXITCODE

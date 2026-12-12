@@ -34,7 +34,7 @@ func TestGeneratedArtifactsAndReadOnlyDriftCheck(t *testing.T) {
 				body = "# Reference\n"
 			}
 			if strings.Contains(destination.Page, "/specifications/") {
-				body += formatHeading
+				body += "\n## Worked example\n\nRead the source.\n" + formatHeading
 			}
 			if err := os.MkdirAll(filepath.Dir(page), 0o755); err != nil {
 				t.Fatal(err)

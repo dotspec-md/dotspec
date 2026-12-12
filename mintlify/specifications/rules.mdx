@@ -8,6 +8,42 @@ A rule states what counts, what is allowed, or what must happen in a particular 
 
 On a personal task list, a rule can say that a reply is due for follow-up when the chosen day arrives. The person can use the same rule with a paper list. A separate requirement says which replies the app must show. [Check for a reply from the chosen follow-up day onward](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/rules/follow-up.rule.spec.md>) · [Review a task that is waiting for a reply](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/follow-up.requirement.spec.md>).
 
+## Worked example
+
+This excerpt from To-do links the rule to the table that defines when a reply needs attention. Check the boundary case. Does the chosen day itself count?
+
+```markdown follow-up.rule.spec.md wrap
+---
+type: rule-spec
+specifications:
+  - name: Follow-up decision table
+    defines: rules
+    source: follow-up.csv
+    verification:
+      - name: Check the cue before, on and after the chosen day
+        source: ../../tests/acceptance.py#verify_follow_up_rule
+---
+# Check for a reply from the chosen follow-up day onward
+
+## Statement
+
+An expected reply is due for follow-up on the chosen day and each day afterward while the owner is still waiting.
+
+## Applies to
+
+**Targets:** [My follow-ups](../personal-task-list.system.spec.md#my-follow-ups).
+
+The person chooses a day to check back for each reply they are waiting for. Reaching that day leaves the commitment waiting. The owner can choose to follow up today while the task stays in Waiting. When a reply arrives, the owner decides whether to resume or complete the task.
+
+## Authority
+
+The [follow-up decision table](#specification.follow-up-decision-table) defines the date comparison for this example. The person keeping the list chooses the date for each outstanding reply.
+```
+
+[View complete source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/rules/follow-up.rule.spec.md>) · [View generated report](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.spec-report.md>)
+
+## Would the rule apply without the software?
+
 Suppose Finance requires independent approval before a refund above USD 500 can be paid. Would the same decision apply if staff issued refunds by hand? Yes. The policy still requires someone other than the requester to approve the refund. The source of the constraint helps distinguish a rule from a physical limit or an engineering decision. [Meyer, *Handbook of Requirements and Business Analysis* (2022), §1.7.2](https://doi.org/10.1007/978-3-031-06739-6).
 
 ## What does the rule let someone decide?

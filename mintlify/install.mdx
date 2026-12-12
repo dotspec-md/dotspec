@@ -1,0 +1,34 @@
+---
+title: "Install dotspec for the current user"
+description: "Instructions for a coding agent to install and verify the dotspec CLI without changing the project."
+hidden: true
+---
+
+import InstallAlpha from "/snippets/install-alpha.mdx";
+
+Work in the environment where the user will run dotspec. Leave the repository untouched. Skip project initialization and changes to agent instructions.
+
+## Check for an existing installation
+
+Locate `dotspec` with `command -v dotspec` in a shell or `Get-Command dotspec` in PowerShell. Also check the standalone install location if the command is missing from PATH.
+
+- On macOS, Linux and WSL, look for `~/.dotspec/bin/dotspec`.
+- On Windows, look for `%LOCALAPPDATA%\dotspec\bin\dotspec.exe`.
+
+If you find a binary, run it with `--version`. Keep a working installation and go straight to verification. If the binary is broken or multiple installations conflict, report the paths and ask before replacing anything.
+
+## Install the alpha
+
+Check the operating system and CPU architecture. The standalone installers support x64 and Arm64. On other platforms, stop and report what you found.
+
+Run only the command block for this environment. Use a POSIX shell on macOS, Linux or WSL and PowerShell on native Windows. The installer verifies the archive checksum and updates the user's shell profile or Windows user PATH. Run it as the current user without elevation.
+
+<InstallAlpha />
+
+If installation or checksum verification fails, stop and report the error.
+
+## Verify and report
+
+Check the resolved executable path again and run `dotspec --version` by name. If the standalone binary is missing from PATH, prepend its directory to the current session's PATH and retry. Report any remaining PATH issue.
+
+Tell the user the version, executable path, whether you installed or reused it, and any PATH changes. Use `dotspec docs` for guidance that matches the installed version. Offer to try the Booking desk example or set up their project. Wait for the user to choose before creating files.

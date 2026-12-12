@@ -5,9 +5,15 @@ description: "Generate a specification and revise a booking requirement."
 
 {/* Generated from docs/cli-handbook/guides/build-your-first-specification.md by mise run generate. */}
 
+import InstallAgent from "/snippets/install-agent.mdx";
 import InstallAlpha from "/snippets/install-alpha.mdx";
 
-## Install the CLI
+<Steps titleSize="h2">
+<Step title="Install the CLI" id="install-the-cli">
+
+<InstallAgent />
+
+Or run the command for your platform.
 
 <CodeGroup className="ds-installer">
 
@@ -17,7 +23,8 @@ import InstallAlpha from "/snippets/install-alpha.mdx";
 
 `v0.1.0-alpha.3` · [Install options](/get-started/install)
 
-## Create the example
+</Step>
+<Step title="Create the example" id="create-the-example">
 
 In your terminal, open the directory where you want to create `booking-desk`.
 
@@ -25,9 +32,10 @@ In your terminal, open the directory where you want to create `booking-desk`.
 dotspec init --example booking-desk
 ```
 
-Read the report named in your terminal. When a second guest asks for Room 12, the desk must decline the request **and keep the first reservation**. [Preview the report](</examples/booking-desk/requirements/prevent-a-second-reservation>).
+Read the report named in your terminal. When a second guest asks for Room 12, the desk must decline the request **and keep the first reservation**. [Preview the report](<https://github.com/dotspec-md/dotspec/blob/main/examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md>).
 
-## Change the requirement
+</Step>
+<Step title="Change the requirement" id="change-the-requirement">
 
 The hotel now wants to help the second guest find a different room. Open the source file listed under **Edit**. Add one sentence to each section.
 
@@ -49,3 +57,6 @@ dotspec -C booking-desk check
 Expect zero errors. Reopen the local report. Both sections should mention the offer, and the first guest should still have Room 12.
 
 [Start your own project](</get-started/write-a-requirement>)
+
+</Step>
+</Steps>

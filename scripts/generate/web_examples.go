@@ -11,8 +11,6 @@ import (
 	"github.com/dotspec-md/dotspec/internal/cli"
 )
 
-const restartReport = "examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md"
-
 // Capture the CLI's real streams and exit codes in a fresh project.
 func checkWalkthrough() (content string, err error) {
 	dir, err := os.MkdirTemp("", "dotspec-check-example-")

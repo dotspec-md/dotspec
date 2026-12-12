@@ -9,6 +9,21 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "mintlify/get-started/first-requirement.mdx"
+AGENT_URL = "https://dotspec.md/install.md"
+
+
+def check_agent_guide(markdown):
+    """Compare the commands an agent receives with the manual installer tabs."""
+    def commands(text):
+        # Mintlify adds presentation options to the opening fence.
+        return re.findall(r"^```(\w+)[^\n]*\n(.*?)^```$", text, re.M | re.S)
+
+    installers = (ROOT / "mintlify/snippets/install-alpha.mdx").read_text(encoding="utf-8")
+    expected = commands(installers)
+    if [language for language, _ in expected] != ["sh", "powershell"] or commands(markdown) != expected:
+        raise ValueError("Expected the shell and PowerShell installers in the agent guide")
+    if "`dotspec --version`" not in markdown:
+        raise ValueError("Missing agent installation verification")
 
 
 def release_tag(page):
@@ -89,6 +104,7 @@ def exercise(binary, page):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", default="dotspec")
+    parser.add_argument("--agent-guide", action="store_true", help="Also check the live install.md")
     parser.add_argument("--tag", action="store_true", help="Print the release tag the page targets")
     args = parser.parse_args()
     page = PAGE.read_text(encoding="utf-8")
@@ -96,4 +112,9 @@ if __name__ == "__main__":
     if args.tag:
         print(tag)
     else:
+        if args.agent_guide:
+            from urllib.request import urlopen
+
+            with urlopen(AGENT_URL, timeout=30) as response:
+                check_agent_guide(response.read().decode("utf-8"))
         check(args.binary, page, tag[1:])

@@ -10,13 +10,25 @@ Give the agent a question, a place to start and a way to demonstrate the result.
 
 For a project with a generated specification, adapt this request.
 
-> Open the system report and follow Task search to the requirements governing duplicate titles. Find the editable sources and the verification procedures. Explain how a keyboard user can tell two “Mail parcel” tasks apart. Cite the passages that decide the behavior and identify anything they leave open. Wait before editing.
+<Visibility for="humans">
+<Prompt description="Open the system report and follow Task search to the requirements governing duplicate titles. Find the editable sources and the verification procedures. Explain how a keyboard user can tell two “Mail parcel” tasks apart. Cite the passages that decide the behavior and identify anything they leave open. Wait before editing.">Open the system report and follow Task search to the requirements governing duplicate titles. Find the editable sources and the verification procedures. Explain how a keyboard user can tell two “Mail parcel” tasks apart. Cite the passages that decide the behavior and identify anything they leave open. Wait before editing.</Prompt>
+</Visibility>
 
-Compare the answer with [the feature](</examples/todo/features/task-search>) and both linked requirements.
+<Visibility for="agents">
+> Open the system report and follow Task search to the requirements governing duplicate titles. Find the editable sources and the verification procedures. Explain how a keyboard user can tell two “Mail parcel” tasks apart. Cite the passages that decide the behavior and identify anything they leave open. Wait before editing.
+</Visibility>
+
+Compare the answer with [the feature](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/features/task-search.feature.spec-report.md>) and both linked requirements.
 
 ## Give the change a boundary
 
+<Visibility for="humans">
+<Prompt description="Fix the duplicate-title regression without changing which tasks match. Add a test that operates on one result and checks the other is unchanged. Run the relevant checks, report their outcomes and list anything you couldn’t exercise.">Fix the duplicate-title regression without changing which tasks match. Add a test that operates on one result and checks the other is unchanged. Run the relevant checks, report their outcomes and list anything you couldn’t exercise.</Prompt>
+</Visibility>
+
+<Visibility for="agents">
 > Fix the duplicate-title regression without changing which tasks match. Add a test that operates on one result and checks the other is unchanged. Run the relevant checks, report their outcomes and list anything you couldn’t exercise.
+</Visibility>
 
 For an intentional change in behavior, agree on the revised requirement first. Ask for the source diff and the rebuilt report alongside the implementation. Review the actual test output. A successful `dotspec check` only tells you about the specifications.
 

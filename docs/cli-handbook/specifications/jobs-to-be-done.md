@@ -2,6 +2,35 @@
 
 A job is what a performer seeks to accomplish or change in particular circumstances, whichever solution they use. In To-do, the owner could look at a wall calendar and the parcel by the door, check how late the library stays open, and decide to return the books today. Choosing what to take on is the job. Arriving at a plan they can act on is how the owner knows they’re finished. [Decide what I can get done today](../../../examples/todo/specs/jobs/plan-my-day.job.spec.md).
 
+## Worked example
+
+This excerpt from To-do describes a decision the list owner could make on paper. If the wording required opening an app, it would already assume a solution.
+
+```markdown plan-my-day.job.spec.md wrap
+---
+type: job-spec
+---
+# Decide what I can get done today
+
+## Job
+
+Choose what matters and fits in the time I have today. I’m ready to get on with the day when I know what I’ll take on and what I can leave for later.
+
+## Performer
+
+[List owner](../personal-task-list.system.spec.md#list-owner).
+
+## Situation
+
+I have library books to return, a parcel to mail and a dentist appointment at two. The books are due Friday. Today looks like a good day to return them because the library is near the dentist. The parcel can wait. I could make that choice over breakfast with a paper calendar and a note by the door.
+
+## Supports
+
+[Help me make a realistic plan for today](../personal-task-list.system.spec.md#help-me-make-a-realistic-plan-for-today).
+```
+
+[View complete source](../../../examples/todo/specs/jobs/plan-my-day.job.spec.md) · [View generated report](../../../examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md)
+
 ## Choose a useful perspective
 
 **How does the performer judge success across different solutions?** For requirements discovery, the handbook starts with the functional job in Anthony Ulwick's *Outcome-Driven Innovation* (ODI). Mapping its steps gives researchers places to look for desired outcomes. For someone returning to the repair errand, one criterion is the time it takes to identify the next outstanding action. ODI research asks performers how important that criterion is and how satisfied they are with current approaches. Keep those ratings with the dated study so readers know whose judgment they represent. See *Jobs to Be Done: Theory to Practice* (2016, revised 2023), chs. 2 and 4. [Ulwick on customer needs](https://strategyn.com/customer-needs-through-a-jobs-to-be-done-lens/).

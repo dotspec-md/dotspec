@@ -17,9 +17,11 @@ A contributor on macOS, Linux or Windows must be able to install the native CLI 
 
 ### Conditions
 
-First-time contributors using a public standalone installer and a new project directory.
+Contributors installing the CLI directly or through a coding agent, then trying the example in a new directory.
 
 ## Criterion
+
+The documentation homepage, quickstart, installation guide and repository README offer the same copyable agent prompt before the manual options. It directs the agent to `https://dotspec.md/install.md`. The Markdown instructions tell the agent to reuse a working installation or choose the standalone installer for the user's platform, verify the executable path and version, and report the outcome. Installing the CLI leaves the project untouched. Creating an example or initializing a project requires a separate choice.
 
 The public installer retrieves the release archive for x64 or Arm64, verifies its SHA-256 against the selected release, installs for the current user and reports the running version. The contributor can run `dotspec init --example booking-desk` without a checkout. It creates a new directory, builds the specification and identifies the report that explains the double-booking decision, its editable source and the rebuild command. An existing example directory is preserved.
 
@@ -29,7 +31,7 @@ Using the displayed release, a contributor can add the hotel’s offer to the St
 
 ## Evidence
 
-The [quickstart check](<../../scripts/check-release/quickstart.py>) runs the published commands with the displayed release. It checks the original and revised Statement and Criterion against the generated report.
+The [quickstart check](<../../scripts/check-release/quickstart.py>) compares the published agent instructions with the standalone installer commands and runs the example with the displayed release. It checks the original and revised Statement and Criterion against the generated report.
 
 ## Rationale
 
@@ -47,7 +49,8 @@ A visitor following the public quickstart needs instructions that work with the 
 
 ## Verification
 
-- [Published quickstart](<../../scripts/check-release/quickstart.py#L49>)
+- [Published quickstart](<../../scripts/check-release/quickstart.py#L64>)
+- [Agent installation guide](<../../scripts/check-release/quickstart.py#L15>)
 
 ## Related specifications
 

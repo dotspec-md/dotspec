@@ -21,7 +21,7 @@ Contributors using an installed version of dotspec, including in an empty direct
 
 ## Criterion
 
-Group the specification types in command help, handbook navigation, the knowledge index and published example directories in the same reading order.
+Group the specification types in command help, handbook navigation and the knowledge index in the same reading order.
 
 - **Context** covers systems, domains, jobs and rules.
 - **Functionality** covers features and use cases.
@@ -42,7 +42,11 @@ Before an instruction to run a command, the reader can identify the working dire
 
 The `quickstart` topic introduces the worked example and how specifications fit together. The website and installed handbook publish the same specification explanations and shared walkthroughs from handbook Markdown. The website can add installation steps and navigation. The installed CLI can start at a page or a diagnostic and follow its required reading offline.
 
-Each built-in authoring kind, including reusable quality models, has one shared page in the installed handbook and on the website. It explains the kind, walks an author through drafting and checking it, and ends with the generated format reference. Creating a draft links directly to the authoring section. Standalone guides cover tasks such as reviewing several requirements together. It lists the default file path, frontmatter keys and recognized level-two headings for that revision. It distinguishes the headings in a new draft from those required for parsing. The generated documentation check reports stale reference output.
+On the website, readers can follow numbered steps in the quickstart and project setup guide, link directly to a step, copy either request from the coding agent guide and expand a check error by symptom. The installed handbook presents those instructions as ordinary Markdown.
+
+Each built-in authoring kind, including reusable quality models, has one shared page in the installed handbook and on the website. Near the top, readers can copy the Markdown for a checked example of that kind. A longer file can appear as a labeled excerpt. Readers can open the complete source and its generated report from the example. The website groups walkthroughs under Worked examples and links to reports in the repository. The homepage pairs a feature source with its built report.
+
+Each page explains the kind, walks an author through drafting and checking it, and ends with the generated format reference. Creating a draft links directly to the authoring section. Standalone guides cover tasks such as reviewing several requirements together. The format reference lists the default file path, frontmatter keys and recognized level-two headings for that revision. It distinguishes the headings in a new draft from those required for parsing. The generated documentation check reports stale examples and reference output.
 
 ## Evidence
 
@@ -70,8 +74,10 @@ A structurally complete draft can still leave the reader guessing about the perf
 ## Verification
 
 - [Check reading order and coverage of authored document types](<../../scripts/generate-model/test_generate.py#L26>)
-- [Find each specification type in the published handbook and examples](<../../scripts/generate/web_test.go#L72>)
+- [Find each specification type in the published handbook](<../../scripts/generate/web_test.go#L71>)
+- [Compare inline examples with the checked specification sources](<../../scripts/generate/web_test.go#L189>)
 - [Follow handbook links outside the checkout](<../../internal/integration/handbook_test.go>)
+- [Check published guide steps, prompts and troubleshooting choices](<../../scripts/generate/web_test.go#L145>)
 
 ## Related specifications
 

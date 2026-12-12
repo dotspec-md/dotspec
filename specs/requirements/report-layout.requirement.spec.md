@@ -8,8 +8,6 @@ verification:
     source: ../../internal/cli/build_test.go#TestSystemContextSectionsStandAlone
   - name: Group system and component links with native sources
     source: ../../internal/specdoc/catalog_test.go#TestNativeSpecificationCategories
-  - name: Preserve the section map on the website
-    source: ../../scripts/generate/web_test.go#TestReportNavigationOnWeb
   - name: Place feature overview after purpose
     source: ../../internal/cli/build_test.go#TestFeatureOverviewFollowsPurpose
 ---

@@ -69,7 +69,11 @@ tagged links and commands in `mintlify/get-started/install.mdx`. Run
 to exercise the published steps with the local CLI.
 
 The web docs workflow installs the tagged release and exercises the quickstart
-before the redirects go live. Check that both public URLs return the tagged
-contents, then run `gh workflow run install-smoke.yml -f tag=vX.Y.Z`. Each runner
-uses the public installer, edits the statement and criterion, rebuilds and
-checks the example, then verifies both changes in the report.
+before the redirects go live. The [agent guide](../../mintlify/install.mdx)
+includes the same [installer commands](../../mintlify/snippets/install-alpha.mdx)
+as the manual options. After deployment, check that both installer URLs return
+the tagged contents, then run `gh workflow run install-smoke.yml -f tag=vX.Y.Z`.
+Each runner uses the public installer and checks that
+`https://dotspec.md/install.md` includes both commands and the version check.
+It then edits the statement and criterion, rebuilds and checks the example,
+and verifies both changes in the report.

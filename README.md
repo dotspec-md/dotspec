@@ -2,7 +2,17 @@
 
 Write software requirements in Markdown alongside your code. dotspec builds a browsable specification from your repository. Follow a feature to the requirements it groups, the contracts that define its behavior and the tests that check it.
 
-## Install the alpha
+## Install with your agent
+
+Paste this prompt into a coding agent with terminal access.
+
+```text
+Follow `https://dotspec.md/install.md` to install and verify the dotspec CLI.
+```
+
+The [agent instructions](mintlify/install.mdx) reuse a working installation or install the alpha for your user account. Your project files stay unchanged.
+
+## Manual installation
 
 **macOS, Linux or WSL**
 
@@ -17,13 +27,17 @@ curl -fsSL https://dotspec.md/install.sh | sh
 irm https://dotspec.md/install.ps1 | iex
 ```
 
-The installer prints the installed version. From a directory where you keep projects, build your first specification:
+The installer prints the installed version. [Other installation methods](https://dotspec.md/get-started/install#manual-installation)
+
+## Try the Booking desk example
+
+From a directory where you keep projects, build your first specification.
 
 ```sh
 dotspec init --example booking-desk
 ```
 
-Open the requirement report named in the output to see what the booking desk must do when two guests request the same room. [Change the requirement](https://dotspec.md/get-started/first-requirement#change-the-requirement) · [Preview the finished report](examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md) · [Other install methods and installer source](https://dotspec.md/get-started/install).
+Open the requirement report named in the output to see what the booking desk must do when two guests request the same room. [Change the requirement](https://dotspec.md/get-started/first-requirement#change-the-requirement) · [Preview the finished report](examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md).
 
 Already have Node.js? Run `npx dotspec@alpha docs job` to try the embedded handbook.
 

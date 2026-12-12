@@ -4,6 +4,37 @@
 
 A feature is a capability or characteristic of a product that stakeholders recognize and value. In To-do, **Task search** lets the owner find tasks across lists. At the post office, that means being able to tell which of two parcels still needs mailing.
 
+## Worked example
+
+In To-do, **Groups** connects Task search to the behavior it delivers. **Supports** explains why the owner values it. Keep the matching algorithm out of the feature description so readers can find the rule in one place.
+
+```markdown find.feature.spec.md wrap
+---
+type: feature-spec
+---
+# Task search
+
+## Description
+
+Find open, waiting and completed tasks across lists by part of their title.
+
+## Purpose
+
+I can check which parcel still needs mailing even when I forget where I filed the task.
+
+## Groups
+
+- [Find a task I filed earlier](../use-cases/find-task.use-case.spec.md).
+- [Find tasks across lists](../requirements/search.requirement.spec.md).
+- [Identify and change a task by keyboard](../requirements/accessible-task-actions.requirement.spec.md).
+
+## Supports
+
+[Fewer forgotten tasks](../jobs/remember-for-later.job.spec.md#fewer-forgotten-tasks) and [Less reconstruction](../jobs/pick-up-work.job.spec.md#less-reconstruction).
+```
+
+[View complete source](../../../examples/todo/specs/features/find.feature.spec.md) · [View generated report](../../../examples/todo/specification/features/task-search.feature.spec-report.md)
+
 ## Define a feature
 
 From the owning system or component directory, run `dotspec new feature task-search`, substituting a slug for your feature. Open the file the command prints. Start with a situation in which someone would miss this capability if it disappeared.
@@ -31,7 +62,7 @@ Use the words someone would look for in the product’s feature list. Prefer a s
 | Groups | Link the specifications that together deliver the capability. | The search use case, the matching requirement and the requirement for distinguishing tasks by keyboard. |
 | Supports | Link the goal, job, step or outcome the feature serves. | [Fewer forgotten tasks](../../../examples/todo/specs/jobs/remember-for-later.job.spec.md#fewer-forgotten-tasks) and [Less reconstruction](../../../examples/todo/specs/jobs/pick-up-work.job.spec.md#less-reconstruction). |
 
-Open the [Task search source](../../../examples/todo/specs/features/find.feature.spec.md) to see the Markdown. Follow **Groups** to ask what the user should be able to do. Follow **Supports** to ask why the team offers it. Keep the exact matching rules in the requirement so every feature that relies on them can link to the same decision.
+In the [worked example](#worked-example), follow **Groups** to ask what the user should be able to do. Follow **Supports** to ask why the team offers it. Keep the exact matching rules in the requirement so every feature that relies on them can link to the same decision.
 
 ### Decide what belongs together
 

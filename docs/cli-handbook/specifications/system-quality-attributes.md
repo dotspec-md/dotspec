@@ -2,6 +2,40 @@
 
 Someone asks whether the personal task list is durable. The answer depends on what the person expects to survive. Retaining the last *acknowledged* change across local sessions matters in the To-do example. Recovering an unsubmitted edit after a browser closes would be a different concern. A **system quality attribute** gives that distinction a name and a definition that authors of requirements for this system can share. [Durability in the personal task list](../../../examples/todo/specs/quality/durability/durability.quality-attribute.spec.md#definition).
 
+## Worked example
+
+To-do defines durability for one person’s saved work. A follow-up cue can change overnight while the saved date stays the same. The definition tells a reviewer which change would matter.
+
+```markdown durability.quality-attribute.spec.md wrap
+---
+type: quality-attribute-spec
+specifications:
+  - name: Saved follow-up dates across time zones
+    defines: requirements
+    source: ../../../tests/acceptance.py#verify_changed_day
+    verification:
+      - name: Run the acceptance suite on Unix
+        source: ../../../tests/acceptance.py#run
+verification:
+  - name: Recover acknowledged changes after restart
+    source: ../../../tests/acceptance.py#verify
+---
+
+# Durability
+
+## Definition
+
+Preservation of the owner’s acknowledged decisions between local sessions, including named lists, deadlines, daily selections, the reply expected for a waiting errand and the day chosen for follow-up. The follow-up cue can change overnight even though those decisions survive intact.
+
+The [time-zone cases](#specification.saved-follow-up-dates-across-time-zones) govern what the owner sees when the same saved list is opened on different local days. The suite exercises those cases on Unix.
+
+[Source definition](../../quality-models/personal-data.quality-model.md#durability).
+
+[How SQLite keeps a committed transaction across a crash or power loss](https://www.sqlite.org/atomiccommit.html).
+```
+
+[View complete source](../../../examples/todo/specs/quality/durability/durability.quality-attribute.spec.md) · [View generated report](../../../examples/todo/specification/quality/durability/durability.quality-attribute.spec-report.md)
+
 ## From a quality attribute to a requirement
 
 The example's reusable model describes durability across application stops and starts. Its local definition identifies the work in question as acknowledged work between local sessions. A single definition could classify several commitments about that work. An author looking up requirements classified as *durability* would still have to read each one to learn which behavior is required. [Source definition](../../../examples/todo/specs/quality-models/personal-data.quality-model.md#durability) · [Quality models](quality-models.md).

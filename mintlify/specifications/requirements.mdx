@@ -6,6 +6,42 @@ title: "Requirements"
 
 Suppose a completed task comes back after a restart with the right title and a new identity. Would you accept the result? A requirement states what must happen and under which conditions. In this case the answer depends on whether the task’s identity must survive.
 
+## Worked example
+
+In Booking desk, refusing the second request is only half the promise. Read the **Criterion** and ask whether a desk that cancelled both reservations could pass.
+
+```markdown avoid-double-booking.requirement.spec.md wrap
+---
+type: requirement-spec
+---
+
+# Prevent a second reservation
+
+## Statement
+
+If a room already has a confirmed reservation for a night, the booking desk must decline a second request for that room and night and keep the original reservation.
+
+## Applies to
+
+**Targets:** [Booking desk](../booking-desk.system.spec.md).
+
+### Conditions
+
+The first guest has received confirmation before the second request arrives.
+
+## Criterion
+
+Given a confirmed reservation for Room 12 on 5 June, request Room 12 for the same night as a second guest. The second guest receives a decline. The reservation list for Room 12 on 5 June contains exactly the original reservation.
+
+## Rationale
+
+Both guests need to know whether they have a room before they travel.
+```
+
+[View complete source](<https://github.com/dotspec-md/dotspec/blob/main/examples/booking-desk/specs/requirements/avoid-double-booking.requirement.spec.md>) · [View generated report](<https://github.com/dotspec-md/dotspec/blob/main/examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md>)
+
+## How precise should the criterion be?
+
 The To-do application's restart requirement covers changes the service has acknowledged, on the same database and functioning storage. Each surviving entry must retain its identity, title and state, including the expected reply and follow-up date for a waiting entry. Deleted entries must stay absent. Counting missing, unexpected or changed entries gives a **measure**. Requiring zero discrepancies across all three views gives a **criterion** for satisfaction. A new identity violates the requirement even if the screen looks the same. Losing an edit before the service acknowledges it raises a different question, outside this requirement's conditions. [Preserve tasks across restart](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/requirements/restart.requirement.spec.md>).
 
 ## Where is the requirement defined?

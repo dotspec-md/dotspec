@@ -4,13 +4,19 @@ description: "Write specifications in Markdown. Link requirements to the feature
 mode: "center"
 ---
 
+import FeatureExample from "/snippets/feature-example.mdx";
+import InstallAgent from "/snippets/install-agent.mdx";
+
 <div className="ds-home">
-  <div className="ds-intro">
-    <p>dotspec builds a browsable specification from the requirements, contracts, models and tests in your repository.</p>
-    <div className="ds-actions">
-      <a className="ds-primary" href="/get-started/first-requirement">Get started <span aria-hidden="true">→</span></a>
-      <a href="#see-dotspec-in-action">Explore an example</a>
-    </div>
+  <div className="ds-agent">
+
+## Install with your agent
+
+    <InstallAgent />
+  </div>
+  <div className="ds-actions">
+    <a href="/get-started/install#manual-installation">Manual installation <span aria-hidden="true">→</span></a>
+    <a href="#see-dotspec-in-action">Explore an example <span aria-hidden="true">↓</span></a>
   </div>
 </div>
 
@@ -33,32 +39,15 @@ mode: "center"
 
 ## See dotspec in action
 
-Follow a feature through the To-do app’s generated specification.
+The To-do app lets you search for a task even if you forget which list it’s in. Compare the feature file with the report that `dotspec build` creates. Follow **Groups** to see what happens when two tasks have the same title.
 
-<section className="ds-preview" aria-label="Task search feature">
-  <div className="ds-path">
-    <a href="/examples/todo/personal-task-list">Personal task list</a>
-    <span aria-hidden="true">›</span>
-    <a href="/examples/todo/personal-task-list#features">Features</a>
-  </div>
-  <div className="ds-feature">
-    <div>
-      <h3>Task search</h3>
-      <p>Find open, waiting and completed tasks across lists by part of their title.</p>
-      <a href="/examples/todo/features/task-search">Open feature report <span aria-hidden="true">→</span></a>
-    </div>
-    <div className="ds-related">
-      <span>Use case</span>
-      <a href="/examples/todo/use-cases/find-a-task-i-filed-earlier">Find a task I filed earlier</a>
-      <span>Requirements</span>
-      <a href="/examples/todo/requirements/find-tasks-across-lists">Find tasks across lists</a>
-      <a href="/examples/todo/requirements/identify-and-change-a-task-by-keyboard">Identify and change a task by keyboard</a>
-    </div>
-  </div>
-</section>
+<FeatureExample />
 
-[Trace this feature to its tests →](/guides/trace-a-feature)
+<a className="ds-action" href="/guides/trace-a-feature">Trace this feature to its tests <span aria-hidden="true">→</span></a>
 
 ## Get started
 
-[Try the Booking desk example →](/get-started/first-requirement) · [Install the CLI](/get-started/install)
+<div className="ds-actions">
+  <a href="/get-started/first-requirement">Try the Booking desk example <span aria-hidden="true">→</span></a>
+  <a href="/get-started/install">Install the CLI <span aria-hidden="true">→</span></a>
+</div>

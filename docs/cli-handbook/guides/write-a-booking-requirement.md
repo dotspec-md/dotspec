@@ -2,6 +2,8 @@
 
 Start in an empty directory. This guide uses a hotel booking desk as an example. Substitute your system’s name, follow the paths printed by the CLI and choose a decision your system needs to make.
 
+## Create the system
+
 ```sh
 dotspec init "Booking desk"
 ```

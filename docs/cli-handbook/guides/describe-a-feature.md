@@ -4,7 +4,7 @@ Give a capability a name that people can use in a release note or a planning dis
 
 ## Decide what to group
 
-Open the [Task search source](../../../examples/todo/specs/features/find.feature.spec.md). Its description tells you what you can search and where. Its purpose explains why remembering only part of a title should be enough.
+Open the [Task search example](../specifications/features.md#worked-example). Its description tells you what you can search and where. Its purpose explains why remembering only part of a title should be enough.
 
 Under **Groups**, link the material a reader needs to understand the feature.
 

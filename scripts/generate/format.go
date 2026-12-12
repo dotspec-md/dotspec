@@ -54,7 +54,11 @@ func formatReferences() (pages []generatedFile, err error) {
 		if err != nil {
 			return nil, err
 		}
-		before, previous, found := strings.Cut(string(source), formatHeading)
+		example, err := insertExample(page, kind.Layout.Kind, string(source))
+		if err != nil {
+			return nil, err
+		}
+		before, previous, found := strings.Cut(example, formatHeading)
 		if !found {
 			return nil, fmt.Errorf("missing format reference heading in %s", page)
 		}

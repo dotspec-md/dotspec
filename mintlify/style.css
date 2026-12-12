@@ -1,85 +1,3 @@
-/*
- * Report sections. scripts/generate wraps the body of these sections in a
- * class named after the section; the headings stay so their anchors work.
- */
-#content .spec-statement {
-  border-left: 3px solid rgb(var(--primary));
-  background: rgb(var(--primary) / 0.06);
-  border-radius: 0 0.75rem 0.75rem 0;
-  padding: 0.875rem 1.25rem;
-  font-size: 1.0625rem;
-}
-
-html.dark #content .spec-statement {
-  border-left-color: rgb(var(--primary-light));
-  background: rgb(var(--primary-light) / 0.08);
-}
-
-#content .spec-statement > :first-child,
-#content .spec-target > :first-child,
-#content .spec-verification > :first-child,
-#content .spec-related > :first-child,
-#content .spec-relation > :first-child {
-  margin-top: 0;
-}
-
-#content .spec-statement > :last-child,
-#content .spec-target > :last-child,
-#content .spec-verification > :last-child,
-#content .spec-related > :last-child,
-#content .spec-relation > :last-child {
-  margin-bottom: 0;
-}
-
-#content .spec-target {
-  border: 1px solid rgb(var(--primary) / 0.35);
-  border-radius: 0.75rem;
-  padding: 0.75rem 1.25rem;
-  font-weight: 600;
-}
-
-html.dark #content .spec-target {
-  border-color: rgb(var(--primary-light) / 0.35);
-}
-
-#content .spec-verification,
-#content .spec-related {
-  border: 1px solid rgb(0 0 0 / 0.08);
-  border-radius: 0.75rem;
-  padding: 0.75rem 1.25rem;
-}
-
-html.dark #content .spec-verification,
-html.dark #content .spec-related {
-  border-color: rgb(255 255 255 / 0.1);
-}
-
-/* Refines, Relies on, Supports and Derived from read as labelled links. */
-#content h2:has(+ .spec-relation) {
-  margin-top: 1.5rem;
-  margin-bottom: 0.25rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgb(107 114 128);
-}
-
-html.dark #content h2:has(+ .spec-relation) {
-  color: rgb(156 163 175);
-}
-
-#content .spec-relation {
-  margin-top: 0;
-}
-
-#content .spec-verification {
-  border-left: 3px solid rgb(var(--primary));
-}
-
-html.dark #content .spec-verification {
-  border-left-color: rgb(var(--primary-light));
-}
-
 /* Widen the homepage without changing the reading pages. */
 div:has(> #content-container .ds-home) { max-width: 70rem; }
 @font-face {
@@ -94,8 +12,6 @@ div:has(> #content-container .ds-home) { max-width: 70rem; }
   --ink: #172f27;
   --muted: #445c52;
   --accent: #17644e;
-  --paper: #f2f7f4;
-  --rule: #d2e2da;
   max-width: 66rem;
   margin-inline: auto;
 }
@@ -104,8 +20,6 @@ div:has(> #content-container .ds-home) { max-width: 70rem; }
   --ink: #eff6f0;
   --muted: #b6c9be;
   --accent: #79d6b7;
-  --paper: #14231d;
-  --rule: #344a3d;
 }
 
 #content-area:has(.ds-home) #header {
@@ -123,7 +37,7 @@ div:has(> #content-container .ds-home) { max-width: 70rem; }
   max-width: 21ch;
 }
 
-#content-area:has(.ds-home) #header p, #content .ds-intro p {
+#content-area:has(.ds-home) #header p {
   margin: 0 auto;
   max-width: 42rem;
   font-size: clamp(1rem, 1.45vw, 1.15rem);
@@ -134,89 +48,48 @@ div:has(> #content-container .ds-home) { max-width: 70rem; }
 
 #content:has(.ds-home) { margin-top: 0.25rem; }
 .ds-home { color: var(--ink); }
-.ds-intro { text-align: center; }
+.ds-agent {
+  max-width: 42rem;
+  margin: 2rem auto 0;
+  text-align: center;
+}
+
+#content .ds-agent h2 { justify-content: center; margin: 0; color: var(--ink); }
+#content .ds-agent [data-as="p"] { display: block; margin: 0.4rem 0 1rem; color: var(--muted); }
 
 .ds-actions {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+
+.ds-home .ds-actions {
   justify-content: center;
-  gap: 0.65rem;
-  margin: 1.5rem 0 clamp(2rem, 3.5vw, 3rem);
+  margin: 0.75rem 0 clamp(2rem, 3.5vw, 3rem);
 }
 
-#content .ds-actions a {
-  padding: 0.65rem 1.1rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.55rem;
-  color: var(--ink);
-  font-size: 0.96rem;
-  font-weight: 600;
-  text-decoration: none;
+/* Keep the homepage action links consistent. */
+#content :is(.ds-actions a, .ds-action) {
+  display: block;
+  width: fit-content;
+  padding-block: 0.25rem;
+  border-bottom: 0;
+  border-radius: 0.2rem;
   background-image: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.2em;
+  transition: color 150ms, text-decoration-color 150ms;
 }
 
-#content .ds-actions .ds-primary { border-color: var(--accent); background: var(--accent); color: white; }
-.dark #content .ds-actions .ds-primary { color: #10281e; }
-#content .ds-actions a:hover { border-color: var(--accent); filter: brightness(0.95); }
+#content .ds-actions a { font-size: 0.9rem; }
+#content :is(.ds-actions a, .ds-action):is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
 #content:has(.ds-home) a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-
-.ds-preview {
-  border: 1px solid var(--rule);
-  border-radius: 1rem;
-  color: var(--ink);
-  --inset: clamp(1.25rem, 3vw, 2.25rem);
-}
-
-.ds-path {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  padding: 0.85rem var(--inset);
-  background: var(--paper);
-  border-radius: 1rem 1rem 0 0;
-  border-bottom: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-#content .ds-preview a { color: var(--accent); }
-
-.ds-feature {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: var(--inset);
-  gap: var(--inset);
-}
-
-#content .ds-feature h3 {
-  color: var(--ink);
-  font-size: 1.65rem;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin: 0;
-}
-
-#content .ds-feature p { margin: 0.75rem 0 1.25rem; }
-#content .ds-related {
-  border-left: 1px solid var(--rule);
-  padding-left: var(--inset);
-  margin: 0;
-}
-
-#content .ds-related span { display: block; font-weight: 600; color: var(--ink); }
-#content .ds-related a { display: block; width: fit-content; margin-top: 0.25rem; }
-#content .ds-related a + span { margin-top: 1rem; }
-
-@media (max-width: 760px) {
-  #content .ds-intro p { margin-top: 0.5rem; }
-  .ds-feature { grid-template-columns: 1fr; }
-  #content .ds-related {
-    border-left: none;
-    border-top: 1px solid var(--rule);
-    padding: var(--inset) 0 0;
-  }
-}
 
 /* Keep the two installer commands on separate lines on narrow screens. */
 @media (width < 30rem) {

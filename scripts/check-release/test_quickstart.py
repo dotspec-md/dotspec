@@ -12,6 +12,31 @@ import quickstart
 class QuickstartTest(unittest.TestCase):
     page = quickstart.PAGE.read_text(encoding="utf-8")
 
+    def test_agent_prompt(self):
+        site = quickstart.ROOT / "mintlify"
+        snippet = (site / "snippets/install-agent.mdx").read_text(encoding="utf-8")
+        description, prompt = re.search(r'<Prompt description="([^"]+)">(.+)</Prompt>', snippet).groups()
+        self.assertEqual(description, prompt.replace("`", ""))
+        self.assertIn(f"`{quickstart.AGENT_URL}`", prompt)
+        self.assertIn(f"]({quickstart.AGENT_URL})", snippet.split('<Visibility for="agents">')[1])
+        readme = (quickstart.ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertLess(readme.index(f"```text\n{prompt}\n```"), readme.index("https://dotspec.md/install.sh"))
+        for path in (site / "index.mdx", site / "get-started/install.mdx", quickstart.PAGE):
+            with self.subTest(page=path):
+                page = path.read_text(encoding="utf-8")
+                manual = "#manual-installation" if path.name == "index.mdx" else "<InstallAlpha />"
+                self.assertLess(page.index("<InstallAgent />"), page.index(manual))
+
+    def test_agent_guide(self):
+        site = quickstart.ROOT / "mintlify"
+        guide = (site / "install.mdx").read_text(encoding="utf-8")
+        installers = (site / "snippets/install-alpha.mdx").read_text(encoding="utf-8")
+        rendered = guide.replace("<InstallAlpha />", installers)
+        quickstart.check_agent_guide(rendered)
+        for missing in ("install.ps1", "install.sh", "dotspec --version"):
+            with self.subTest(missing=missing), self.assertRaises(ValueError):
+                quickstart.check_agent_guide(rendered.replace(missing, ""))
+
     def test_published_exercise(self):
         self.assertTrue(quickstart.release_tag(self.page).startswith("v"))
         with TemporaryDirectory() as temporary:

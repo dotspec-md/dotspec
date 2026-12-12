@@ -7,6 +7,9 @@ description: "Create a system, write a requirement and check the generated speci
 
 Start in an empty directory. This guide uses a hotel booking desk as an example. Substitute your system’s name, follow the paths printed by the CLI and choose a decision your system needs to make.
 
+<Steps titleSize="h2">
+<Step title="Create the system" id="create-the-system">
+
 ```sh
 dotspec init "Booking desk"
 ```
@@ -19,7 +22,8 @@ Open `specs/booking-desk.system.spec.md`. Keep the title and headings. Replace t
 | Purpose | Guests need to know whether a room will be waiting for them. |
 | Scope | The front desk confirms or declines requests for a room and night. The hotel takes payment at check-in. |
 
-## Add a requirement
+</Step>
+<Step title="Add a requirement" id="add-a-requirement">
 
 From the same directory, create a requirement.
 
@@ -59,7 +63,8 @@ Both guests need to know whether they have a room before they travel.
 
 Suppose the desk declines the second request but cancels the first booking in the process. The second guest saw the expected response. The reservation list tells you why the result still fails the criterion.
 
-## Read what you built
+</Step>
+<Step title="Read what you built" id="read-what-you-built">
 
 ```sh
 dotspec build
@@ -74,7 +79,8 @@ specification/requirements/prevent-a-second-reservation.requirement.spec-report.
 
 Open the system report and under **Requirements** choose **Prevent a second reservation**. A teammate can now read the expected response, the condition and the example together. **View source** takes them back to the file you edited.
 
-## Fix a stale report
+</Step>
+<Step title="Fix a stale report" id="fix-a-stale-report">
 
 In the requirement source, change the rationale to “A guest with a confirmation needs to be able to rely on it.” Save the file and run `dotspec check` before rebuilding. Among the findings you should see:
 
@@ -88,3 +94,6 @@ Run `dotspec build` and then `dotspec check`. The check should now report zero e
 [Repair a stale specification](</troubleshooting/spec-stale>) explains this finding.
 
 To see a requirement checked against a running application, follow [What survives a restart?](</examples/restart>). To write your own criterion, use [Write an assessable requirement](</specifications/requirements#write-a-requirement>).
+
+</Step>
+</Steps>

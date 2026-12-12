@@ -4,13 +4,36 @@ title: "Resolve check errors"
 
 {/* Generated from docs/cli-handbook/guides/resolve-errors.md by mise run generate. */}
 
-Start with the first actionable source finding. One invalid declaration can leave several other files without a target.
+Start with the first source error you can fix. One invalid declaration can leave several other files without a target. After fixing the source, run `dotspec build` and `dotspec check` from the project root.
 
-1. Confirm the selected project and whether the scan completed. Fix an incorrect path or unreadable directory first.
-2. Open the reported file at the location shown. Check the frontmatter, title and required sections against the [specification type](</guides/choose-a-specification-type>).
-3. Run `dotspec check` with the file’s path from your working directory. Once the file parses, investigate any remaining [reference errors](</guides/repair-links>).
-4. From the project root, run `dotspec build` and `dotspec check`. If only the published files were out of date, [review the regenerated report](</troubleshooting/spec-stale>).
+<AccordionGroup>
+<Accordion title="The scan stopped or found no files">
+
+Confirm the selected project and whether the scan completed. Check the path and fix any unreadable directory. From the directory containing `dotspec.yaml`, run `dotspec check` and [read the summary](</guides/check-specifications#read-the-summary>).
+
+</Accordion>
+<Accordion title="A specification has an invalid field or heading">
+
+Open the reported file at the location shown. Check the frontmatter, title and required sections against the [specification type](</guides/choose-a-specification-type>).
 
 For example, two **Statement** headings in a requirement can indicate that an edit left both versions of the decision in the file. Settle the wording before removing the duplicate.
 
-For advice, ask whether the suggested detail helps a reader make a decision. A check can succeed with advice still present. See [Diagnostics and output](</reference/inspection>) for finding fields and scope.
+Run `dotspec check` with the file’s path from your working directory to check the fix.
+
+</Accordion>
+<Accordion title="A reference has no target">
+
+Fix any errors in the target file first. If the reference still fails, [check the file path, heading or named source](</guides/repair-links>) in the editable specification.
+
+</Accordion>
+<Accordion title="The generated report is stale">
+
+If the sources are correct, [rebuild the report](</troubleshooting/spec-stale>) and review the generated diff. In CI, check the committed report before rebuilding so the check can detect stale output.
+
+</Accordion>
+<Accordion title="The check passed with advice">
+
+Ask whether the suggested detail helps a reader make a decision. A check can succeed with advice still present. See [Diagnostics and output](</reference/inspection>) for finding fields and scope.
+
+</Accordion>
+</AccordionGroup>

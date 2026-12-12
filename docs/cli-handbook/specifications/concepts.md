@@ -4,6 +4,46 @@ In the To-do example, finishing an errand and deleting it both take it off the o
 
 A **concept**, in Daniel Jackson’s sense, is a unit of behavior a person can understand through the purpose it serves. Task lets someone record work and establish whether it is finished. Follow-up serves a different purpose. It remembers whose reply is needed and when to check back. A checkbox gives someone a way to mark an entry complete. Understanding Task also lets them predict where the entry goes and what they can do with it later. [Jackson, “Concept criteria,” “Two sides of a coin” and “The criteria” (2023)](https://essenceofsoftware.com/tutorials/concept-basics/criteria/).
 
+## Worked example
+
+This excerpt from To-do shows why a task needs an identity. If a title identified the task, completing one of two errands called “Return the parcel” could complete the wrong one.
+
+```markdown task.concept.spec.md wrap
+---
+type: concept-spec
+specifications:
+  - name: Renaming an entry by identity
+    defines: concepts
+    source: rename.als#rename
+    verification:
+      - name: Check preservation of other titles
+        source: rename.als#OtherTitlesSurvive
+      - name: Run the bounded rename model
+        source: ../../tests/acceptance.py#check_alloy
+      - name: Rename one task through the forms
+        source: ../../tests/acceptance.py#verify_rename
+---
+# Task
+
+## Purpose
+
+Remember one piece of work and tell whether it still needs doing.
+
+## Operational principles
+
+I capture two tasks called “Return the parcel”. When I mail the first, I complete that task. The second is still unfinished. If I checked the wrong one, I reopen the same task and correct my mistake.
+
+## State
+
+Each task has a distinct identity, a title and a completion state. A new collection is empty.
+
+### Invariants
+
+Renaming, completing and reopening a task preserve its identity. Discarding a task ends that identity. No action on one task changes another with the same title.
+```
+
+[View complete source](../../../examples/todo/specs/concepts/task.concept.spec.md) · [View generated report](../../../examples/todo/specification/concepts/task.concept.spec-report.md)
+
 ## What must the concept remember?
 
 An **operational principle** tells a characteristic story in which using the concept delivers its benefit. Suppose I complete the library errand, then discover another book in my bag. Reopening the errand restores the same task. To support that story, Task must remember identity and completion. A second errand can have exactly the same title and remain untouched. [Task operational principle](../../../examples/todo/specs/concepts/task.concept.spec.md#operational-principles).
