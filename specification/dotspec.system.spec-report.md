@@ -246,6 +246,7 @@ People read generated Markdown in their repository or editor. A build pipeline c
 - [Show the parts and interactions of a system](<requirements/show-the-parts-and-interactions-of-a-system.requirement.spec-report.md>) — Distinguish what a system contains from what its parts communicate with and which contracts they depend on.
 - [Start an editable specification in the chosen format](<requirements/start-an-editable-specification-in-the-chosen-format.requirement.spec-report.md>) — Create a Markdown draft for that kind and report its path and installed authoring guide. …
 - [Surface unresolved decisions across the project](<requirements/surface-unresolved-decisions-across-the-project.requirement.spec-report.md>) — Direct readers from the root system’s section map to the project’s open questions. …
+- [Upgrade the installed CLI](<requirements/upgrade-the-installed-cli.requirement.spec-report.md>) — A contributor must be able to preview and apply a verified upgrade of the running standalone installation or learn how to update a copy installed another way.
 
 ### Linked
 

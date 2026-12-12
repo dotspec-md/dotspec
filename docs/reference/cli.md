@@ -858,3 +858,25 @@ dotspec sources tests/acceptance.py
 | `-h, --help` | `false` | help for sources |
 | `--json` | `false` | emit the result as JSON |
 
+## dotspec upgrade
+
+Update the standalone CLI or show how to update this installation
+
+```sh
+dotspec upgrade [flags]
+```
+
+Update the running standalone CLI and its embedded handbook to the release offered by the public installers. Preview the change with --dry-run. For other installations, follow the instructions for the original installation method. Project files and PATH stay unchanged.
+
+Learn more: dotspec docs operations
+
+```sh
+dotspec upgrade --dry-run
+```
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `--dry-run` | `false` | preview the upgrade or show installation guidance without writing files |
+| `-h, --help` | `false` | help for upgrade |
+| `--json` | `false` | emit the result as JSON |
+

@@ -36,3 +36,5 @@ The [commands and results](../../../specs/dotspec.system.spec.md#commands-and-re
 ## Implementation
 
 [Command setup](../cli.go) registers operations. [Working directory and workspace output](../workspace.go), [build output](../build.go) and [check output](../check.go) adapt requests and present results.
+
+[Upgrade the installed CLI](../../../specs/requirements/upgrade.requirement.spec.md) without opening a project. The [upgrade package](../../upgrade/upgrade.go) identifies the running installation and handles release selection, verification and replacement.

@@ -2,7 +2,7 @@
 # Fetch the binary from the release that published this installer.
 (
     set -eu
-    tag=v0.1.0-alpha.3
+    tag=v0.1.0-alpha.4
     case $(uname -s) in
         Darwin) platform=darwin ;;
         Linux) platform=linux ;;
@@ -29,11 +29,14 @@
         fi
     done
     expected=$(awk -v file="$archive" '$2 == file {print $1}' checksums.txt)
-    if command -v sha256sum >/dev/null; then
-        digest=$(sha256sum "$archive")
-    else
-        digest=$(shasum -a 256 "$archive")
-    fi
+    sha256() {
+        if command -v sha256sum >/dev/null; then
+            sha256sum "$1"
+        else
+            shasum -a 256 "$1"
+        fi
+    }
+    digest=$(sha256 "$archive")
     if [ "$expected" != "${digest%% *}" ]; then
         echo "Checksum mismatch for $archive" >&2
         exit 1
@@ -41,7 +44,10 @@
     tar -xzf "$archive" dotspec
     chmod 755 dotspec
     ./dotspec --version
+    digest=$(sha256 dotspec)
+    printf '%s\n' "${digest%% *}" > receipt
     mv -f dotspec "$bin/dotspec"
+    mv -f receipt "$bin/.dotspec.sha256"
 
     line='export PATH="$HOME/.dotspec/bin:$PATH"'
     user_shell=${SHELL:-sh}

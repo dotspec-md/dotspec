@@ -30,6 +30,7 @@ How effectively people can record a decision, find its source, understand what i
 - [Show the parts and interactions of a system](<../../requirements/show-the-parts-and-interactions-of-a-system.requirement.spec-report.md>)
 - [Start an editable specification in the chosen format](<../../requirements/start-an-editable-specification-in-the-chosen-format.requirement.spec-report.md>)
 - [Surface unresolved decisions across the project](<../../requirements/surface-unresolved-decisions-across-the-project.requirement.spec-report.md>)
+- [Upgrade the installed CLI](<../../requirements/upgrade-the-installed-cli.requirement.spec-report.md>)
 
 **Subattributes**
 

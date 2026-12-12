@@ -20,6 +20,7 @@ I have an example of two people asking for one room. I need to decide whether to
 - [Document a product decision](<../use-cases/document-decision.use-case.spec-report.md>).
 - [Resolve specification problems](<../use-cases/resolve-findings.use-case.spec-report.md>).
 - [Find authoring guidance in the installed CLI](<../requirements/find-authoring-guidance-in-the-installed-cli.requirement.spec-report.md>).
+- [Upgrade the installed CLI](<../requirements/upgrade-the-installed-cli.requirement.spec-report.md>).
 - [Open a worked requirement on first run](<../requirements/open-a-worked-requirement-on-first-run.requirement.spec-report.md>).
 
 ## Supports

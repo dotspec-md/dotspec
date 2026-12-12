@@ -73,6 +73,8 @@ The [commands and results](<../../interfaces/commands-and-results.interface.spec
 
 [Command setup](<../../../internal/cli/cli.go>) registers operations. [Working directory and workspace output](<../../../internal/cli/workspace.go>), [build output](<../../../internal/cli/build.go>) and [check output](<../../../internal/cli/check.go>) adapt requests and present results.
 
+[Upgrade the installed CLI](<../../requirements/upgrade-the-installed-cli.requirement.spec-report.md>) without opening a project. The [upgrade package](<../../../internal/upgrade/upgrade.go>) identifies the running installation and handles release selection, verification and replacement.
+
 ---
 
 [View source](<../../../internal/cli/specs/command-line.component.spec.md#command-line>)

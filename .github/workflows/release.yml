@@ -211,6 +211,15 @@ jobs:
         with:
           name: packages
           path: ${{ runner.temp }}/packages
+      - name: Sign the verified checksums for standalone upgrades
+        env:
+          SIGNING_KEY: ${{ secrets.DOTSPEC_RELEASE_SIGNING_KEY }}
+        run: |
+          public=$(printf '%s\n' "$SIGNING_KEY" | openssl pkey -pubout -outform DER | tail -c 32 | base64)
+          test "$public" = "$(cat internal/upgrade/signing-key.txt)"
+          cd "$RUNNER_TEMP/packages"
+          openssl pkeyutl -sign -rawin -inkey <(printf '%s\n' "$SIGNING_KEY") -in checksums.txt -out checksums.txt.sig
+          printf '%s\n' "$TAG" > version.txt
       - name: Tag the tested commit and publish the verified assets
         run: |
           marker="Release $TAG from Actions run $GITHUB_RUN_ID (main CI ${{ needs.source.outputs.ci_run }})"

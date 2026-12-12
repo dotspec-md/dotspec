@@ -1,7 +1,7 @@
 # Run in Windows PowerShell or PowerShell 7.
 & {
     $ErrorActionPreference = 'Stop'
-    $tag = 'v0.1.0-alpha.3'
+    $tag = 'v0.1.0-alpha.4'
     $cpu = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
     $arch = switch ($cpu) {
         'AMD64' { 'amd64' }
@@ -35,9 +35,12 @@
         } finally { $bundle.Dispose() }
         & $exe --version
         if ($LASTEXITCODE -ne 0) { throw "Cannot run $exe" }
+        $receipt = Join-Path $stage 'receipt'
+        [IO.File]::WriteAllText($receipt, (Get-FileHash $exe -Algorithm SHA256).Hash)
         $dest = Join-Path $bin 'dotspec.exe'
         if (Test-Path -LiteralPath $dest) { [IO.File]::Replace($exe, $dest, (Join-Path $stage 'previous.exe')) }
         else { [IO.File]::Move($exe, $dest) }
+        Move-Item -LiteralPath $receipt -Destination (Join-Path $bin '.dotspec.sha256') -Force
         $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
         if ($bin -notin ($userPath -split ';')) {
             [Environment]::SetEnvironmentVariable('Path', "$bin;$userPath", 'User')

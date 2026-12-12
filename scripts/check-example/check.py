@@ -68,7 +68,7 @@ class CLI:
         def walk(command):
             help_text = run([self.binary, *command.split(), "--help"])
             # Root help lists its commands under group titles; groups list theirs as available commands.
-            sections = re.findall(r"^(?:Available Commands|Author|Inspect|Publish|Help):\n((?:  .+\n)+)", help_text, re.M)
+            sections = re.findall(r"^(?:Available Commands|Author|Inspect|Publish|Install|Help):\n((?:  .+\n)+)", help_text, re.M)
             yield command
             for section in sections:
                 for child in re.findall(r"^  (\S+)", section, re.M):
@@ -825,19 +825,21 @@ def main():
         events = run(["go", "test", "-json", "-count=1", "./internal/integration", "-run", "^TestCLI$/^help$"])
         assert any(e.get("Test") == "TestCLI/help" and e["Action"] == "pass"
                    for e in map(json.loads, events.splitlines())), "help.txtar did not run"
-        tooling = {"completion bash", "completion zsh", "completion fish", "completion powershell"}
+        tooling = dict.fromkeys(("completion bash", "completion zsh", "completion fish", "completion powershell"), "help.txtar")
+        # The upgrade preview runs in TestDeclaredCommandExamples, outside the example project.
+        tooling["upgrade"] = "TestDeclaredCommandExamples"
         public = cli.public_commands()
         groups = {"new", "list", "snapshot", "completion"}
         for group in groups | {""}:
             # Root help groups its commands by title.
             assert ("Author:" if not group else "Available Commands:") in cli("help", *group.split())
-        missing = public - cli.exercised - groups - tooling - {""}
+        missing = public - cli.exercised - groups - tooling.keys() - {""}
         assert not missing, f"public commands need coverage: {sorted(missing)}"
         inventory = [sys.executable, "-I", Path(__file__).with_name("inventory.py"), binary, tmp / "author.json"]
         print(run(inventory + (["--details"] if args.inventory else [])).strip())
         if args.inventory:
             for cmd in sorted(public):
-                via = "help.txtar" if cmd in tooling else "group help" if cmd in groups or not cmd else "example-check"
+                via = tooling.get(cmd, "group help" if cmd in groups or not cmd else "example-check")
                 print(f"dotspec {cmd:<28} {via}")
         print(f"{len(public)} public command paths accounted for.")
 

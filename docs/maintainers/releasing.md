@@ -43,6 +43,22 @@ The snapshot task checks each archive for the public handbook, worked specificat
 
 Use **Re-run failed jobs** on the original release run to retry a failed runner, upload, or npm publication. The run retains the selected main CI manifest and completed package artifact across attempts. A full rerun also restores these artifacts. If the source selection never completed or its artifact expired, start a fresh dispatch and check its selection. Use a new version for changes to published assets. [Release workflow](../../.github/workflows/release.yml)
 
+## Standalone upgrades
+
+The publish job checks that the Ed25519 signing key in the GitHub Actions secret
+`DOTSPEC_RELEASE_SIGNING_KEY` matches the base64 public key in
+`internal/upgrade/signing-key.txt`. It signs the exact bytes of `checksums.txt`
+and uploads the detached `checksums.txt.sig` and the selected tag in `version.txt`
+before publishing the immutable release. Keep the key available for every
+upgrade from a previously published CLI. Before rotating keys, ship support
+for the next verification key while the current signer is still available.
+
+The [upgrade command](../../internal/cli/upgrade.go) follows the public installer
+promotion. To exercise it, install the preceding standalone release in a separate
+user environment. Run `dotspec upgrade --dry-run --json`, then `dotspec upgrade`
+and `dotspec --version`. Check the executable path and the promoted version.
+Repeat the upgrade to confirm the installation is current.
+
 ## Distribution channels
 
 The Homebrew tap polls published releases every six hours. Run

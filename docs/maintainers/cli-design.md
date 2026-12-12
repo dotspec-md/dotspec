@@ -28,7 +28,7 @@ first, then `entries` with `kind`, `slug`, `name`, absolute `path` and nullable
 `system`. `check`, `sources` and `snapshot export` act on files rather than kinds,
 so they take a path.
 Root help groups the commands as Author (`init`, `new`), Inspect (`check`, `list`,
-`sources`), Publish (`build`, `snapshot`) and Help (`docs`, `help`, `completion`).
+`sources`), Publish (`build`, `snapshot`), Install (`upgrade`) and Help (`docs`, `help`, `completion`).
 A command ships only when a use case, requirement or concept in `specs/` governs it.
 Project-wide `check` and `sources` are direct operations over the enclosing project.
 The project lifecycle sits at the root too: `init` starts a project in the working

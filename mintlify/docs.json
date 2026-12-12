@@ -284,7 +284,8 @@
                 ],
                 "root": "cli/snapshot"
               },
-              "cli/sources"
+              "cli/sources",
+              "cli/upgrade"
             ],
             "root": "cli/overview"
           },

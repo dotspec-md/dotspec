@@ -11,6 +11,7 @@ if (!os || !arch) {
 const exe = process.platform === "win32" ? "dotspec.exe" : "dotspec";
 const result = spawnSync(join(__dirname, "native", os + "-" + arch, exe), process.argv.slice(2), {
   stdio: "inherit",
+  env: { ...process.env, DOTSPEC_NPM: "1" },
 });
 if (result.error) {
   console.error(result.error.message);

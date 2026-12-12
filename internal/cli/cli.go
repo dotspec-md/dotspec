@@ -215,6 +215,7 @@ func NewRoot() *cobra.Command {
 		{"Author:", []*cobra.Command{newInitCommand(), newNewCommand()}},
 		{"Inspect:", []*cobra.Command{newCheckCommand(), newListCommand(), newSourcesCommand()}},
 		{"Publish:", []*cobra.Command{newBuildCommand(), newSnapshotCommand()}},
+		{"Install:", []*cobra.Command{newUpgradeCommand()}},
 		{"Help:", []*cobra.Command{newDocsCommand(), newCompletionCommand()}},
 	} {
 		root.AddGroup(&cobra.Group{ID: g.id, Title: g.id})
