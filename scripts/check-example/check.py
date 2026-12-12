@@ -180,7 +180,7 @@ def check_project(cli, project, tmp):
                                       for name in ("task", "task-list", "day-plan", "follow-up", "deadline")}
     assert one("QualityModel", slug="personal-data")["quality_attributes"]
     for report, marker in REPORTS:
-        page = project / "specification/systems/personal-task-list" / report
+        page = project / "specification" / report
         assert marker in page.read_text(encoding="utf-8"), f"missing {marker} in {report}"
 
 
@@ -215,7 +215,7 @@ def spec_journey(cli, tmp):
     cli("build", cwd=project)
     assert entry.read_bytes() == original
     root = follow(entry, "system specification")
-    assert root == project / "specification/systems/personal-task-list/personal-task-list.system.spec-report.md"
+    assert root == project / "specification/personal-task-list.system.spec-report.md"
     assert len(markdown_links(entry)) == 1
     assert not list(project.rglob("SPEC.md"))
     assert all(target != entry for page in (project / "specification").rglob("*.md")
@@ -255,7 +255,7 @@ def spec_journey(cli, tmp):
     ]:
         section = overview.split(f"\n## {category}\n", 1)[1].split("\n## ", 1)[0]
         ordinary, linked = section.split("\n### Linked\n")
-        assert title not in ordinary and f"- [{title}](<../../../specs/{filename}>)" in linked.splitlines()
+        assert title not in ordinary and f"- [{title}](<../specs/{filename}>)" in linked.splitlines()
         assert all(line.startswith("- [") for line in linked.strip().splitlines())
         governing_source = project / ("specs/requirements/restart.requirement.spec.md" if category == "Use cases" else "specs/personal-task-list.system.spec.md")
         assert follow(governing_source, label) == follow(root, title) == project / "specs" / filename
@@ -408,7 +408,7 @@ def spec_journey(cli, tmp):
         anchor = re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
         assert (source.resolve(), anchor) in claims, source
     component = follow(root, "Task application")
-    assert component == project / "specification/systems/personal-task-list/components/task-application/task-application.component.spec-report.md"
+    assert component == project / "specification/components/task-application/task-application.component.spec-report.md"
     component_requirements = follow(component, "Requirements")
     acknowledgement = follow(component_requirements, "Acknowledge after commit")
     assert follow(acknowledgement, "Requirements") == component_requirements
@@ -441,8 +441,8 @@ def spec_journey(cli, tmp):
     for page in (root, promise):
         assert any(target == qualities and not fragment
                    for _, target, fragment, _ in markdown_links(page))
-    assert qualities == project / "specification/systems/personal-task-list/quality/durability/durability.quality-attribute.spec-report.md"
-    assert promise == project / "specification/systems/personal-task-list/requirements/preserve-tasks-across-restart.requirement.spec-report.md"
+    assert qualities == project / "specification/quality/durability/durability.quality-attribute.spec-report.md"
+    assert promise == project / "specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md"
     for attribute, title in (("Accessibility", "Identify and change a task by keyboard"),
                              ("Usability", "Recognize today’s commitments"),
                              ("User error protection", "Review the current task after a stale action"),
@@ -457,7 +457,7 @@ def spec_journey(cli, tmp):
     assert follow(qualities, "Preserve tasks across restart") == promise
     definitions = follow(qualities, "Source definition")
     assert follow(follow(root, "Quality models"), "Personal data quality") == definitions
-    assert definitions == project / "specification/systems/personal-task-list/quality-models/personal-data-quality.quality-model-report.md"
+    assert definitions == project / "specification/quality-models/personal-data-quality.quality-model-report.md"
     assert claims[project / "specs/quality-models/personal-data.quality-model.md", "personal-data-quality"] == definitions
     assert any(label == "The list cannot record the decision" and target == use_case and fragment == "the-list-cannot-record-the-decision"
                for label, target, fragment, _ in markdown_links(use_case))

@@ -38,7 +38,7 @@ func TestBookingReview(t *testing.T) {
 		}
 	}
 	const req = "specs/requirements/avoid-double-booking.requirement.spec.md"
-	const page = "specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md"
+	const page = "specification/requirements/prevent-a-second-reservation.requirement.spec-report.md"
 	const before = "The first guest has received confirmation before the second request arrives."
 	run("init", "Booking desk")
 	run("new", "requirement", "avoid-double-booking")
@@ -46,9 +46,9 @@ func TestBookingReview(t *testing.T) {
 		writeFixture(t, file, run("docs", "examples/booking-desk/"+file))
 	}
 	run("build")
-	require(read("specification/systems/booking-desk/booking-desk.system.spec-report.md"), "[Prevent a second reservation](<"+strings.TrimPrefix(page, "specification/systems/booking-desk/")+">)")
+	require(read("specification/booking-desk.system.spec-report.md"), "[Prevent a second reservation](<"+strings.TrimPrefix(page, "specification/")+">)")
 	original := read(page)
-	require(original, before, "must decline a second request", "contains exactly the original reservation", "[View source](<../../../../"+req+"#prevent-a-second-reservation>)")
+	require(original, before, "must decline a second request", "contains exactly the original reservation", "[View source](<../../"+req+"#prevent-a-second-reservation>)")
 	writeFixture(t, page, strings.Replace(original, before, "Both requests arrive together.", 1))
 	if code, _, _ := invoke("check"); code != 1 {
 		t.Fatal("an altered condition in the published requirement escaped inspection")
@@ -112,7 +112,7 @@ func TestBookingReview(t *testing.T) {
 			t.Fatal(text)
 		}
 		for _, result := range results {
-			require(text, "Matching observation · "+result.Outcome+" · replacement · confirmed first · [Observation](<../../../../"+result.Observation+">) · specification v2")
+			require(text, "Matching observation · "+result.Outcome+" · replacement · confirmed first · [Observation](<../../"+result.Observation+">) · specification v2")
 		}
 		results[0], results[2] = results[2], results[0]
 	}

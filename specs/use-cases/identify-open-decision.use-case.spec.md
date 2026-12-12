@@ -60,7 +60,7 @@ At step 2, a newer report contains the decision. The clerk [reviews the revised 
 
 ## Sequence
 
-Representative. The clerk can reach the question through the affected subject or through the project index.
+Representative. The clerk can reach the question through the affected subject or through the project’s open questions.
 
 ## Supports
 

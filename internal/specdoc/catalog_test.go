@@ -34,9 +34,9 @@ func TestNativeSpecificationCategories(t *testing.T) {
 	}
 	categories := catalog.Enums["SpecificationCategory"]
 	owners := []struct{ kind, name, file, body, report string }{
-		{"system", "Project", "specs/project.system.spec.md", "## Purpose\n\nTrack orders.", "specification/systems/project/project.system.spec-report.md"},
-		{"component", "Service", "app/specs/service.component.spec.md", "## Part of\n\n[Project](../../specs/project.system.spec.md).\n\n## Contracts\n\nThe service receives orders.", "specification/systems/project/components/service/service.component.spec-report.md"},
-		{"feature", "Orders", "app/specs/features/orders.feature.spec.md", "## Purpose\n\nRecord an order.", "specification/systems/project/components/service/features/orders.feature.spec-report.md"},
+		{"system", "Project", "specs/project.system.spec.md", "## Purpose\n\nTrack orders.", "specification/project.system.spec-report.md"},
+		{"component", "Service", "app/specs/service.component.spec.md", "## Part of\n\n[Project](../../specs/project.system.spec.md).\n\n## Contracts\n\nThe service receives orders.", "specification/components/service/service.component.spec-report.md"},
+		{"feature", "Orders", "app/specs/features/orders.feature.spec.md", "## Purpose\n\nRecord an order.", "specification/components/service/features/orders.feature.spec-report.md"},
 	}
 	for _, owner := range owners {
 		var source strings.Builder

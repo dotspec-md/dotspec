@@ -22,6 +22,12 @@ type Scope struct {
 	Discovery string            `json:"discovery"`
 }
 
+// AtProjectRoot distinguishes an inventory of the declared project from
+// a subtree or a scan without a manifest. Completeness is reported separately.
+func (s Scope) AtProjectRoot() bool {
+	return s.Project != nil && s.Path == s.Project.Root
+}
+
 type Summary struct {
 	FilesDiscovered     int `json:"files_discovered"`
 	FilesChecked        int `json:"files_checked"`
@@ -67,21 +73,13 @@ func (r Report) ExitCode() int {
 	return 0
 }
 
-// Project uses the same discovery policy as list: Git's ignore rules when in a
-// repository, no ignore rules otherwise, and no symlinks or nested repositories.
-// A malformed file blocks only its dependent checks, not the rest of the scan.
-func Project(path string, types ...Type) Report {
-	return project(path, nil, types...)
-}
-
-// The optional inventory collects files during the same scan used by check.
-func project(path string, inventory *Inventory, types ...Type) Report {
+// Use the same discovery policy as list. A malformed file blocks only
+// its dependent checks, leaving the rest of the inventory available.
+func (inventory *Inventory) inspect(path string, types []Type) Report {
 	r := newReport(path, "unavailable", types)
-	if inventory != nil {
-		r.files = make(map[string]*SourceFile)
-		r.contexts = make(map[string]ContextResult)
-		inventory.Sources = r.sources
-	}
+	r.files = make(map[string]*SourceFile)
+	r.contexts = make(map[string]ContextResult)
+	inventory.Sources = r.sources
 	match := func(name string) bool { return MatchType(name, types) != nil }
 	dir, err := specfile.Directory(path)
 	if err != nil {
@@ -101,11 +99,9 @@ func project(path string, inventory *Inventory, types ...Type) Report {
 		r.Scope.Discovery = "git"
 	}
 	paths, err := specfile.Discover(dir, match)
-	if inventory != nil {
-		inventory.Selected = paths
-		inventory.Repository = root
-		inventory.DiscoveryComplete = err == nil
-	}
+	inventory.Selected = paths
+	inventory.Repository = root
+	inventory.DiscoveryComplete = err == nil
 	if err != nil {
 		r.record(err, "scan.discovery", dir)
 	}
@@ -140,7 +136,7 @@ func project(path string, inventory *Inventory, types ...Type) Report {
 var specificationFormats = []string{".qnt", ".als", ".tla", ".feature"}
 
 func (r *Report) inspectUnlistedSources(dir string, sources []string, types []Type) {
-	if r.Scope.Project == nil || filepath.Clean(dir) != filepath.Clean(r.Scope.Project.Root) {
+	if !r.Scope.AtProjectRoot() {
 		return
 	}
 	listed := map[string]bool{}

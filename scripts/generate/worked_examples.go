@@ -12,17 +12,17 @@ import (
 // Each report identifies its editable source. For a longer file, end the
 // excerpt just before the named section, keeping the frontmatter intact.
 var workedExamples = map[string]struct{ report, before string }{
-	"system":            {"booking-desk/specification/systems/booking-desk/booking-desk.system.spec-report.md", ""},
-	"domain":            {"todo/specification/systems/personal-task-list/domains/daily-planning.domain.spec-report.md", ""},
-	"job":               {"todo/specification/systems/personal-task-list/jobs/decide-what-i-can-get-done-today.job.spec-report.md", "Steps"},
-	"rule":              {"todo/specification/systems/personal-task-list/rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.spec-report.md", "Rationale"},
-	"feature":           {"todo/specification/systems/personal-task-list/features/task-search.feature.spec-report.md", ""},
-	"use-case":          {"todo/specification/systems/personal-task-list/use-cases/find-a-task-i-filed-earlier.use-case.spec-report.md", "Extensions"},
-	"requirement":       {"booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md", ""},
-	"quality-attribute": {"todo/specification/systems/personal-task-list/quality/durability/durability.quality-attribute.spec-report.md", ""},
-	"quality-model":     {"todo/specification/systems/personal-task-list/quality-models/personal-data-quality.quality-model-report.md", ""},
-	"concept":           {"todo/specification/systems/personal-task-list/concepts/task.concept.spec-report.md", "Actions"},
-	"component":         {"todo/specification/systems/personal-task-list/components/task-application/task-application.component.spec-report.md", "Interacts with"},
+	"system":            {"booking-desk/specification/booking-desk.system.spec-report.md", ""},
+	"domain":            {"todo/specification/domains/daily-planning.domain.spec-report.md", ""},
+	"job":               {"todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md", "Steps"},
+	"rule":              {"todo/specification/rules/check-for-a-reply-from-the-chosen-follow-up-day-onward.rule.spec-report.md", "Rationale"},
+	"feature":           {"todo/specification/features/task-search.feature.spec-report.md", ""},
+	"use-case":          {"todo/specification/use-cases/find-a-task-i-filed-earlier.use-case.spec-report.md", "Extensions"},
+	"requirement":       {"booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md", ""},
+	"quality-attribute": {"todo/specification/quality/durability/durability.quality-attribute.spec-report.md", ""},
+	"quality-model":     {"todo/specification/quality-models/personal-data-quality.quality-model-report.md", ""},
+	"concept":           {"todo/specification/concepts/task.concept.spec-report.md", "Actions"},
+	"component":         {"todo/specification/components/task-application/task-application.component.spec-report.md", "Interacts with"},
 }
 
 type workedExample struct {

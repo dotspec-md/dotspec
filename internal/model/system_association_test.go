@@ -63,7 +63,7 @@ func TestSpecificationSystemSelectionIsConsistent(t *testing.T) {
 			t.Fatal(owner)
 		}
 	}
-	report := check.Sources(root, speckinds.All()...)
+	report := check.InspectSources(root, speckinds.All()...).SourceReport()
 	for _, d := range report.Diagnostics {
 		if strings.Contains(d.Rule, "undefined-attribute") || d.Severity == "error" {
 			t.Fatal(d)
@@ -77,7 +77,7 @@ func TestSpecificationSystemSelectionIsConsistent(t *testing.T) {
 	r := designRecord(t, s, "Requirement", "Explicit")
 	selected := designRecord(t, s, "System", "Explicit selection")
 	local := designRecord(t, s, "System", "Directory default")
-	if r["specification_system"] != selected["id"] || r["specification_owner"] != local["id"] || r["specification_system_origin"] != "explicit" {
+	if r["specification_system"] != selected["id"] || r["specification_owner"] != local["id"] || r["specification_system_content"] == nil {
 		t.Fatal(r)
 	}
 	if len(Strings(r["quality_attributes"])) != 1 || Strings(r["applies_to"])[0] != local["id"] {
@@ -88,7 +88,12 @@ func TestSpecificationSystemSelectionIsConsistent(t *testing.T) {
 		t.Fatal(r)
 	}
 	forged := cloneSnapshot(t, s)
-	designRecord(t, forged, "Requirement", "Explicit")["specification_system"] = local["id"]
+	saved := designRecord(t, forged, "Requirement", "Explicit")
+	replayed, ok := NewSpecification(forged).Subject(String(saved, "id"))
+	if !ok || saved["directory_system"] != nil || replayed.System != selected["id"] || replayed.Owner != local["id"] {
+		t.Fatal("explicit selection lost across export", saved, replayed)
+	}
+	saved["specification_system"] = local["id"]
 	requireFinding(t, forged, "shape.invalid")
 }
 
@@ -128,7 +133,7 @@ func TestExplicitSelectionDoesNotRequireUnselectedDirectoryDefault(t *testing.T)
 		t.Fatal(result.Snapshot.Diagnostics)
 	}
 	r := designRecord(t, result.Snapshot, "Requirement", "Selected client")
-	if r["specification_system_origin"] != "explicit" || len(Strings(r["quality_attributes"])) != 1 {
+	if r["specification_system_content"] == nil || len(Strings(r["quality_attributes"])) != 1 {
 		t.Fatal(r)
 	}
 	for _, source := range result.Snapshot.Sources {
@@ -188,5 +193,31 @@ func TestExplicitSystemPreservesLocalComponentOwnership(t *testing.T) {
 	req := designRecord(t, s, "Requirement", "Dispatch")
 	if req["specification_owner"] != designRecord(t, s, "Component", "Intake")["id"] || req["specification_system"] != designRecord(t, s, "System", "Explicit selection")["id"] || len(Strings(req["quality_attributes"])) != 1 || len(Strings(req["applies_to"])) != 0 {
 		t.Fatal(req)
+	}
+}
+
+func TestReferencedRequirementRespectsComponentBoundary(t *testing.T) {
+	root := associationFixture(t)
+	conformanceWrite(t, root, "dotspec.yaml", "name: services\n")
+	conformanceWrite(t, root, "adapter/specs/intake.component.spec.md", "---\ntype: component-spec\n---\n# Intake\n## Part of\n[Selected](../../remote/specs/explicit-selection.system.spec.md)\n")
+	conformanceWrite(t, root, "adapter/specs/requirements/dispatch.requirement.spec.md", "---\ntype: requirement-spec\nquality_attributes: [selected]\n---\n# Dispatch\n## Statement\nDispatch each job once.\n")
+	consumer := filepath.Join(root, "consumer")
+	const path = "specs/requirements/receive.requirement.spec.md"
+	const receive = "---\ntype: requirement-spec\n---\n# Receive\n## Statement\n[Dispatch](../../../adapter/specs/requirements/dispatch.requirement.spec.md) each job.\n"
+	conformanceWrite(t, consumer, path, receive)
+	partial := conformanceExport(t, consumer).Snapshot
+	req := designRecord(t, partial, "Requirement", "Dispatch")
+	if req["specification_system"] != nil || len(partial.LabelOccurrences) != 1 || Object(partial.LabelOccurrences[0]["resolution"])["status"] != "not_attempted" {
+		t.Fatal("classification skipped an uninspected component", req, partial.LabelOccurrences)
+	}
+
+	conformanceWrite(t, consumer, path, receive+"[Intake](../../../adapter/specs/intake.component.spec.md) belongs to [Selected](../../../remote/specs/explicit-selection.system.spec.md).\n")
+	result := conformanceExport(t, consumer)
+	for _, s := range []*Snapshot{result.Snapshot, cloneSnapshot(t, result.Snapshot)} {
+		g := NewSpecification(s)
+		dispatch, _ := g.Subject(String(designRecord(t, s, "Requirement", "Dispatch"), "id"))
+		if result.ExitCode != 0 || dispatch.Selected || dispatch.Owner != designRecord(t, s, "Component", "Intake")["id"] || dispatch.System != designRecord(t, s, "System", "Explicit selection")["id"] || Object(s.LabelOccurrences[0]["resolution"])["status"] != "resolved" {
+			t.Fatal(dispatch, s.Diagnostics, s.LabelOccurrences)
+		}
 	}
 }

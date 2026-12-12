@@ -33,7 +33,7 @@ I can check which parcel still needs mailing even when I forget where I filed th
 [Fewer forgotten tasks](../jobs/remember-for-later.job.spec.md#fewer-forgotten-tasks) and [Less reconstruction](../jobs/pick-up-work.job.spec.md#less-reconstruction).
 ```
 
-[View complete source](../../../examples/todo/specs/features/find.feature.spec.md) · [View generated report](../../../examples/todo/specification/systems/personal-task-list/features/task-search.feature.spec-report.md)
+[View complete source](../../../examples/todo/specs/features/find.feature.spec.md) · [View generated report](../../../examples/todo/specification/features/task-search.feature.spec-report.md)
 
 ## Define a feature
 
@@ -72,7 +72,7 @@ Consider splitting a feature when each part is valuable on its own. **Quick capt
 
 ### Review the feature list
 
-Run `dotspec build` and `dotspec check` from the project root. Open **Features** in the [system report](../../../examples/todo/specification/systems/personal-task-list/personal-task-list.system.spec-report.md#features).
+Run `dotspec build` and `dotspec check` from the project root. Open **Features** in the [system report](../../../examples/todo/specification/personal-task-list.system.spec-report.md#features).
 
 1. Read just the titles. Can a stakeholder pick where to look for each capability?
 2. Compare neighboring entries. If two names seem interchangeable, explain which behavior belongs to each. If one covers most of the list, narrow it or reconsider the grouping.

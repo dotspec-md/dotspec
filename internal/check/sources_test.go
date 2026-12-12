@@ -17,7 +17,7 @@ import (
 )
 
 func sourceReport(dir string) check.SourceReport {
-	return check.Sources(dir, system.CheckType(), job.CheckType(), usecase.CheckType(), concept.CheckType(), requirement.CheckType())
+	return check.InspectSources(dir, system.CheckType(), job.CheckType(), usecase.CheckType(), concept.CheckType(), requirement.CheckType()).SourceReport()
 }
 
 func sourceMap(r check.SourceReport) map[string]check.SourceFile {

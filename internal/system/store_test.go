@@ -7,6 +7,8 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
 func writeFile(t *testing.T, path, contents string) {
@@ -68,7 +70,7 @@ func TestInitNeverOverwrites(t *testing.T) {
 	}
 }
 
-func TestShowResolvesNearestSystemAndParent(t *testing.T) {
+func TestGoverningSystemUsesNearestDeclaration(t *testing.T) {
 	isolatedGit(t)
 	dir := t.TempDir()
 	git(t, dir, "init", "-q")
@@ -79,23 +81,23 @@ func TestShowResolvesNearestSystemAndParent(t *testing.T) {
 	if err := os.MkdirAll(tokens, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	spec, parent, err := Show(tokens)
-	if err != nil || spec.Name != "Parser" || parent.Name != "Root" {
-		t.Fatalf("show: spec=%+v parent=%+v err=%v", spec, parent, err)
+	spec, err := Governing(tokens)
+	if err != nil || spec.Name != "Parser" {
+		t.Fatalf("show: spec=%+v err=%v", spec, err)
 	}
 	// macOS temporary directories can have symlinked ancestors.
 	wantParser, _ := filepath.EvalSymlinks(parserPath)
 	wantRoot, _ := filepath.EvalSymlinks(rootPath)
-	if spec.Path != wantParser || parent.Path != wantRoot {
-		t.Fatalf("wrong sources: %s, %s", spec.Path, parent.Path)
+	if spec.Path != wantParser {
+		t.Fatalf("wrong source: %s", spec.Path)
 	}
-	spec, parent, err = Show(dir)
-	if err != nil || spec.Name != "Root" || parent != nil {
-		t.Fatalf("root show: spec=%+v parent=%+v err=%v", spec, parent, err)
+	spec, err = Governing(dir)
+	if err != nil || spec.Name != "Root" || spec.Path != wantRoot {
+		t.Fatalf("root show: spec=%+v err=%v", spec, err)
 	}
 }
 
-func TestShowHonorsRepositoryAndWorktreeBoundaries(t *testing.T) {
+func TestGoverningSystemHonorsRepositoryAndWorktreeBoundaries(t *testing.T) {
 	isolatedGit(t)
 	outer := t.TempDir()
 	writeSpec(t, outer, "Outside")
@@ -108,63 +110,47 @@ func TestShowHonorsRepositoryAndWorktreeBoundaries(t *testing.T) {
 	worktree := filepath.Join(outer, "worktree")
 	git(t, repo, "worktree", "add", "--detach", worktree)
 	for _, dir := range []string{repo, worktree} {
-		if _, _, err := Show(dir); err == nil || !strings.Contains(err.Error(), "no system spec") {
+		if _, err := Governing(dir); err == nil || !strings.Contains(err.Error(), "no system spec") {
 			t.Fatalf("lookup must stop at %s: %v", dir, err)
 		}
 		writeSpec(t, dir, "Inside")
-		if spec, parent, err := Show(dir); err != nil || spec.Name != "Inside" || parent != nil {
-			t.Fatalf("boundary show: spec=%+v parent=%+v err=%v", spec, parent, err)
+		if spec, err := Governing(dir); err != nil || spec.Name != "Inside" {
+			t.Fatalf("boundary show: spec=%+v err=%v", spec, err)
 		}
 	}
 }
 
-func TestShowReportsMalformedAncestor(t *testing.T) {
+func TestGoverningSystemStopsAtNearestDeclaration(t *testing.T) {
 	dir := t.TempDir()
 	writeFile(t, filepath.Join(dir, "specs", "sample.system.spec.md"), "not a spec")
 	child := filepath.Join(dir, "child")
 	writeSpec(t, child, "Child")
-	if _, _, err := Show(child); err == nil || !strings.Contains(err.Error(), "sample.system.spec.md") {
-		t.Fatalf("expected source-specific parent error, got %v", err)
+	if target, err := Governing(child); err != nil || target.Name != "Child" {
+		t.Fatal(target, err)
+	}
+	writeFile(t, filepath.Join(dir, "sibling/specs/store.component.spec.md"), "---\ntype: component-spec\n---\n# Store\n## Part of\n[Child](../../child/specs/child.system.spec.md)\n")
+	if target, err := Governing(filepath.Join(dir, "sibling")); err != nil || target.Name != "Child" {
+		t.Fatal(target, err)
 	}
 }
 
-func treeNames(nodes []*Node) []string {
-	var names []string
-	var visit func([]*Node, string)
-	visit = func(nodes []*Node, prefix string) {
-		for _, node := range nodes {
-			names = append(names, prefix+node.System.Name)
-			visit(node.Children, prefix+"  ")
+func discoveredSystems(dir string) ([]string, error) {
+	dir, err := specfile.Directory(dir)
+	if err != nil {
+		return nil, err
+	}
+	files, err := specfile.Discover(dir, Layout.Match)
+	for i, path := range files {
+		name, err := filepath.Rel(dir, path)
+		if err != nil {
+			return nil, err
 		}
+		files[i] = filepath.ToSlash(name)
 	}
-	visit(nodes, "")
-	return names
+	return files, err
 }
 
-func TestListHierarchyAndSubtree(t *testing.T) {
-	dir := t.TempDir()
-	writeSpec(t, dir, "Root")
-	writeSpec(t, filepath.Join(dir, "a"), "A")
-	writeSpec(t, filepath.Join(dir, "a", "gap", "child"), "Child")
-	writeSpec(t, filepath.Join(dir, "b"), "B")
-	// Unrelated types must not be interpreted as systems.
-	writeFile(t, filepath.Join(dir, "work.job.spec.md"), "not a system")
-	for _, tt := range []struct {
-		path string
-		want []string
-	}{
-		{dir, []string{"Root", "  A", "    Child", "  B"}},
-		{filepath.Join(dir, "a"), []string{"A", "  Child"}},
-		{filepath.Join(dir, "a", "gap"), []string{"Child"}},
-	} {
-		nodes, err := List(tt.path)
-		if err != nil || !reflect.DeepEqual(treeNames(nodes), tt.want) {
-			t.Fatalf("list %s: got %v, %v; want %v", tt.path, treeNames(nodes), err, tt.want)
-		}
-	}
-}
-
-func TestListGitIgnoresAndSymlinks(t *testing.T) {
+func TestSystemDiscoveryGitIgnoresAndSymlinks(t *testing.T) {
 	isolatedGit(t)
 	dir := t.TempDir()
 	git(t, dir, "init", "-q")
@@ -206,18 +192,18 @@ func TestListGitIgnoresAndSymlinks(t *testing.T) {
 	if err := os.Symlink(outside, filepath.Join(dir, "replaced")); err != nil {
 		t.Fatal(err)
 	}
-	nodes, err := List(dir)
-	want := []string{"Root", "  Kept", "  Visible", "  Tracked"}
-	if err != nil || !reflect.DeepEqual(treeNames(nodes), want) {
-		t.Fatalf("got %v, %v; want %v", treeNames(nodes), err, want)
+	nodes, err := discoveredSystems(dir)
+	want := []string{"choices/keep/specs/kept.system.spec.md", "nested/visible/specs/visible.system.spec.md", "specs/root.system.spec.md", "tracked/specs/tracked.system.spec.md"}
+	if err != nil || !reflect.DeepEqual(nodes, want) {
+		t.Fatalf("got %v, %v; want %v", nodes, err, want)
 	}
-	nodes, err = List(filepath.Join(dir, "nested"))
-	if err != nil || !reflect.DeepEqual(treeNames(nodes), []string{"Visible"}) {
-		t.Fatalf("scoped Git discovery: %v, %v", treeNames(nodes), err)
+	nodes, err = discoveredSystems(filepath.Join(dir, "nested"))
+	if err != nil || !reflect.DeepEqual(nodes, []string{"visible/specs/visible.system.spec.md"}) {
+		t.Fatalf("scoped Git discovery: %v, %v", nodes, err)
 	}
 }
 
-func TestListOutsideGitSkipsLinksAndNestedRepositories(t *testing.T) {
+func TestSystemDiscoveryOutsideGitSkipsLinksAndNestedRepositories(t *testing.T) {
 	dir := t.TempDir()
 	writeSpec(t, dir, "Root")
 	outside := t.TempDir()
@@ -229,22 +215,9 @@ func TestListOutsideGitSkipsLinksAndNestedRepositories(t *testing.T) {
 		t.Fatal(err)
 	}
 	writeSpec(t, filepath.Join(dir, "nested"), "Nested repository")
-	nodes, err := List(dir)
-	if err != nil || !reflect.DeepEqual(treeNames(nodes), []string{"Root"}) {
-		t.Fatalf("got %v, %v", treeNames(nodes), err)
-	}
-}
-
-func TestListEmptyAndMalformed(t *testing.T) {
-	dir := t.TempDir()
-	nodes, err := List(dir)
-	if err != nil || len(nodes) != 0 {
-		t.Fatalf("empty list: %v, %v", nodes, err)
-	}
-	path := filepath.Join(dir, "child", "specs", "sample.system.spec.md")
-	writeFile(t, path, "bad spec")
-	if _, err := List(dir); err == nil || !strings.Contains(err.Error(), "sample.system.spec.md") {
-		t.Fatalf("expected source-specific parse error, got %v", err)
+	nodes, err := discoveredSystems(dir)
+	if err != nil || !reflect.DeepEqual(nodes, []string{"specs/root.system.spec.md"}) {
+		t.Fatalf("got %v, %v", nodes, err)
 	}
 }
 
@@ -255,11 +228,8 @@ func TestCommandsRejectInvalidPaths(t *testing.T) {
 		if _, err := InitNamed(path, "New system"); err == nil {
 			t.Fatal("init accepted invalid directory")
 		}
-		if _, _, err := Show(path); err == nil {
-			t.Fatal("show accepted invalid directory")
-		}
-		if _, err := List(path); err == nil {
-			t.Fatal("list accepted invalid directory")
+		if _, err := Governing(path); err == nil {
+			t.Fatal("lookup accepted invalid directory")
 		}
 	}
 }

@@ -27,7 +27,7 @@ func TestClassificationContextAndAdvice(t *testing.T) {
 	write(t, path, source)
 	focused := check.Focused(child, "work", requirement.CheckType())
 	checkQuality := func(path string) check.Report {
-		return check.Project(path, system.CheckType(), system.AttributeCheckType(), requirement.CheckType())
+		return check.InspectSources(path, system.CheckType(), system.AttributeCheckType(), requirement.CheckType()).Report
 	}
 	project := checkQuality(child)
 	if !reflect.DeepEqual(focused.Diagnostics, project.Diagnostics) || focused.ExitCode() != 0 || focused.Summary.Advice != 2 || focused.Summary.ContextFilesChecked != 2 {

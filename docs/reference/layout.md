@@ -11,7 +11,7 @@ both claim `app/`. Creating both is a conflict. The filename uses the lowercase 
 
 Each other directory can claim its own subject. For example,
 `app/specs/storage/storage.component.spec.md` claims `app/specs/storage/`.
-A component declares its architectural parent with its `Part of` link. An independent project or repository rooted at a directory named `specs/` owns its own declarations.
+Subsystems and components declare their architectural parents with **Part of**. A subsystem names a system. A component names a system or component in the same project. An independent project or repository rooted at a directory named `specs/` owns its own declarations.
 
 The nearest enclosing declaration owns the specifications in its scope. Reusable quality models have independent ownership wherever their `*.quality-model.md` files are kept. Lookup stops at the project
 boundary. A requirement with no enclosing declaration still appears in discovery.
@@ -38,7 +38,7 @@ qualities. Attribute definitions declare their parents with `subattribute_of`.
 ## Creating and finding sources
 
 `init` and `new` use predictable destinations beneath the working directory. Systems
-and components go in `specs/`, and `new quality-attribute` writes `specs/quality/<id>/` beneath the enclosing system's directory. Collection defaults are `specs/jobs/`,
+and components go in `specs/`, and `new quality-attribute` writes `specs/quality/<id>/` beneath the governing system’s directory. Collection defaults are `specs/jobs/`,
 `specs/use-cases/`, `specs/concepts/`, `specs/requirements/`,
 `specs/features/`, `specs/rules/` and `specs/quality-models/`. You can move the files
 next to code or group them by feature. Keep their typed filename suffixes.
@@ -67,7 +67,7 @@ nested projects. Use `-C <dir>` to select another project by its directory, or
 project root. Explicit links can cross project boundaries.
 See [project discovery and selection](workspaces.md).
 
-From the dotspec checkout, `dotspec check --all` checks both dotspec and the [To-do project](../../examples/todo/README.md). In your own workspace it checks the projects declared there.
+From the dotspec checkout, `dotspec check --all` checks dotspec, Booking desk and the [To-do project](../../examples/todo/README.md). In your own workspace it checks the projects declared there.
 
 ## File formats
 

@@ -49,10 +49,8 @@ func (r SourceReport) ExitCode() int {
 	return 0
 }
 
-// Sources inventories discovered specs, consulted context, and direct file
-// references. Validation, boundaries, and diagnostics are identical to Project.
-func Sources(path string, types ...Type) SourceReport {
-	inspection := InspectSources(path, types...)
+// SourceReport lists the inspected files and the findings from this acquisition.
+func (inspection Inventory) SourceReport() SourceReport {
 	r := inspection.Report
 	return SourceReport{SchemaVersion: r.SchemaVersion, Scope: r.Scope, Complete: r.Complete, Files: inspection.Files, Diagnostics: r.Diagnostics}
 }
@@ -61,7 +59,6 @@ func Sources(path string, types ...Type) SourceReport {
 // for subsequent model mapping without a second discovery or source check.
 // Contexts holds each inspected source's context resolution, keyed by source path.
 type Inventory struct {
-	Types             []Type
 	Sources           *specfile.SourceSet
 	Report            Report
 	Files             []SourceFile
@@ -79,8 +76,8 @@ type ContextResult struct {
 }
 
 func InspectSources(path string, types ...Type) Inventory {
-	result := Inventory{Types: slices.Clone(types), Files: []SourceFile{}}
-	result.Report = project(path, &result, result.Types...)
+	result := Inventory{Files: []SourceFile{}}
+	result.Report = result.inspect(path, types)
 	for _, file := range result.Report.files {
 		sort.Slice(file.ReferencedBy, func(i, j int) bool { return locationLess(file.ReferencedBy[i], file.ReferencedBy[j]) })
 		file.ReferencedBy = slices.Compact(file.ReferencedBy)

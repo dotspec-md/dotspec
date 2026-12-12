@@ -51,19 +51,21 @@ dotspec build
 dotspec check
 ```
 
-Open the system report printed by `build` and follow **Prevent a second reservation**. [Change the requirement](https://dotspec.md/get-started/first-requirement#change-the-requirement) · [Preview the finished report](examples/booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md).
+Open `specification/booking-desk.system.spec-report.md` and follow **Prevent a second reservation**. [Change the requirement](https://dotspec.md/get-started/first-requirement#change-the-requirement) · [Preview the finished report](examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md).
+
+Each independent product can have its [own project](docs/cli-handbook/guides/multiple-projects.md). Keep subsystems under the same root when they share a publication. [Update existing links after upgrading](docs/reference/generated-specification.md#move-an-existing-publication).
 
 Already have Node.js? Run `npx dotspec@alpha docs job` to try the embedded handbook.
 
 ## What survives a restart?
 
-After the To-do app confirms a save, restarting it on the same database must preserve a waiting task’s expected reply and follow-up date. The report links to the Python function that tests this behavior and shows whether a matching result has been recorded. [Read the requirement](examples/todo/specs/requirements/restart.requirement.spec.md#statement) · [Inspect the generated report](examples/todo/specification/systems/personal-task-list/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification) · [Run the restart example](https://dotspec.md/examples/restart#run-the-two-checks).
+After the To-do app confirms a save, restarting it on the same database must preserve a waiting task’s expected reply and follow-up date. The report links to the Python function that tests this behavior and shows whether a matching result has been recorded. [Read the requirement](examples/todo/specs/requirements/restart.requirement.spec.md#statement) · [Inspect the generated report](examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification) · [Run the restart example](https://dotspec.md/examples/restart#run-the-two-checks).
 
 ## Documentation
 
 - [Choose an authoring guide](docs/cli-handbook/README.md) or run `dotspec docs` offline.
 - [Look up a CLI command](docs/reference/cli.md).
-- [Read dotspec’s own specification](specification/systems/dotspec/dotspec.system.spec-report.md).
+- [Read dotspec’s own specification](specification/dotspec.system.spec-report.md).
 - [Report a problem](https://github.com/dotspec-md/dotspec/issues) or [contribute to dotspec](CONTRIBUTING.md).
 
 ## License

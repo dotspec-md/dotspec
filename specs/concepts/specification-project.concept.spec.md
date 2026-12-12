@@ -9,7 +9,7 @@ Give a team a boundary within which it can inspect and publish a specification i
 
 ## State
 
-A project has a name, a root directory marked by `dotspec.yaml`, a build policy and a set of sources. A file belongs to its nearest enclosing project. The project can include several systems. A component’s architectural parent comes from its explicit declaration.
+A project has a name, a root directory marked by `dotspec.yaml`, a build policy and a set of sources. A file belongs to its nearest enclosing project. A project that declares systems has [one local root](../requirements/project-root.requirement.spec.md). A system or component declares its architectural parent explicitly. A catalog of shared domains or quality models can stand alone.
 
 ## Actions
 

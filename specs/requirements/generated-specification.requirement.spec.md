@@ -2,12 +2,16 @@
 type: requirement-spec
 quality_attributes: [usability, repeatability]
 verification:
+  - name: Keep same-named components and their requirements distinct
+    source: ../../internal/cli/build_test.go#TestComponentReportNamesStayDistinct
   - name: Follow a promise from feature and system indexes
     source: ../../scripts/check-example/check.py
   - name: Check rendered source attribution and routes
     source: ../../internal/specdoc/files_test.go#TestCheckRenderedSourceAndRoutes
-  - name: Generate a specification with multiple roots
-    source: ../../internal/cli/build_test.go#TestGeneratedSpecificationMultipleRoots
+  - name: Follow a nested system and component hierarchy
+    source: ../../internal/cli/build_test.go#TestRecursivePublication
+  - name: Keep external obligations distinct from local obligations
+    source: ../../internal/cli/product_test.go#TestLocallyAuthoredRequirementForExternalSystem
   - name: Keep distinct reports for systems with the same source filename
     source: ../../internal/cli/build_test.go#TestSystemReportNamesStayDistinct
   - name: Read a reference-only catalog
@@ -30,9 +34,11 @@ Publish a deterministic Markdown specification with one entry point. A reader mu
 
 ## Criterion
 
-Each root system has one overview at `specification/systems/<name>/<name>.system.spec-report.md`. Adding another root with a different name preserves the original report's address. If two systems have the same source filename, distinguish their directories deterministically and preserve the address of the system initialized at the project root. System and component reports replace the source suffix `.spec.md` with `.spec-report.md`. Standalone collections sit beside the owner’s report and use plural names such as `goals.md`. Omit empty indexes.
+Publish beside the project manifest under `specification/`. Announce `<system>.system.spec-report.md` in that directory for the [local root](project-root.requirement.spec.md), using the system source stem even when the project has a different name. Adding references, independently managed projects, subsystems or external obligations preserves that entry point. Only a publication with no local system uses `<project>.project.spec-index.md` to reach the available collections.
 
-For one root system, announce its report. For multiple root systems, external-system specifications or a reference-only catalog, announce `specification/<project>.project.spec-index.md`. This index links directly to each root system and to any project-level collections. Rebuilding retires the index when the project again has a single system and no external-system specifications.
+Place each immediate subsystem in `systems/<name>/` and each component in `components/<name>/` under its architectural parent. Repeat at each depth. Each directory holds the named report, replacing the source suffix `.spec.md` with `.spec-report.md`. Place ordinary subject reports in the appropriate collection under their owner. Give locally authored specifications for other systems separate collections such as `requirements-for-other-systems/`. Disambiguate competing destinations deterministically within a collection. Leave unrelated addresses alone.
+
+List populated collections inline or provide a standalone index beside the owner's report, such as `requirements.md` beside `requirements/`. Omit empty indexes.
 
 Open the same requirement from its feature and the system’s Requirements directory. Both routes arrive at its canonical page or passage. Breadcrumbs on subjects and collections lead through the owners in order. The final subject breadcrumb opens its collection, using the relevant section when it lives on a system or component page. Collection citations follow the same rule.
 

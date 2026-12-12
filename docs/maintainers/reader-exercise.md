@@ -4,7 +4,7 @@ Use this exercise to check whether readers unfamiliar with the repository can di
 
 ## Review a booking promise
 
-Give the reader the [Booking desk system report](../../examples/booking-desk/specification/systems/booking-desk/booking-desk.system.spec-report.md). Ask them to imagine that the hotel plans to offer a different room to the second guest.
+Give the reader the [Booking desk system report](../../examples/booking-desk/specification/booking-desk.system.spec-report.md). Ask them to imagine that the hotel plans to offer a different room to the second guest.
 
 1. What must already be true for the rule to apply?
 2. What must happen for each guest?
@@ -16,7 +16,7 @@ A successful reading establishes that a confirmation already existed, the second
 
 ## Investigate a missing result
 
-Give the reader the [dotspec system report](../../specification/systems/dotspec/dotspec.system.spec-report.md). A replacement booking service passed a check of the reply to the second guest. The check of the original reservation passed only on the previous service. Ask how dotspec should present the results and where to find the procedure that exercises this behavior.
+Give the reader the [dotspec system report](../../specification/dotspec.system.spec-report.md). A replacement booking service passed a check of the reply to the second guest. The check of the original reservation passed only on the previous service. Ask how dotspec should present the results and where to find the procedure that exercises this behavior.
 
 The reader should reach **Verification results**, open **Identify missing results for the selected assessment** and reach the booking review procedure. The earlier pass remains visible. The original-reservation check lacks a matching result for the replacement.
 

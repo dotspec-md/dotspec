@@ -15,11 +15,11 @@ stdout 'dotspec init'
 exec dotspec init Reservations
 cmp dotspec.yaml ../manifest
 grep 'Keep the hotel policy authoritative' AGENTS.md
-grep 'specification/systems/reservations/reservations.system.spec-report.md' AGENTS.md
+grep 'specification/reservations.system.spec-report.md' AGENTS.md
 cp ../system specs/reservations.system.spec.md
 exec dotspec build
 exec dotspec check
-grep 'Room policy' specification/systems/reservations/reservations.system.spec-report.md
+grep 'Room policy' specification/reservations.system.spec-report.md
 exec dotspec sources policy.md
 stdout 'Room policy'
 exec dotspec sources test.py

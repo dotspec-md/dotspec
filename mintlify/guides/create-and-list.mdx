@@ -19,6 +19,8 @@ The last command should identify the new file under Booking desk. Open the path 
 
 ## Confirm the owner
 
-If you expected a different system, check which system encloses the draft directory. When creating a component, always [specify its parent](</specifications/components>) with `--part-of`.
+Use `dotspec list system` and `dotspec list component` to follow **Part of** links. When creating a [subsystem](</specifications/systems>) or [component](</specifications/components>), supply its parent with `--part-of`. A file can live outside its parent’s directory.
+
+For a requirement, check its **Specification system** link. Without one, dotspec uses the nearest system or the system that owns the nearest component.
 
 Run `dotspec new --help` for supported kinds. Use [Choose a specification type](</guides/choose-a-specification-type>) when you’re unsure which kind fits the decision.

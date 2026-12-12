@@ -4,7 +4,7 @@ Describe what crosses a boundary from the perspective of the system you’re spe
 
 ## Name the exchange
 
-The task list requires an [Appointment schedule](../../../examples/todo/specification/systems/personal-task-list/interfaces/appointment-schedule.interface.spec-report.md). Its interface says when the app reads the schedule and what happens if there is no calendar configured.
+The task list requires an [Appointment schedule](../../../examples/todo/specification/interfaces/appointment-schedule.interface.spec-report.md). Its interface says when the app reads the schedule and what happens if there is no calendar configured.
 
 The [calendar export contract](../../../examples/todo/specs/calendar.md) settles details that a supplier and reader must agree on.
 

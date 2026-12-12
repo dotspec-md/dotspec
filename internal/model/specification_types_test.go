@@ -112,8 +112,10 @@ func TestSpecificationTypesCorrespondToDocumentRoots(t *testing.T) {
 	if len(Strings(fast["quality_attributes"])) != 1 || len(Strings(plain["quality_attributes"])) != 0 {
 		t.Fatal("quality is a classification of a requirement, not another type", fast, plain)
 	}
+	saved := conformanceIndex(cloneSnapshot(t, s))
+	desk := designRecord(t, s, "System", "Lending desk")["id"]
 	for _, r := range []Record{fast, plain} {
-		if r["specification_system_origin"] != "directory" || r["specification_system"] != designRecord(t, s, "System", "Lending desk")["id"] {
+		if saved[String(r, "id")]["directory_system"] != desk || r["specification_system"] != desk {
 			t.Fatal("directory default should be recorded as the specification system", r)
 		}
 	}

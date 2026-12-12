@@ -22,7 +22,7 @@ func inspect(files *specfile.SourceSet, path string) ([]diagnostic.Diagnostic, e
 }
 
 // CheckContext preserves the same explicit selection or directory default as
-// Show and List, including ignored systems outside the selected subtree.
+// listing and authoring, including ignored systems outside the selected subtree.
 var CheckContext = &check.ContextProvider{Inspect: func(files *specfile.SourceSet, path string) ([]diagnostic.Diagnostic, error) {
 	if AttributeLayout.Match(path) {
 		_, err := readAttribute(files, path)

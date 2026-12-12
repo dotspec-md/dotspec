@@ -12,7 +12,6 @@ import (
 
 	"github.com/dotspec-md/dotspec/internal/check"
 	"github.com/dotspec-md/dotspec/internal/specfile"
-	"github.com/dotspec-md/dotspec/internal/system"
 )
 
 func (b *snapshotBuilder) resolution(occurrence Record, status, target, rule string) Record {
@@ -246,14 +245,12 @@ func (b *snapshotBuilder) associateAttributeOwners() {
 	}
 }
 
-func (b *snapshotBuilder) resolveLabels() {
-	// Direct targets may be associated with already acquired system context,
-	// but no additional context is read merely to complete their classifications.
-	for _, path := range sortedKeys(b.rootByPath) {
-		if b.elements[b.rootByPath[path]] == nil {
-			continue
-		}
-		if !explicitSpecificationSystem(b.elements[b.rootByPath[path]]) && (b.primary[path] || b.contextOK[path]) {
+// Directory lookup supplies a declaration owner, never architectural
+// containment. A direct citation cannot expand the acquired source set.
+func (b *snapshotBuilder) associateOwners() {
+	for path, id := range b.rootByPath {
+		r := b.elements[id]
+		if r["kind"] == "Component" || !designKind(String(r, "kind"), "SystemContextSpecification") {
 			continue
 		}
 		kind := check.MatchType(path, b.types)
@@ -261,36 +258,23 @@ func (b *snapshotBuilder) resolveLabels() {
 			continue
 		}
 		owner := kind.Layout.ContextDir(filepath.FromSlash(path))
-		repo, err := specfile.ContextRoot(owner)
+		boundary, err := specfile.ContextRoot(owner)
 		if err != nil {
 			continue
 		}
-		for current := owner; ; current = filepath.Dir(current) {
-			file, err := system.Layout.LocalSubject(current)
-			if err != nil {
-				break
-			}
-			candidate := cleanPath(file)
-			if source := b.sources[candidate]; source != nil {
-				b.contextPath[path] = candidate
-				b.contextOK[path] = b.rootByPath[candidate] != ""
-				if sys := b.elements[b.rootByPath[candidate]]; String(sys, "kind") == "System" {
-					b.directorySystem[b.rootByPath[path]] = String(sys, "id")
-				}
-				break
-			}
-			// An unacquired nearer system leaves the label uninspected, not unbound.
-			if file != "" {
-				break
-			}
-			if current == repo || filepath.Dir(current) == current {
-				b.contextOK[path] = true
-				break
-			}
+		declaration, err := specfile.NearestDeclaration(owner, boundary)
+		if err != nil {
+			continue
+		}
+		if ownerID := b.rootByPath[filepath.ToSlash(declaration)]; ownerID != "" {
+			r["specification_owner"] = ownerID
+		} else if declaration == "" && !b.primary[path] {
+			b.contextOK[path] = true
 		}
 	}
-	b.associateSpecificationSystems()
-	b.associateAttributeOwners()
+}
+
+func (b *snapshotBuilder) resolveLabels() {
 	attributes := map[string]map[string][]string{}
 	for _, element := range b.snapshot.Elements {
 		if !designKind(String(element, "kind"), "QualityAttribute") {

@@ -60,7 +60,7 @@ Use the [documentation map](docs/README.md) to find other topics. The [handbook 
 
 ## Architecture
 
-Start with the [system report](specification/systems/dotspec/dotspec.system.spec-report.md#architecture). It names seven components. The [domain assessments](specification/systems/dotspec/dotspec.system.spec-report.md#domains) explain why dotspec invests in each area. A domain describes work, a component takes responsibility for some of it, and a Go package groups related code. A package can support more than one component.
+Start with the [system report](specification/dotspec.system.spec-report.md#architecture). It names seven components. The [domain assessments](specification/dotspec.system.spec-report.md#domains) explain why dotspec invests in each area. A domain describes work, a component takes responsibility for some of it, and a Go package groups related code. A package can support more than one component.
 
 | Component | Where to change it | What it hands to the next step |
 | --- | --- | --- |
@@ -76,9 +76,9 @@ Start with the [system report](specification/systems/dotspec/dotspec.system.spec
 
 1. Project operations select the enclosing project. A file or subtree can be checked separately. Only a whole project can supply a complete edition. A workspace check processes its projects independently.
 2. `check.InspectSources` acquires the material once. `model.ExportInspection` consumes that inventory. Keep source text, locations, unresolved passages and selection status together. A file reached by a direct link is context unless independently selected.
-3. `model.NewSpecification` builds the same navigation from a live inspection or saved snapshot. Use [product membership](internal/model/product.go) for a system and its subsystems. Use [obligation scopes](internal/model/boundaries.go) for a part’s requirements and rules. These stop at a separately specified system and include explicit applicability. Grouping a requirement under a feature leaves its owner unchanged.
+3. `model.NewSpecification` builds the same navigation from a live inspection or saved snapshot. [Root validation](internal/model/project.go) runs on the resolved system relationships of a complete project even when publication is disabled. Keep the project rule here so checks, source inventories, snapshot exports and builds agree. Use [obligation scopes](internal/model/boundaries.go) for a part’s requirements and rules. These stop at a separately specified system and include explicit applicability. Grouping a requirement under a feature leaves its owner unchanged.
 4. `verification.Assess` matches observations to project-relative addresses from [the declarations](internal/model/declarations.go). A passing check of the second guest’s reply cannot fill a gap in the check of the first reservation. External tools execute procedures. A reviewer judges whether the checks suffice.
-5. `specdoc.Generate` consumes the specification and assessment. It uses the original Markdown for passages, order and locations. `specdoc.Check` compares the delivered edition with the plan. `specdoc.Write` installs it after checking destinations. A source error blocks replacement of the last good edition.
+5. `specdoc.Generate` consumes the specification and assessment. Keep [report placement](internal/specdoc/plan.go) separate from [collection membership](internal/specdoc/directory.go). Render passages in source order and retain their original locations. Initialization and build share one rule for the root report path. `specdoc.Check` compares the delivered edition with the plan. `specdoc.Write` installs it after checking destinations. A source error blocks replacement of the last good edition.
 
 ### Shared formats and dependencies
 

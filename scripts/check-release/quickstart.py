@@ -135,6 +135,8 @@ def exercise(binary, page):
             if section(rebuilt, name) != section(original, name) + "\n\n" + addition:
                 raise ValueError(f"The rebuilt report did not show the revised {name}")
 
+        return path
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

@@ -51,7 +51,7 @@ class QuickstartTest(unittest.TestCase):
         with TemporaryDirectory() as temporary:
             binary = Path(temporary) / ("dotspec.exe" if os.name == "nt" else "dotspec")
             subprocess.run(["go", "build", "-o", binary, "."], cwd=quickstart.ROOT, check=True)
-            quickstart.exercise(binary, self.page)
+            self.assertEqual(quickstart.exercise(binary, self.page), "specification/booking-desk.system.spec-report.md")
 
     def test_headings_are_editorial(self):
         renamed = re.sub(r'<Step title="[^"]+"', '<Step title="New heading"', self.page)

@@ -55,6 +55,23 @@ func InspectWorkspace(dir string, visit func(specfile.Project, check.Report) err
 	return w.Root, code, nil
 }
 
+// Complete projects share relationship resolution even when no report is
+// requested. Focused checks and subtrees cannot establish project membership.
+func inspectSources(path string) (check.Inventory, *model.Snapshot) {
+	types := speckinds.All()
+	inventory := check.InspectSources(path, types...)
+	report := inventory.Report
+	if !report.Scope.AtProjectRoot() || !report.Complete {
+		return inventory, nil
+	}
+	exported := model.ExportInspection(inventory, types)
+	if exported.ExitCode != 0 {
+		report.Complete = exported.ExitCode != 2
+		inventory.Report = report.WithFindings(exported.Snapshot.MappingErrors(report.Scope.Path)...)
+	}
+	return inventory, exported.Snapshot
+}
+
 // A reverse lookup scans the project that can contain incoming declarations.
 // For shared files outside a project, use the project of the invoking directory.
 func Inventory(operand string) (check.SourceReport, error) {
@@ -81,7 +98,8 @@ func Inventory(operand string) (check.SourceReport, error) {
 		} else if repo != "" {
 			dir = repo
 		}
-		result := check.Sources(dir, speckinds.All()...)
+		inventory, _ := inspectSources(dir)
+		result := inventory.SourceReport()
 		result.SelectedFile = file
 		result.Files = slices.DeleteFunc(result.Files, func(f check.SourceFile) bool { return f.Path != file })
 		return result, nil
@@ -90,7 +108,8 @@ func Inventory(operand string) (check.SourceReport, error) {
 	if err != nil {
 		return check.SourceReport{}, err
 	}
-	return check.Sources(dir, speckinds.All()...), nil
+	inventory, _ := inspectSources(dir)
+	return inventory.SourceReport(), nil
 }
 
 // Export returns the validated interchange representation, so the CLI need

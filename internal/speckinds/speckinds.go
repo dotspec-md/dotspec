@@ -21,12 +21,22 @@ type Definition struct {
 	check.Type
 	Description, Plural string
 	FrontmatterFields   func() []string
-	heading             func(string) (string, error)
-	tree                func(string) ([]Entry, error)
+	Heading             func(string) (string, error)
 	Create              func(dir, value, partOf string) (string, error)
 	// The first matching layout wins. Keep inspection and exported scope order
 	// independent of the order used to introduce kinds to authors.
 	precedence int
+}
+
+// heading reads a specification's heading through its kind's reader.
+func heading[T any](read func(string) (*T, error), name func(*T) string) func(string) (string, error) {
+	return func(path string) (string, error) {
+		spec, err := read(path)
+		if err != nil {
+			return "", err
+		}
+		return name(spec), nil
+	}
 }
 
 func ordinary(create func(string, string) (string, error)) func(string, string, string) (string, error) {
@@ -39,66 +49,66 @@ func Definitions() []Definition {
 		{
 			Type: system.CheckType(), precedence: 2, FrontmatterFields: system.Form.FrontmatterFields,
 			Description: "Describe a system's purpose, scope, and context", Plural: "systems",
-			tree:   systemEntries,
+
 			Create: system.InitSubsystem,
 		},
 		{
 			Type: system.ComponentCheckType(), precedence: 3, FrontmatterFields: system.ComponentForm.FrontmatterFields,
 			Description: "Describe a part of a system and its responsibilities", Plural: "components",
-			tree:   componentEntries,
+
 			Create: system.InitComponent,
 		},
 		{
 			Type: system.DomainCheckType(), precedence: 5, FrontmatterFields: system.DomainForm.FrontmatterFields,
 			Description: "Define an area of business activity", Plural: "domains",
-			heading: heading(system.ReadDomain, func(s *system.Domain) string { return s.Name }),
+			Heading: heading(system.ReadDomain, func(s *system.Domain) string { return s.Name }),
 			Create:  ordinary(system.InitDomain),
 		},
 		{
 			Type: system.FeatureCheckType(), precedence: 4, FrontmatterFields: system.FeatureForm.FrontmatterFields,
 			Description: "Describe what a feature enables and why it matters", Plural: "features",
-			heading: heading(system.ReadFeature, func(s *system.Feature) string { return s.Name }),
+			Heading: heading(system.ReadFeature, func(s *system.Feature) string { return s.Name }),
 			Create:  ordinary(system.InitFeature),
 		},
 		{
 			Type: job.CheckType(), precedence: 7, FrontmatterFields: job.Form.FrontmatterFields,
 			Description: "Define jobs to be done (JTBDs)", Plural: "jobs",
-			heading: heading(job.Read, func(s *job.Job) string { return s.Name }),
+			Heading: heading(job.Read, func(s *job.Job) string { return s.Name }),
 			Create:  ordinary(job.Init),
 		},
 		{
 			Type: usecase.CheckType(), precedence: 8, FrontmatterFields: usecase.Form.FrontmatterFields,
 			Description: "Describe actor goals and interactions with a system", Plural: "use cases",
-			heading: heading(usecase.Read, func(s *usecase.UseCase) string { return s.Name }),
+			Heading: heading(usecase.Read, func(s *usecase.UseCase) string { return s.Name }),
 			Create:  ordinary(usecase.Init),
 		},
 		{
 			Type: concept.CheckType(), precedence: 9, FrontmatterFields: concept.Form.FrontmatterFields,
 			Description: "Describe purposeful product behavior through state and actions", Plural: "concepts",
-			heading: heading(concept.Read, func(s *concept.Concept) string { return s.Name }),
+			Heading: heading(concept.Read, func(s *concept.Concept) string { return s.Name }),
 			Create:  ordinary(concept.Init),
 		},
 		{
 			Type: rule.CheckType(), precedence: 1, FrontmatterFields: rule.Form.FrontmatterFields,
 			Description: "State what governs a decision independently of its enforcement", Plural: "rules",
-			heading: heading(rule.Read, func(s *rule.Rule) string { return s.Name }),
+			Heading: heading(rule.Read, func(s *rule.Rule) string { return s.Name }),
 			Create:  ordinary(rule.Init),
 		},
 		{
 			Type: requirement.CheckType(), precedence: 10, FrontmatterFields: requirement.Form.FrontmatterFields,
 			Description: "Specify required results, rules, properties, and restrictions", Plural: "requirements",
-			heading: heading(requirement.Read, func(s *requirement.Requirement) string { return s.Name }),
+			Heading: heading(requirement.Read, func(s *requirement.Requirement) string { return s.Name }),
 			Create:  ordinary(requirement.Init),
 		},
 		{
 			Type: system.AttributeCheckType(), precedence: 6, FrontmatterFields: system.AttributeForm.FrontmatterFields,
 			Description: "Adopt a quality attribute for a system, blank or from a quality model", Plural: "quality attributes",
-			heading: heading(system.ReadQualityAttribute, func(s *system.AttributeDocument) string { return s.Name }),
+			Heading: heading(system.ReadQualityAttribute, func(s *system.AttributeDocument) string { return s.Name }),
 		},
 		{
 			Type: qualitymodel.CheckType(), precedence: 0, FrontmatterFields: qualitymodel.Form.FrontmatterFields,
 			Description: "Define reusable quality attributes for systems to adopt", Plural: "quality models",
-			heading: heading(qualitymodel.Read, func(s *qualitymodel.QualityModel) string { return s.Name }),
+			Heading: heading(qualitymodel.Read, func(s *qualitymodel.QualityModel) string { return s.Name }),
 			Create:  ordinary(qualitymodel.Init),
 		},
 	}

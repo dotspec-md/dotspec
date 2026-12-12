@@ -4,6 +4,8 @@ quality_attributes: [diagnosability]
 verification:
   - name: Check local quality classifications
     source: ../../internal/integration/testdata/classified-requirements.txtar
+  - name: Resolve a cited requirement through its own component and system
+    source: ../../internal/model/system_association_test.go#TestReferencedRequirementRespectsComponentBoundary
   - name: Follow published routes and detect regressions
     source: ../../scripts/check-example/check.py
 ---
@@ -12,7 +14,7 @@ verification:
 
 ## Applies to
 
-**Targets:** [Source inspection](../../internal/check/specs/source-inspection.component.spec.md).
+**Targets:** [Source inspection](../../internal/check/specs/source-inspection.component.spec.md) and [Specification model](../../internal/model/specs/specification-model.component.spec.md).
 
 ### Conditions
 
@@ -25,6 +27,8 @@ Resolve each classification against that system’s declarations. Identify missi
 ## Criterion
 
 Classify one requirement under two declared qualities. Both references resolve and both attribute reports lead to the same promise. Change one ID to an undeclared term and check that the advisory identifies the unresolved classification without causing the check to fail.
+
+When a focused inspection cites a requirement owned by a component, use the system reached through the component’s **Part of** links unless the requirement selects a system explicitly. If the inspection lacks the component or its parent, leave that classification uninspected. An enclosing directory may describe an unrelated system.
 
 ## Rationale
 

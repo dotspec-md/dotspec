@@ -9,7 +9,7 @@ import (
 // AdoptAttributes selects a system and optional model in the same working
 // directory. Authoring stages all declarations before publishing any of them.
 func AdoptAttributes(dir, from string, options apply.Options) (apply.Result, error) {
-	target, _, err := system.Show(dir)
+	target, err := system.Governing(dir)
 	if err != nil {
 		return apply.Result{}, err
 	}

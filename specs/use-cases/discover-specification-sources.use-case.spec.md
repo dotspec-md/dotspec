@@ -87,8 +87,9 @@ the contributor can repair access and retry.
 
 At step 1, the contributor needs only the specifications of one kind, such as
 the project's requirements. Dotspec lists the files of that kind in the enclosing
-project, grouped by the system each belongs to, with each file's path. Systems are
-listed by directory and components by their Part of links. The contributor can
+project, grouped by the system each belongs to, with each file's path. System and
+component lists show declared **Part of** links. Each project's local system
+starts the tree even when its parent belongs to another project. The contributor can
 pass a listed path to a focused check or open the file, then continue at step 3
 with the inventory of that kind.
 

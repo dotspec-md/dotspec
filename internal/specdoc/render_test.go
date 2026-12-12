@@ -6,10 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dotspec-md/dotspec/internal/job"
 	"github.com/dotspec-md/dotspec/internal/model"
-	"github.com/dotspec-md/dotspec/internal/requirement"
-	"github.com/dotspec-md/dotspec/internal/system"
+	"github.com/dotspec-md/dotspec/internal/speckinds"
 	"github.com/dotspec-md/dotspec/internal/verification"
 )
 
@@ -60,7 +58,7 @@ func TestLiftedSectionPreservesAuthoredMarkdown(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	result, err := model.Export(root, system.CheckType(), requirement.CheckType())
+	result, err := model.Export(root, speckinds.All()...)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -71,19 +69,19 @@ func TestLiftedSectionPreservesAuthoredMarkdown(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	file := "specification/systems/sample-system/concept-uses/display-a-note.concept-use.spec-report.md"
+	file := "specification/concept-uses/display-a-note.concept-use.spec-report.md"
 	out := plan.Pages[file].Markdown
 	for _, want := range []string{
-		"[![diagram](<../../../../module%231/specs/icon.svg>)](<../../../../module%231/specs/guide%23a.md?mode=reader#setup>)",
-		"[details](<../../../../module%231/specs/guide%23a.md#setup>)",
-		"[^note]: See [setup](<../../../../module%231/specs/guide%23a.md#setup>).",
-		`source: "../../../../module%231/specs/sample-system.system.spec.md#display-a-note"`,
+		"[![diagram](<../../module%231/specs/icon.svg>)](<../../module%231/specs/guide%23a.md?mode=reader#setup>)",
+		"[details](<../../module%231/specs/guide%23a.md#setup>)",
+		"[^note]: See [setup](<../../module%231/specs/guide%23a.md#setup>).",
+		`source: "../../module%231/specs/sample-system.system.spec.md#display-a-note"`,
 	} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("%s missing %q\n%s", file, want, out)
 		}
 	}
-	detail := plan.Pages["specification/systems/sample-system/requirements/save-a-note.requirement.spec-report.md"].Markdown
+	detail := plan.Pages["specification/requirements/save-a-note.requirement.spec-report.md"].Markdown
 	if strings.Index(detail, "## Rationale") < strings.Index(detail, "## Statement") {
 		t.Fatal(detail)
 	}
@@ -152,7 +150,7 @@ func TestJobPageReportsAbsentSteps(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	result, err := model.Export(root, system.CheckType(), job.CheckType())
+	result, err := model.Export(root, speckinds.All()...)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -163,15 +161,15 @@ func TestJobPageReportsAbsentSteps(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	draft := plan.Pages["specification/systems/sample/jobs/draft.job.spec-report.md"].Markdown
+	draft := plan.Pages["specification/jobs/draft.job.spec-report.md"].Markdown
 	steps, related := strings.Index(draft, "## Steps\n\nNo steps recorded."), strings.Index(draft, "## Related specifications")
 	if steps < 0 || related < steps {
 		t.Fatalf("absent steps should be reported before cross-references:\n%s", draft)
 	}
-	if empty := plan.Pages["specification/systems/sample/jobs/empty.job.spec-report.md"].Markdown; strings.Count(empty, "## Steps") != 1 || !strings.Contains(empty, "No steps recorded.") {
+	if empty := plan.Pages["specification/jobs/empty.job.spec-report.md"].Markdown; strings.Count(empty, "## Steps") != 1 || !strings.Contains(empty, "No steps recorded.") {
 		t.Fatalf("an empty Steps heading records no steps:\n%s", empty)
 	}
-	if mapped := plan.Pages["specification/systems/sample/jobs/mapped.job.spec-report.md"].Markdown; strings.Contains(mapped, "No steps recorded") || !strings.Contains(mapped, "### Recall outstanding work") {
+	if mapped := plan.Pages["specification/jobs/mapped.job.spec-report.md"].Markdown; strings.Contains(mapped, "No steps recorded") || !strings.Contains(mapped, "### Recall outstanding work") {
 		t.Fatalf("authored steps:\n%s", mapped)
 	}
 }

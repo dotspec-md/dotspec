@@ -5,22 +5,22 @@ cd project
 status 0 dotspec build
 status 0 dotspec check
 stdout 'domain.rationale'
-grep '^### \[Routing\].* · Core$' specification/systems/dispatch/dispatch.system.spec-report.md
-grep '^Customers choose us for routing\.$' specification/systems/dispatch/dispatch.system.spec-report.md
-grep '^### \[Exception handling\].* · Unassessed$' specification/systems/dispatch/dispatch.system.spec-report.md
-grep '^A standard lookup serves customers\.$' specification/systems/dispatch/dispatch.system.spec-report.md
-! grep '^## Domain responsibilities$' specification/systems/dispatch/dispatch.system.spec-report.md
-grep -count=1 'Use Routing to plan a delivery and ' specification/systems/dispatch/dispatch.system.spec-report.md
-grep '^See \[Routing\]\(<#routing--core>\)' specification/systems/dispatch/dispatch.system.spec-report.md
-! grep 'Systems and components|<a id="domain\.' specification/systems/dispatch/dispatch.system.spec-report.md
-grep '\[Scheduler\]\(<../components/scheduler/scheduler.component.spec-report.md#domain-responsibilities>\) — Schedule Routing and Driver allocation\.' specification/systems/dispatch/domains/routing.domain.spec-report.md
-grep '^- \[Scheduler\].*\n  Domains: \[Driver allocation\].* · Supporting, \[Routing\].* · Core, \[Traffic prediction\].*partner/specs/domains/traffic-prediction.domain.spec.md>\) · Unassessed$' specification/systems/dispatch/dispatch.system.spec-report.md
-grep '^- \[Fleet\].*\n  Domains: \[Address lookup\].* · Generic, \[Vehicle availability\].* · Unassessed$' specification/systems/dispatch/dispatch.system.spec-report.md
-grep '^- \[Tracker\].*\n  Domains: \[Exception handling\].* · Unassessed, \[Routing\].* · Unassessed$' specification/systems/dispatch/systems/fleet/fleet.system.spec-report.md
-grep '^#### Maintenance check$' specification/systems/dispatch/systems/fleet/fleet.system.spec-report.md
-grep '^- Inspect the \[repair log\].* before releasing a vehicle\.' specification/systems/dispatch/systems/fleet/fleet.system.spec-report.md
-grep -count=1 'Record which vehicles are ready\.' specification/systems/dispatch/systems/fleet/fleet.system.spec-report.md
-grep '\[dispatch responsibilities\]\(<../../dispatch.system.spec-report.md#routing--core>\)' specification/systems/dispatch/systems/fleet/fleet.system.spec-report.md
+grep '^### \[Routing\].* · Core$' specification/dispatch.system.spec-report.md
+grep '^Customers choose us for routing\.$' specification/dispatch.system.spec-report.md
+grep '^### \[Exception handling\].* · Unassessed$' specification/dispatch.system.spec-report.md
+grep '^A standard lookup serves customers\.$' specification/dispatch.system.spec-report.md
+! grep '^## Domain responsibilities$' specification/dispatch.system.spec-report.md
+grep -count=1 'Use Routing to plan a delivery and ' specification/dispatch.system.spec-report.md
+grep '^See \[Routing\]\(<#routing--core>\)' specification/dispatch.system.spec-report.md
+! grep 'Systems and components|<a id="domain\.' specification/dispatch.system.spec-report.md
+grep '\[Scheduler\]\(<../components/scheduler/scheduler.component.spec-report.md#domain-responsibilities>\) — Schedule Routing and Driver allocation\.' specification/domains/routing.domain.spec-report.md
+grep '^- \[Scheduler\].*\n  Domains: \[Driver allocation\].* · Supporting, \[Routing\].* · Core, \[Traffic prediction\].*partner/specs/domains/traffic-prediction.domain.spec.md>\) · Unassessed$' specification/dispatch.system.spec-report.md
+grep '^- \[Fleet\].*\n  Domains: \[Address lookup\].* · Generic, \[Vehicle availability\].* · Unassessed$' specification/dispatch.system.spec-report.md
+grep '^- \[Tracker\].*\n  Domains: \[Exception handling\].* · Unassessed, \[Routing\].* · Unassessed$' specification/systems/fleet/fleet.system.spec-report.md
+grep '^#### Maintenance check$' specification/systems/fleet/fleet.system.spec-report.md
+grep '^- Inspect the \[repair log\].* before releasing a vehicle\.' specification/systems/fleet/fleet.system.spec-report.md
+grep -count=1 'Record which vehicles are ready\.' specification/systems/fleet/fleet.system.spec-report.md
+grep '\[dispatch responsibilities\]\(<../../dispatch.system.spec-report.md#routing--core>\)' specification/systems/fleet/fleet.system.spec-report.md
 status 0 dotspec snapshot export
 cp stdout snapshot.json
 status 0 dotspec snapshot validate snapshot.json
@@ -29,9 +29,9 @@ status 0 dotspec snapshot validate snapshot.json
 cd ../partner
 status 0 dotspec build
 status 0 dotspec check
-grep '^### \[Routing\].*project/specs/domains/routing.domain.spec.md>\) · Generic$' specification/systems/route-planner/route-planner.system.spec-report.md
-grep '^Plan a route\.$' specification/systems/route-planner/route-planner.system.spec-report.md
-! grep 'Customers choose us for routing' specification/systems/route-planner/route-planner.system.spec-report.md
+grep '^### \[Routing\].*project/specs/domains/routing.domain.spec.md>\) · Generic$' specification/route-planner.system.spec-report.md
+grep '^Plan a route\.$' specification/route-planner.system.spec-report.md
+! grep 'Customers choose us for routing' specification/route-planner.system.spec-report.md
 
 # Shared definitions can also be published independently of any system.
 cd ../catalog

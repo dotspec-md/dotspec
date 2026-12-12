@@ -55,7 +55,7 @@ Open the address printed in the terminal. The app uses your computer’s local d
 
 ## How the components work together
 
-One Go process serves the forms and one SQLite file stores the list. Follow the [system architecture](specification/systems/personal-task-list/personal-task-list.system.spec-report.md#architecture) to each component. The [domain strategy](specs/personal-task-list.system.spec.md#domain-strategy) explains the roles.
+One Go process serves the forms and one SQLite file stores the list. Follow the [system architecture](specification/personal-task-list.system.spec-report.md#architecture) to each component. The [domain strategy](specs/personal-task-list.system.spec.md#domain-strategy) explains the roles.
 
 | Component | Responsibility in this system |
 | --- | --- |
@@ -68,13 +68,13 @@ Completing a waiting task clears its reply and daily selection in the same trans
 
 ## Follow one decision
 
-Start in the [system report](specification/systems/personal-task-list/personal-task-list.system.spec-report.md) under **Goals**. Open **Help me make a realistic plan for today** and follow **Supported by** to **Decide what I can get done today**. Find the outcome **Less time deciding what still fits**. Follow **Choose and revise today’s tasks** to see why removing the library books from Today leaves them open in Errands.
+Start in the [system report](specification/personal-task-list.system.spec-report.md) under **Goals**. Open **Help me make a realistic plan for today** and follow **Supported by** to **Decide what I can get done today**. Find the outcome **Less time deciding what still fits**. Follow **Choose and revise today’s tasks** to see why removing the library books from Today leaves them open in Errands.
 
 Would clearing completed tasks overnight work? Open **Task completion**, then **Work through a list and pick up where I stopped**. Follow step 1 to **Resume a partly finished list**. Its **Derived from** link leads to the rule about who decides when to discard a task. A returning shopper needs a record of purchases and a way to reopen an item checked off by mistake. The [restart refinement](specs/requirements/restart.requirement.spec.md) gives you a way to check the difference.
 
 ## Find the governing source
 
-Open the [Specifications index](specification/systems/personal-task-list/specifications.md) and choose the decision you want to change.
+Open the [Specifications index](specification/specifications.md) and choose the decision you want to change.
 
 | Decision | Governing source |
 | --- | --- |
@@ -103,7 +103,7 @@ mise exec -- python -I examples/todo/tests/acceptance.py --alloy /path/to/org.al
 
 Alloy searches for a counterexample to `OtherTitlesSurvive` at scope four. The separate form test renames one of two matching tasks in the running app.
 
-With an installed CLI, run `dotspec docs job` from any directory and open the worked planning job. After editing the example in the checkout, run `dotspec build` then `dotspec check` from `examples/todo`. Open [the generated specification](specification/systems/personal-task-list/personal-task-list.system.spec-report.md) and follow the relationships from the edited subject’s report.
+With an installed CLI, run `dotspec docs job` from any directory and open the worked planning job. After editing the example in the checkout, run `dotspec build` then `dotspec check` from `examples/todo`. Open [the generated specification](specification/personal-task-list.system.spec-report.md) and follow the relationships from the edited subject’s report.
 
 ## Try the workflow with a participant
 

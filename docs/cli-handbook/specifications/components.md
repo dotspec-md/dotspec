@@ -29,7 +29,7 @@ Coordinates task changes and assembles the views served through the task list fo
 Compare the submitted revision with the saved task before changing it. A previous revision stays stale even if the task has returned to Open. On a mismatch the browser can [review the current task](../../../../specs/requirements/stale-task-state.requirement.spec.md). Completing a task settles its progress, outstanding reply and daily selection in one transaction. [Acknowledge after commit](requirements/acknowledge-after-commit.requirement.spec.md) governs when the browser can report success. [Preserve tasks across restart](../../../../specs/requirements/restart.requirement.spec.md) defines what the owner can recover after a successful response.
 ```
 
-[View complete source](../../../examples/todo/app/internal/application/specs/task-application.component.spec.md) · [View generated report](../../../examples/todo/specification/systems/personal-task-list/components/task-application/task-application.component.spec-report.md)
+[View complete source](../../../examples/todo/app/internal/application/specs/task-application.component.spec.md) · [View generated report](../../../examples/todo/specification/components/task-application/task-application.component.spec-report.md)
 
 ## Who can confirm a save?
 
@@ -38,6 +38,8 @@ The **Task application** accepts changes from the browser and stores them locall
 Meyer's *Handbook of Requirements and Business Analysis* distinguishes the parts a system contains from the responsibilities assigned to them and the interfaces through which others obtain service. In dotspec a component explicitly names one parent system or component in **Part of**. That makes the architecture readable even when a team moves code between directories. Interacting with another service also gives a team reason to describe the interface between them. Calling that service tells us who participates in the exchange. To call it a component of this system, we still need to know that it belongs inside the system boundary. [Meyer (2022), §§1.8.1–1.8.2 and 3.6, S.1–S.3](https://doi.org/10.1007/978-3-031-06739-6) · [Task application’s declared parent](../../../examples/todo/app/internal/application/specs/task-application.component.spec.md#part-of).
 
 ## Specify a component
+
+Use a [subsystem](systems.md) if the part needs its own system boundary. For an independent product, [choose a project boundary](../guides/multiple-projects.md).
 
 Start with a result the caller depends on. For the task application, a successful save means the change has reached storage. Identify the system or component responsible for that result.
 

@@ -88,50 +88,6 @@ func ComponentCheckType() check.Type {
 	return kind
 }
 
-// ComponentMember is a discovered component with the declaration its Part of
-// link names and the system at the end of that chain.
-type ComponentMember struct {
-	Name   string
-	Path   string
-	Parent string
-	System *System
-}
-
-// Components discovers the components below path in source order, each with
-// its explicit Part of parent and governing system.
-func Components(path string) ([]ComponentMember, error) {
-	dir, err := specfile.Directory(path)
-	if err != nil {
-		return nil, err
-	}
-	paths, err := specfile.Discover(dir, ComponentLayout.Match)
-	if err != nil {
-		return nil, err
-	}
-	files := &specfile.SourceSet{}
-	members := []ComponentMember{}
-	for _, file := range paths {
-		boundary, err := specfile.ContextRoot(ComponentLayout.ContextDir(file))
-		if err != nil {
-			return nil, err
-		}
-		chain, err := parentChain(files, file, boundary)
-		if err != nil {
-			return nil, err
-		}
-		c, err := readComponent(files, file)
-		if err != nil {
-			return nil, err
-		}
-		governing, err := ReadFrom(files, chain[len(chain)-1])
-		if err != nil {
-			return nil, err
-		}
-		members = append(members, ComponentMember{Name: c.Name, Path: file, Parent: chain[1], System: governing})
-	}
-	return members, nil
-}
-
 // subjectChain returns the component declarations from the local owner to its
 // enclosing system. Directory discovery selects only the first declaration.
 func subjectChain(files *specfile.SourceSet, owner string) ([]string, error) {

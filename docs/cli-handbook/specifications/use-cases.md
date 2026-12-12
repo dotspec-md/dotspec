@@ -53,7 +53,7 @@ I’m at the post office and want to know which parcel I still have to mail.
 3. I see the results for my original search again. Both tasks are now complete.
 ```
 
-[View complete source](../../../examples/todo/specs/use-cases/find-task.use-case.spec.md) · [View generated report](../../../examples/todo/specification/systems/personal-task-list/use-cases/find-a-task-i-filed-earlier.use-case.spec-report.md)
+[View complete source](../../../examples/todo/specs/use-cases/find-task.use-case.spec.md) · [View generated report](../../../examples/todo/specification/use-cases/find-a-task-i-filed-earlier.use-case.spec-report.md)
 
 ## Whose goal belongs at this boundary?
 

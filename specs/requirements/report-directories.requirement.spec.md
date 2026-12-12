@@ -32,7 +32,7 @@ Include each subject once per applicable directory, preserving distinct subjects
 
 ## Criterion
 
-A system includes its own and its components’ subjects up to a separately specified subsystem. A component covers its component hierarchy. Explicit applicability also selects members. List titles alphabetically within type with stable ordering for ties. Link each to its canonical detail. Preview the authored goal, description or statement when available, marking truncation with an ellipsis. A missing preview leaves the title alone.
+A system includes its own and its components’ subjects up to a separately specified subsystem. A component covers its component hierarchy. Explicit applicability also selects members. List titles alphabetically within type with stable ordering for ties. Link each to its canonical detail. Adding a feature, applicability target or classification creates another route to the same report without moving it. Preview the authored goal, description or statement when available, marking truncation with an ellipsis. A missing preview leaves the title alone.
 
 Give populated Rules, Jobs, Requirements and Use cases their own system sections. A component-owned promise such as To-do’s Acknowledge after commit appears both under its component and in the parent system’s Requirements. Explain ownership, refinement and applicability on the subject pages.
 

@@ -10,7 +10,6 @@ import (
 	"github.com/dotspec-md/dotspec/internal/model"
 	"github.com/dotspec-md/dotspec/internal/specdoc"
 	"github.com/dotspec-md/dotspec/internal/specfile"
-	"github.com/dotspec-md/dotspec/internal/speckinds"
 	"github.com/dotspec-md/dotspec/internal/verification"
 )
 
@@ -37,7 +36,7 @@ func Publish(dir string) (Publication, error) {
 	if !p.Build.Enabled {
 		return Publication{}, fmt.Errorf("build.enabled is false in %s; remove that setting to build the generated specification", specfile.CallerPath(p.Manifest()))
 	}
-	plan, report := planPublication(p)
+	plan, report := planPublication(p.Root)
 	if plan == nil {
 		return Publication{Report: report}, nil
 	}
@@ -50,50 +49,38 @@ func Publish(dir string) (Publication, error) {
 }
 
 func inspectProject(path string) check.Report {
-	dir, err := specfile.Directory(path)
-	if err != nil {
-		return check.Project(path, speckinds.All()...)
-	}
-	project, err := specfile.FindProject(dir)
-	if err != nil || project == nil || !project.Build.Enabled || dir != project.Root {
-		return check.Project(path, speckinds.All()...)
-	}
-	plan, report := planPublication(project)
+	plan, report := planPublication(path)
 	if plan == nil {
 		return report
 	}
-	findings, err := specdoc.Check(dir, plan)
+	findings, err := specdoc.Check(report.Scope.Path, plan)
 	if err != nil {
 		report.Complete = false
 		report.GeneratedSpec = "incomplete"
-		report = report.WithFindings(*diagnostic.Error("spec.inspect", err.Error(), diagnostic.Location{Path: dir}))
+		report = report.WithFindings(*diagnostic.Error("spec.inspect", err.Error(), diagnostic.Location{Path: report.Scope.Path}))
 	} else {
 		report.GeneratedSpec = "checked"
 	}
 	return report.WithFindings(findings...)
 }
 
-func planPublication(project *specfile.Project) (*specdoc.Plan, check.Report) {
-	root := project.Root
-	inventory := check.InspectSources(root, speckinds.All()...)
+func planPublication(path string) (*specdoc.Plan, check.Report) {
+	inventory, snapshot := inspectSources(path)
 	report := inventory.Report
+	if !report.Scope.AtProjectRoot() || !report.Scope.Project.Build.Enabled {
+		return nil, report
+	}
 	report.GeneratedSpec = "blocked-by-source"
 	if report.ExitCode() != 0 {
 		return nil, report
 	}
-
-	exported := model.ExportInspection(inventory)
-	if exported.ExitCode != 0 {
-		report.Complete = exported.ExitCode != 2
-		return nil, report.WithFindings(exported.Snapshot.MappingErrors(root)...)
-	}
-	plan, err := prepare(exported.Snapshot)
+	plan, err := prepare(snapshot)
 	if err != nil {
 		var finding *diagnostic.Diagnostic
 		if errors.As(err, &finding) {
 			return nil, report.WithFindings(*finding)
 		}
-		return nil, report.WithFindings(*diagnostic.Error("spec.structure", err.Error(), diagnostic.Location{Path: root}))
+		return nil, report.WithFindings(*diagnostic.Error("spec.structure", err.Error(), diagnostic.Location{Path: report.Scope.Path}))
 	}
 	return plan, report
 }

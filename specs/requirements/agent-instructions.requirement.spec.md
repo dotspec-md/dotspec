@@ -24,7 +24,7 @@ After creating the manifest and root system, initialize a project-owned System s
 
 ## Criterion
 
-Point to the named system report and explain partial coverage, governing sources, verification procedures, editing, building, checking and the offline handbook. Append to an ordinary file or create it if absent. Leave existing links, ambiguous sections and unsafe targets for manual review. Report the outcome. Subsequent builds and freshness checks do not manage or require agent instructions. Changing personal instructions alone cannot change a generated report.
+Point directly to `specification/<system>.system.spec-report.md` before the first build and explain partial coverage, governing sources, verification procedures, editing, building, checking and the offline handbook. Append to an ordinary file or create it if absent. Leave existing links, ambiguous sections and unsafe targets for manual review. Report the outcome. Subsequent builds and freshness checks do not manage or require agent instructions. Changing personal instructions alone cannot change a generated report.
 
 ## Rationale
 

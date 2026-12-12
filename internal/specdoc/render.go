@@ -132,15 +132,8 @@ func (p *planner) render() *Plan {
 		entry.titleMarkdown = inlineText(entry.page.Title)
 		for _, title := range slices.Sorted(maps.Keys(p.governing.indexes)) {
 			idx := p.governing.indexes[title]
-			if idx.overview != nil {
-				continue
-			}
 			p.renderIndex(p.governing, title, idx)
 			entry.text(entry.link(title, idx.file))
-		}
-		if systems := p.governing.indexes["Systems"]; systems != nil {
-			entry.heading("Systems")
-			renderIndexMembers(entry, "Systems", systems.members)
 		}
 		entry.finish()
 	}

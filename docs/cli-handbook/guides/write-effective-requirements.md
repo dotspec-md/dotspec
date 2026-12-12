@@ -6,7 +6,7 @@ Look for a response that would satisfy the words but disappoint the person who a
 
 “Prevent double bookings” leaves a choice. A hotel could reject the second guest and accidentally cancel the original booking. There would still be no double booking.
 
-The [Booking desk requirement](../../../examples/booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md) settles both decisions.
+The [Booking desk requirement](../../../examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md) settles both decisions.
 
 > If a room already has a confirmed reservation for a night, the booking desk must decline a second request for that room and night and keep the original reservation.
 

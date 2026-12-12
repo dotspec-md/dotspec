@@ -22,10 +22,9 @@ func (s Snapshot) MarshalJSON() ([]byte, error) {
 			}
 			delete(r, field)
 		}
-		if element["specification_system_origin"] == "directory" {
+		if element["specification_system"] != nil && !explicitSpecificationSystem(element) && designKind(String(element, "kind"), "SystemContextSpecification") {
 			r["directory_system"] = element["specification_system"]
 		}
-		delete(r, "specification_system_origin")
 		out.Elements[i] = r
 	}
 	out.Documents = make([]Record, len(s.Documents))
@@ -74,7 +73,6 @@ func (s *Snapshot) navigation() *Snapshot {
 		e := maps.Clone(element)
 		if system := String(e, "directory_system"); system != "" {
 			e["specification_system"] = system
-			e["specification_system_origin"] = "directory"
 		}
 		view.Elements[i] = e
 		owners[String(e, "id")] = e
@@ -91,9 +89,6 @@ func (s *Snapshot) navigation() *Snapshot {
 			}
 			if owner == nil || field == "" {
 				continue
-			}
-			if field == "specification_system" {
-				owner["specification_system_origin"] = "explicit"
 			}
 			target := String(Object(occurrence["resolution"]), "target")
 			if target == "" {

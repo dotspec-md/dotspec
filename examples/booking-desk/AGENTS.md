@@ -1,6 +1,6 @@
 ## System specification
 
-Start with the [system specification](<specification/systems/booking-desk/booking-desk.system.spec-report.md>) when planning, implementing or reviewing behavior changes. Follow its links to governing sources and verification procedures.
+Start with the [system specification](<specification/booking-desk.system.spec-report.md>) when planning, implementing or reviewing behavior changes. Follow its links to governing sources and verification procedures.
 
 The specification may cover only part of the project. Preserve existing authoritative sources and record each decision in the source that owns it.
 

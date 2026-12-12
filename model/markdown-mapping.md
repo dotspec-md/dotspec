@@ -1,6 +1,6 @@
 # Markdown mapping profile
 
-`dotspec-markdown/34` maps authored declarations to the classes and fields in the [model reference](../docs/reference/model/index.md). A `*.<kind>.spec.md` file declares one specification root with `type: <kind>-spec` and names it in the level-one heading. The root owns its nested elements. A reusable quality model is an independent reference root in `*.quality-model.md` with `type: quality-model`. Each named attribute in that file belongs to the model. The source text is normalized to UTF-8 with LF line endings and no leading byte-order mark.
+`dotspec-markdown/35` maps authored declarations to the classes and fields in the [model reference](../docs/reference/model/index.md). A `*.<kind>.spec.md` file declares one specification root with `type: <kind>-spec` and names it in the level-one heading. The root owns its nested elements. A reusable quality model is an independent reference root in `*.quality-model.md` with `type: quality-model`. Each named attribute in that file belongs to the model. The source text is normalized to UTF-8 with LF line endings and no leading byte-order mark.
 
 ## Shared mapping rules
 
@@ -53,6 +53,10 @@ A `*.requirement.spec.md` file declares a Markdown Requirement. A named native s
 A relationship section preserves its authored Markdown, including qualifications and unresolved choices, in its named content field. A semantic link carries its authored destination, source span, owner, role and resolution. An ordinary citation has no semantic role. A successful resolution identifies one endpoint. Other statuses record missing, invalid, ambiguous, external or uninspected targets. Membership fields record declarations in source order. Reverse navigation follows the recorded memberships and resolved occurrences. See the [relationship reference](../docs/reference/model/relationships.md).
 
 ## Product membership
+
+A system's optional `## Part of` section must link to one parent system. Follow the resolved `part_of` occurrences between selected systems in a complete declared project. If it declares systems, exactly one has no local parent. A reference to a parent in another project preserves the local root. Directory context alone supplies no architectural parent.
+
+For an ordinary specification, find the nearest system or component declaration inside the project. Record it as `specification_owner` if acquired. A system supplies the default directly. For a component, follow resolved `part_of` links to its system. If the chain is incomplete, leave the default unknown. Record a known default as `directory_system` only when the document omits **Specification system**. An explicit choice preserves the declaration owner.
 
 A quality model owns its `QualityModelAttribute` records in declaration order. A `SystemQualityAttribute` is an independent specification whose `specification_system` identifies the system that includes its source in its quality directory. A requirement’s classification labels resolve only to attributes of its effective system. The two concrete attribute types can each group under several parents of their own type within the same scope.
 

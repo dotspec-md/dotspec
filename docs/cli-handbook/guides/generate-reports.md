@@ -7,7 +7,7 @@ dotspec build
 dotspec check
 ```
 
-Open the entry point printed by the build. In [Booking desk](booking-desk-tour.md), it’s `specification/systems/booking-desk/booking-desk.system.spec-report.md`. Follow the requirement to its criterion, then follow **View source** back to the file you edited.
+Open the entry point printed by the build. In [Booking desk](booking-desk-tour.md), it’s `specification/booking-desk.system.spec-report.md`. Follow the requirement to its criterion, then follow **View source** back to the file you edited.
 
 ## Review the output
 

@@ -1,6 +1,7 @@
 package system
 
 import (
+	"fmt"
 	"net/url"
 	"path/filepath"
 	"strings"
@@ -8,6 +9,28 @@ import (
 	"github.com/dotspec-md/dotspec/internal/diagnostic"
 	"github.com/dotspec-md/dotspec/internal/specfile"
 )
+
+// Governing locates the system for a new specification. A component's
+// declared chain determines its system even when the files are siblings.
+func Governing(path string) (*System, error) {
+	dir, err := specfile.Directory(path)
+	if err != nil {
+		return nil, err
+	}
+	spec, err := governing(&specfile.SourceSet{}, dir)
+	if err == nil && spec == nil {
+		return nil, fmt.Errorf("no system spec found for %s; start a project with dotspec init <system-name>", path)
+	}
+	return spec, err
+}
+
+func governing(files *specfile.SourceSet, owner string) (*System, error) {
+	paths, err := subjectChain(files, owner)
+	if err != nil || len(paths) == 0 {
+		return nil, err
+	}
+	return ReadFrom(files, paths[len(paths)-1])
+}
 
 // Associated selects the explicitly linked system, falling back to directory
 // discovery only when no selection was authored. It never fetches external URLs.
@@ -25,11 +48,7 @@ func associated(files *specfile.SourceSet, owner, source string) (*System, error
 		return nil, diagnostic.WithPath(err, source)
 	}
 	if !explicit {
-		paths, err := subjectChain(files, owner)
-		if err != nil || len(paths) == 0 {
-			return nil, err
-		}
-		return ReadFrom(files, paths[len(paths)-1])
+		return governing(files, owner)
 	}
 	ref.Location.Path = source
 	invalid := func(message string) (*System, error) {

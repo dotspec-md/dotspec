@@ -8,7 +8,7 @@ import (
 )
 
 func TestAgentInstructions(t *testing.T) {
-	const report = "specification/systems/booking-desk/booking-desk.system.spec-report.md"
+	const report = "specification/booking-desk.system.spec-report.md"
 	const guidance = "## System specification"
 	for _, tc := range []struct {
 		name, before string
@@ -77,4 +77,39 @@ func TestAgentInstructions(t *testing.T) {
 			t.Fatalf("symlink target changed: %q, %v", data, err)
 		}
 	})
+}
+
+func TestStartWithExistingSystems(t *testing.T) {
+	dir := t.TempDir()
+	sub := filepath.Join(dir, "service", "specs")
+	if err := os.MkdirAll(sub, 0755); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(sub, "api.system.spec.md")
+	data := "---\ntype: system-spec\n---\n# API\n## Purpose\nServe clients.\n"
+	if err := os.WriteFile(file, []byte(data), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Start(dir, "Store", ""); err == nil || !strings.Contains(err.Error(), "api.system.spec.md") {
+		t.Fatal("existing declaration was not identified", err)
+	}
+	for _, name := range []string{"dotspec.yaml", "specs", "AGENTS.md"} {
+		if _, err := os.Stat(filepath.Join(dir, name)); !os.IsNotExist(err) {
+			t.Fatal(name, err)
+		}
+	}
+	if got, err := os.ReadFile(file); err != nil || string(got) != data {
+		t.Fatal(err, string(got))
+	}
+	if err := os.WriteFile(filepath.Join(dir, "service", "dotspec.yaml"), []byte("name: api\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	project, err := Start(dir, "Store", "shop")
+	if err != nil || !project.AddAgentInstructions() {
+		t.Fatal(project, err)
+	}
+	body, err := os.ReadFile(filepath.Join(dir, "AGENTS.md"))
+	if err != nil || !strings.Contains(string(body), "specification/store.system.spec-report.md") {
+		t.Fatal(string(body), err)
+	}
 }

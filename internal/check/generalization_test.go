@@ -43,7 +43,7 @@ func TestIndependentTypeIntegration(t *testing.T) {
 	write(t, filepath.Join(dir, "specs/product.system.spec.md"), "broken")
 	write(t, filepath.Join(dir, "specs/jobs/unrelated.job.spec.md"), "broken")
 	kind := quality.CheckType()
-	project, focused := check.Project(dir, kind), check.Focused(dir, "response-time", kind)
+	project, focused := check.InspectSources(dir, kind).Report, check.Focused(dir, "response-time", kind)
 	for _, report := range []check.Report{project, focused} {
 		if !report.Complete || report.ExitCode() != 0 || report.Summary.FilesChecked != 1 || report.Summary.ContextFilesChecked != 0 || len(report.Diagnostics) != 0 {
 			t.Fatalf("type acquired unrelated dependencies: %+v", report)
@@ -60,7 +60,7 @@ func TestIndependentTypeIntegration(t *testing.T) {
 	write(t, filepath.Join(dir, "specs/product.system.spec.md"), validSystem)
 	write(t, filepath.Join(dir, "specs/jobs/unrelated.job.spec.md"), validJob)
 	write(t, filepath.Join(dir, "specs/use-cases/work.use-case.spec.md"), usecase.Template)
-	report := check.Project(dir, system.CheckType(), job.CheckType(), usecase.CheckType(), kind)
+	report := check.InspectSources(dir, system.CheckType(), job.CheckType(), usecase.CheckType(), kind).Report
 	if report.ExitCode() != 0 || report.Summary.FilesChecked != 4 || len(report.Scope.Types) != 4 || report.Summary.ContextFilesChecked != 0 {
 		t.Fatalf("mixed type composition failed: %+v", report)
 	}
@@ -70,7 +70,7 @@ func TestIndependentTypeLayoutAndAdvice(t *testing.T) {
 	dir := testScope(t)
 	kind := quality.CheckType()
 	write(t, quality.Layout.Path(dir, "response-time"), strings.Replace(qualitySource, "unit: milliseconds\n", "", 1))
-	project, focused := check.Project(dir, kind), check.Focused(dir, "response-time", kind)
+	project, focused := check.InspectSources(dir, kind).Report, check.Focused(dir, "response-time", kind)
 	if project.ExitCode() != 0 || project.Summary.Advice != 1 || !reflect.DeepEqual(project.Diagnostics, focused.Diagnostics) {
 		t.Fatalf("advice contract: %+v; %+v", project, focused)
 	}
@@ -82,7 +82,7 @@ func TestIndependentTypeLayoutAndAdvice(t *testing.T) {
 	}
 	misplaced := filepath.Join(dir, "specs", "misplaced"+quality.Layout.Suffix)
 	write(t, misplaced, qualitySource)
-	for _, report := range []check.Report{check.Project(dir, kind), check.Focused(dir, "response-time", kind)} {
+	for _, report := range []check.Report{check.InspectSources(dir, kind).Report, check.Focused(dir, "response-time", kind)} {
 		if report.ExitCode() != 0 || !report.Complete {
 			t.Fatalf("layout inferred another type's identity: %+v", report)
 		}
@@ -107,7 +107,7 @@ func TestContextProvidersAreExplicitAndShared(t *testing.T) {
 		// source format. Repeated paths still count only once.
 		return []string{first, evidence, evidence}, nil
 	}}
-	report := check.Project(dir, kind)
+	report := check.InspectSources(dir, kind).Report
 	if calls != 1 || report.ExitCode() != 0 || report.Summary.FilesChecked != 2 || !reflect.DeepEqual(report.ContextFiles, []string{evidence}) {
 		t.Fatalf("context sharing/accounting failed: calls=%d %+v", calls, report)
 	}
@@ -128,13 +128,13 @@ func TestContextProvidersAreExplicitAndShared(t *testing.T) {
 	}
 	write(t, other.Layout.Path(dir, "x"), "evidence")
 	calls = 0
-	report = check.Project(dir, kind, other)
+	report = check.InspectSources(dir, kind, other).Report
 	if calls != 1 || otherCalls != 1 || report.Summary.ContextFilesChecked != 1 {
 		t.Fatalf("distinct providers merged: %d %d %+v", calls, otherCalls, report)
 	}
 	other.Context = kind.Context
 	calls = 0
-	report = check.Project(dir, kind, other)
+	report = check.InspectSources(dir, kind, other).Report
 	if calls != 1 || report.Summary.ContextFilesChecked != 1 {
 		t.Fatalf("shared provider repeated across types: %d %+v", calls, report)
 	}
@@ -187,7 +187,7 @@ func TestContextFailuresKeepFileIdentityAndCompletion(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			kind := quality.CheckType()
 			kind.Context = &check.ContextProvider{Resolve: func(*specfile.SourceSet, string) ([]string, error) { return []string{contextPath}, tt.err }}
-			for _, report := range []check.Report{check.Project(dir, kind), check.Focused(dir, "response-time", kind)} {
+			for _, report := range []check.Report{check.InspectSources(dir, kind).Report, check.Focused(dir, "response-time", kind)} {
 				if report.Complete != tt.complete || report.ExitCode() != tt.code || report.Summary.Errors != 1 || report.Summary.ContextFilesChecked != 1 || report.Diagnostics[0].Location.Path != contextPath {
 					t.Fatalf("context failure contract: %+v", report)
 				}
@@ -204,7 +204,7 @@ func TestMalformedTypeSkipsDependentContext(t *testing.T) {
 		t.Fatal("resolved context after structural failure")
 		return nil, nil
 	}}
-	for _, report := range []check.Report{check.Project(dir, kind), check.Focused(dir, "broken", kind)} {
+	for _, report := range []check.Report{check.InspectSources(dir, kind).Report, check.Focused(dir, "broken", kind)} {
 		if !report.Complete || report.ExitCode() != 1 || report.Summary.ContextFilesChecked != 0 || report.Summary.Advice != 0 {
 			t.Fatalf("dependent checks were not skipped: %+v", report)
 		}
@@ -233,13 +233,13 @@ func TestContextInspectionAndDependentChecks(t *testing.T) {
 		}
 		return []diagnostic.Diagnostic{diagnostic.Advice("test.context", "Resolved.", diagnostic.Location{Path: source})}, nil
 	}
-	report := check.Project(dir, kind)
+	report := check.InspectSources(dir, kind).Report
 	if resolveCalls != 1 || inspectCalls != 1 || dependentCalls != 2 || report.Summary.Advice != 2 {
 		t.Fatalf("context calls: %d %d %d; %+v", resolveCalls, inspectCalls, dependentCalls, report)
 	}
 	resolveCalls, inspectCalls, dependentCalls = 0, 0, 0
 	inspectionError = &os.PathError{Op: "open", Path: path, Err: os.ErrNotExist}
-	report = check.Project(dir, kind)
+	report = check.InspectSources(dir, kind).Report
 	if report.ExitCode() != 2 || inspectCalls != 1 || dependentCalls != 0 || report.Summary.Errors != 1 {
 		t.Fatalf("failed context leaked to dependents: %d %d %+v", inspectCalls, dependentCalls, report)
 	}

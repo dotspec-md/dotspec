@@ -1,3 +1,5 @@
+-- clock/dotspec.yaml --
+name: clock
 -- clock/specs/platform-clock.system.spec.md --
 ---
 type: system-spec

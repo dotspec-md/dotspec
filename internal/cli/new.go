@@ -19,7 +19,7 @@ type createdResult struct {
 
 func newNewCommand() *cobra.Command {
 	return kindGroup("new", "Create a specification draft",
-		"Create a draft under the working directory. Quality attributes belong to the nearest enclosing system. "+
+		"Create a draft under the working directory. Quality attributes belong to its governing system. "+
 			"If the target already exists, dotspec exits 2 and leaves it unchanged.", newKindCommand)
 }
 
@@ -76,7 +76,7 @@ func writeCreated(out io.Writer, asJSON bool, target, kind string) error {
 	return err
 }
 
-// adoptQualityAttributes adds attributes to the nearest enclosing system,
+// adoptQualityAttributes adds attributes to the system that governs the working directory,
 // blank or copied from a quality model.
 func adoptQualityAttributes(cmd *cobra.Command, dir string, ids []string) error {
 	from, _ := cmd.Flags().GetString("from")

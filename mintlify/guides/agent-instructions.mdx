@@ -15,7 +15,7 @@ For example, a team starting with Booking desk can use this guidance.
 ```markdown
 ## System specification
 
-Start with the [system specification](specification/systems/booking-desk/booking-desk.system.spec-report.md).
+Start with the [system specification](specification/booking-desk.system.spec-report.md).
 Follow links to governing sources and verification procedures. Coverage is partial.
 Preserve existing decisions and edit the source that owns each decision.
 
@@ -24,9 +24,11 @@ from the project root. Keep reports with their sources. Use `dotspec docs`
 for authoring guidance.
 ```
 
-The team owns this section. Build and check leave it alone. Update the link if the system source is renamed or the instructions move. Adding another independently named root system preserves the first system’s path. For team-wide guidance across systems, link to the [project index](</reference/generated-specification#read-the-generated-files>).
+The team owns this section. Build and check leave it alone. Update the link if the system source is renamed or the instructions move. Adding a subsystem preserves the root report’s path. Give [independent projects](</guides/multiple-projects>) their own links relative to the instructions they use.
 
 ## Update an existing installation
+
+When upgrading from alpha.6, follow [Move an existing publication](</reference/generated-specification#move-an-existing-publication>). The build moves generated pages. Update your own links to the path it prints.
 
 If the manifest selected instruction files in an earlier release, remove `build.agent_instruction_files` and any empty `build` mapping. Run `dotspec build` at the project root. Review the links in the files your team uses, including any previous managed sections. Remove obsolete marker comments and keep the guidance you want. A project with equivalent instructions elsewhere can leave `AGENTS.md` alone.
 

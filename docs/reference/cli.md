@@ -37,7 +37,7 @@ Build the generated specification
 dotspec build [flags]
 ```
 
-Generate the enclosing project's report under specification/ and print its entry point. Source errors prevent all writes. Exits 1 when error findings are reported.
+Publish under specification/ beside dotspec.yaml and print the root system report or, for a catalog, its index. Source errors prevent all writes. Exits 1 when error findings are reported.
 
 Learn more: dotspec docs docs/reference/inspection.md#check-the-generated-requirements-specification
 
@@ -57,7 +57,7 @@ Check a project, directory or specification file
 dotspec check [<path>] [flags]
 ```
 
-Check authored specifications and the reference documents they cite, using the same discovery rules as list. With no `<path>`, check covers the enclosing project; a directory narrows it to that subtree, and a specification file checks that file and the context it requests. A whole-project check in a project declared with dotspec.yaml also checks that the generated specification is current, unless build.enabled is false. With --all, check covers every project discovered in the workspace separately and exits with the highest project exit code.
+Check authored specifications and the reference documents they cite, using the same discovery rules as list. With no `<path>`, check covers the enclosing project; a directory narrows it to that subtree, and a specification file checks that file and the context it requests. A project declaring systems must have one local root. A whole-project check also checks that the generated specification is current, unless build.enabled is false. With --all, check covers every project discovered in the workspace separately and exits with the highest project exit code.
 
 A passing check means no checked file has an error finding from dotspec's automated checks. Exits 1 when error findings are reported.
 
@@ -263,7 +263,7 @@ Start a specification project
 dotspec init <system-name> [flags]
 ```
 
-Write dotspec.yaml and a root system draft in the working directory. The system name sets the heading and determines the filename and default project name. If either target exists, dotspec exits 2 and writes nothing. A new project inside another project stops the parent from scanning this directory.
+Write dotspec.yaml and a root system draft in the working directory. The system name sets the heading and determines the filename and default project name. If the manifest exists or the project would include an existing system, dotspec exits 2 and writes nothing. A new project inside another project stops the parent from scanning this directory.
 
 By default, create or append guidance in AGENTS.md so future contributors can find the specification. Review and edit it freely. Later builds leave it alone.
 
@@ -288,7 +288,7 @@ List the specifications of one kind
 dotspec list <kind> [flags]
 ```
 
-List files of one kind in the enclosing project. Systems form a directory tree and components follow Part of links. Other kinds are grouped by system when applicable.
+List files of one kind in the enclosing project. Systems and components follow explicit Part of links. Other kinds are grouped by system when applicable.
 
 Run dotspec docs `<kind>` for authoring guidance.
 
@@ -492,7 +492,7 @@ dotspec list rule
 
 ## dotspec list system
 
-List systems by directory
+List systems by Part of
 
 ```sh
 dotspec list system [flags]
@@ -536,7 +536,7 @@ Create a specification draft
 dotspec new <kind> [flags]
 ```
 
-Create a draft under the working directory. Quality attributes belong to the nearest enclosing system. If the target already exists, dotspec exits 2 and leaves it unchanged.
+Create a draft under the working directory. Quality attributes belong to its governing system. If the target already exists, dotspec exits 2 and leaves it unchanged.
 
 Run dotspec docs `<kind>` for authoring guidance.
 
@@ -681,7 +681,7 @@ Adopt a quality attribute for a system, blank or from a quality model
 dotspec new quality-attribute <id>... [flags]
 ```
 
-Create a definition in `specs/quality/<id>/` for each ID in the nearest enclosing system. Without --from, start with a blank definition. With --from, copy and cite the selected terms, add missing parents and reuse existing ones. Preview the decisions and file contents with --dry-run.
+Create a definition in `specs/quality/<id>/` for each ID in the system that governs the working directory. Without --from, start with a blank definition. With --from, copy and cite the selected terms, add missing parents and reuse existing ones. Preview the decisions and file contents with --dry-run.
 
 Learn more: dotspec docs quality-attribute
 

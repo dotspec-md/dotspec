@@ -29,8 +29,8 @@ Use link locations from the [Specification model](../../model/specs/specificatio
 
 ## Contracts
 
-The [draft and listing operations](../../speckinds/speckinds.go) pair each form with its reader. A draft returns its new path. [Attribute adoption](../../qualitymodel/apply/apply.go) returns a decision for each requested term and any parents it needs.
+The [draft and inspection operations](../../speckinds/speckinds.go) pair each form with its reader. A draft returns its new path. [Attribute adoption](../../qualitymodel/apply/apply.go) returns a decision for each requested term and any parents it needs.
 
 ## Implementation
 
-The kind registry selects a writer such as the [feature writer](../../system/feature.go) and the [listing policy](../../speckinds/members.go). The same registration identifies the reader used during inspection and the fields shown in the handbook. [Quality adoption](../../qualitymodel/apply/apply.go) plans the declarations. [Handbook lookup](../guide.go) provides installed guidance.
+The kind registry selects a writer such as the [feature writer](../../system/feature.go) and the [listing policy](../../project/list.go). The same registration identifies the reader used during inspection and the fields shown in the handbook. [Quality adoption](../../qualitymodel/apply/apply.go) plans the declarations. [Handbook lookup](../guide.go) provides installed guidance.

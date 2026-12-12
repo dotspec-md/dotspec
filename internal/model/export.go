@@ -20,20 +20,16 @@ type ExportResult struct {
 }
 
 type snapshotBuilder struct {
-	inputs      *specfile.SourceSet
-	snapshot    *Snapshot
-	types       []check.Type
-	byPath      map[string]*ParsedDocument
-	sources     map[string]Record
-	elements    map[string]Record
-	rootByPath  map[string]string
-	primary     map[string]bool
-	follow      map[string]bool
-	contextPath map[string]string
-	contextOK   map[string]bool
-	// directorySystem records, by root element, the nearest enclosing system
-	// found by directory discovery. It supplies the default association only.
-	directorySystem map[string]string
+	inputs          *specfile.SourceSet
+	snapshot        *Snapshot
+	types           []check.Type
+	byPath          map[string]*ParsedDocument
+	sources         map[string]Record
+	elements        map[string]Record
+	rootByPath      map[string]string
+	primary         map[string]bool
+	follow          map[string]bool
+	contextOK       map[string]bool
 	glossaries      map[string]map[string]bool // glossary path to the system sources that declared it
 	attributeOwners map[string]string          // validated quality source path to declaring system path
 	readFailed      bool
@@ -49,18 +45,18 @@ func Export(path string, types ...check.Type) (ExportResult, error) {
 		return ExportResult{}, err
 	}
 	inspection := check.InspectSources(dir, types...)
-	return ExportInspection(inspection), nil
+	return ExportInspection(inspection, types), nil
 }
 
 // ExportInspection maps a previously inspected project's precise discovery result.
-func ExportInspection(inspection check.Inventory) ExportResult {
+func ExportInspection(inspection check.Inventory, supported []check.Type) ExportResult {
 	report := inspection.Report
 	dir := report.Scope.Path
 	repo := inspection.Repository
-	kinds := make([]string, 0, len(inspection.Types))
+	kinds := make([]string, 0, len(report.Scope.Types))
 	var references []string
-	for _, kind := range inspection.Types {
-		tag := specfile.AuthoredType(kind.Layout.Kind)
+	for _, kind := range report.Scope.Types {
+		tag := specfile.AuthoredType(kind)
 		if slices.Contains(compiledModel().catalog.Enums["ReferenceType"], tag) {
 			references = append(references, tag)
 		} else {
@@ -77,11 +73,13 @@ func ExportInspection(inspection check.Inventory) ExportResult {
 	if len(references) > 0 {
 		scope["selected_reference_types"] = references
 	}
+	// Selection restricts discovery. Directly linked context can still be
+	// any supported kind, even when listing a single kind of declaration.
 	b := &snapshotBuilder{inputs: inspection.Sources,
-		snapshot: NewSnapshot(scope), types: inspection.Types, byPath: map[string]*ParsedDocument{},
+		snapshot: NewSnapshot(scope), types: supported, byPath: map[string]*ParsedDocument{},
 		sources: map[string]Record{}, elements: map[string]Record{}, rootByPath: map[string]string{},
-		primary: map[string]bool{}, follow: map[string]bool{}, contextPath: map[string]string{}, contextOK: map[string]bool{},
-		directorySystem: map[string]string{}, attributeOwners: map[string]string{}, glossaries: map[string]map[string]bool{},
+		primary: map[string]bool{}, follow: map[string]bool{}, contextOK: map[string]bool{},
+		attributeOwners: map[string]string{}, glossaries: map[string]map[string]bool{},
 	}
 	for _, file := range inspection.Files {
 		for _, ref := range file.ReferencedBy {
@@ -137,19 +135,9 @@ func ExportInspection(inspection check.Inventory) ExportResult {
 			if explicit {
 				continue
 			}
-			b.contextPath[path], b.follow[context] = context, true
+			b.follow[context] = true
 			b.load(context)
 			b.context(context, "system_context", path, "")
-		}
-		subject := b.elements[b.rootByPath[path]]
-		if subject != nil && designKind(String(subject, "kind"), "SystemContextSpecification") && String(subject, "kind") != "Component" {
-			boundary, err := specfile.ContextRoot(owner)
-			if err == nil {
-				declaration, err := specfile.NearestDeclaration(owner, boundary)
-				if ownerID := b.rootByPath[filepath.ToSlash(declaration)]; err == nil && ownerID != "" {
-					subject["specification_owner"] = ownerID
-				}
-			}
 		}
 	}
 	// Attribute declarations are part of each acquired system's classification vocabulary.
@@ -169,11 +157,9 @@ func ExportInspection(inspection check.Inventory) ExportResult {
 		}
 	}
 	b.associateGlossaries()
-	b.associateSystems()
 	b.resolveReferences()
 	b.observeAdoptions()
-	b.resolveLabels()
-	b.resolveComposition()
+	b.associateOwners()
 	for _, finding := range report.Diagnostics {
 		b.addFinding(finding)
 	}
@@ -194,13 +180,15 @@ func ExportInspection(inspection check.Inventory) ExportResult {
 			source["project"] = Record{"name": p.Name, "root": cleanPath(p.Root)}
 		}
 	}
-	b.sort()
 	code := report.ExitCode()
 	b.snapshot.Scope["reads_complete"] = !b.readFailed
 	if b.readFailed || !inspection.DiscoveryComplete {
 		b.snapshot.Scope["inspection_complete"] = false
 		code = 2
-	} else if code == 0 && slices.ContainsFunc(b.snapshot.Diagnostics, func(d Record) bool { return String(d, "severity") == "error" }) {
+	}
+	b.resolveComposition()
+	b.sort()
+	if code == 0 && slices.ContainsFunc(b.snapshot.Diagnostics, func(d Record) bool { return String(d, "severity") == "error" }) {
 		code = 1
 	}
 	return ExportResult{b.snapshot, code}
@@ -317,45 +305,6 @@ func (b *snapshotBuilder) associateGlossaries() {
 			}
 			appendID(sys, "glossary_sources", String(vocab.Document, "id"))
 			b.context(target, "glossary_source", file, "")
-		}
-	}
-}
-
-func (b *snapshotBuilder) associateSystems() {
-	for _, path := range sortedKeys(b.rootByPath) {
-		root := b.elements[b.rootByPath[path]]
-		if root == nil {
-			continue
-		}
-		if context := b.elements[b.rootByPath[b.contextPath[path]]]; String(context, "kind") == "System" && String(root, "kind") != "System" && String(root, "kind") != "QualityModel" {
-			b.directorySystem[String(root, "id")] = String(context, "id")
-		}
-		if String(root, "kind") != "System" {
-			continue
-		}
-		owner := system.Layout.ContextDir(filepath.FromSlash(path))
-		repository, boundaryErr := specfile.ContextRoot(owner)
-		if boundaryErr != nil {
-			continue
-		}
-		if owner == repository {
-			continue
-		}
-		for current := filepath.Dir(owner); current != owner; current = filepath.Dir(current) {
-			file, err := system.Layout.LocalSubject(current)
-			if err != nil {
-				break
-			}
-			candidate := cleanPath(file)
-			if file != "" {
-				if parent := b.elements[b.rootByPath[candidate]]; String(parent, "kind") == "System" {
-					root["enclosing_system"] = parent["id"]
-				}
-				break // An uninspected nearer system must not be skipped.
-			}
-			if current == repository || filepath.Dir(current) == current {
-				break
-			}
 		}
 	}
 }

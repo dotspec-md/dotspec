@@ -37,7 +37,11 @@ A reusable quality model is a reference document. Export records its type in `sc
 
 ## Product membership
 
-Each specification element records its effective system in `specification_system`. A system's product specification is composed of the specifications associated with it and with its declared descendant systems. The generated specification places each member under its root system's report and keeps a link to a requirement in another project pointing at its destination. A reusable quality model is a reference, not a member: the generated specification lists it in the quality models index.
+When moving from alpha.6, regenerate saved snapshots with `dotspec snapshot export`. Model `0.41.0-draft` and profile `dotspec-markdown/35` remove the directory-derived `System.enclosing_system` field. Use the resolved **Part of** reference for architectural containment. Source locators still describe the files’ positions on disk.
+
+A declared project has at most one local root system. Among selected systems, follow each resolved `part_of` occurrence to its parent. The root has no parent within the selection. A parent acquired from another project remains a reference. Use a complete project export to establish the root. Competing roots produce a `project.multiple-roots` source finding in the snapshot. A valid snapshot can record this error.
+
+A product includes the root, its local descendants and the specifications associated with those systems. For an explicit selection, follow the `specification_system` occurrence. For a directory default, read `directory_system`. When `specification_owner` names a component, its **Part of** chain supplies that default. A focused export can leave the default unknown if it did not acquire the whole chain. Embedded declarations share their owner’s system. A reusable quality model has its own place in the reference catalog. A [generated specification](generated-specification.md#read-the-generated-files) keeps links to referenced subjects in other projects.
 
 ## Source text and locations
 

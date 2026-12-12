@@ -1272,7 +1272,7 @@
             "relationship_inverse": "none",
             "relationship_label": "directory system",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [],
           "description": "Governing system supplied by directory discovery when the author did not select a system.",
@@ -1771,7 +1771,7 @@
             "relationship_inverse": "none",
             "relationship_label": "specification owner",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [
             "System",
@@ -2187,7 +2187,7 @@
             "relationship_inverse": "none",
             "relationship_label": "directory system",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [],
           "description": "Governing system supplied by directory discovery when the author did not select a system.",
@@ -2473,7 +2473,7 @@
             "relationship_inverse": "none",
             "relationship_label": "specification owner",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [
             "System",
@@ -5975,7 +5975,7 @@
             "relationship_inverse": "none",
             "relationship_label": "directory system",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [],
           "description": "Governing system supplied by directory discovery when the author did not select a system.",
@@ -6298,7 +6298,7 @@
             "relationship_inverse": "none",
             "relationship_label": "specification owner",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [
             "System",
@@ -7825,7 +7825,7 @@
             "relationship_inverse": "none",
             "relationship_label": "directory system",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [],
           "description": "Governing system supplied by directory discovery when the author did not select a system.",
@@ -8151,7 +8151,7 @@
             "relationship_inverse": "none",
             "relationship_label": "specification owner",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [
             "System",
@@ -10143,7 +10143,7 @@
             "relationship_inverse": "none",
             "relationship_label": "directory system",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [],
           "description": "Governing system supplied by directory discovery when the author did not select a system.",
@@ -10468,7 +10468,7 @@
             "relationship_inverse": "none",
             "relationship_label": "specification owner",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [
             "System",
@@ -11119,7 +11119,7 @@
             "relationship_inverse": "none",
             "relationship_label": "directory system",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [],
           "description": "Governing system supplied by directory discovery when the author did not select a system.",
@@ -11431,7 +11431,7 @@
             "relationship_inverse": "none",
             "relationship_label": "specification owner",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [
             "System",
@@ -12483,7 +12483,7 @@
           "annotations": {},
           "any_of": [],
           "description": "",
-          "equals_string": "0.40.0-draft",
+          "equals_string": "0.41.0-draft",
           "identifier": false,
           "inline_ranges": [],
           "inlined": false,
@@ -13714,7 +13714,7 @@
         "SpecificationProject"
       ],
       "annotations": {},
-      "description": "A tooling partition rooted at the directory containing its dotspec.yaml.",
+      "description": "A tooling partition rooted at the directory containing its dotspec.yaml. If it declares systems, exactly one has no parent within the project.",
       "mixins": [],
       "rules": [],
       "slots": {
@@ -14776,30 +14776,6 @@
           ],
           "required": false
         },
-        "enclosing_system": {
-          "annotations": {
-            "relationship_basis": "Directory-derived association under the recorded discovery policy.",
-            "relationship_category": "structural-context",
-            "relationship_cycles": "forbidden",
-            "relationship_inverse": "none",
-            "relationship_label": "enclosing system document",
-            "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
-          },
-          "any_of": [],
-          "description": "Nearest discovered enclosing system document; not a declared part-of relationship.",
-          "identifier": false,
-          "inline_ranges": [],
-          "inlined": false,
-          "inlined_as_list": false,
-          "multivalued": false,
-          "ordered": false,
-          "range": "System",
-          "reference_ranges": [
-            "System"
-          ],
-          "required": false
-        },
         "environment": {
           "annotations": {},
           "any_of": [],
@@ -15070,7 +15046,7 @@
             "relationship_scope": "Explicit parent system; independent of declaration ownership and paths."
           },
           "any_of": [],
-          "description": "Optional explicit parent System. Directory context does not supply this relationship.",
+          "description": "Explicit parent System when a Part of section is present. A parent in another project preserves the local root. Directory context does not supply this relationship.",
           "identifier": false,
           "inline_ranges": [],
           "inlined": false,
@@ -15633,7 +15609,7 @@
             "relationship_inverse": "none",
             "relationship_label": "directory system",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [],
           "description": "Governing system supplied by directory discovery when the author did not select a system.",
@@ -15870,7 +15846,7 @@
             "relationship_inverse": "none",
             "relationship_label": "specification owner",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [
             "System",
@@ -17325,7 +17301,7 @@
             "relationship_inverse": "none",
             "relationship_label": "directory system",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [],
           "description": "Governing system supplied by directory discovery when the author did not select a system.",
@@ -17749,7 +17725,7 @@
             "relationship_inverse": "none",
             "relationship_label": "specification owner",
             "relationship_ordering": "single target",
-            "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+            "relationship_scope": "Nearest inspected system or component used for source association within the project."
           },
           "any_of": [
             "System",
@@ -18663,7 +18639,7 @@
       "generic"
     ]
   },
-  "model_version": "0.40.0-draft",
+  "model_version": "0.41.0-draft",
   "projections": [
     "Component.concept_uses",
     "Component.domain_responsibilities",
@@ -18701,7 +18677,6 @@
     "System.concept_uses",
     "System.domain_responsibilities",
     "System.domain_strategy",
-    "System.enclosing_system",
     "System.glossary",
     "System.goals",
     "System.interacts_with",
@@ -18774,7 +18749,7 @@
       "defaults": {
         "relationship_basis": "Directory-derived association under the recorded discovery policy.",
         "relationship_cycles": "forbidden",
-        "relationship_scope": "Nearest inspected enclosing system according to directory discovery; no semantic inheritance."
+        "relationship_scope": "Nearest inspected system or component used for source association within the project."
       },
       "description": "Directory-derived discovery context; no structural decomposition or semantic inheritance.",
       "title": "Structural context"
@@ -18791,7 +18766,7 @@
   },
   "representation_version": "0.4.0",
   "schema_id": "https://github.com/dotspec-md/dotspec/model/metamodel.yaml",
-  "source_sha256": "4a699578c1d1fc3344b9ee406d5af5d7c4f5da4eff064d83b06dc86a41803cf3",
+  "source_sha256": "c62d71256c7bc0fae83306a15bb6bcc1b4fddaca4280ef51356b64a99f70afe2",
   "specification_groups": [
     {
       "description": "What problem are we solving, for whom and under what conditions?",

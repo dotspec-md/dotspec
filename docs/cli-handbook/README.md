@@ -184,6 +184,12 @@ Explore Booking desk, To-do and the specification of dotspec itself. Run `dotspe
 - [What survives a restart?](guides/check-what-survives-a-restart.md) (How-to)
 - [How dotspec specifies itself](guides/dotspec-tour.md) (How-to)
 
+### Work with multiple projects
+
+Choose between components, subsystems and independent projects. Run `dotspec docs workspace`.
+
+- [Work with multiple projects](guides/multiple-projects.md) (How-to)
+
 ### Using the CLI
 
 Configure projects, inspect sources, generate reports and export snapshots. Run `dotspec docs operations`.
@@ -193,7 +199,6 @@ Configure projects, inspect sources, generate reports and export snapshots. Run 
 - [Check specifications](guides/check-specifications.md) (How-to)
 - [Generate specification reports](guides/generate-reports.md) (How-to)
 - [Find sources and incoming references](guides/discover-sources.md) (How-to)
-- [Work with multiple projects](guides/multiple-projects.md) (How-to)
 - [Check specifications in CI](guides/continuous-integration.md) (How-to)
 - [Link agent instructions to the report](guides/agent-instructions.md) (How-to)
 - [Export a specification snapshot](guides/export-snapshots.md) (How-to)

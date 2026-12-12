@@ -13,7 +13,7 @@ Selects the project, coordinates checks and exports, and publishes an edition fr
 
 ## Responsibilities
 
-Start a project with a named root system and [one-time guidance for future contributors](../../../specs/requirements/agent-instructions.requirement.spec.md). Use the [project boundary](../../../specs/concepts/specification-project.concept.spec.md) to distinguish a file, a subtree and a whole project. Inspect each project in a workspace independently. Keep a previous publication in place if source errors block a new one. A check compares the edition without installing it.
+Start a project with a named root system and [one-time guidance for future contributors](../../../specs/requirements/agent-instructions.requirement.spec.md). Use the [project boundary](../../../specs/concepts/specification-project.concept.spec.md) to distinguish a file, a subtree and a whole project. Check [system composition](../../../specs/requirements/project-root.requirement.spec.md) during complete project inspections, including source-only projects. Inspect each project in a workspace independently. Keep a previous publication in place if source errors block a new one. A check compares the edition without installing it.
 
 ## Domain responsibilities
 
@@ -33,4 +33,4 @@ The [inspection operations](../inspection.go) report findings for the selected s
 
 ## Implementation
 
-[Project selection](../scope.go) and [initialization](../start.go) establish the boundary. [Attribute adoption](../adoption.go) locates the system and any source model. [Inspection](../inspection.go) selects the appropriate scan or export. [Publication](../publication.go) shares planning between build and check.
+[Project selection](../scope.go) and [initialization](../start.go) establish the boundary. [Attribute adoption](../adoption.go) locates the system and any source model. [Inspection](../inspection.go) selects the appropriate scan or export. [Lists](../list.go) follow the model’s declared architecture. [Publication](../publication.go) shares planning between build and check.

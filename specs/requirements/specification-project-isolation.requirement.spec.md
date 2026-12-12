@@ -1,6 +1,8 @@
 ---
 type: requirement-spec
 verification:
+  - name: Publish sibling systems with the same name in independent projects
+    source: ../../internal/cli/workspace_test.go#TestIndependentSiblingPublications
   - name: Compare project publication with focused inspection
     source: ../../internal/project/project_test.go#TestPublicationAndInspection
   - name: Select a workspace and check projects independently
@@ -25,7 +27,7 @@ discovery behavior.
 Each `dotspec.yaml` declares the name of the specification project rooted in
 its directory. A spec belongs to the nearest enclosing project. Discovery must
 exclude nested projects, and implicit System lookup must stop at the project
-root. Explicit references may acquire context across project boundaries.
+root. Explicit references may acquire context across project boundaries. A parent in another project retains its own publication. Each [local root](project-root.requirement.spec.md) starts a separate specification beside its manifest.
 
 From anywhere in a Git worktree, contributors must be able to select a project
 by naming a directory within it, and to check all discovered projects,

@@ -27,10 +27,6 @@ func (s *subject) index(title string) *collectionIndex {
 	}
 	if s.indexes[title] == nil {
 		s.indexes[title] = &collectionIndex{file: path.Join(s.dir, specfile.NameSlug(title)+".md")}
-		if s.source == nil && title == "Systems" {
-			// Readers can choose a root directly from the project index.
-			s.indexes[title].overview = &overviewSection{anchor: "systems"}
-		}
 	}
 	return s.indexes[title]
 }
@@ -147,17 +143,7 @@ func (p *planner) indexOpenQuestions() {
 			end := position(p.nodes[nodes[len(nodes)-1]], "end")
 			question := contentText(src.passageMarkdown(start, end))
 			if question != "" {
-				system := h.owner
-				if system.kind() != "System" {
-					system = system.system
-				}
-				if system == nil {
-					continue
-				}
-				for parent := system.navigationParent; parent != nil && parent.kind() == "System"; parent = parent.navigationParent {
-					system = parent
-				}
-				idx := system.index("Open questions")
+				idx := p.governing.index("Open questions")
 				owner := attr(p.nodes[nameNode(r)], "decoded_text")
 				idx.members = append(idx.members, entry{title: question, target: h.node, preview: owner})
 			}

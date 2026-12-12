@@ -23,14 +23,13 @@ type designResolver struct {
 	links       map[string]map[string][]string // owner ID, then authored role
 	index       map[string]Record
 	elements    []Record
-	projected   map[string]map[string][]string
 	projections []designProjection
 	issues      []designIssue
 	occurrences map[string]string
 }
 
 func newDesignResolver(s *Snapshot) *designResolver {
-	d := &designResolver{index: map[string]Record{}, elements: s.Elements, projected: map[string]map[string][]string{}}
+	d := &designResolver{index: map[string]Record{}, elements: s.Elements}
 	for _, collection := range [][]Record{s.Elements, s.Sources, s.Documents, s.ContentNodes, s.References, s.Fragments} {
 		for _, r := range collection {
 			d.index[String(r, "id")] = r
@@ -50,9 +49,6 @@ func newDesignResolver(s *Snapshot) *designResolver {
 }
 func (d *designResolver) issue(r Record, field, severity, message string) {
 	d.issues = append(d.issues, designIssue{r, field, severity, message})
-}
-func (d *designResolver) values(r Record, field string) []string {
-	return d.projected[String(r, "id")][field]
 }
 
 // A heading reference resolves to its explicitly named domain record; a file
@@ -106,7 +102,7 @@ func (d *designResolver) resolve(r Record, field string) {
 			status := String(resolution, "status")
 			if status != "resolved" {
 				severity := "error"
-				if status == "external" || status == "not_attempted" || status == "out_of_scope" {
+				if (status == "external" || status == "not_attempted" || status == "out_of_scope") && (field != "part_of" || d.index[String(r, "source_document")]["selected"] != true) {
 					severity = "advice"
 				}
 				d.issue(r, field, severity, fmt.Sprintf("Reference remains %s; no %s relationship was inferred.", status, strings.Join(slot.ReferenceRanges, " or ")))
@@ -122,24 +118,17 @@ func (d *designResolver) resolve(r Record, field string) {
 				continue
 			}
 			target := String(matches[0], "id")
-			if d.occurrences != nil {
-				d.occurrences[id] = target
-			}
+			d.occurrences[id] = target
 			values = appendUnique(values, target)
 		}
 	}
-	if d.projected[String(r, "id")] == nil {
-		d.projected[String(r, "id")] = map[string][]string{}
-	}
-	d.projected[String(r, "id")][field] = values
 	d.projections = append(d.projections, designProjection{r, field, values, slot.Multivalued})
 }
 func (d *designResolver) sameSystem(r Record, candidate Record) bool {
 	system := governingSystem(r, d.index)
 	return system != "" && system == governingSystem(candidate, d.index)
 }
-func (d *designResolver) run() {
-	d.resolveSpecificationSystems()
+func (d *designResolver) resolveLinks() {
 	for _, r := range d.elements {
 		if String(r, "kind") == "ConceptUse" {
 			d.resolve(r, "definition")
@@ -152,7 +141,7 @@ func (d *designResolver) run() {
 			slots := compiledModel().catalog.Classes[String(r, "kind")].Slots
 			for _, field := range sortedKeys(d.links[String(r, "id")]) {
 				role := slots[field].Annotations
-				if field == "specification_system" || field == "definition" || role["occurrence_role"] != "link" {
+				if field == "part_of" || field == "specification_system" || field == "definition" || role["occurrence_role"] != "link" {
 					continue
 				}
 				if (role["trace_heading"] != "") == trace {
@@ -161,7 +150,7 @@ func (d *designResolver) run() {
 			}
 		}
 	}
-	d.withholdCyclicLinks()
+	d.applyRelationships()
 	d.checkDeclarations()
 	d.measurementReview()
 }
@@ -202,7 +191,11 @@ func (d *designResolver) checkDeclarations() {
 	for _, r := range d.elements {
 		kind := String(r, "kind")
 		switch kind {
-		case "Interface", "Component", "ConceptUse", "ConceptAction", "Synchronization":
+		case "System":
+			if r["part_of_content"] != nil && len(d.refs(r, "part_of")) == 0 && d.index[String(r, "source_document")]["selected"] == true {
+				d.issue(r, "part_of", "error", "Part of requires one link to the parent system. Omit the section for an independent system.")
+			}
+		case "Interface", "ConceptUse", "ConceptAction", "Synchronization":
 			name := d.name(r)
 			key := String(r, "owner") + "/" + kind + "/" + name
 			if name != "" && names[key] {
@@ -210,19 +203,16 @@ func (d *designResolver) checkDeclarations() {
 			}
 			names[key] = true
 		}
-		if kind == "ConceptUse" {
-			if len(d.refs(r, "definition")) == 0 {
-				d.issue(r, "definition", "advice", "Link the concept definition when this use is ready to resolve.")
-			}
-
+		if kind == "ConceptUse" && len(d.refs(r, "definition")) == 0 {
+			d.issue(r, "definition", "advice", "Link the concept definition when this use is ready to resolve.")
 		}
 	}
 }
 
-func (b *snapshotBuilder) resolveComposition() {
-	d := newDesignResolver(b.snapshot)
-	d.occurrences = map[string]string{}
-	d.run()
+// Apply one group of relationships together so cycles are tested against
+// every proposed edge before any rejected edges are discarded.
+func (d *designResolver) applyRelationships() {
+	d.withholdCyclicLinks()
 	for _, p := range d.projections {
 		for _, refID := range d.refs(p.owner, p.field) {
 			ref := d.index[refID]
@@ -246,6 +236,19 @@ func (b *snapshotBuilder) resolveComposition() {
 		} else {
 			p.owner[p.field] = p.values[0]
 		}
+	}
+	d.projections = nil
+}
+
+func (b *snapshotBuilder) resolveComposition() {
+	d := newDesignResolver(b.snapshot)
+	d.occurrences = map[string]string{}
+	b.resolveSpecificationSystems(d)
+	b.associateAttributeOwners()
+	b.resolveLabels()
+	d.resolveLinks()
+	if _, conflict := d.localRoot(b.snapshot.Scope); conflict != nil {
+		b.addFinding(*conflict)
 	}
 	for _, issue := range d.issues {
 		r := Record{"id": b.next("finding"), "kind": "Diagnostic", "code": designIssueCode(issue.field), "severity": issue.severity, "message": issue.message, "phase": "resolve", "source": issue.owner["source_document"], "record": issue.owner["id"]}

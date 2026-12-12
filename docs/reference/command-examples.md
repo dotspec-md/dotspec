@@ -35,7 +35,7 @@ dotspec list system
 ```
 
 ````text
-Systems by directory
+Systems by Part of
 └── Bookings  (specs/bookings.system.spec.md)
 ````
 

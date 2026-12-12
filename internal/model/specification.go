@@ -1,6 +1,10 @@
 package model
 
-import "path/filepath"
+import (
+	"cmp"
+	"path/filepath"
+	"slices"
+)
 
 // Specification indexes the decisions in one inspection or saved snapshot.
 // Keep the source snapshot immutable for the lifetime of the view. Queries
@@ -16,11 +20,13 @@ type Specification struct {
 }
 
 // Subject distinguishes the declaring source and its owner from the system
-// in whose specification it belongs. A reference alone establishes neither.
+// in whose specification it belongs. External means that the governing
+// system and the declaration belong to different projects. A partial
+// inspection can omit a local system without making it external.
 type Subject struct {
 	ID, Kind, Name, Source string
 	Owner, System, Parent  string
-	Selected               bool
+	Selected, External     bool
 }
 
 func NewSpecification(s *Snapshot) *Specification {
@@ -34,8 +40,11 @@ func NewSpecification(s *Snapshot) *Specification {
 		if owner == "" {
 			owner = String(r, "specification_owner")
 		}
+		system := governingSystem(r, d.index)
+		target := d.index[String(d.index[system], "source_document")]
 		g.subjects[id] = Subject{ID: id, Name: d.name(r), Kind: String(r, "kind"), Source: String(source, "locator"),
-			Owner: owner, System: String(r, "specification_system"), Parent: String(r, "part_of"), Selected: source["selected"] == true}
+			Owner: owner, System: system, Parent: String(r, "part_of"), Selected: source["selected"] == true,
+			External: system != "" && String(Object(source["project"]), "root") != String(Object(target["project"]), "root")}
 	}
 	g.indexRelationships()
 	return g
@@ -58,6 +67,19 @@ func (g *Specification) Subject(id string) (Subject, bool) {
 	return s, ok
 }
 
+// Selected returns the declarations of a kind in source order. Acquiring
+// a parent or reference as context does not add it to the result.
+func (g *Specification) Selected(kind string) []Subject {
+	var parts []Subject
+	for _, part := range g.subjects {
+		if part.Selected && part.Kind == kind {
+			parts = append(parts, part)
+		}
+	}
+	slices.SortFunc(parts, func(a, b Subject) int { return cmp.Or(cmp.Compare(a.Source, b.Source), cmp.Compare(a.ID, b.ID)) })
+	return parts
+}
+
 // Root is the canonical directory resolved during acquisition. All relative
 // publication and observation addresses must use this same directory.
 func (g *Specification) Root() string {
@@ -70,7 +92,10 @@ func (g *Specification) Root() string {
 
 // WholeProject distinguishes an unknown subject from one outside a selection.
 func (g *Specification) WholeProject() bool {
-	scope := g.snapshot.Scope
+	return wholeProject(g.snapshot.Scope)
+}
+
+func wholeProject(scope Record) bool {
 	roots := Strings(scope["roots"])
 	project := String(Object(scope["project"]), "root")
 	return len(roots) == 1 && (project == "" || roots[0] == project) && scope["inspection_complete"] == true &&

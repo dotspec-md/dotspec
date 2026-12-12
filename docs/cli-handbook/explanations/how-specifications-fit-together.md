@@ -1,6 +1,6 @@
 # How specifications fit together
 
-Open [Task search](../../../examples/todo/specification/systems/personal-task-list/features/task-search.feature.spec-report.md). **Supports** leads to the reason for offering search. **Groups** leads to the user interaction and the requirements that make it useful.
+Open [Task search](../../../examples/todo/specification/features/task-search.feature.spec-report.md). **Supports** leads to the reason for offering search. **Groups** leads to the user interaction and the requirements that make it useful.
 
 ```mermaid
 flowchart TB
@@ -31,7 +31,7 @@ Each arrow follows a link in the report. From the job outcome, **Supported by** 
 
 ## Read across the diagram
 
-The [job](../../../examples/todo/specification/systems/personal-task-list/jobs/remember-something-for-later.job.spec-report.md) explains why finding an errand matters. The [use case](../../../examples/todo/specification/systems/personal-task-list/use-cases/find-a-task-i-filed-earlier.use-case.spec-report.md) describes how the owner finds it. The [requirement](../../../examples/todo/specification/systems/personal-task-list/requirements/find-tasks-across-lists.requirement.spec-report.md) settles whether a completed task should appear. The feature also groups a [second requirement](../../../examples/todo/specification/systems/personal-task-list/requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md) for distinguishing tasks with the same title when using a keyboard.
+The [job](../../../examples/todo/specification/jobs/remember-something-for-later.job.spec-report.md) explains why finding an errand matters. The [use case](../../../examples/todo/specification/use-cases/find-a-task-i-filed-earlier.use-case.spec-report.md) describes how the owner finds it. The [requirement](../../../examples/todo/specification/requirements/find-tasks-across-lists.requirement.spec-report.md) settles whether a completed task should appear. The feature also groups a [second requirement](../../../examples/todo/specification/requirements/identify-and-change-a-task-by-keyboard.requirement.spec-report.md) for distinguishing tasks with the same title when using a keyboard.
 
 Follow **Applies to** from the requirement to **My tasks** and **My lists**. These are uses of two concepts in this system. Follow **Verification** from the same requirement to a procedure that searches for a task, edits one match and repeats the search.
 

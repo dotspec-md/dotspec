@@ -8,7 +8,7 @@ Use the [four groups](../guides/choose-a-specification-type.md) to locate a deci
 
 A use case describes what an actor does and how the system responds. An alternate path can live inside it. If the same result matters to several interactions, give it an independent requirement and link to it from each place it matters.
 
-For example, a person may finish a task or file it in another list. Both changes must survive a restart once the service acknowledges them. [Preserve tasks across restart](../../../examples/todo/specification/systems/personal-task-list/requirements/preserve-tasks-across-restart.requirement.spec-report.md) states the shared condition once.
+For example, a person may finish a task or file it in another list. Both changes must survive a restart once the service acknowledges them. [Preserve tasks across restart](../../../examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md) states the shared condition once.
 
 ## How do the pieces form a product specification?
 

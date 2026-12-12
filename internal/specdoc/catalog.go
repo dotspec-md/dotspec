@@ -37,17 +37,8 @@ func (p *planner) indexSpecifications() {
 		if s.name.level != 1 || s.kind() == "QualityModel" {
 			continue
 		}
-		system := s.system
-		if s.kind() == "System" {
-			system = s
-		}
-		if system == nil {
-			system = p.governing
-		}
-		for system.navigationParent != nil && system.navigationParent.kind() == "System" {
-			system = system.navigationParent
-		}
-		system.index("Specifications").add(entry{title: s.name.title, target: s.file, note: s.collectionType()})
+		catalog := p.governing.index("Specifications")
+		catalog.add(entry{title: s.name.title, target: s.file, note: s.collectionType()})
 		ids := specfile.RenderedHeadingIDs{}
 		ids.Next("Linked specifications")
 		for _, declaration := range p.spec.GoverningSources(id(s.r)) {
@@ -83,8 +74,12 @@ func (p *planner) indexSpecifications() {
 					break
 				}
 			}
-			system.index("Specifications").add(member)
+			catalog.add(member)
 		}
+	}
+	// A new project needs no directory that only leads back to itself.
+	if idx := p.governing.indexes["Specifications"]; idx != nil && len(idx.members) == 1 && idx.members[0].target == p.governing.file {
+		delete(p.governing.indexes, "Specifications")
 	}
 }
 

@@ -19,4 +19,6 @@ An export can return 1 and still write a useful snapshot. For example, it can pr
 
 Check `scope.project`, the discovery, read and inspection completion flags and `diagnostics`. An interrupted read can leave relevant files out of the result. Run `dotspec snapshot schema` to inspect the supported shape.
 
-Each export covers one project. Use `-C` to select another and write a separate file. See the [specification model](</reference/specification-model>) for the representation and validation rules.
+Use a complete project export to identify the local root. A subtree may omit its parent system. In a workspace, use `-C` to export each project to a separate file. A `project.multiple-roots` finding identifies the declarations to [connect or separate](</guides/multiple-projects#resolve-multiple-roots>).
+
+After upgrading from alpha.6, export again from the sources. See [Product membership](</reference/specification-model#product-membership>) for the snapshot changes and how to follow declared parents.

@@ -12,7 +12,7 @@ import (
 // Exercise the same built-in composition as the CLI against the existing
 // behavior contracts, independently of tests for other type integrations.
 func checkProject(path string) check.Report {
-	return check.Project(path, system.CheckType(), job.CheckType(), usecase.CheckType(), concept.CheckType(), requirement.CheckType())
+	return check.InspectSources(path, system.CheckType(), job.CheckType(), usecase.CheckType(), concept.CheckType(), requirement.CheckType()).Report
 }
 
 func checkJob(path, slug string) check.Report {

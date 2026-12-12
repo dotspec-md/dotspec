@@ -45,6 +45,15 @@ func InitProject(path, name, project string) (manifest, root string, err error) 
 	} else if !errors.Is(err, fs.ErrNotExist) {
 		return "", "", err
 	}
+	// A new manifest would select existing systems even in subdirectories.
+	// Discover uses the same ignore and nested-project boundaries as check.
+	systems, err := specfile.Discover(dir, Layout.Match)
+	if err != nil {
+		return "", "", err
+	}
+	if len(systems) != 0 {
+		return "", "", fmt.Errorf("system %s already exists in the proposed project; reuse its declaration or choose a separate project directory", specfile.CallerPath(systems[0]))
+	}
 	root, err = InitNamed(dir, name)
 	if err != nil {
 		return "", "", err

@@ -239,7 +239,6 @@ func TestValidationChecksCanonicalSourceAndGraph(t *testing.T) {
 			}
 		}},
 		{"unknown relationship", "relationship.role", func(s *Snapshot) { s.References[0]["role"] = "missing" }},
-		{"enclosing cycle", "system.enclosing-cycle", func(s *Snapshot) { r := elementKind(t, s, "System"); r["enclosing_system"] = r["id"] }},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) { s := cloneSnapshot(t, original); c.mutate(s); requireFinding(t, s, c.code) })

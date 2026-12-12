@@ -24,7 +24,7 @@ func newInitCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use: "init <system-name>", Short: "Start a specification project",
 		Long: "Write dotspec.yaml and a root system draft in the working directory. The system name sets the heading and determines the filename and default project name. " +
-			"If either target exists, dotspec exits 2 and writes nothing. A new project inside another project stops the parent from scanning this directory.\n\n" +
+			"If the manifest exists or the project would include an existing system, dotspec exits 2 and writes nothing. A new project inside another project stops the parent from scanning this directory.\n\n" +
 			"By default, create or append guidance in AGENTS.md so future contributors can find the specification. Review and edit it freely. Later builds leave it alone.\n\nLearn more: dotspec docs adoption",
 		Example: "dotspec init \"Booking desk\"", Args: operands(1, 1),
 		RunE: func(cmd *cobra.Command, args []string) error {

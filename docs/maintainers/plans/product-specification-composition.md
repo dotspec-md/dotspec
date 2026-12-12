@@ -1,6 +1,6 @@
 # Composing the product specification
 
-**Implemented technical specification.** Run `dotspec build` to read membership, adoption, and verification evidence for each root system in the generated specification. [Product membership](../../reference/specification-model.md#product-membership) · [Verification results](../../reference/generated-specification.md#record-verification-results)
+**Implemented technical specification.** Run `dotspec build` to read membership, adoption, and verification evidence for the project's root system in the generated specification. [Product membership](../../reference/specification-model.md#product-membership) · [Verification results](../../reference/generated-specification.md#record-verification-results)
 
 The rule is **one specification file, one specification root**. A root records a decision about a particular product that its authors can maintain independently. It owns the elements declared within it. The roots in scope for a system, their elements, and their relationships together compose the full product specification. Generated pages present views of that specification.
 
@@ -23,16 +23,16 @@ A **system quality requirement** remains a `Requirement` classified by one or mo
 
 Use the system quality attribute’s **Definition** for the local quality statement. For Personal task list, Durability means preserving the owner’s acknowledged decisions between sessions. That tells an author why a saved follow-up date matters. The restart requirement then specifies which fields must survive, under what conditions, and how many discrepancies are acceptable. A team can author a system quality attribute directly or adapt a definition from a model. A source link records where the definition came from. Editing the model leaves the local statement intact. [System definition of Durability](../../../examples/todo/specs/quality/durability/durability.quality-attribute.spec.md#definition)
 
-## 2. Derive one product specification from a selected system
+## 2. Derive product membership from the local root
 
-Use a product-specification view over the source-backed snapshot. The input is a project scope and a selected system. The output identifies the selected system, member specification roots with their membership basis, their owned elements, relationships, and the inspection scope and completeness. Each member has a route back to its authored declaration.
+Use the [resolved specification](../../../internal/model/specification.go) for live and saved inspections. A full declared project with systems has one [local root](../../../specs/requirements/project-root.requirement.spec.md). Resolve parent links and reject cycles before checking for competing roots. A partial selection describes only the subjects acquired.
 
-1. Include the selected system and its declared descendant systems within the project. Include specification roots associated with those systems, including components. Use explicit system selection where supplied and the established directory default otherwise.
-2. Include each root once, then include its owned elements in authored order. Preserve cross-references, including links to roots in another product or project. A shared requirement may appear in several reader journeys with one canonical identity.
-3. Expose separately the reference documents and evidence reached from those members. A project reference catalog may also list unused quality models. Its contents do not change membership.
-4. Expose unresolved associations, malformed declarations, and inspection gaps with their source locations. A partial scan can establish observed membership only. With several independent systems, a consumer selects a system. A reference-only project can publish a catalog and has no product specification to assemble.
+1. Include the local root, its explicitly declared descendants and the specifications associated with them. Each declaration's parts share the effective system of their owner.
+2. Keep links to subjects in other projects. Context acquisition does not enroll a target in the product. Give specifications authored locally for an external system separate collections.
+3. Publish reusable domains and quality models as reference material. A standalone catalog can have a project index.
+4. Preserve inspection scope, source locations, malformed declarations, unresolved relationships, adopted provisions and evidence in their existing records. Query those records directly instead of assembling another export.
 
-Have the generated specification consume this selection. Give the report planner a separate navigation parent for reference pages. Project quality models have a navigation parent for their browse route. The reference catalog and breadcrumbs should work without implying system membership. No additional product manifest or authored membership list is needed. [Report placement](../../../internal/specdoc/plan.go) · [Project and system boundaries](../../reference/workspaces.md)
+[Report placement](../../../internal/specdoc/plan.go) uses the resolved ownership and system membership. Each project publishes at its own root. [Project and system boundaries](../../reference/workspaces.md)
 
 On the system summary, keep a single **Quality Attributes** section for that system’s declarations. List each attribute by its linked name with a short description drawn from its local definition. The attribute page carries the full definition, its source when supplied, and links to its system quality requirements. Each requirement page keeps the statement, conditions, and criterion together. Keep reusable models reachable through reference navigation. If the system declares no attributes, omit the section and its contents link.
 

@@ -17,6 +17,8 @@ verification:
     source: ../../scripts/generate/web_test.go#TestWorkedExamples
   - name: Follow handbook links outside the checkout
     source: ../../internal/integration/handbook_test.go
+  - name: Confirm platform archives contain the example publications and their sources
+    source: ../../scripts/check-release/check.py
   - name: Check published guide steps, prompts and troubleshooting choices
     source: ../../scripts/generate/web_test.go#TestGuideComponents
 ---
@@ -50,6 +52,8 @@ Root help identifies the handbook and the list of specification kinds. The help 
 A section includes its subordinate content. Offline reading commands for linked sections preserve their anchors. Redirecting a whole example reproduces the bundled source. The CLI handbook index and knowledge index lead readers to the same catalog destinations as the installed CLI.
 
 Only the Markdown in `docs/cli-handbook/` and the selected worked examples and model or specification references are available for offline reading. Search and shell completion follow the same publication boundary. A nested handbook page becomes addressable when the CLI is rebuilt. Repository-only citations identify their repository paths. Maintainer pages and plans are excluded from the executable, knowledge bundle and platform archives.
+
+After unpacking a platform archive, a reader can check both example projects without a repository checkout. Include each project's manifest, authored specifications, generated reports and the local sources and procedures those specifications cite.
 
 Required local reading in handbook pages and linked walkthroughs opens in the installed CLI, including the requested heading. A supplemental checkout citation identifies its purpose and checkout prerequisite at the link. Such a citation can be skipped while completing the stated authoring task.
 

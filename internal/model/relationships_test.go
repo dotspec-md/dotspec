@@ -69,7 +69,7 @@ func TestExplicitSemanticRelationships(t *testing.T) {
 	uc := elementKind(t, s, "UseCase")
 	context := designRecord(t, s, "System", "Authoring context")
 	boundary := designRecord(t, s, "System", "Delivery system")
-	if uc["specification_system"] != context["id"] || uc["specification_system_origin"] != "directory" || uc["subject_system"] != boundary["id"] {
+	if uc["specification_system"] != context["id"] || elementKind(t, cloneSnapshot(t, s), "UseCase")["directory_system"] != context["id"] || uc["subject_system"] != boundary["id"] {
 		t.Fatalf("directory default conflated with explicit boundary: %+v", uc)
 	}
 	if len(Strings(uc["supports"])) != 2 {

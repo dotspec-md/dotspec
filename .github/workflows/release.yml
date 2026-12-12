@@ -101,6 +101,9 @@ jobs:
           if [[ "$VERIFY_ONLY" == true ]]; then git tag -f "$TAG"; else git tag "$TAG"; fi
           goreleaser release --clean --skip=publish
           python scripts/check-release/check.py
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xzf "dist/dotspec_${TAG#v}_linux_amd64.tar.gz" -C "$RUNNER_TEMP/unpacked"
+          (cd "$RUNNER_TEMP/unpacked" && ./dotspec -C examples check --all)
           python scripts/package-npm/pack.py "${TAG#v}" dist dist/npm
           mkdir "$RUNNER_TEMP/packages"
           cp dist/dotspec_*.tar.gz dist/dotspec_*.zip dist/checksums.txt dist/npm/*.tgz \
@@ -187,6 +190,13 @@ jobs:
           dotspec build
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           dotspec check
+      - name: Verify the installed CLI published the report linked at initialization
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/install-smoke"
+          report=specification/booking-desk.system.spec-report.md
+          test -f "$report"
+          grep -F "](<$report>)" AGENTS.md
       - name: Install and exercise the native CLI
         shell: bash
         run: |
@@ -198,6 +208,7 @@ jobs:
           npm exec --offline -- dotspec init "Release smoke"
           npm exec --offline -- dotspec build
           npm exec --offline -- dotspec check
+          test -f specification/release-smoke.system.spec-report.md
 
   publish:
     needs: [source, smoke]

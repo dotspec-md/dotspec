@@ -21,6 +21,8 @@ If a fuzz test fails, keep its reported input and resolve the failing assertion 
 
 The snapshot task checks each archive for the public handbook, worked specifications and manual page, and rejects repository-only documentation. From `dist/`, choose the archive matching the host OS and architecture. Compare its SHA-256 digest with the entry for that filename in `checksums.txt` (use `shasum -a 256 FILE` on macOS, `sha256sum FILE` on Linux, or `Get-FileHash FILE -Algorithm SHA256` in PowerShell). A mismatch warrants a fresh build before distribution. Extract the archive into an empty directory and run its executable with `--version` and `docs job`. Check that the build identifies the intended revision and the installed handbook opens. [GoReleaser checksums](https://goreleaser.com/customization/package/checksum/) · [Snapshot builds](https://goreleaser.com/customization/publish/snapshots/). Snapshot builds never publish and may be run from an uncommitted worktree.
 
+From the extracted directory, run `./dotspec -C examples check --all` (`.\dotspec.exe -C examples check --all` in PowerShell). Both Booking desk and To-do should pass using the reports, governing sources and verification procedures in the archive.
+
 ## Release a tested main commit
 
 1. Set the same new version in `install/install.sh` and `install/install.ps1`, including the leading `v`. Use a version such as `v1.2.0` or `v1.2.0-alpha.1`. Commit and push to main, then wait for that push’s Ubuntu CI run to succeed.

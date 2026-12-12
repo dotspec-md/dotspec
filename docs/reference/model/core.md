@@ -4,7 +4,7 @@ Generated from [the canonical model](../../../model/metamodel.yaml) and [the vie
 
 A focused reference for maintainers and authors understanding business requirements, user requirements, software requirements, and their traceability. Rules describe the decisions that govern an activity independently of enforcement. Jobs describe user progress; use cases describe software interactions. Supporting and generic model machinery remains available in the complete reference.
 
-Model version: `0.40.0-draft`. See the [complete reference](index.md) for all fields and constraints.
+Model version: `0.41.0-draft`. See the [complete reference](index.md) for all fields and constraints.
 
 ## Core subsets
 
@@ -479,7 +479,7 @@ Subsets: `business-requirements`, `software-requirements`. [System](index.md#sys
 | `concept_uses` | [ConceptUse](index.md#conceptuse) | optional; ordered list |  |
 | `synchronizations` | [Synchronization](index.md#synchronization) | optional; ordered list |  |
 | `quality_attributes` | [SystemQualityAttribute](index.md#systemqualityattribute) | optional; ordered list | Attributes declared by this system, in authored order. |
-| `part_of` | [System](index.md#system) | optional | Optional explicit parent System. Directory context does not supply this relationship. |
+| `part_of` | [System](index.md#system) | optional | Explicit parent System when a Part of section is present. A parent in another project preserves the local root. Directory context does not supply this relationship. |
 | `out_of_scope` | [RichContent](index.md#richcontent) | optional | Work, users or situations explicitly excluded from this system’s responsibility. Omission leaves scope unspecified. |
 | `interacts_with` | [System](index.md#system) or [Component](index.md#component) | optional; list | Explicit interaction partners across this subject boundary; does not establish structural containment. |
 | `required_interfaces` | [Interface](index.md#interface) | optional; ordered list | Services this subject expects from its environment. |

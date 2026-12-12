@@ -34,7 +34,7 @@ The [time-zone cases](#specification.saved-follow-up-dates-across-time-zones) go
 [How SQLite keeps a committed transaction across a crash or power loss](https://www.sqlite.org/atomiccommit.html).
 ```
 
-[View complete source](../../../examples/todo/specs/quality/durability/durability.quality-attribute.spec.md) · [View generated report](../../../examples/todo/specification/systems/personal-task-list/quality/durability/durability.quality-attribute.spec-report.md)
+[View complete source](../../../examples/todo/specs/quality/durability/durability.quality-attribute.spec.md) · [View generated report](../../../examples/todo/specification/quality/durability/durability.quality-attribute.spec-report.md)
 
 ## From a quality attribute to a requirement
 

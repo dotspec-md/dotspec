@@ -2,11 +2,15 @@ package cli
 
 import (
 	"encoding/json"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/dotspec-md/dotspec/internal/check"
+	"github.com/dotspec-md/dotspec/internal/model"
 )
 
 func projectFixture(t *testing.T) string {
@@ -65,7 +69,7 @@ func TestChdirSelectsProjectAndSeparateWorkspaceResults(t *testing.T) {
 		t.Fatal(result)
 	}
 	code, out, errOut = invoke("-C", "apps/demo", "snapshot", "export")
-	if code != 0 || strings.Contains(out, `"enclosing_system"`) || !strings.Contains(out, `"project_configuration"`) {
+	if code != 0 || strings.Contains(out, `tool.system.spec.md`) || !strings.Contains(out, `"project_configuration"`) {
 		t.Fatal(code, errOut, out)
 	}
 	// A missing System never falls through to the tool's System.
@@ -197,5 +201,117 @@ func TestWorkspaceMutationCannotTargetAnotherProject(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(root, "apps/demo/specs/quality")); string(before) != string(after) || !os.IsNotExist(err) {
 		t.Fatal("adoption changed another project")
+	}
+}
+
+func TestProjectRootInspections(t *testing.T) {
+	projectFixture(t)
+	run := func(want int, args ...string) string {
+		t.Helper()
+		code, out, errOut := invoke(args...)
+		if code != want || errOut != "" {
+			t.Fatalf("%v returned %d: %s %s", args, code, out, errOut)
+		}
+		return out
+	}
+	run(0, "build")
+	run(0, "-C", "apps/demo", "build")
+	const alpha = "more/specs/alpha.system.spec.md"
+	const beta = "more/beta/specs/beta.system.spec.md"
+	const tool = "specs/tool.system.spec.md"
+	// Insertion order and directory nesting cannot pick a winner.
+	writeFixture(t, alpha, "---\ntype: system-spec\n---\n# Alpha\n## Purpose\nFirst.\n## Scope\nHere.\n")
+	writeFixture(t, beta, "---\ntype: system-spec\n---\n# Beta\n## Purpose\nSecond.\n## Scope\nThere.\n")
+	assertRoots := func(report check.Report) {
+		t.Helper()
+		if !report.Complete || len(report.Diagnostics) != 1 {
+			t.Fatal(report)
+		}
+		d := report.Diagnostics[0]
+		if d.Rule != "project.multiple-roots" || d.Severity != "error" || len(d.Related) != 2 ||
+			d.Location.Line != 4 || d.Location.Column != 1 || d.Related[0].Line != 4 || d.Related[1].Line != 4 ||
+			!strings.HasSuffix(filepath.ToSlash(d.Location.Path), beta) ||
+			!strings.HasSuffix(filepath.ToSlash(d.Related[0].Path), alpha) ||
+			!strings.HasSuffix(filepath.ToSlash(d.Related[1].Path), tool) ||
+			!strings.Contains(d.Message, "Part of") || !strings.Contains(d.Message, "dotspec.yaml") {
+			t.Fatal(d)
+		}
+	}
+	before := sourceSnapshot(t)
+	text := run(1, "build")
+	if !strings.Contains(text, "project.multiple-roots") || !maps.Equal(before, sourceSnapshot(t)) {
+		t.Fatal("invalid build replaced an edition", text)
+	}
+	for _, enabled := range []bool{true, false} {
+		wantState := "blocked-by-source"
+		if !enabled {
+			writeFixture(t, "dotspec.yaml", "name: tool\nbuild:\n  enabled: false\n")
+			wantState = ""
+		}
+		for _, args := range [][]string{{"check"}, {"sources"}, {"sources", tool}} {
+			var report check.Report
+			if err := json.Unmarshal([]byte(run(1, append(args, "--json")...)), &report); err != nil {
+				t.Fatal(err)
+			}
+			assertRoots(report)
+			if args[0] == "check" && report.GeneratedSpec != wantState {
+				t.Fatal(report.GeneratedSpec)
+			}
+		}
+		var result workspaceResult
+		if err := json.Unmarshal([]byte(run(1, "check", "--all", "--json")), &result); err != nil || len(result.Projects) != 2 || result.Projects[0].ExitCode != 0 || result.Projects[1].ExitCode != 1 {
+			t.Fatal(err, result)
+		}
+		assertRoots(result.Projects[1].Result)
+		data := run(1, "snapshot", "export")
+		if issues, err := model.ValidateJSON([]byte(data)); err != nil || len(issues) != 0 {
+			t.Fatal(issues, err)
+		}
+		var snapshot model.Snapshot
+		if err := json.Unmarshal([]byte(data), &snapshot); err != nil {
+			t.Fatal(err)
+		}
+		assertRoots(check.Report{Complete: true, Diagnostics: snapshot.MappingErrors(".")})
+		for _, args := range [][]string{{"check", beta}, {"check", "more"}, {"sources", "more"}, {"snapshot", "export", "more"}} {
+			if strings.Contains(run(0, args...), "project.multiple-roots") {
+				t.Fatal(args)
+			}
+		}
+	}
+	// Put one system in its own project and declare the other a subsystem.
+	writeFixture(t, "dotspec.yaml", "name: tool\n")
+	writeFixture(t, "more/beta/dotspec.yaml", "name: beta\n")
+	writeFixture(t, alpha, before[filepath.FromSlash(alpha)]+"\n## Part of\n[Tool](../../specs/tool.system.spec.md)\n")
+	run(0, "build")
+	run(0, "-C", "more/beta", "build")
+	run(0, "check", "--all")
+}
+
+func TestIndependentSiblingPublications(t *testing.T) {
+	root := t.TempDir()
+	t.Chdir(root)
+	if out, err := exec.Command("git", "init", "-q").CombinedOutput(); err != nil {
+		t.Fatal(err, string(out))
+	}
+	for _, project := range []string{"store", "billing"} {
+		writeFixture(t, project+"/dotspec.yaml", "name: "+project+"\n")
+		writeFixture(t, project+"/specs/api.system.spec.md", "---\ntype: system-spec\n---\n# API\n## Purpose\nServe "+project+".\n## Scope\nRequests.\n")
+		if code, out, errs := invoke("-C", project, "build"); code != 0 {
+			t.Fatal(code, out, errs)
+		}
+	}
+	for _, project := range []string{"store", "billing"} {
+		if data, err := os.ReadFile(project + "/specification/api.system.spec-report.md"); err != nil || !strings.Contains(string(data), "Serve "+project+".") {
+			t.Fatal(err, string(data))
+		}
+	}
+	before := sourceSnapshot(t)
+	code, out, errs := invoke("check", "--all", "--json")
+	var results workspaceResult
+	if code != 0 || json.Unmarshal([]byte(out), &results) != nil || len(results.Projects) != 2 || !maps.Equal(before, sourceSnapshot(t)) {
+		t.Fatal(code, out, errs)
+	}
+	if _, err := os.Stat("specification"); !os.IsNotExist(err) {
+		t.Fatal("unexpected workspace publication", err)
 	}
 }

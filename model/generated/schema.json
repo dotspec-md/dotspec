@@ -3310,7 +3310,7 @@
                     "type": "string"
                 },
                 "model_version": {
-                    "const": "0.40.0-draft",
+                    "const": "0.41.0-draft",
                     "type": "string"
                 },
                 "references": {
@@ -3694,7 +3694,7 @@
         },
         "SpecificationProject": {
             "additionalProperties": false,
-            "description": "A tooling partition rooted at the directory containing its dotspec.yaml.",
+            "description": "A tooling partition rooted at the directory containing its dotspec.yaml. If it declares systems, exactly one has no parent within the project.",
             "properties": {
                 "name": {
                     "type": "string"
@@ -3979,10 +3979,6 @@
                         "type": "string"
                     },
                     "type": "array"
-                },
-                "enclosing_system": {
-                    "description": "Nearest discovered enclosing system document; not a declared part-of relationship.",
-                    "type": "string"
                 },
                 "environment": {
                     "$ref": "#/$defs/RichContent",
@@ -4992,7 +4988,7 @@
             "type": "string"
         },
         "model_version": {
-            "const": "0.40.0-draft",
+            "const": "0.41.0-draft",
             "type": "string"
         },
         "references": {

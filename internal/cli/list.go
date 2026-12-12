@@ -9,18 +9,17 @@ import (
 
 	"github.com/dotspec-md/dotspec/internal/project"
 	"github.com/dotspec-md/dotspec/internal/specfile"
-	"github.com/dotspec-md/dotspec/internal/speckinds"
 )
 
 // listResult is the one list envelope every kind shares.
 type listResult struct {
-	SchemaVersion int               `json:"schema_version"`
-	Entries       []speckinds.Entry `json:"entries"`
+	SchemaVersion int             `json:"schema_version"`
+	Entries       []project.Entry `json:"entries"`
 }
 
 func newListCommand() *cobra.Command {
 	return kindGroup("list", "List the specifications of one kind",
-		"List files of one kind in the enclosing project. Systems form a directory tree and components follow Part of links. Other kinds are grouped by system when applicable.", listKindCommand)
+		"List files of one kind in the enclosing project. Systems and components follow explicit Part of links. Other kinds are grouped by system when applicable.", listKindCommand)
 }
 
 func listKindCommand(k kind) *cobra.Command {
@@ -35,7 +34,7 @@ func listKindCommand(k kind) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			entries, err := k.Members(dir)
+			entries, err := project.List(dir, k.Definition)
 			if err != nil {
 				return err
 			}
@@ -44,7 +43,7 @@ func listKindCommand(k kind) *cobra.Command {
 	return cmd
 }
 
-func writeList(out io.Writer, asJSON bool, k kind, entries []speckinds.Entry) error {
+func writeList(out io.Writer, asJSON bool, k kind, entries []project.Entry) error {
 	if asJSON {
 		return writeJSON(out, listResult{schemaVersion, entries})
 	}
@@ -72,7 +71,7 @@ func writeList(out io.Writer, asJSON bool, k kind, entries []speckinds.Entry) er
 	return err
 }
 
-func sameSystem(a, b *speckinds.SystemRef) bool {
+func sameSystem(a, b *project.SystemRef) bool {
 	if a == nil || b == nil {
 		return a == b
 	}

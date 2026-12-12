@@ -16,6 +16,13 @@ exec dotspec docs
 stdout 'What am I trying to specify'
 stdout '(?s)## Context\n.*dotspec docs rule\n.*## Functionality\n.*dotspec docs use-case\n.*## Requirements\n.*dotspec docs quality-model\n.*## Design\n.*dotspec docs component\n.*## More resources'
 stdout 'dotspec docs job'
+exec dotspec docs workspace
+stdout '^# Work with multiple projects'
+stdout 'dotspec check --all'
+exec dotspec docs project.multiple-roots
+stdout '^## Resolve multiple roots'
+stdout '## Part of'
+stdout 'dotspec.yaml'
 exec dotspec docs job
 stdout 'Jobs to be done'
 stdout 'Jobs to be done \(Specification\)'
@@ -41,8 +48,8 @@ stdout 'What is dotspec'
 stdout 'Build your first specification'
 exec dotspec docs explanations/overview#start-with-a-decision
 stdout '^## Start with a decision'
-stdout 'dotspec docs examples/booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md'
-exec dotspec docs examples/booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md
+stdout 'dotspec docs examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md'
+exec dotspec docs examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md
 stdout 'exactly the original reservation'
 exec dotspec docs verification
 stdout 'dotspec docs guides/record-verification-results'
@@ -126,8 +133,8 @@ stdout '^## Job$'
 ! stdout '^## Performer'
 exec dotspec docs 'specifications/jobs-to-be-done#connect-a-need-to-product-behavior'
 stdout '`dotspec check` from your project root'
-stdout '`dotspec docs examples/todo/specification/systems/personal-task-list/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits`'
-exec dotspec docs 'examples/todo/specification/systems/personal-task-list/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits'
+stdout '`dotspec docs examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits`'
+exec dotspec docs 'examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits'
 stdout '^### Less time deciding what still fits$'
 stdout '\*\*Supported by\*\*'
 cp ../manifest dotspec.yaml
@@ -139,7 +146,7 @@ stdout 'local-errands.job.spec.md'
 env HOME=$WORK/home
 env XDG_CACHE_HOME=$WORK/home/cache
 exec dotspec build
-exists specification/systems/new-system/jobs/local-errands.job.spec-report.md
+exists specification/jobs/local-errands.job.spec-report.md
 cd ..
 
 -- manifest --

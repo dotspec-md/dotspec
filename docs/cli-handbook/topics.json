@@ -176,7 +176,8 @@
           "interface.contract": "describe-a-system",
           "domain.strategic-role": "assess-a-business-domain",
           "domain.target": "assess-a-business-domain",
-          "domain.rationale": "assess-a-business-domain"
+          "domain.rationale": "assess-a-business-domain",
+          "relationship.part_of": "describe-a-system"
         }
       },
       {
@@ -441,6 +442,20 @@
     ]
   },
   {
+    "topic": "workspace",
+    "title": "Work with multiple projects",
+    "description": "Choose between components, subsystems and independent projects.",
+    "synonyms": ["workspaces", "multiple-projects"],
+    "pages": [
+      {
+        "page": "docs/cli-handbook/guides/multiple-projects.md",
+        "rules": {
+          "project.multiple-roots": "resolve-multiple-roots"
+        }
+      }
+    ]
+  },
+  {
     "topic": "operations",
     "title": "Using the CLI",
     "description": "Configure projects, inspect sources, generate reports and export snapshots.",
@@ -459,9 +474,6 @@
       },
       {
         "page": "docs/cli-handbook/guides/discover-sources.md"
-      },
-      {
-        "page": "docs/cli-handbook/guides/multiple-projects.md"
       },
       {
         "page": "docs/cli-handbook/guides/continuous-integration.md"

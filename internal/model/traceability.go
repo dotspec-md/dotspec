@@ -82,8 +82,8 @@ func (d *designResolver) withholdCyclicLinks() {
 					return false
 				}
 				seen[id] = true
-				for _, next := range d.values(d.index[id], p.field) {
-					if reaches(next) {
+				for _, ref := range d.links[id][p.field] {
+					if next := d.occurrences[ref]; next != "" && reaches(next) {
 						return true
 					}
 				}
@@ -118,7 +118,7 @@ func governingSystem(r Record, index map[string]Record) string {
 		if String(r, "kind") == "System" {
 			return String(r, "id")
 		}
-		if specificationSystemOrigin(r) != "" {
+		if explicitSpecificationSystem(r) || r["specification_system"] != nil {
 			return String(r, "specification_system")
 		}
 		r = index[String(r, "owner")]

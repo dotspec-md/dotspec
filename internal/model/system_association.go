@@ -7,60 +7,38 @@ func explicitSpecificationSystem(r Record) bool {
 	return explicit
 }
 
-// Any association other than an explicit selection is the directory default
-// recorded at export.
-func specificationSystemOrigin(r Record) string {
-	if explicitSpecificationSystem(r) {
-		return "explicit"
-	}
-	if String(r, "specification_system") != "" {
-		return "directory"
-	}
-	return ""
-}
-
-// Replay explicit selection or the recorded discovery default. Never use an
-// applies_to target, structural parent, or feature membership as context.
-func (d *designResolver) resolveSpecificationSystems() {
+// Resolve containment before deriving membership. A document can select
+// another system explicitly without changing its declaration owner.
+func (b *snapshotBuilder) resolveSpecificationSystems(d *designResolver) {
 	for _, r := range d.elements {
-		if !designKind(String(r, "kind"), "SystemContextSpecification") {
+		if len(d.refs(r, "part_of")) > 0 {
+			d.resolve(r, "part_of")
+		}
+		if explicitSpecificationSystem(r) {
+			if len(d.refs(r, "specification_system")) == 0 {
+				d.issue(r, "specification_system", "error", "Specification system requires exactly one explicit link to a system.")
+			}
+			d.resolve(r, "specification_system")
+		}
+	}
+	d.applyRelationships()
+	for _, r := range d.elements {
+		if explicitSpecificationSystem(r) {
+			path, _ := b.documentForSource(String(r, "source_document"))
+			b.contextOK[path] = r["specification_system"] != nil
 			continue
 		}
-		d.resolve(r, "specification_system")
-		if specificationSystemOrigin(r) == "directory" {
-			// The directory default has no authored reference to replay.
-			values := []string{String(r, "specification_system")}
-			d.projections[len(d.projections)-1].values = values
-			d.projected[String(r, "id")]["specification_system"] = values
-		} else if specificationSystemOrigin(r) == "explicit" && len(d.refs(r, "specification_system")) == 0 {
-			d.issue(r, "specification_system", "error", "Specification system requires exactly one explicit link to a system.")
+		owner := d.index[String(r, "specification_owner")]
+		if r["kind"] == "Component" {
+			owner = r
 		}
-	}
-}
-
-func (b *snapshotBuilder) associateSpecificationSystems() {
-	// The nearest enclosing system applies only where no selection was authored;
-	// an invalid explicit selection never falls back to it.
-	for id, system := range b.directorySystem {
-		if r := b.elements[id]; designKind(String(r, "kind"), "SystemContextSpecification") {
-			if !explicitSpecificationSystem(r) {
-				r["specification_system"] = system
-			}
+		// Only acquired, acyclic Part of links can take us from a
+		// component to its system, regardless of directory nesting.
+		for owner["kind"] == "Component" {
+			owner = d.index[String(owner, "part_of")]
 		}
-	}
-	d := newDesignResolver(b.snapshot)
-	d.resolveSpecificationSystems()
-	for _, p := range d.projections {
-		origin := specificationSystemOrigin(p.owner)
-		if origin != "" {
-			p.owner["specification_system_origin"] = origin
-		}
-		if len(p.values) == 1 {
-			p.owner[p.field] = p.values[0]
-		}
-		if origin == "explicit" {
-			path, _ := b.documentForSource(String(p.owner, "source_document"))
-			b.contextOK[path] = len(p.values) == 1
+		if owner["kind"] == "System" {
+			r["specification_system"] = owner["id"]
 		}
 	}
 }

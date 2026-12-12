@@ -353,8 +353,6 @@ func (v *graphValidator) checkRelationshipCycles() {
 		switch field {
 		case "owner":
 			code = "ownership.cycle"
-		case "enclosing_system":
-			code = "system.enclosing-cycle"
 		case "subattribute_of":
 			code = "quality.subattribute-cycle"
 		}

@@ -8,7 +8,7 @@ Start with one decision a contributor needs to find. Keep the existing source of
 
 ## Find the project boundary
 
-Read the repository instructions, README, existing requirements, architecture and tests. Look for an existing `dotspec.yaml` in the working directory or an ancestor. Use the existing project if it covers the work. Otherwise, start at the repository root for a product maintained as a whole. Create a [separate project](</reference/workspaces>) only when its sources need independent checks or publication.
+Read the repository instructions, README, existing requirements, architecture and tests. Look for an existing `dotspec.yaml` in the working directory or an ancestor. Use the existing project if it covers the work. Otherwise, start at the repository root for a product maintained as a whole. Check for existing system sources before initializing. Give each independent product its [own project](</guides/multiple-projects>). Keep genuine subsystems in the same project when they share a publication.
 
 For a new project, run the following in that directory, substituting the system’s name.
 
@@ -16,7 +16,7 @@ For a new project, run the following in that directory, substituting the system�
 dotspec init "Booking desk"
 ```
 
-If initialization reports an existing file, inspect it before proceeding. Reuse the team’s project or system declaration. If older sources use a different format, agree on the boundary with the team before moving anything or creating a separate project.
+In a Git repository, check that the new sources appear in `git status`. Discovery skips ignored, untracked files. If initialization reports an existing file, inspect it before proceeding. Reuse the team’s project or system declaration. If older sources use a different format, agree on the boundary with the team before moving anything or creating a separate project.
 
 Describe what the system does, who relies on it and where its responsibility ends in the [system draft](</specifications/systems>). Use the default manifest. A build system, a documentation tree or existing agent instructions can stay in place. Keep the native dotspec commands until a concrete automation need warrants integration.
 

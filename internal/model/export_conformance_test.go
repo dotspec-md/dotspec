@@ -249,7 +249,7 @@ func TestExportUsesTheSourceAcquiredDuringInspection(t *testing.T) {
 	conformanceWrite(t, root, path, initial)
 	inspection := check.InspectSources(root, speckinds.All()...)
 	conformanceWrite(t, root, path, strings.ReplaceAll(initial, "Save the record.", "Save its revision."))
-	first := ExportInspection(inspection).Snapshot
+	first := ExportInspection(inspection, speckinds.All()).Snapshot
 	next := conformanceExport(t, root).Snapshot
 	if first.Sources[0]["markdown"] != initial || next.Sources[0]["markdown"] == initial {
 		t.Fatal("an inspection must use one source revision throughout check and export")
@@ -265,7 +265,7 @@ func TestExportUsesTheTypesSelectedForInspection(t *testing.T) {
 
 	// Reuse the caller's slice for a different selection before exporting.
 	types[0] = requirement.CheckType()
-	snapshot := ExportInspection(inspection).Snapshot
+	snapshot := ExportInspection(inspection, speckinds.All()).Snapshot
 	selected := Strings(snapshot.Scope["selected_spec_types"])
 	if len(selected) != 1 || selected[0] != "job-spec" {
 		t.Fatalf("exported scope: %v", selected)

@@ -67,9 +67,7 @@ read the guidance for describing the system.
 
 #### Handling
 
-At step 2, the directory already has a manifest or a root system specification.
-Dotspec refuses to overwrite it, writes nothing and ends unsuccessfully. The
-contributor edits the existing files instead.
+At step 2, the directory already has a manifest or the proposed project would include an existing system. Dotspec identifies the conflict and writes nothing. The contributor reviews the existing declaration and the intended [project boundary](../requirements/project-root.requirement.spec.md).
 
 ### Invalid project name
 

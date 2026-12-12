@@ -77,7 +77,7 @@ dotspec build
 dotspec check
 ```
 
-Expect zero errors. Open the system report named by `dotspec build` and follow **Requirements → Prevent a second reservation**. Compare your report with the [worked report](../../../examples/booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md). Both guests’ outcomes should be clear.
+Expect zero errors. Open the system report named by `dotspec build` and follow **Requirements → Prevent a second reservation**. Compare your report with the [worked report](../../../examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md). Both guests’ outcomes should be clear.
 
 ## Change the requirement
 

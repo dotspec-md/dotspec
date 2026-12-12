@@ -14,7 +14,7 @@ import (
 func newBuildCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use: "build", Short: "Build the generated specification",
-		Long:    "Generate the enclosing project's report under specification/ and print its entry point. Source errors prevent all writes. " + findingsExit + "\n\nLearn more: dotspec docs docs/reference/inspection.md#check-the-generated-requirements-specification",
+		Long:    "Publish under specification/ beside dotspec.yaml and print the root system report or, for a catalog, its index. Source errors prevent all writes. " + findingsExit + "\n\nLearn more: dotspec docs docs/reference/inspection.md#check-the-generated-requirements-specification",
 		Example: "dotspec build", Args: operands(0, 0),
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			result, err := project.Publish(".")

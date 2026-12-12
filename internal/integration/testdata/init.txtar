@@ -14,14 +14,14 @@ cmp dotspec.yaml ../manifest.yaml
 exists specs/booking-desk.system.spec.md
 ! exists specification
 grep '^## System specification$' AGENTS.md
-grep 'specification/systems/booking-desk/booking-desk.system.spec-report.md' AGENTS.md
+grep 'specification/booking-desk.system.spec-report.md' AGENTS.md
 grep 'may cover only part' AGENTS.md
 grep 'dotspec build.*dotspec check' AGENTS.md
 status 1 dotspec check
 stdout 'generated page is missing; run dotspec build'
 exec dotspec build
-stdout 'Built specification/systems/booking-desk/booking-desk.system.spec-report.md'
-exists specification/systems/booking-desk/booking-desk.system.spec-report.md
+stdout 'Built specification/booking-desk.system.spec-report.md'
+exists specification/booking-desk.system.spec-report.md
 exec dotspec check
 stdout ': 0 errors, 0 advisories;'
 
@@ -50,7 +50,7 @@ cd ../legacy
 mkdir specs
 cp ../legacy.system.spec.md specs/legacy.system.spec.md
 status 2 dotspec init Legacy
-stderr 'refusing to overwrite'
+stderr 'legacy.system.spec.md already exists in the proposed project'
 ! exists dotspec.yaml
 status 2 dotspec init Other --name 'not a name'
 stderr 'invalid project name'
@@ -85,7 +85,7 @@ stdout '"project": "front-kiosk"'
 stdout '"name": "booking-desk"'
 stdout '"agent_instructions": "added"'
 grep '^Use the project test runner\.$' AGENTS.md
-grep 'specification/systems/kiosk/kiosk.system.spec-report.md' AGENTS.md
+grep 'specification/kiosk.system.spec-report.md' AGENTS.md
 mkdir ../tablet
 cd ../tablet
 exec dotspec init Tablet

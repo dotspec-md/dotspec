@@ -225,7 +225,7 @@ func TestWorkedExamples(t *testing.T) {
 	feature := read(t, "examples/todo/specs/features/find.feature.spec.md")
 	if !strings.Contains(read(t, "mintlify/index.mdx"), "<FeatureExample />") ||
 		!strings.Contains(home, feature) || !strings.Contains(home, `<Tab title="Generated report">`) ||
-		!strings.Contains(home, githubSource+"examples/todo/specification/systems/personal-task-list/use-cases/") {
+		!strings.Contains(home, githubSource+"examples/todo/specification/use-cases/") {
 		t.Error("homepage must pair the complete feature with its linked report")
 	}
 }

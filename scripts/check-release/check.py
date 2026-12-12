@@ -10,10 +10,15 @@ def check(root):
     pages = {path.relative_to(root).as_posix() for path in handbook.glob("*/**/*.md")}
     pages.update({"docs/cli-handbook/README.md", "docs/cli-handbook/topics.json"})
     pages.update(path.relative_to(root).as_posix() for path in (root / "docs/reference").rglob("*.md"))
-    examples = {path.relative_to(root).as_posix() for path in (root / "examples/todo").rglob("*.spec.md")}
-    examples.update(path.relative_to(root).as_posix() for path in (root / "examples/todo").rglob("*.quality-model.md"))
-    examples.add("examples/booking-desk/dotspec.yaml")
-    examples.update(path.relative_to(root).as_posix() for path in (root / "examples/booking-desk").glob("spec*/**/*.md"))
+    examples = {"examples/booking-desk/specification/booking-desk.system.spec-report.md",
+                "examples/todo/specification/personal-task-list.system.spec-report.md"}
+    # Include the native decisions and verification sources linked from reports.
+    for project in ("booking-desk", "todo"):
+        for path in (root / "examples" / project).rglob("*"):
+            if path.name in {"AGENTS.md", "CLAUDE.md", "COVERAGE.md"}:
+                continue
+            if path.suffix in {".yaml", ".md", ".go", ".html", ".css", ".py", ".mod", ".sum", ".csv", ".feature", ".als"}:
+                examples.add(path.relative_to(root).as_posix())
     dist = root / "dist"
     archives = sorted([*dist.glob("dotspec_*.tar.gz"), *dist.glob("dotspec_*.zip")])
     version = json.loads((dist / "metadata.json").read_text())["version"]

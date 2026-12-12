@@ -5,10 +5,11 @@ package model
 
 import (
 	"encoding/json"
+
 	"github.com/dotspec-md/dotspec/internal/specfile"
 )
 
-const MappingProfile = "dotspec-markdown/34"
+const MappingProfile = "dotspec-markdown/35"
 
 // Record is a schema-validated tagged record or an embedded model value.
 // Values remain JSON-compatible and are never decoded through a base class

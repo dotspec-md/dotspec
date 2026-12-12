@@ -4,7 +4,7 @@ It’s Monday. You chose **Return library books** for today, then ran out of tim
 
 ## Predict Tuesday’s plan
 
-Open [Personal task list](../../../examples/todo/specification/systems/personal-task-list/personal-task-list.system.spec-report.md) and find the goal about making a realistic plan. Follow [What needs attention today](../../../examples/todo/specs/rules/attention.rule.spec.md) and compare three tasks.
+Open [Personal task list](../../../examples/todo/specification/personal-task-list.system.spec-report.md) and find the goal about making a realistic plan. Follow [What needs attention today](../../../examples/todo/specs/rules/attention.rule.spec.md) and compare three tasks.
 
 | Monday | Tuesday |
 | --- | --- |

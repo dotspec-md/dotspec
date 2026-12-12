@@ -132,7 +132,7 @@ func TestExportResolvesContextForSourceCheckRejects(t *testing.T) {
 	t.Fatalf("rejected requirement did not request its system context: %+v", result.Snapshot.ContextSources)
 }
 
-func TestExportDoesNotSkipInaccessibleParentSystem(t *testing.T) {
+func TestExportDoesNotInferParentFromPath(t *testing.T) {
 	dir := t.TempDir()
 	if output, err := exec.Command("git", "-C", dir, "init", "-q").CombinedOutput(); err != nil {
 		t.Fatalf("git init: %v %s", err, output)
@@ -158,8 +158,8 @@ func TestExportDoesNotSkipInaccessibleParentSystem(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, element := range result.Snapshot.Elements {
-		if String(element, "kind") == "System" && element["enclosing_system"] != nil {
-			t.Fatalf("parent relation crossed a nearer symlink boundary: %+v", element)
+		if String(element, "kind") == "System" && element["part_of"] != nil {
+			t.Fatalf("implicit parent relationship: %+v", element)
 		}
 	}
 	requireValid(t, result.Snapshot)

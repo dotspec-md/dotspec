@@ -2,6 +2,8 @@
 type: requirement-spec
 quality_attributes: [usability]
 verification:
+  - name: Add and retire the project catalog as the first additional subject changes
+    source: ../../internal/cli/build_test.go#TestMinimalPublication
   - name: Check system boundaries, domain roles and contracts in live and saved specifications
     source: ../../internal/model/boundaries_test.go#TestSystemDomainAndContractQueries
   - name: Catalog a suite and resolve its declarations
@@ -28,7 +30,7 @@ Readers must be able to reach the decision from the declaring subject and from t
 
 From a feature and the system’s Requirements directory, reach the suite it declares. From its inventory entry, find the declaration. Adding a case inside the same suite requires no Markdown edit. Where the author names a particular definition, follow the link to that definition.
 
-The outermost system’s Specifications index includes both forms. Each populated category lists ordinary subjects first, then a **Linked** group of declarations in alphabetical order, even when declarations are the only members. On the owner’s report the link opens the native source. Elsewhere in scope it opens the owner’s declaration entry, which links to the definition and its category. Changing a procedure leaves that entry’s address intact.
+The project’s Specifications index includes both forms. Omit it when its only destination would be the project entry point. Each populated category lists ordinary subjects first, then a **Linked** group of declarations in alphabetical order, even when declarations are the only members. On the owner’s report the link opens the native source. Elsewhere in scope it opens the owner’s declaration entry, which links to the definition and its category. Changing a procedure leaves that entry’s address intact.
 
 ## Rationale
 

@@ -62,12 +62,12 @@ Examples.
 	}
 	run(0, "build")
 	run(0, "check")
-	overview := read("specification/systems/docs/docs.system.spec-report.md")
+	overview := read("specification/docs.system.spec-report.md")
 	if !strings.Contains(overview, "Terms used by the documentation team.") || !strings.Contains(overview, "glossary.md#draft") || strings.Contains(overview, "An early version") {
 		t.Fatal(overview)
 	}
-	index := read("specification/systems/docs/glossary.md")
-	if !strings.Contains(index, "../../../words.md#sketch") || !strings.Contains(index, "../../../specs/docs.system.spec.md#draft") || strings.Index(index, "## Draft") >= strings.Index(index, "## Sketch") {
+	index := read("specification/glossary.md")
+	if !strings.Contains(index, "../words.md#sketch") || !strings.Contains(index, "../specs/docs.system.spec.md#draft") || strings.Index(index, "## Draft") >= strings.Index(index, "## Sketch") {
 		t.Fatal(index)
 	}
 	for _, note := range []string{"document.[^source1-note]", "[^source1-note]: Local terminology note.", "drawing.[^source2-note]", "[^source2-note]: Vocabulary note."} {
@@ -75,8 +75,8 @@ Examples.
 			t.Fatalf("missing %q in %s", note, index)
 		}
 	}
-	child := read("specification/systems/docs/systems/child/glossary.md")
-	if !strings.Contains(child, "../../../../../words.md#sketch") || strings.Contains(child, "## Draft") {
+	child := read("specification/systems/child/glossary.md")
+	if !strings.Contains(child, "../../../words.md#sketch") || strings.Contains(child, "## Draft") {
 		t.Fatal(child)
 	}
 	var s model.Snapshot
@@ -95,7 +95,7 @@ Examples.
 	writeFixture(t, "words.md", strings.Replace(vocab, "preliminary", "rough", 1))
 	run(1, "check")
 	run(0, "build")
-	if !strings.Contains(read("specification/systems/docs/glossary.md"), "A rough drawing.") || !strings.Contains(read("specification/systems/docs/systems/child/glossary.md"), "A rough drawing.") {
+	if !strings.Contains(read("specification/glossary.md"), "A rough drawing.") || !strings.Contains(read("specification/systems/child/glossary.md"), "A rough drawing.") {
 		t.Fatal("shared definition did not refresh")
 	}
 	if !strings.Contains(run(0, "build"), "0 written, 0 removed") {
@@ -181,7 +181,7 @@ A request for payment. See [Term source](evidence.md#one) and [Term source](evid
 	}
 	run(0, "build")
 	run(0, "check")
-	data, err := os.ReadFile("specification/systems/ledger/glossary.md")
+	data, err := os.ReadFile("specification/glossary.md")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -192,26 +192,26 @@ A request for payment. See [Term source](evidence.md#one) and [Term source](evid
 		}
 	}
 	if strings.Contains(page, `<a id=`) || strings.Contains(page, "### Topics\n") ||
-		!strings.Contains(page, "Customers, Payments · [Model reference](<#account-identity>) · [Term source](<../../../billing.md#account>)") {
+		!strings.Contains(page, "Customers, Payments · [Model reference](<#account-identity>) · [Term source](<../billing.md#account>)") {
 		t.Fatal(page)
 	}
 	// Account and Invoice come from the same file. Keep the exact source of
 	// both terms in metadata. Four generated links introduce the four files,
 	// and the author’s two identically labeled evidence citations survive.
-	if strings.Count(page, "[Term source]") != 6 || !strings.Contains(page, "[Term source](<../../../evidence.md#one>)") || !strings.Contains(page, "[Term source](<../../../evidence.md#two>)") || strings.Contains(page, "[Term source](<../../../billing.md#invoice>)") ||
-		!strings.Contains(page, `"documents":"../../../billing.md#invoice"`) {
+	if strings.Count(page, "[Term source]") != 6 || !strings.Contains(page, "[Term source](<../evidence.md#one>)") || !strings.Contains(page, "[Term source](<../evidence.md#two>)") || strings.Contains(page, "[Term source](<../billing.md#invoice>)") ||
+		!strings.Contains(page, `"documents":"../billing.md#invoice"`) {
 		t.Fatal(page)
 	}
-	duplicate := strings.Replace(page, "A request for payment.", "A request for payment.\n\n[Term source](<../../../specs/../%62illing.md#invoice>)", 1)
-	writeFixture(t, "specification/systems/ledger/glossary.md", duplicate)
+	duplicate := strings.Replace(page, "A request for payment.", "A request for payment.\n\n[Term source](<../specs/../%62illing.md#invoice>)", 1)
+	writeFixture(t, "specification/glossary.md", duplicate)
 	if out := run(1, "check"); !strings.Contains(out, "multiple generated source links to billing.md") {
 		t.Fatal(out)
 	}
-	writeFixture(t, "specification/systems/ledger/glossary.md", page)
+	writeFixture(t, "specification/glossary.md", page)
 	if strings.Count(page, "A ledger of payments.") != 1 || strings.Count(page, "From [") != 1 || strings.Contains(page, "From [Invoice]") {
 		t.Fatal(page)
 	}
-	child, err := os.ReadFile("specification/systems/ledger/systems/child/glossary.md")
+	child, err := os.ReadFile("specification/systems/child/glossary.md")
 	if err != nil {
 		t.Fatal(err)
 	}

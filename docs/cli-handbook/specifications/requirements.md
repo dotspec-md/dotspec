@@ -34,7 +34,7 @@ Given a confirmed reservation for Room 12 on 5 June, request Room 12 for the sam
 Both guests need to know whether they have a room before they travel.
 ```
 
-[View complete source](../../../examples/booking-desk/specs/requirements/avoid-double-booking.requirement.spec.md) · [View generated report](../../../examples/booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md)
+[View complete source](../../../examples/booking-desk/specs/requirements/avoid-double-booking.requirement.spec.md) · [View generated report](../../../examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md)
 
 ## How precise should the criterion be?
 

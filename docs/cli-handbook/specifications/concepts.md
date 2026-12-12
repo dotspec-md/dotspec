@@ -42,7 +42,7 @@ Each task has a distinct identity, a title and a completion state. A new collect
 Renaming, completing and reopening a task preserve its identity. Discarding a task ends that identity. No action on one task changes another with the same title.
 ```
 
-[View complete source](../../../examples/todo/specs/concepts/task.concept.spec.md) · [View generated report](../../../examples/todo/specification/systems/personal-task-list/concepts/task.concept.spec-report.md)
+[View complete source](../../../examples/todo/specs/concepts/task.concept.spec.md) · [View generated report](../../../examples/todo/specification/concepts/task.concept.spec-report.md)
 
 ## What must the concept remember?
 

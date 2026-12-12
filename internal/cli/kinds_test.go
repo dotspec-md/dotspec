@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/dotspec-md/dotspec/internal/project"
 	"github.com/dotspec-md/dotspec/internal/speckinds"
 )
 
@@ -57,7 +58,7 @@ func TestKindTableContracts(t *testing.T) {
 				t.Fatal(err)
 			}
 			slug := strings.ToLower(args[0])
-			var created *speckinds.Entry
+			var created *project.Entry
 			for i, e := range result.Entries {
 				if e.Slug == slug {
 					created = &result.Entries[i]
@@ -106,7 +107,7 @@ func TestStructuralLists(t *testing.T) {
 		t.Fatalf("nested system: %s %v", data, err)
 	}
 	for _, tc := range []struct{ kind, want string }{
-		{"system", "Systems by directory\n└── New system  (specs/new-system.system.spec.md)\n    └── Billing  (billing/specs/billing.system.spec.md)\n"},
+		{"system", "Systems by Part of\n└── New system  (specs/new-system.system.spec.md)\n    └── Billing  (billing/specs/billing.system.spec.md)\n"},
 		{"component", "Components by Part of\n\nNew system  (specs/new-system.system.spec.md)\n└── Intake  (internal/specs/intake.component.spec.md)\n    └── Parser  (internal/parser/specs/parser.component.spec.md)\n"},
 	} {
 		if code, out, errOut := invoke("list", tc.kind); code != 0 || out != tc.want || errOut != "" {
@@ -169,5 +170,21 @@ func TestQualityAttributeAdoption(t *testing.T) {
 	}
 	if data, err := os.ReadFile("specs/quality/latency/latency.quality-attribute.spec.md"); err != nil || !strings.Contains(string(data), "# Latency\n\n## Definition") {
 		t.Fatalf("blank attribute: %s %v", data, err)
+	}
+}
+
+func TestSystemListNeedsOnlyDeclaredStructure(t *testing.T) {
+	projectFixture(t)
+	const source = "specs/tool.system.spec.md"
+	const valid = "---\ntype: system-spec\n---\n# Tool\n## Purpose\nRead the [notes](../absent.md).\n## Scope\nThe CLI.\n"
+	writeFixture(t, source, valid)
+	if code, out, errs := invoke("list", "system"); code != 0 || !strings.Contains(out, "└── Tool") {
+		t.Fatal(code, out, errs)
+	}
+	for _, body := range []string{"broken", valid + "## Part of\n[Gone](gone.system.spec.md)\n", valid + "## Part of\n[Tool](tool.system.spec.md)\n"} {
+		writeFixture(t, source, body)
+		if code, out, errs := invoke("list", "system"); code == 0 || out != "" || !strings.Contains(errs, source) {
+			t.Fatal(body, code, out, errs)
+		}
 	}
 }

@@ -65,7 +65,6 @@ type subject struct {
 	r                   model.Record
 	source              *sourceFile
 	name                *heading
-	system              *subject
 	navigationParent    *subject
 	contributionBlocks  map[*heading][]*contributionBlock
 	interactions        []string
@@ -305,9 +304,13 @@ func compareSubjects(a, b *subject) int {
 	return cmp.Or(strings.Compare(a.source.path, b.source.path), cmp.Compare(a.name.start, b.name.start))
 }
 
+func sourceStem(source, kind string) string {
+	return strings.TrimSuffix(path.Base(source), specfile.AuthoredSuffix(kindName(kind)))
+}
+
 func (s *subject) slug() string {
 	if s.isOverview() || s.kind() == "SystemQualityAttribute" {
-		return strings.TrimSuffix(path.Base(s.source.path), specfile.AuthoredSuffix(kindName(s.kind())))
+		return sourceStem(s.source.path, s.kind())
 	}
 	name := attr(s.r, "authored_id")
 	if name == "" {
@@ -329,83 +332,51 @@ func (s *subject) kind() string {
 // SystemReportPath is the project-relative report for a root system source.
 // Initialization can link to it before the first build.
 func SystemReportPath(source string) string {
-	slug := strings.TrimSuffix(path.Base(source), specfile.AuthoredSuffix("system"))
-	return path.Join("specification/systems", slug, slug+reportSuffix("System"))
+	slug := sourceStem(source, "System")
+	return path.Join("specification", slug+reportSuffix("System"))
 }
 
-func (s *subject) collectionDir() string {
-	if s.kind() == "System" {
-		return path.Join(s.navigationParent.dir, "systems")
+func (s *subject) folder() string {
+	name := family(s.kind())
+	if s.externalSystem {
+		name += "-for-other-systems"
 	}
-	return path.Join(s.navigationParent.dir, family(s.kind()))
+	return name
 }
 
 func (p *planner) place() error {
-	var roots []*subject
-	members := map[string]string{}
-	for _, s := range p.subjects {
-		if s.kind() == "System" && p.pages[p.spec.Enclosing(id(s.r))] == nil {
-			roots = append(roots, s)
-			product, err := p.spec.Product(id(s.r))
-			if err != nil {
-				return err
-			}
-			for _, member := range product.Members {
-				members[member.ID] = member.System
-				for _, key := range member.Elements {
-					members[key] = member.System
-				}
-			}
-		}
-	}
 	if len(p.subjects) == 0 {
 		return fmt.Errorf("no root system, domain or quality model found in this project")
 	}
-	// A project can author a specification for a system in another project.
-	// Keep its report reachable at project level without enrolling it locally.
-	hasExternal := false
-	for _, s := range p.subjects {
-		part, _ := p.spec.Subject(id(s.r))
-		system, _ := p.spec.Subject(part.System)
-		if system.Kind == "System" && p.pages[system.ID] == nil {
-			s.externalSystem = true
-			hasExternal = true
-		}
+	root, conflict := p.spec.RootSystem()
+	if conflict != nil {
+		return conflict
 	}
-	if len(roots) == 1 && !hasExternal {
-		p.governing = roots[0]
+	if root != "" {
+		p.governing = p.pages[root]
 		p.governing.file = SystemReportPath(p.governing.source.path)
 		p.governing.dir = path.Dir(p.governing.file)
 	} else {
-		title := cmp.Or(p.material.ProjectName, "Specifications")
+		title := p.material.ProjectName
 		p.governing = &subject{name: &heading{title: title}, file: path.Join("specification", title+".project.spec-index.md"), dir: "specification"}
 	}
 	for _, s := range p.subjects {
 		if s == p.governing {
 			continue
 		}
-		if s.kind() == "QualityModel" || s.kind() == "Domain" || s.externalSystem || slices.Contains(roots, s) {
-			s.navigationParent = p.governing
-			continue
-		}
-		system, found := members[id(s.r)]
-		parent := p.pages[p.spec.Enclosing(id(s.r))]
-		if !found {
-			if parent != nil && parent.externalSystem {
-				s.navigationParent = parent
-				continue
-			}
-			return fmt.Errorf("%s: cannot place %s in a selected system", s.source.path, s.name.title)
-		}
-		s.system = p.pages[system]
-		s.navigationParent = parent
+		part, _ := p.spec.Subject(id(s.r))
+		s.externalSystem = part.External
+		s.navigationParent = p.pages[p.spec.Enclosing(part.ID)]
 		if s.navigationParent == nil {
-			s.navigationParent = s.system
+			if !part.External && s.kind() != "QualityModel" && s.kind() != "Domain" {
+				return fmt.Errorf("%s: cannot place %s in a selected system", s.source.path, s.name.title)
+			}
+			s.navigationParent = p.governing
 		}
 	}
 	// Disambiguate siblings by stable project-relative source and authored heading.
 	names := map[string]int{}
-	key := func(s *subject) string { return id(s.navigationParent.r) + "/" + family(s.kind()) + "/" + s.slug() }
+	key := func(s *subject) string { return id(s.navigationParent.r) + "/" + s.folder() + "/" + s.slug() }
 	for _, s := range p.subjects {
 		if s != p.governing {
 			names[key(s)]++
@@ -425,27 +396,22 @@ func (p *planner) place() error {
 			return err
 		}
 		slug := s.slug()
-		// Preserve the link established by init even if another directory
-		// later declares an independent system with the same filename.
-		projectRoot := s.kind() == "System" && s.navigationParent.source == nil && path.Dir(s.source.path) == "specs"
-		if names[key(s)] > 1 && !projectRoot {
+		if names[key(s)] > 1 {
 			sum := sha256.Sum256([]byte(s.source.path + "#" + s.name.anchor))
 			slug += fmt.Sprintf("-%x", sum[:5])
 		}
-		base := path.Join(s.collectionDir(), slug)
+		base := path.Join(s.navigationParent.dir, s.folder(), slug)
 		if s.kind() == "SystemQualityAttribute" {
-			dir := path.Join(s.system.dir, "quality")
 			if parents := model.Strings(s.r["subattribute_of"]); len(parents) > 0 {
 				if parent := p.pages[parents[0]]; parent != nil {
 					if err := assign(parent); err != nil {
 						return err
 					}
-					dir = parent.dir
+					base = path.Join(parent.dir, slug)
 				}
 			}
-			s.dir = path.Join(dir, slug)
-			s.file = path.Join(s.dir, slug+reportSuffix(s.kind()))
-		} else if s.isOverview() {
+		}
+		if s.isOverview() || s.kind() == "SystemQualityAttribute" {
 			// Only the directory is disambiguated. Keep the source stem.
 			s.dir = base
 			s.file = path.Join(base, s.slug()+reportSuffix(s.kind()))
@@ -501,11 +467,7 @@ func (p *planner) indexTargets() {
 	for _, s := range p.subjects {
 		// Concept uses are listed under their concepts; see indexConceptDefinitions.
 		if s != p.governing && s.kind() != "ConceptUse" && (s.externalSystem || (s.kind() != "Requirement" && s.kind() != "Rule")) {
-			owner := s.navigationParent
-			if s.kind() == "SystemQualityAttribute" {
-				owner = s.system
-			}
-			owner.includeMember(s.collection(), entry{title: s.name.title, target: s.file, preview: subjectPreview(s)})
+			s.navigationParent.includeMember(s.collection(), entry{title: s.name.title, target: s.file, preview: subjectPreview(s)})
 		}
 		if s.isOverview() {
 			p.collectOverviewDetails(s)
@@ -572,11 +534,7 @@ func (p *planner) indexTargets() {
 	}
 	// Question entries initially point at source headings. Their final fragments
 	// are known once every subject and overview has been laid out.
-	for _, s := range p.subjects {
-		idx := s.indexes["Open questions"]
-		if idx == nil {
-			continue
-		}
+	if idx := p.governing.indexes["Open questions"]; idx != nil {
 		for i, e := range idx.members {
 			idx.members[i].target = p.targets[e.target]
 		}

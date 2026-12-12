@@ -18,7 +18,7 @@ Use `axm knowledge concepts --help` to search, read, and explore these bundles.
 
 ## System specification
 
-Start with the [system specification](<specification/systems/dotspec/dotspec.system.spec-report.md>) when planning, implementing or reviewing behavior changes. Follow its links to governing sources and verification procedures.
+Start with the [system specification](<specification/dotspec.system.spec-report.md>) when planning, implementing or reviewing behavior changes. Follow its links to governing sources and verification procedures.
 
 The specification may cover only part of the project. Preserve existing authoritative sources and record each decision in the source that owns it.
 

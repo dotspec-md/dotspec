@@ -21,7 +21,7 @@ For example, the entire billing manifest is:
 name: billing
 ```
 
-To start a project, run `dotspec init "Billing" --name accounts` in its directory. Init writes the manifest and the project's root system specification, and refuses to replace either file. Without `--name`, the project name is the system name's slug. When the directory lies inside another project, init names that project, whose scans now skip the new directory.
+To start a project, run `dotspec init "Billing" --name accounts` in its directory. Init refuses to create a competing root if a manifest already exists there or the proposed project would select an existing system. For an existing system, add the manifest directly. Without `--name`, the project name is the system name's slug. When the directory lies inside another project, init names that project, whose scans now skip the new directory.
 
 The name identifies the project in commands and reports. It starts with an ASCII letter
 or digit and can contain ASCII letters, digits, dots, underscores and hyphens.
@@ -29,9 +29,9 @@ Use `--name` when the system title would produce a slug outside that range. Movi
 directory carries its project name and boundary with it. Use one YAML document
 with a required `name` field and optional [`specification_patterns`](../cli-handbook/guides/catalog-a-specification.md) and [`build.enabled`](../cli-handbook/guides/project-configuration.md#choose-what-to-publish) settings. The generated specification is enabled by default. Any other field is a configuration error. Workspace-wide selection requires unique names.
 
-A spec belongs to its nearest enclosing project. A parent scan skips nested
-project directories. Ordinary subdirectories can contain colocated specs, and
-a project can have zero, one or several System specifications.
+A spec belongs to its nearest enclosing project. A parent scan skips nested project directories. Each project publishes in `specification/` beside its own manifest. In this example, the Billing report lives at `apps/billing/specification/billing.system.spec-report.md` even when the project name is `accounts`.
+
+A project declaring systems has one local root. Every other system reaches it through explicit **Part of** links. A system whose parent belongs to another project starts its own local tree. The parent remains an explicit reference. A project can also publish a standalone catalog of domains or quality models. [Resolve multiple roots](../cli-handbook/guides/multiple-projects.md#resolve-multiple-roots).
 
 For a workspace containing only child projects, leave the repository root
 without a manifest. At that root, select a project with `-C <dir>` or check every
@@ -90,8 +90,9 @@ acquisition scope and identities.
 
 Implicit System lookup stops at the selected project boundary. A project with no
 System does not borrow its enclosing directory's System or quality attributes.
-Directory-derived `enclosing_system` also stops there. Inside a project, normal
-nearest-System lookup and explicit structural relationships continue to work.
+The nearest declaration supplies a requirement’s default system. For a
+component, follow its explicit **Part of** links to the system. The component
+and its parent can live in sibling directories.
 
 Explicit references can cross project boundaries under the existing repository,
 symlink and direct-reference rules. For example, a requirement can select another

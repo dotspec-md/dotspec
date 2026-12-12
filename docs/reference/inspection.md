@@ -10,6 +10,8 @@ dotspec check --json
 dotspec check specs/jobs/develop-requirements.job.spec.md
 ```
 
+For a complete declared project, dotspec resolves **Part of** links and checks that any systems have one local root, even when publication is disabled. Focused checks and subtree scans cannot establish this property. A full source inventory and snapshot export report the same conflict.
+
 Use the first finding’s path and location to inspect the source. Correct a structural error and repeat the check. For advice, judge whether the suggested information is known and worth recording. A missing file or an incomplete scan calls for checking the path or restoring access before relying on the report.
 
 `check` discovers the specification and reference types listed in its `scope.types` using the same
@@ -143,6 +145,8 @@ Examples of diagnostics include the following.
 | `concept.purpose`, `concept.state`, `concept.actions`, `concept.operational-principle` | Advice about missing concept content. |
 | `domain.strategic-role`, `domain.target`, `domain.rationale` | An invalid strategic role or domain target is an error. An assigned role without an explanation produces advice. |
 | `assumption.basis`, `assumption.applicability`, `interface.contract` | Advice about a system assumption with no Basis or Applicability, or a system or component interface that links to no native contract. |
+| `project.multiple-roots` | Independent system declarations share a project. [Declare a parent or separate their projects](../cli-handbook/guides/multiple-projects.md#resolve-multiple-roots). |
+| `relationship.part_of` | A parent link fails to identify one valid parent or would form a cycle. |
 | `scan.scope`, `scan.discovery`, `scan.read`, `scan.context`, `scan.reference` | Operational failures that prevent a complete check. |
 
 There is one check command rather than a separate lint command. It is read-only:
@@ -240,7 +244,7 @@ Every command result begins with `"schema_version": 1`. The snapshot is the exce
 | `init` | `project` name, absolute `manifest` and `system` paths, and the nullable `enclosing_project` (`name` and `root`) whose scans now skip the new project. `agent_instructions` is `added` for a new section, `review` when the team should check guidance manually or `skipped` with `--no-agent-instructions`. |
 | `new <kind>` | `path` of the created specification |
 | `new quality-attribute` | the `target` system, each `entries` decision (`id`, `role` of `requested` or `ancestor`, `decision` of `create` or `reuse`, `path` and, for a new file, its `content`), the `added` IDs and `dry_run` |
-| `list <kind>` | `entries`, each with its `kind`, `slug`, `name`, absolute `path` and nullable `system` (`name` and `path`): a specification's associated system, a component's governing system or a system's enclosing system. A component entry also carries the `part_of` path of its parent |
+| `list <kind>` | `entries`, each with its `kind`, `slug`, `name`, absolute `path` and nullable `system` (`name` and `path`): a specification's associated system, a component's governing system or a subsystem's declared parent within this project. A component entry also carries the `part_of` path of its parent |
 | `sources` | `scope`, `complete`, `files`, and `diagnostics` as described above |
 | `snapshot validate` | `valid`, and the `findings` that make a snapshot invalid, each with its `path`, `code` and `message` |
 

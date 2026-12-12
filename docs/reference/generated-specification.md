@@ -1,12 +1,12 @@
 # Generate a requirements specification
 
-Use a generated spec when readers need one entry point for requirements authored across a project. Open the report named by `dotspec build` to read the system’s purpose and scope, choose a feature, and trace its requirements to the source and supporting evidence. The To-do example includes a [complete generated spec](../../examples/todo/specification/systems/personal-task-list/personal-task-list.system.spec-report.md).
+Use a generated spec when readers need one entry point for requirements authored across a project. Open the report named by `dotspec build` to read the system’s purpose and scope, choose a feature, and trace its requirements to the source and supporting evidence. The To-do example includes a [complete generated spec](../../examples/todo/specification/personal-task-list.system.spec-report.md).
 
 For a review, start with one stakeholder goal and follow the links to the requirements and components that support it. [Review a set of requirements](../cli-handbook/guides/review-a-set-of-requirements.md).
 
 ## Set up a project
 
-Work in the directory that owns your project's `dotspec.yaml`. To start a project, run `dotspec init "<system name>"` in its directory. It creates a manifest and root system specification and refuses to replace either file. By default, it also adds [guidance for future contributors](../cli-handbook/guides/agent-instructions.md) to `AGENTS.md` once. The To-do example uses the following manifest. The generated specification is enabled by default.
+Work in the directory that owns your project's `dotspec.yaml`. To start a project, run `dotspec init "<system name>"` in its directory. It creates a manifest and root system specification and stops if the proposed project would take in an existing system. By default, it also adds [guidance for future contributors](../cli-handbook/guides/agent-instructions.md) to `AGENTS.md` once. The To-do example uses the following manifest. The generated specification is enabled by default.
 
 ```yaml
 name: todo
@@ -19,9 +19,9 @@ build:
   enabled: false
 ```
 
-For one root system, the entry point is its system report. For several independent systems, a named project index lists the systems. Use **Part of** when a system really is a subsystem. A project can also publish a shared domain or quality-model catalog independently. [Describe a system](../cli-handbook/specifications/systems.md#describe-a-system) · [Separate specification projects](workspaces.md).
+When a project describes a system, its entry point is always `specification/<system>.system.spec-report.md`. The filename comes from the root system source. A project can publish a shared domain or quality-model catalog without a local system. In that case the named project index is its entry point. [Choose a project boundary](../cli-handbook/guides/multiple-projects.md).
 
-Explicit specification-system selections and directory defaults place subjects in their system. Standalone quality models are reusable reference material. Each `*.quality-model.md` source has a `*.quality-model-report.md` reference page. Links into other projects retain their original targets. A locally authored specification that selects another project’s system is reachable from the project landing page through the index for its type, such as **Requirements for other systems**.
+Explicit system selections and directory defaults place subjects in their system. Each reusable `*.quality-model.md` has a `*.quality-model-report.md` reference page. Links into other projects retain their original targets. If a local specification explicitly selects a different project’s system, look for a collection such as **Requirements for other systems**. Adding it preserves the local system’s entry point.
 
 From the project root, build the generated specification and check it against the authored specifications.
 
@@ -36,17 +36,32 @@ Commit the authored changes and the generated Markdown in `specification/` toget
 
 When you start a project, `dotspec init` offers future contributors a link from `AGENTS.md` to the system report. The team owns that guidance. Edit it when a system moves or an instruction file changes. See [Link agent instructions to the report](../cli-handbook/guides/agent-instructions.md).
 
+## Move an existing publication
+
+When upgrading from alpha.6, run `dotspec build` and `dotspec check` in each project. The build moves the root report and its collections out of `specification/systems/<system>/` into `specification/` and retires obsolete generated files. If the project has several independent roots, [resolve the conflict](../cli-handbook/guides/multiple-projects.md#resolve-multiple-roots) before rebuilding.
+
+Open the path printed by the build. Update links in your team’s agent instructions, README, scripts and documentation, including direct links to individual reports. Review the diff and commit the changes together. You can keep the existing manifest and sources for a single-root project. No initialization is required.
+
 ## Read the generated files
 
-| Destination | Contents |
+Each project publishes beside its own `dotspec.yaml`. For example, in a checkout of dotspec, open [Booking desk](../../examples/booking-desk/specification/booking-desk.system.spec-report.md) inside its example project. The parent project's build leaves that edition alone.
+
+| Destination under `specification/` | Contents |
 | --- | --- |
-| `specification/<project>.project.spec-index.md` | Project index for multiple systems, external-system specifications, or a reference catalog |
-| `specification/systems/<name>/<name>.system.spec-report.md` | Root system report and links into its specification |
-| `specification/systems/<name>/glossary.md` | Alphabetical definitions linked to their sources, a topic index when terms declare topics, context names for distinct meanings, and links back to authored relationships |
-| `specification/systems/<name>/quality/<attribute>/<attribute>.quality-attribute.spec-report.md` | One system attribute, its definition, parent and child attributes, and classified requirements |
-| `specification/systems/<name>/systems/<child>/<child>.system.spec-report.md` | Child system report with its own local directories |
-| `specification/systems/<name>/specifications.md` | Named native specifications and authored subjects in the system, with links to their declarations. |
-| `specification/systems/<name>/open-questions.md` | Questions recorded across the system, each with its subject and a link to the passage. The index appears when at least one authored question exists. |
+| `<name>.system.spec-report.md` | Root system and links into its specification |
+| `systems/<child>/<child>.system.spec-report.md` | Immediate subsystem and its own collections |
+| `components/<part>/<part>.component.spec-report.md` | Immediate component and its responsibilities |
+| `requirements/<name>.requirement.spec-report.md` | One locally owned requirement |
+| `requirements-for-other-systems/<name>.requirement.spec-report.md` | A locally authored requirement for an external system |
+| `quality/<attribute>/<attribute>.quality-attribute.spec-report.md` | A quality attribute, related attributes and classified requirements |
+| `glossary.md` | System terms, definitions, topic index and links to sources |
+| `specifications.md` | Project catalog of authored subjects and native specifications. Omitted if it would link only to the entry point |
+| `open-questions.md` | Project questions linked to their original passages |
+| `<project>.project.spec-index.md` | Entry point only when the project publishes without a local system |
+
+Repeat the same pattern under each architectural parent. For example, a gateway component of Payments lives at `systems/payments/components/gateway/gateway.component.spec-report.md`. A component inside that gateway goes under its own `components/` directory. Source files can live elsewhere. The explicit **Part of** chain determines these report paths.
+
+A populated collection appears on the owner's report or in a separate index beside it. For example, a component's `requirements.md` links into `requirements/`. A requirement shared by several features keeps one report. When siblings would occupy the same destination, dotspec distinguishes their paths using the source and heading.
 
 ### Navigate a system or component report
 
@@ -98,7 +113,7 @@ The **Architecture** diagram shows immediate parts inside the boundary and decla
 
 On the component report, under **Concepts**, select a definition for its state and actions, or a use nested beneath it for how this component applies it. A use awaiting a definition appears in the list by its own title, marked *(no definition)*. A use can also link to a definition in another project.
 
-For example, the To-do system’s **Requirements** section includes **Acknowledge after commit**, declared on Task application. Following that title from either the system or the component’s requirements opens the same report. Open **Preserve tasks across restart** to read its full statement, conditions and criterion. Its **Refines** section leads to **Resume a partly finished list**. [To-do system report](../../examples/todo/specification/systems/personal-task-list/personal-task-list.system.spec-report.md#requirements)
+For example, the To-do system’s **Requirements** section includes **Acknowledge after commit**, declared on Task application. Following that title from either the system or the component’s requirements opens the same report. Open **Preserve tasks across restart** to read its full statement, conditions and criterion. Its **Refines** section leads to **Resume a partly finished list**. [To-do system report](../../examples/todo/specification/personal-task-list.system.spec-report.md#requirements)
 
 When the project has authored questions, **Open questions** opens their index from the root system’s section map. Run `dotspec check` for advisory findings.
 A child system has its own report showing the next level of detail.
@@ -113,13 +128,13 @@ holds its local requirements, interfaces, and child components. The optional sou
 
 System reports introduce named goals and assumptions with their title and first authored paragraph. Follow a title to read its qualifications and supporting references in `goals.md` or `assumptions.md`. For example, follow **The owner returns to the same saved list** to see which requirement relies on that assumption.
 The requirement links back to the same entry. A **Referenced by** link returns
-to an authored passage that cites the entry in prose. [Task-list assumptions](../../examples/todo/specification/systems/personal-task-list/assumptions.md)
+to an authored passage that cites the entry in prose. [Task-list assumptions](../../examples/todo/specification/assumptions.md)
 
 Use **On this page → Quality Attributes** to browse every system quality attribute. The **Quality attributes** breadcrumb on an attribute report returns to this directory. Follow **Quality models** beside **View source** to browse reusable models. This link is available when the system has a model catalog, even if it has yet to declare an attribute. Select an attribute to see its definition and relationships. Attribute reports nest beneath their first declared parent in the system’s `quality/` directory. Requirement reports live under their owner’s `requirements/` folder. Each attribute page links to requirements that name it. On a requirement page, read the statement, applicability and criterion together. Links beside the requirement lead back to the precise attribute or use-case passage.
 
-For example, [Task completion](../../examples/todo/specification/systems/personal-task-list/features/task-completion.feature.spec-report.md) opens with its authored description of the behavior it offers. Follow the interaction to see how the person resumes work, or follow the restart requirement to find what must survive and how the acceptance test checks it.
+For example, [Task completion](../../examples/todo/specification/features/task-completion.feature.spec-report.md) opens with its authored description of the behavior it offers. Follow the interaction to see how the person resumes work, or follow the restart requirement to find what must survive and how the acceptance test checks it.
 
-A job report presents its steps in authored order. Each step shows the outcomes it declares and, under **Applies here**, the shared outcomes that apply to it. A job without steps says “No steps recorded.” [To-do job steps](../../examples/todo/specification/systems/personal-task-list/jobs/pick-up-where-i-left-off.job.spec-report.md#steps)
+A job report presents its steps in authored order. Each step shows the outcomes it declares and, under **Applies here**, the shared outcomes that apply to it. A job without steps says “No steps recorded.” [To-do job steps](../../examples/todo/specification/jobs/pick-up-where-i-left-off.job.spec-report.md#steps)
 
 A system, component, feature, or concept use can supply a short
 Description. System and component reports use the description as their lead. Other subject reports open with the Description section. A feature report follows it with Purpose and then Overview when they are authored. The index entry reuses
@@ -137,7 +152,7 @@ On subject reports, collections that only provide navigation appear with the pag
 
 ### Find a governing source
 
-Open a category such as **Use cases** or **Contracts**. Its **Linked** list contains the named specifications declared for that category. On the declaring report, a title opens the governing file or definition directly. From an enclosing report or the system’s **Specifications** index, the title opens the named entry in the owner’s declaration index. Follow its links to the native definition or the owning category. **Verification** appears on the owner report when there are procedures or observations. Recorded results sit beside the procedure they assess. [Restart verification](../../examples/todo/specification/systems/personal-task-list/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification)
+Open a category such as **Use cases** or **Contracts**. Its **Linked** list contains the named specifications declared for that category. On the declaring report, a title opens the governing file or definition directly. From an enclosing report or the system’s **Specifications** index, the title opens the named entry in the owner’s declaration index. Follow its links to the native definition or the owning category. **Verification** appears on the owner report when there are procedures or observations. Recorded results sit beside the procedure they assess. [Restart verification](../../examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification)
 
 ## Check a workspace
 

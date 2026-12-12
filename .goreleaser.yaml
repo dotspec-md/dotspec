@@ -35,20 +35,25 @@ archives:
       - docs/cli-handbook/topics.json
       - docs/reference/*.md
       - docs/reference/**/*.md
-      - examples/booking-desk/dotspec.yaml
-      - examples/booking-desk/specs/*.spec.md
-      - examples/booking-desk/specs/**/*.spec.md
-      - examples/booking-desk/specification/*.md
-      - examples/booking-desk/specification/**/*.md
+      - examples/*/dotspec.yaml
+      - examples/*/specs/*.md
+      - examples/*/specs/**/*.md
+      - examples/*/specification/*.md
+      - examples/*/specification/**/*.md
       - examples/todo/README.md
-      - examples/todo/dotspec.yaml
-      - examples/todo/specs/*.spec.md
-      - examples/todo/specs/**/*.spec.md
-      - examples/todo/specs/**/*.quality-model.md
+      - examples/todo/specs/*.csv
+      - examples/todo/specs/**/*.csv
+      - examples/todo/specs/**/*.als
+      - examples/todo/specs/*.feature
+      - examples/todo/app/go.mod
+      - examples/todo/app/go.sum
+      - examples/todo/app/*.go
+      - examples/todo/app/**/*.go
+      - examples/todo/app/**/*.html
+      - examples/todo/app/**/*.css
       - examples/todo/app/**/*.spec.md
-      - examples/todo/specification/*.md
-      - examples/todo/specification/**/*.md
-      - examples/todo/tests/acceptance.py
+      - examples/todo/tests/*.py
+      - examples/todo/tests/*.md
       - specs/*.md
       - specs/**/*.md
       - model/markdown-mapping.md
