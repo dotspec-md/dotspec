@@ -19,7 +19,7 @@ Use the inspected project, relationships and supplied observations to determine 
 
 ### Publish the edition
 
-Write the changed pages, retire obsolete generated files and update the selected agent instructions. Preserve authored material.
+Write the changed pages and retire obsolete generated files. Preserve authored material.
 
 ### Compare an edition
 

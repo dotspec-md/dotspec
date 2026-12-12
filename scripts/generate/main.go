@@ -9,6 +9,7 @@ import (
 	"flag"
 	"fmt"
 	"go/format"
+	"io"
 	"io/fs"
 	"os"
 	"os/exec"
@@ -41,7 +42,7 @@ func run(check bool) error {
 	}
 	var reference strings.Builder
 	reference.WriteString("# CLI reference\n\nRun project commands in the directory containing your specifications. Substitute your own names and paths in the examples. The root command's flags, including `-C`, apply to every command. Handbook reading commands work from any directory.\n\n")
-	commands := cli.NewRoot()
+	commands := cli.NewRoot(io.Discard)
 	writeCommand(&reference, commands)
 	gallery, err := outputGallery()
 	if err != nil {
@@ -195,14 +196,22 @@ func writeCommand(out *strings.Builder, cmd *cobra.Command) {
 // render them literally, including when they appear inside an example path.
 var metavar = regexp.MustCompile(`[A-Za-z0-9./_-]*<[A-Za-z0-9_-]+>[A-Za-z0-9./_-]*`)
 
+// Cobra indents shell setup commands with tabs. MDX needs fences to keep
+// shell syntax such as process substitution out of the markup.
+var shellSetup = regexp.MustCompile(`(?m)^\t(.+)$`)
+
 func writeCommandBody(out *strings.Builder, cmd *cobra.Command, web bool) []kindMenuGroup {
 	var groups []kindMenuGroup
 	cmd.InitDefaultHelpFlag()
 	fmt.Fprintf(out, "%s\n\n```sh\n%s\n```\n", cmd.Short, cmd.UseLine())
 	if cmd.Long != "" {
-		description, _, menu := strings.Cut(cmd.Long, "\n\nKinds:\n")
-		fmt.Fprintf(out, "\n%s\n", metavar.ReplaceAllString(strings.TrimPrefix(description, cmd.Short+"\n\n"), "`$0`"))
-		if menu {
+		description := strings.TrimPrefix(cmd.Long, cmd.Short+"\n\n")
+		if cmd.HasParent() && cmd.Parent().Name() == "completion" {
+			_, description, _ = strings.Cut(description, "\n")
+			description = shellSetup.ReplaceAllString(description, "```"+cmd.Name()+"\n$1\n```")
+		}
+		fmt.Fprintf(out, "\n%s\n", metavar.ReplaceAllString(strings.TrimSpace(description), "`$0`"))
+		if cmd.HasParent() && len(cmd.Groups()) > 0 {
 			groups = writeKindMenu(out, cmd, web)
 		}
 	}
@@ -222,10 +231,11 @@ func writeCommandBody(out *strings.Builder, cmd *cobra.Command, web bool) []kind
 			if f.Shorthand != "" {
 				name = "-" + f.Shorthand + ", " + name
 			}
-			if value, _ := pflag.UnquoteUsage(f); value != "" {
+			value, usage := pflag.UnquoteUsage(f)
+			if value != "" {
 				name += " " + value
 			}
-			fmt.Fprintf(out, "| `%s` | `%s` | %s |\n", escape(name), escape(f.DefValue), metavar.ReplaceAllString(escape(f.Usage), "`$0`"))
+			fmt.Fprintf(out, "| `%s` | `%s` | %s |\n", escape(name), escape(f.DefValue), metavar.ReplaceAllString(escape(usage), "`$0`"))
 		})
 	}
 	out.WriteByte('\n')
@@ -301,7 +311,6 @@ func outputGallery() (result string, err error) {
 		{"list", "system"}, {"list", "job"},
 		{"check", "specs/jobs/develop-requirements.job.spec.md", "--json"},
 		{"new", "use-case", "check-specifications"},
-		{"new", "use-case", "review-change", "--template", "expanded"},
 		{"list", "use-case", "--json"},
 		{"check", "specs/use-cases/check-specifications.use-case.spec.md", "--json"},
 		{"new", "concept", "job-map"},

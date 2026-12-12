@@ -61,26 +61,22 @@ stdout '"complete": true'
 status 1 dotspec list use-case
 stderr 'metadata.frontmatter'
 ! stdout .
-# Brief and expanded prompts share a format and never overwrite existing drafts.
-# The create-specification use case's "More detailed use-case prompts" branch
-# is illustrated here; the assertions check the command outcomes for these inputs.
+
+# Start with one draft and elaborate it in place.
 cd ..
 mkdir elaboration
 cd elaboration
-status 0 dotspec new use-case reserve
-! grep '## Trigger' specs/use-cases/reserve.use-case.spec.md
-status 0 dotspec new use-case detailed --template expanded --json
+status 0 dotspec new use-case reserve --json
 stdout '"schema_version": 1'
-stdout '"path": "(/|[A-Za-z]:\\\\).*detailed\.use-case\.spec\.md"'
+stdout '"path": "(/|[A-Za-z]:\\\\).*reserve\.use-case\.spec\.md"'
 ! stderr .
-grep '## Trigger\n\nDescribe the action or time event' specs/use-cases/detailed.use-case.spec.md
-grep '## Preconditions\n\nDescribe the state expected' specs/use-cases/detailed.use-case.spec.md
-grep '## Minimal guarantees\n\nState or link' specs/use-cases/detailed.use-case.spec.md
-grep '## Supporting actors\n\nName external' specs/use-cases/detailed.use-case.spec.md
-status 2 dotspec new use-case invalid --template unknown
-! exists specs/use-cases/invalid.use-case.spec.md
-status 2 dotspec new use-case reserve --template expanded
-stderr 'refusing to overwrite'
+grep '## Main success scenario' specs/use-cases/reserve.use-case.spec.md
+grep '## Success guarantees' specs/use-cases/reserve.use-case.spec.md
+grep '## Extensions' specs/use-cases/reserve.use-case.spec.md
+grep '## Sequence' specs/use-cases/reserve.use-case.spec.md
+exec dotspec docs specifications/use-cases#write-a-use-case
+stdout 'Minimal guarantees'
+stdout 'Preconditions'
 
 # A use case may leave branches unresolved or link them to other specifications.
 cp ../branch.md specs/use-cases/reserve.use-case.spec.md

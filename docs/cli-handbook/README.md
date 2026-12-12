@@ -1,6 +1,6 @@
 # The dotspec handbook
 
-[Build your first specification](guides/build-your-first-specification.md) or [explore a worked example](guides/todo-tour.md). Run `dotspec docs` from any directory to browse these topics offline.
+[Adopt dotspec in an existing project](guides/adoption.md), [build your first specification](guides/build-your-first-specification.md) or [explore a worked example](guides/todo-tour.md). Run `dotspec docs` from any directory to browse these topics offline.
 
 ## What am I trying to specify?
 
@@ -16,8 +16,13 @@ Build a worked specification, change a requirement, and see how the specificatio
 
 - [Build your first specification](guides/build-your-first-specification.md) (How-to)
 - [What is dotspec?](explanations/overview.md) (Explanation)
-- [Start your own project](guides/write-a-booking-requirement.md) (How-to)
 - [Choosing a specification type](guides/choose-a-specification-type.md) (How-to)
+
+### Adopt dotspec in an existing project
+
+Start with one decision, keep its governing source and help the next contributor find it. Run `dotspec docs adoption`.
+
+- [Adopt dotspec in an existing project](guides/adoption.md) (How-to)
 
 ### How dotspec works
 

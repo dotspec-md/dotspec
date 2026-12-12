@@ -219,7 +219,7 @@ func (d *designResolver) checkDeclarations() {
 	}
 }
 
-func (b *snapshotBuilder) resolveComposition() bool {
+func (b *snapshotBuilder) resolveComposition() {
 	d := newDesignResolver(b.snapshot)
 	d.occurrences = map[string]string{}
 	d.run()
@@ -247,13 +247,10 @@ func (b *snapshotBuilder) resolveComposition() bool {
 			p.owner[p.field] = p.values[0]
 		}
 	}
-	hasError := false
 	for _, issue := range d.issues {
 		r := Record{"id": b.next("finding"), "kind": "Diagnostic", "code": designIssueCode(issue.field), "severity": issue.severity, "message": issue.message, "phase": "resolve", "source": issue.owner["source_document"], "record": issue.owner["id"]}
 		b.snapshot.Diagnostics = append(b.snapshot.Diagnostics, r)
-		hasError = hasError || issue.severity == "error"
 	}
-	return hasError
 }
 
 // Definition and applicability references may name a concrete subtype of an abstract range.

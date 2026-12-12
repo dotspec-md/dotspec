@@ -39,7 +39,7 @@ The [time-zone cases](#specification.saved-follow-up-dates-across-time-zones) go
 [How SQLite keeps a committed transaction across a crash or power loss](https://www.sqlite.org/atomiccommit.html).
 ```
 
-[View complete source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/quality/durability/durability.quality-attribute.spec.md>) · [View generated report](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/quality/durability/durability.quality-attribute.spec-report.md>)
+[View complete source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/quality/durability/durability.quality-attribute.spec.md>) · [View generated report](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/systems/personal-task-list/quality/durability/durability.quality-attribute.spec-report.md>)
 
 ## From a quality attribute to a requirement
 
@@ -53,7 +53,7 @@ A system can also group a specific attribute under a broader one. Grouping durab
 
 ### Select or define the term
 
-From the owning system’s directory, run `dotspec new quality-attribute durability` for a term you originate. To start from a reusable definition, preview an adoption with `dotspec new quality-attribute recoverability --from iso-25010-2023 --dry-run`. Review the term and its parents, then repeat the command without `--dry-run` to create them. Edit an existing declaration in place.
+From the owning system’s directory, run `dotspec new quality-attribute durability` for a term you originate. To start from a reusable definition, preview an adoption with `dotspec new quality-attribute recoverability --from iso-25010-2023 --dry-run`. To adopt several terms together, list their IDs after `new quality-attribute`. Review the terms and any shared parents, then repeat the command without `--dry-run` to create the missing declarations. Edit an existing declaration in place.
 
 ### Group the attribute within its owner
 

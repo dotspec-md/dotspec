@@ -19,7 +19,8 @@ func TestKindTableContracts(t *testing.T) {
 		"component":         {"Intake", "-C", "internal", "--part-of", "../specs/new-system.system.spec.md"},
 		"quality-attribute": {"durability"},
 	}
-	for _, k := range kinds() {
+	for _, def := range speckinds.Definitions() {
+		k := commandKind(def)
 		t.Run(k.Layout.Kind, func(t *testing.T) {
 			prepareExample(t, "dotspec new")
 			if err := os.Mkdir("billing", 0o755); err != nil {
@@ -120,26 +121,9 @@ func TestStructuralLists(t *testing.T) {
 	}
 }
 
-func TestKindOptions(t *testing.T) {
+func TestInvalidDrafts(t *testing.T) {
 	prepareExample(t, "dotspec new")
-	if code, out, errOut := invoke("new", "use-case", "sketch"); code != 0 || errOut != "" {
-		t.Fatalf("brief: %d %s %s", code, out, errOut)
-	}
-	data, err := os.ReadFile("specs/use-cases/sketch.use-case.spec.md")
-	if err != nil || strings.Contains(string(data), "## Preconditions") || !strings.Contains(string(data), "## System boundary") {
-		t.Fatalf("brief: %s %v", data, err)
-	}
-	if code, _, _ := invoke("new", "use-case", "long", "--template", "expanded"); code != 0 {
-		t.Fatal("expanded template")
-	}
-	if data, err := os.ReadFile("specs/use-cases/long.use-case.spec.md"); err != nil || !strings.Contains(string(data), "## Preconditions") {
-		t.Fatalf("expanded: %s %v", data, err)
-	}
 	for _, args := range [][]string{
-		{"new", "use-case", "unused", "--template", "unknown"},
-		{"new", "requirement", "unused", "--attribute", ""},
-		{"new", "requirement", "unused", "--attribute", "absent"},
-		{"new", "quality-model", "unused", "--from", ""},
 		{"new", "quality-attribute", "unused", "--from", ""},
 		{"new", "requirement", "Upper"}, {"new", "requirement", "../escape"},
 		{"new", "requirement", "one", "two"}, {"new", "requirement", "unused", "--json=text"},
@@ -148,7 +132,7 @@ func TestKindOptions(t *testing.T) {
 			t.Errorf("%v: %d %q %q", args, code, out, errOut)
 		}
 	}
-	for _, path := range []string{"specs/use-cases/unused.use-case.spec.md", "specs/requirements/unused.requirement.spec.md", "specs/quality-models/unused.quality-model.md"} {
+	for _, path := range []string{"specs/requirements", "specs/quality"} {
 		if _, err := os.Stat(path); !os.IsNotExist(err) {
 			t.Errorf("invalid invocation created %s", path)
 		}

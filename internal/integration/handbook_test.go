@@ -1,7 +1,6 @@
 package integration_test
 
 import (
-	"bytes"
 	"errors"
 	"fmt"
 	"io"
@@ -148,22 +147,6 @@ func checkHandbookLink(repository fs.FS, source string, link *ast.Link, body []b
 	// The full address can only succeed by exact lookup, even when a
 	// missing page’s basename happens to be a topic or search term.
 	return open(target)
-}
-
-// Readers can paste the specimen into their own project or install the same worked example.
-func TestBookingTutorialUsesWorkedRequirement(t *testing.T) {
-	guide, err := docs.Files.ReadFile("cli-handbook/guides/write-a-booking-requirement.md")
-	if err != nil {
-		t.Fatal(err)
-	}
-	requirement, err := os.ReadFile("../../examples/booking-desk/specs/requirements/avoid-double-booking.requirement.spec.md")
-	if err != nil {
-		t.Fatal(err)
-	}
-	fence := "```markdown\n" + strings.TrimSpace(string(specfile.Normalize(requirement))) + "\n```"
-	if !bytes.Contains(specfile.Normalize(guide), []byte(fence)) {
-		t.Fatal("the booking tutorial specimen differs from the requirement installed by dotspec init --example booking-desk")
-	}
 }
 
 func TestHandbookPublicationRegressions(t *testing.T) {

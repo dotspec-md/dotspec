@@ -4,13 +4,13 @@ title: "dotspec new system"
 
 {/* Generated from Cobra command tree by mise run generate. */}
 
-Create a system specification
+Describe a system's purpose, scope, and context
 
 ```sh
 dotspec new system <name> [flags]
 ```
 
-Describe a system's purpose, scope, and context. The `<name>` becomes the heading, and the filename is derived from it. --part-of names the parent system, relative to the working directory; a project's root system comes from dotspec init.
+Create a subsystem under the system named by --part-of. The heading and filename come from `<name>.` Use dotspec init for the root system.
 
 Learn more: dotspec docs system
 
@@ -22,6 +22,6 @@ dotspec new system Billing -C internal --part-of ../specs/new-system.system.spec
 | --- | --- | --- |
 | `-h, --help` | `false` | help for system |
 | `--json` | `false` | emit the result as JSON |
-| `--part-of <path>` | `` | parent system source file, relative to the working directory |
+| `--part-of <path>` | `` | required parent system source `<path>` relative to the working directory |
 
 See [global flags](/cli/overview) for options available to every command.

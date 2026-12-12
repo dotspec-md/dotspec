@@ -4,13 +4,15 @@ title: "dotspec new"
 
 {/* Generated from Cobra command tree by mise run generate. */}
 
-Create a specification draft of one kind
+Create a specification draft
 
 ```sh
 dotspec new <kind> [flags]
 ```
 
-Create a specification draft of one kind below the working directory and report its path with the authoring guide to read next. New never overwrites: when the target already exists, it changes nothing and exits 2.
+Create a draft under the working directory. Quality attributes belong to the nearest enclosing system. If the target already exists, dotspec exits 2 and leaves it unchanged.
+
+Run dotspec docs `<kind>` for authoring guidance.
 
 ## Context
 

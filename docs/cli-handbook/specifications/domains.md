@@ -30,7 +30,7 @@ An unfinished task with a reason to think about it today, such as a reply to cha
 The calendar day on the computer serving the list, from midnight until the next midnight. Opening or refreshing a view uses the day at that visit.
 ```
 
-[View complete source](../../../examples/todo/specs/domains/daily-planning.domain.spec.md) · [View generated report](../../../examples/todo/specification/domains/daily-planning.domain.spec-report.md)
+[View complete source](../../../examples/todo/specs/domains/daily-planning.domain.spec.md) · [View generated report](../../../examples/todo/specification/systems/personal-task-list/domains/daily-planning.domain.spec-report.md)
 
 ## Define a domain
 

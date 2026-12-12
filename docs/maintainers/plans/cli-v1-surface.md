@@ -2,6 +2,8 @@
 
 ## Status
 
+This is a historical design record. For current commands and guidance, see the [CLI reference](../../reference/cli.md) and [CLI design](../cli-design.md).
+
 Implemented on the `cli-v1-surface` branch, following the sequencing in section 9. The owner adopted the recommendation for every open decision in section 8: verb-first `new <kind>` and `list <kind>` generated from one kind table; `show` deferred, with no System line added to `check`; adoption as `new quality-attribute <id>... [--from <model>] [--dry-run]`, with only ISO 25010 bundled and published as `dotspec docs quality-models/iso-25010-2023`; `-C, --chdir` in place of `--path` and `--project`, with `--all` only on `check`; `model` renamed `snapshot`; `report.enabled` renamed `build.enabled`; and `relationship.motivation` deferred. The rest of this document is the design record as reviewed.
 
 Deliberate deviations from the text below:

@@ -4,7 +4,6 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
-	"testing/fstest"
 
 	"github.com/dotspec-md/dotspec/internal/qualitymodel/apply"
 )
@@ -52,9 +51,9 @@ func TestPublicationAndInspection(t *testing.T) {
 		t.Fatal(fixed, err)
 	}
 	inspect(dir, "checked", 0)
-	exported, err := Export(dir)
-	if err != nil || exported.ExitCode != 0 {
-		t.Fatal(err, exported.ExitCode)
+	data, code, err := Export(dir)
+	if err != nil || code != 0 || len(data) == 0 {
+		t.Fatal(err, code)
 	}
 	rewrite(created.System, "broken")
 	inspect(dir, "blocked-by-source", 1)
@@ -64,26 +63,6 @@ func TestPublicationAndInspection(t *testing.T) {
 	}
 	if got, err := os.ReadFile(first.EntryPoint); err != nil || string(got) != string(saved) {
 		t.Fatal("last good publication changed", err)
-	}
-}
-
-func TestFailedExampleInstallation(t *testing.T) {
-	dir := filepath.Join(t.TempDir(), "desk")
-	input := fstest.MapFS{"dotspec.yaml": {Data: []byte("name: desk\n")}, "desk.system.spec.md": {Data: []byte("invalid")}}
-	if err := InstallExample(dir, input); err == nil {
-		t.Fatal("invalid example succeeded")
-	}
-	if _, err := os.Stat(dir); !os.IsNotExist(err) {
-		t.Fatal("partial project left behind", err)
-	}
-	if err := os.Mkdir(dir, 0755); err != nil {
-		t.Fatal(err)
-	}
-	if err := InstallExample(dir, input); err == nil {
-		t.Fatal("existing directory accepted")
-	}
-	if _, err := os.Stat(dir); err != nil {
-		t.Fatal("existing directory removed", err)
 	}
 }
 

@@ -57,7 +57,7 @@ I’m at the post office and want to know which parcel I still have to mail.
 3. I see the results for my original search again. Both tasks are now complete.
 ```
 
-[View complete source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/use-cases/find-task.use-case.spec.md>) · [View generated report](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/use-cases/find-a-task-i-filed-earlier.use-case.spec-report.md>)
+[View complete source](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specs/use-cases/find-task.use-case.spec.md>) · [View generated report](<https://github.com/dotspec-md/dotspec/blob/main/examples/todo/specification/systems/personal-task-list/use-cases/find-a-task-i-filed-earlier.use-case.spec-report.md>)
 
 ## Whose goal belongs at this boundary?
 
@@ -79,15 +79,19 @@ A delivery story might cover recording a refusal in the first release. The use c
 
 ## Write a use case
 
-From the project directory, run `dotspec new use-case decide-refund`, using a slug that names the actor’s task. Use `--template expanded` when you want prompts for guarantees and extensions.
+From the project directory, run `dotspec new use-case decide-refund`, using a slug that names the actor’s task. Add sections to the draft when the interaction depends on a decision the starter leaves open.
 
 ### Name the actor, boundary, and finish
 
 For **Decide a refund request**, name the reviewer as **Primary actor** and the finance application as **System boundary**. State the **Goal** in the reviewer’s terms. The task ends when the reviewer knows which decision was recorded. **Goal level** identifies this as a user task. To associate the use case with a different specification system, link its system file under **Specification system**.
 
+If the starting point matters, distinguish the **Trigger** from **Preconditions**. A request arriving in the review queue can start the task. The reviewer may already need authority to decide it. Under **Supports**, link the wider goal this task serves.
+
 ### Describe an ordinary success
 
 Under **Main success scenario**, describe who does what at each step. The reviewer opens the request and records a decision. The application confirms which decision it saved. Give the application an observable response each time the reviewer depends on one.
+
+Name any **Supporting actors** the application relies on, such as an identity service. Use **Stakeholder interests** to consider people outside the interaction. What does the customer need to know about the recorded refusal?
 
 ### Explore what can change the outcome
 
@@ -95,7 +99,9 @@ Under **Extensions**, name the condition and handling for each consequential var
 
 ### Review guarantees and ordering
 
-Record what the actor can count on after success and what must hold even on failure. Put a necessary ordering under **Sequence** when changing it would break a requirement. Run `dotspec check` from the project root, then ask a reviewer to walk the lost-confirmation path through to its ending.
+Under **Success guarantees**, say how the reviewer can establish which decision was saved. Add **Minimal guarantees** for protections that hold even on failure. Could a timeout let the payment go ahead without approval?
+
+In **Sequence**, say which steps can move. If approval must precede payment, link the rule that requires it. From the project directory, check the edited source with `dotspec check specs/use-cases/decide-refund.use-case.spec.md`. Ask a reviewer to walk the lost-confirmation path through to its ending.
 
 ## Format reference
 
@@ -105,7 +111,7 @@ Record what the actor can count on after success and what must hold even on fail
 | Required frontmatter | `type: use-case-spec` |
 | Optional frontmatter keys | `id`, `specifications`, `verification` |
 | Title | One nonempty level-one heading before the sections |
-| Level-two headings from `dotspec new use-case` | `Goal`, `System boundary`, `Primary actor`, `Goal level`, `Main success scenario`, `Extensions` |
-| Other recognized level-two headings | `Adopts`, `Authority`, `Derived from`, `Evidence`, `Involves`, `Minimal guarantees`, `Open questions`, `Preconditions`, `Related specifications`, `Relies on`, `Sequence`, `Specification system`, `Stakeholder interests`, `Success guarantees`, `Supporting actors`, `Supports`, `Trigger` |
+| Level-two headings from `dotspec new use-case` | `Goal`, `System boundary`, `Primary actor`, `Goal level`, `Main success scenario`, `Success guarantees`, `Extensions`, `Sequence` |
+| Other recognized level-two headings | `Adopts`, `Authority`, `Derived from`, `Evidence`, `Involves`, `Minimal guarantees`, `Open questions`, `Preconditions`, `Related specifications`, `Relies on`, `Specification system`, `Stakeholder interests`, `Supporting actors`, `Supports`, `Trigger` |
 
 All level-two headings are optional for parsing. Run `dotspec check` for advice about missing content.

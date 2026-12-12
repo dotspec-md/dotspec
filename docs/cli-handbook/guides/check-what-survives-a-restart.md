@@ -10,9 +10,9 @@ Open **Preserve tasks across restart** and read **Statement** and **Conditions**
 
 ## Follow the requirement to its test
 
-Open the generated requirement report. Under **Criterion**, the target is zero discrepancies across Open, Waiting, and Completed. Finding a task with the expected title is only one observation. If the service created a new task with that title and lost the old one's identity, the result would still fail. [Read the generated criterion](../../../examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#criterion).
+Open the generated requirement report. Under **Criterion**, the target is zero discrepancies across Open, Waiting, and Completed. Finding a task with the expected title is only one observation. If the service created a new task with that title and lost the old one's identity, the result would still fail. [Read the generated criterion](../../../examples/todo/specification/systems/personal-task-list/requirements/preserve-tasks-across-restart.requirement.spec-report.md#criterion).
 
-Under **Verification**, follow **Restart acceptance test**. The requirement's frontmatter names this function as its verification procedure. The report resolves that name to the definition. The procedure tells you what to run. Running it supplies evidence for the version of the app you exercised. [Open the report at Verification](../../../examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification).
+Under **Verification**, follow **Restart acceptance test**. The requirement's frontmatter names this function as its verification procedure. The report resolves that name to the definition. The procedure tells you what to run. Running it supplies evidence for the version of the app you exercised. [Open the report at Verification](../../../examples/todo/specification/systems/personal-task-list/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification).
 
 ## Run the two checks
 

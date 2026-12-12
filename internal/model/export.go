@@ -173,7 +173,7 @@ func ExportInspection(inspection check.Inventory) ExportResult {
 	b.resolveReferences()
 	b.observeAdoptions()
 	b.resolveLabels()
-	compositionErrors := b.resolveComposition()
+	b.resolveComposition()
 	for _, finding := range report.Diagnostics {
 		b.addFinding(finding)
 	}
@@ -194,22 +194,14 @@ func ExportInspection(inspection check.Inventory) ExportResult {
 			source["project"] = Record{"name": p.Name, "root": cleanPath(p.Root)}
 		}
 	}
+	b.sort()
+	code := report.ExitCode()
 	b.snapshot.Scope["reads_complete"] = !b.readFailed
 	if b.readFailed || !inspection.DiscoveryComplete {
 		b.snapshot.Scope["inspection_complete"] = false
-	}
-	b.sort()
-	code := report.ExitCode()
-	if compositionErrors && code == 0 {
-		code = 1
-	}
-	for _, finding := range b.snapshot.Diagnostics {
-		if String(finding, "severity") == "error" && code == 0 {
-			code = 1
-		}
-	}
-	if b.readFailed || !inspection.DiscoveryComplete {
 		code = 2
+	} else if code == 0 && slices.ContainsFunc(b.snapshot.Diagnostics, func(d Record) bool { return String(d, "severity") == "error" }) {
+		code = 1
 	}
 	return ExportResult{b.snapshot, code}
 }

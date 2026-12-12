@@ -14,9 +14,11 @@ import (
 )
 
 const (
-	systemPath = "specification/task-list.system.spec-report.md"
-	detailLink = "requirements/restart.requirement.spec-report.md"
-	detailPath = "specification/" + detailLink
+	projectIndex = "specification/tasks.project.spec-index.md"
+	systemLink   = "systems/task-list/task-list.system.spec-report.md"
+	systemPath   = "specification/" + systemLink
+	detailLink   = "requirements/restart.requirement.spec-report.md"
+	detailPath   = "specification/systems/task-list/" + detailLink
 )
 
 func testPlan(t *testing.T, dir string) *Plan {
@@ -31,20 +33,20 @@ func testPlan(t *testing.T, dir string) *Plan {
 		}
 	}
 	entry := &Page{
-		Title: "Task list", RequiredLinks: []string{filepath.Base(systemPath)},
-		Markdown: "---\ngenerated_by: dotspec\n---\n# Task list\n\n[Read the system specification](" + filepath.Base(systemPath) + ")\n",
+		Title: "Task list", RequiredLinks: []string{systemLink},
+		Markdown: "---\ngenerated_by: dotspec\n---\n# Task list\n\n[Read the system specification](" + systemLink + ")\n",
 	}
 	root := &Page{
-		Document: Document{Type: "system-spec-report", Documents: "../specs/task-list.system.spec.md#task-list"}, Title: "Task list",
+		Document: Document{Type: "system-spec-report", Documents: "../../../specs/task-list.system.spec.md#task-list"}, Title: "Task list",
 		RequiredLinks: []string{detailLink},
-		Markdown:      "---\ntype: system-spec-report\ngenerated_by: dotspec\nsource: ../specs/task-list.system.spec.md#task-list\n---\n# Task list\n\n[Resume tasks](" + detailLink + ")\n\n---\n\n[View source](../specs/task-list.system.spec.md#task-list)\n",
+		Markdown:      "---\ntype: system-spec-report\ngenerated_by: dotspec\nsource: ../../../specs/task-list.system.spec.md#task-list\n---\n# Task list\n\n[Resume tasks](" + detailLink + ")\n\n---\n\n[View source](../../../specs/task-list.system.spec.md#task-list)\n",
 	}
 	detail := &Page{
-		Document: Document{Type: "requirement-spec-report", Documents: "../../specs/restart.spec.md#restart"}, Title: "Restart",
+		Document: Document{Type: "requirement-spec-report", Documents: "../../../../specs/restart.spec.md#restart"}, Title: "Restart",
 		RequiredContent: []string{"**Preserve tasks** on the same database."},
-		Markdown:        "---\ntype: requirement-spec-report\ngenerated_by: dotspec\nsource: ../../specs/restart.spec.md#restart\n---\n# Restart\n\n**Preserve tasks** on the same database.\n\n---\n\n[View source](../../specs/restart.spec.md#restart)\n",
+		Markdown:        "---\ntype: requirement-spec-report\ngenerated_by: dotspec\nsource: ../../../../specs/restart.spec.md#restart\n---\n# Restart\n\n**Preserve tasks** on the same database.\n\n---\n\n[View source](../../../../specs/restart.spec.md#restart)\n",
 	}
-	return &Plan{EntryPoint: projectIndex, InstructionFiles: []string{}, Pages: map[string]*Page{projectIndex: entry, systemPath: root, detailPath: detail}}
+	return &Plan{EntryPoint: projectIndex, Pages: map[string]*Page{projectIndex: entry, systemPath: root, detailPath: detail}}
 }
 
 func TestCheckRenderedSourceAndRoutes(t *testing.T) {
@@ -110,7 +112,7 @@ func TestWritePreservesAuthoredFiles(t *testing.T) {
 	if _, err := Write(dir, p); err != nil {
 		t.Fatal(err)
 	}
-	notes := filepath.Join(dir, "specification", "requirements", "notes.md")
+	notes := filepath.Join(dir, filepath.Dir(detailPath), "notes.md")
 	if err := os.WriteFile(notes, []byte("# Authored notes\n"), 0644); err != nil {
 		t.Fatal(err)
 	}
@@ -134,7 +136,7 @@ func TestWriteRejectsSymlinkedDestination(t *testing.T) {
 	if _, err := Write(dir, testPlan(t, dir)); err == nil {
 		t.Fatal("wrote through a linked directory")
 	}
-	for _, name := range []string{filepath.Join(dir, "AGENTS.md"), filepath.Join(other, filepath.Base(systemPath))} {
+	for _, name := range []string{filepath.Join(other, filepath.Base(projectIndex)), filepath.Join(other, systemLink)} {
 		if _, err := os.Stat(name); !errors.Is(err, fs.ErrNotExist) {
 			t.Fatal(name, err)
 		}
@@ -237,7 +239,7 @@ func TestCheckRestoresOrderAndHandlesCheckoutLineEndings(t *testing.T) {
 }
 
 func TestWriteRespectsNestedProjectBoundaries(t *testing.T) {
-	for _, rel := range []string{"specification", "specification/requirements"} {
+	for _, rel := range []string{"specification", filepath.Dir(detailPath)} {
 		t.Run(filepath.Base(rel), func(t *testing.T) {
 			dir := t.TempDir()
 			nested := filepath.Join(dir, rel)
@@ -259,7 +261,7 @@ func TestWriteRespectsNestedProjectBoundaries(t *testing.T) {
 			if _, err := os.Stat(stale); err != nil {
 				t.Fatal(err)
 			}
-			if _, err := os.Stat(filepath.Join(dir, "AGENTS.md")); !errors.Is(err, fs.ErrNotExist) {
+			if _, err := os.Stat(filepath.Join(dir, projectIndex)); !errors.Is(err, fs.ErrNotExist) {
 				t.Fatalf("partial build: %v", err)
 			}
 		})
@@ -276,7 +278,7 @@ func TestDuplicateReportClaimsIdentifyBothFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	extra := filepath.Join(dir, "specification", "extra.requirement.spec-report.md")
-	copied := strings.ReplaceAll(plan.Pages[detailPath].Markdown, "../../specs/", "../specs/")
+	copied := strings.ReplaceAll(plan.Pages[detailPath].Markdown, "../../../../specs/", "../specs/")
 	if err := os.WriteFile(extra, []byte(copied), 0644); err != nil {
 		t.Fatal(err)
 	}

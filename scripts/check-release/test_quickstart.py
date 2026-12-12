@@ -12,28 +12,37 @@ import quickstart
 class QuickstartTest(unittest.TestCase):
     page = quickstart.PAGE.read_text(encoding="utf-8")
 
-    def test_agent_prompt(self):
+    def test_agent_prompts(self):
         site = quickstart.ROOT / "mintlify"
+        home = (site / "index.mdx").read_text(encoding="utf-8")
+        install = (site / "get-started/install.mdx").read_text(encoding="utf-8")
         snippet = (site / "snippets/install-agent.mdx").read_text(encoding="utf-8")
-        description, prompt = re.search(r'<Prompt description="([^"]+)">(.+)</Prompt>', snippet).groups()
-        self.assertEqual(description, prompt.replace("`", ""))
-        self.assertIn(f"`{quickstart.AGENT_URL}`", prompt)
-        self.assertIn(f"]({quickstart.AGENT_URL})", snippet.split('<Visibility for="agents">')[1])
+
+        def prompt(page, task):
+            description, text = re.search(r'<Prompt description="([^"]+)">(.+)</Prompt>', page).groups()
+            self.assertEqual(description, text.replace("`", ""))
+            self.assertIn(f"`{quickstart.AGENT_URL}`", text)
+            self.assertIn(task, text)
+            self.assertIn(f"]({quickstart.AGENT_URL})", page.split('<Visibility for="agents">')[1])
+            return text
+
+        setup = prompt(home, "set up dotspec in this repository")
+        self.assertLess(home.index(setup), home.index("#manual-installation"))
         readme = (quickstart.ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertLess(readme.index(f"```text\n{prompt}\n```"), readme.index("https://dotspec.md/install.sh"))
-        for path in (site / "index.mdx", site / "get-started/install.mdx", quickstart.PAGE):
-            with self.subTest(page=path):
-                page = path.read_text(encoding="utf-8")
-                manual = "#manual-installation" if path.name == "index.mdx" else "<InstallAlpha />"
-                self.assertLess(page.index("<InstallAgent />"), page.index(manual))
+        self.assertLess(readme.index(f"```text\n{setup}\n```"), readme.index("https://dotspec.md/install.sh"))
+        prompt(snippet, "install and verify")
+        prompt(install, "upgrade and verify")
+        for page in (install, self.page):
+            self.assertLess(page.index("<InstallAgent />"), page.index("<InstallAlpha />"))
 
     def test_agent_guide(self):
         site = quickstart.ROOT / "mintlify"
-        guide = (site / "install.mdx").read_text(encoding="utf-8")
+        guide = (site / "setup.mdx").read_text(encoding="utf-8")
         installers = (site / "snippets/install-alpha.mdx").read_text(encoding="utf-8")
         rendered = guide.replace("<InstallAlpha />", installers)
         quickstart.check_agent_guide(rendered)
-        for missing in ("install.ps1", "install.sh", "dotspec --version"):
+        for missing in ("install.ps1", "install.sh", "dotspec --version", "dotspec upgrade --dry-run",
+                        "dotspec upgrade`", "dotspec docs adoption", "dotspec init", "dotspec build", "dotspec check"):
             with self.subTest(missing=missing), self.assertRaises(ValueError):
                 quickstart.check_agent_guide(rendered.replace(missing, ""))
 
@@ -45,11 +54,12 @@ class QuickstartTest(unittest.TestCase):
             quickstart.exercise(binary, self.page)
 
     def test_headings_are_editorial(self):
-        renamed = re.sub(r"^## .+$", "## New heading", self.page, flags=re.M)
+        renamed = re.sub(r'<Step title="[^"]+"', '<Step title="New heading"', self.page)
         self.assertEqual(quickstart.release_tag(self.page), quickstart.release_tag(renamed))
         self.assertEqual(quickstart.instructions(self.page), quickstart.instructions(renamed))
 
     def test_incomplete_instructions(self):
-        for step in ("**Statement**", "**Criterion**", "dotspec -C booking-desk check"):
+        for step in ("dotspec init", "dotspec new", "specs/booking-desk.system.spec.md",
+                     "keep the original reservation", "**Statement**", "**Criterion**", "dotspec check"):
             with self.subTest(step=step), self.assertRaises(ValueError):
                 quickstart.instructions(self.page.replace(step, ""))

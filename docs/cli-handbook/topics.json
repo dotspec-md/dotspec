@@ -15,10 +15,17 @@
         "page": "docs/cli-handbook/explanations/overview.md"
       },
       {
-        "page": "docs/cli-handbook/guides/write-a-booking-requirement.md"
-      },
-      {
         "page": "docs/cli-handbook/guides/choose-a-specification-type.md"
+      }
+    ]
+  },
+  {
+    "topic": "adoption",
+    "title": "Adopt dotspec in an existing project",
+    "description": "Start with one decision, keep its governing source and help the next contributor find it.",
+    "pages": [
+      {
+        "page": "docs/cli-handbook/guides/adoption.md"
       }
     ]
   },

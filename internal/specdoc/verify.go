@@ -27,10 +27,9 @@ import (
 )
 
 type pageHeader struct {
-	InstructionFiles []string  `yaml:"agent_instruction_files"`
-	Source           yaml.Node `yaml:"source"`
-	Type             string    `yaml:"type"`
-	GeneratedBy      string    `yaml:"generated_by"`
+	Source      yaml.Node `yaml:"source"`
+	Type        string    `yaml:"type"`
+	GeneratedBy string    `yaml:"generated_by"`
 }
 
 func splitHeader(data []byte) (pageHeader, []byte) {

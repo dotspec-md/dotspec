@@ -5,7 +5,7 @@ specifications:
   - name: Offline guidance
     defines: requirements
     source: ../../internal/integration/testdata/docs.txtar
-  - name: Help, redirected output, completions and manual
+  - name: Help, redirected output and completions
     defines: requirements
     source: ../../internal/integration/testdata/help.txtar
 verification:
@@ -45,7 +45,7 @@ Group the specification types in command help, handbook navigation and the knowl
 
 A type has one group in the specification model. Authors choose the type when creating the document. They need no additional field to classify it. Omit groups without destinations and keep task guides accessible independently.
 
-Root help identifies the handbook and the list of specification kinds. The kind list in `dotspec new --help` names each kind with its topic, and `dotspec new <kind> --help` opens a route to that kind's topic. Creating a draft reports its path and a direct reading command. A topic and its synonym show the same ordered destinations, each with its title, documentation form and reading command. Searching by words gives title and topic matches priority over body matches, with repeatable ordering. An exact address opens its destination. An invalid address reports the failed lookup with a route back to browsing.
+Root help identifies the handbook and the list of specification kinds. The help for `dotspec new` and `dotspec list` groups the available kinds, lists each once and explains how to open its handbook topic. A request for `dotspec new <kind> --help` opens a route to that kind's topic. Creating a draft reports its path and a direct reading command. A topic and its synonym open the same destination. A topic consisting of one how-to guide opens that guide directly. Other topics show their ordered destinations with titles, documentation forms and reading commands. Searching by words gives title and topic matches priority over body matches, with repeatable ordering. An exact address opens its destination. An invalid address reports the failed lookup with a route back to browsing.
 
 A section includes its subordinate content. Offline reading commands for linked sections preserve their anchors. Redirecting a whole example reproduces the bundled source. The CLI handbook index and knowledge index lead readers to the same catalog destinations as the installed CLI.
 
@@ -57,7 +57,7 @@ Before an instruction to run a command, the reader can identify the working dire
 
 The `quickstart` topic introduces the worked example and how specifications fit together. The website and installed handbook publish the same specification explanations and shared walkthroughs from handbook Markdown. The website can add installation steps and navigation. The installed CLI can start at a page or a diagnostic and follow its required reading offline.
 
-On the website, readers can follow numbered steps in the quickstart and project setup guide, link directly to a step, copy either request from the coding agent guide and expand a check error by symptom. The installed handbook presents those instructions as ordinary Markdown.
+On the website, readers can follow numbered steps in the quickstart, link directly to a step, copy either request from the coding agent guide and expand a check error by symptom. The installed handbook presents those instructions as ordinary Markdown.
 
 Each built-in authoring kind, including reusable quality models, has one shared page in the installed handbook and on the website. Near the top, readers can copy the Markdown for a checked example of that kind. A longer file can appear as a labeled excerpt. Readers can open the complete source and its generated report from the example. The website groups walkthroughs under Worked examples and links to reports in the repository. The homepage pairs a feature source with its built report.
 

@@ -11,33 +11,7 @@ import (
 
 	"github.com/dotspec-md/dotspec/internal/diagnostic"
 	"github.com/spf13/cobra"
-	"github.com/spf13/pflag"
 )
-
-// valueName is a string flag value that names itself in help, as in
-// --part-of <path>, instead of pflag's generic "string".
-type valueName struct {
-	value string
-	name  string
-}
-
-func (p *valueName) String() string     { return p.value }
-func (p *valueName) Set(v string) error { p.value = v; return nil }
-func (p *valueName) Type() string       { return p.name }
-
-// stringFlag adds a string flag whose help shows its value as name, such as
-// <path> or brief|expanded.
-func stringFlag(flags *pflag.FlagSet, flag, shorthand, name, value, usage string) {
-	flags.VarP(&valueName{value: value, name: name}, flag, shorthand, usage)
-}
-
-// flagValue reads a string flag added with stringFlag.
-func flagValue(cmd *cobra.Command, flag string) string {
-	if f := cmd.Flags().Lookup(flag); f != nil {
-		return f.Value.String()
-	}
-	return ""
-}
 
 // usageError states what is wrong with an invocation and where to find its usage.
 func usageError(cmd *cobra.Command, problem string) error {
@@ -64,23 +38,6 @@ func subcommands(cmd *cobra.Command, args []string) error {
 	return fmt.Errorf("%s; see %s --help", problem, cmd.CommandPath())
 }
 
-// misspelledHelp rejects a misspelled command followed by --help, which Cobra
-// answers with the enclosing group's help and status 0.
-func misspelledHelp(args []string) error {
-	target, rest, err := NewRoot().Find(args)
-	if err != nil || !target.HasSubCommands() {
-		return nil
-	}
-	target.InitDefaultHelpFlag()
-	if target.ParseFlags(rest) != nil {
-		return nil
-	}
-	if help, _ := target.Flags().GetBool("help"); !help {
-		return nil
-	}
-	return subcommands(target, target.Flags().Args())
-}
-
 func quoteAll(values []string) string {
 	quoted := make([]string, len(values))
 	for i, value := range values {
@@ -96,49 +53,16 @@ func operands(minimum, maximum int) cobra.PositionalArgs {
 	return func(cmd *cobra.Command, args []string) error {
 		switch {
 		case len(args) < minimum:
-			missing := "operand"
-			if names := requiredOperands(cmd.Use); len(args) < len(names) {
-				missing = names[len(args)]
-			}
+			// Each command requires at most one leading operand.
+			_, placeholder, _ := strings.Cut(cmd.Use, " ")
+			missing, _, _ := strings.Cut(placeholder, "|")
+			missing = strings.TrimSuffix(missing, "...")
 			return usageError(cmd, "missing "+missing)
 		case maximum >= 0 && len(args) > maximum:
 			return usageError(cmd, fmt.Sprintf("unexpected argument %q", args[maximum]))
 		}
 		return nil
 	}
-}
-
-// requiredFlags names a missing required flag with its value placeholder, as
-// operands names a missing operand. Cobra's own check runs later and gives no
-// pointer to the command's usage.
-func requiredFlags(cmd *cobra.Command) error {
-	var missing []string
-	cmd.Flags().VisitAll(func(f *pflag.Flag) {
-		if required := f.Annotations[cobra.BashCompOneRequiredFlag]; len(required) > 0 && required[0] == "true" && !f.Changed {
-			value, _ := pflag.UnquoteUsage(f)
-			missing = append(missing, strings.TrimSpace("--"+f.Name+" "+value))
-		}
-	})
-	if len(missing) == 0 {
-		return nil
-	}
-	return usageError(cmd, "missing "+strings.Join(missing, ", "))
-}
-
-// requiredOperands lists the placeholders written outside brackets, such as
-// <slug> in "init <slug> [<path>]".
-func requiredOperands(use string) []string {
-	_, operands, _ := strings.Cut(use, " ")
-	var names []string
-	depth := 0
-	for _, word := range strings.Fields(operands) {
-		if depth == 0 && strings.HasPrefix(word, "<") {
-			name, _, _ := strings.Cut(strings.TrimSuffix(word, "..."), "|")
-			names = append(names, name)
-		}
-		depth += strings.Count(word, "[") - strings.Count(word, "]")
-	}
-	return names
 }
 
 // errorMessage renders a failure for standard error. A filesystem failure
@@ -231,35 +155,11 @@ func pathByte(c byte) bool {
 		c >= '0' && c <= '9' || c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z'
 }
 
-// newHelpCommand replaces Cobra's help command, which prints the root help
-// with status 0 for a misspelled topic.
-func newHelpCommand() *cobra.Command {
-	return &cobra.Command{Use: "help [command]", Short: "Help about any command",
-		Long: "Show the help for any command, such as dotspec help check.",
-		ValidArgsFunction: func(cmd *cobra.Command, args []string, prefix string) ([]string, cobra.ShellCompDirective) {
-			target, _, err := cmd.Root().Find(args)
-			if err != nil {
-				return nil, cobra.ShellCompDirectiveNoFileComp
-			}
-			var names []string
-			for _, child := range target.Commands() {
-				if child.IsAvailableCommand() && strings.HasPrefix(child.Name(), prefix) {
-					names = append(names, child.Name()+"\t"+child.Short)
-				}
-			}
-			return names, cobra.ShellCompDirectiveNoFileComp
-		},
-		RunE: func(cmd *cobra.Command, args []string) error {
-			target, rest, err := cmd.Root().Find(args)
-			if err != nil {
-				return err
-			}
-			if len(rest) > 0 {
-				return subcommands(target, rest)
-			}
-			target.InitDefaultHelpFlag()
-			target.InitDefaultVersionFlag()
-			return target.Help()
-		},
+// Cobra would otherwise print the parent command's help for an unknown topic.
+func helpTopic(cmd *cobra.Command, args []string) error {
+	target, rest, err := cmd.Root().Find(args)
+	if err != nil {
+		return err
 	}
+	return subcommands(target, rest)
 }

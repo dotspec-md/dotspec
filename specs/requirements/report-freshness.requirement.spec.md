@@ -30,7 +30,7 @@ Compare the generated specification with the expected output from the current so
 
 ## Criterion
 
-Alter an authored condition, remove a report link, move a member to the wrong directory or change a displayed observation. A project check identifies drift in each case. Rebuild to restore the expected output and retire obsolete generated pages, including a generated root `SPEC.md`. Preserve authored files, including an authored `SPEC.md`. Identical inputs produce identical files on a second build.
+Alter an authored condition, remove a report link, move a member to the wrong directory or change a displayed observation. A project check identifies drift in each case. Rebuild to restore the expected output and retire obsolete generated pages under `specification/`. Preserve authored files and leave files outside the publication directory alone. Identical inputs produce identical files on a second build.
 
 If source errors prevent planning, leave the last publication in place. Distinguish checked, blocked, out-of-scope and incomplete inspections as defined by [the check contract](../../docs/reference/inspection.md#check-the-generated-requirements-specification). A completed comparison can still find stale pages.
 

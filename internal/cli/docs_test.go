@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"io"
 	"strings"
 	"testing"
 
@@ -75,5 +76,5 @@ func TestLearnMoreAddressesResolve(t *testing.T) {
 			visit(child)
 		}
 	}
-	visit(NewRoot())
+	visit(NewRoot(io.Discard))
 }

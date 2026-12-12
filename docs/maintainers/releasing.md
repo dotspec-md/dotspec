@@ -2,7 +2,7 @@
 
 The release configuration builds standalone Go executables for Linux, macOS, and
 Windows on amd64 and arm64 with CGO disabled. The binary embeds the handbook and examples. Each platform archive also
-includes the Markdown guides for browsing and the manual page `man/man1/dotspec.1`, which a GoReleaser hook writes with the hidden `dotspec man` command. Releases attach a separate optional
+includes the Markdown guides for browsing and the manual page `man/man1/dotspec.1`, which a GoReleaser hook writes with [the manual generator](../../scripts/generate-man/main.go). Releases attach a separate optional
 `dotspec-knowledge.zip` for AXM users. GoReleaser generates `checksums.txt` and stamps the version and commit
 reported by `dotspec --version`.
 
@@ -85,11 +85,14 @@ tagged links and commands in `mintlify/get-started/install.mdx`. Run
 to exercise the published steps with the local CLI.
 
 The web docs workflow installs the tagged release and exercises the quickstart
-before the redirects go live. The [agent guide](../../mintlify/install.mdx)
+before the redirects go live. The [agent setup guide](../../mintlify/setup.mdx)
 includes the same [installer commands](../../mintlify/snippets/install-alpha.mdx)
 as the manual options. After deployment, check that both installer URLs return
 the tagged contents and `curl -fsSL https://dotspec.md/cli-version` prints the tag, then run `gh workflow run install-smoke.yml -f tag=vX.Y.Z`.
 Each runner uses the public installer and checks that
-`https://dotspec.md/install.md` includes both commands and the version check.
-It then edits the statement and criterion, rebuilds and checks the example,
+`https://dotspec.md/setup.md` includes both installer commands, the version
+check and the commands for upgrade and project initialization.
+It runs the quickstart in an empty directory, builds and checks the two drafts,
+follows the system report link from `AGENTS.md`, then edits the statement
+and criterion. It checks for stale output, rebuilds
 and verifies both changes in the report.

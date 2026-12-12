@@ -19,10 +19,7 @@ func TestExportEmptyScope(t *testing.T) {
 	if len(result.Snapshot.Sources) != 0 {
 		t.Fatalf("unexpected empty scope: %+v", result.Snapshot)
 	}
-	findings, err := Validate(result.Snapshot)
-	if err != nil || len(findings) != 0 {
-		t.Fatalf("empty snapshot: %v %+v", err, findings)
-	}
+	requireValid(t, result.Snapshot)
 }
 
 func TestExportDirectoryImageAndNativeFragments(t *testing.T) {
@@ -46,10 +43,7 @@ func TestExportDirectoryImageAndNativeFragments(t *testing.T) {
 	if err != nil || result.ExitCode != 0 {
 		t.Fatalf("export: %v %d", err, result.ExitCode)
 	}
-	findings, err := Validate(result.Snapshot)
-	if err != nil || len(findings) != 0 {
-		t.Fatalf("snapshot: %v %+v", err, findings)
-	}
+	requireValid(t, result.Snapshot)
 	directory, image, native := false, false, false
 	for _, source := range result.Snapshot.Sources {
 		directory = directory || String(source, "kind") == "SourceDirectory"
@@ -91,10 +85,7 @@ func TestExportRecordsNativeDefinitionLine(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	findings, err := Validate(result.Snapshot)
-	if err != nil || len(findings) != 0 {
-		t.Fatalf("snapshot: %v %+v", err, findings)
-	}
+	requireValid(t, result.Snapshot)
 	lines := map[string]any{}
 	for _, ref := range result.Snapshot.References {
 		if resolution := Object(ref["resolution"]); String(resolution, "rule") == "native-definition/1" {
@@ -171,10 +162,7 @@ func TestExportDoesNotSkipInaccessibleParentSystem(t *testing.T) {
 			t.Fatalf("parent relation crossed a nearer symlink boundary: %+v", element)
 		}
 	}
-	findings, err := Validate(result.Snapshot)
-	if err != nil || len(findings) > 0 {
-		t.Fatalf("snapshot: %v %+v", err, findings)
-	}
+	requireValid(t, result.Snapshot)
 }
 
 func TestExportReferencedClassificationDoesNotSkipNearerBoundary(t *testing.T) {
@@ -218,8 +206,5 @@ func TestExportReferencedClassificationDoesNotSkipNearerBoundary(t *testing.T) {
 			t.Fatalf("classification skipped nearer inaccessible attribute declarations: %+v", resolution)
 		}
 	}
-	findings, err := Validate(result.Snapshot)
-	if err != nil || len(findings) > 0 {
-		t.Fatalf("snapshot: %v %+v", err, findings)
-	}
+	requireValid(t, result.Snapshot)
 }

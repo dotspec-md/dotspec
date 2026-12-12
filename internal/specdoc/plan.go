@@ -18,14 +18,10 @@ import (
 	"github.com/dotspec-md/dotspec/internal/verification"
 )
 
-const projectIndex = "specification/README.md"
-
 // Plan binds source-backed expectations to their project-relative generated paths.
-
 type Plan struct {
-	Pages            map[string]*Page
-	EntryPoint       string
-	InstructionFiles []string
+	Pages      map[string]*Page
+	EntryPoint string
 }
 
 type Page struct {
@@ -330,12 +326,11 @@ func (s *subject) kind() string {
 	return attr(s.r, "kind")
 }
 
-// A system or component owns a directory. Its overview mirrors its source filename,
-// including when a sibling with the same name needs a distinct directory.
-func (s *subject) placeOverview(dir string) {
-	s.dir = dir
-	stem := strings.TrimSuffix(path.Base(s.source.path), specfile.AuthoredSuffix(kindName(s.kind())))
-	s.file = path.Join(dir, stem+reportSuffix(s.kind()))
+// SystemReportPath is the project-relative report for a root system source.
+// Initialization can link to it before the first build.
+func SystemReportPath(source string) string {
+	slug := strings.TrimSuffix(path.Base(source), specfile.AuthoredSuffix("system"))
+	return path.Join("specification/systems", slug, slug+reportSuffix("System"))
 }
 
 func (s *subject) collectionDir() string {
@@ -379,13 +374,11 @@ func (p *planner) place() error {
 	}
 	if len(roots) == 1 && !hasExternal {
 		p.governing = roots[0]
-		p.governing.placeOverview("specification")
+		p.governing.file = SystemReportPath(p.governing.source.path)
+		p.governing.dir = path.Dir(p.governing.file)
 	} else {
-		title := p.material.ProjectName
-		if title == "" {
-			title = "Specifications"
-		}
-		p.governing = &subject{name: &heading{title: title}, file: projectIndex, dir: "specification"}
+		title := cmp.Or(p.material.ProjectName, "Specifications")
+		p.governing = &subject{name: &heading{title: title}, file: path.Join("specification", title+".project.spec-index.md"), dir: "specification"}
 	}
 	for _, s := range p.subjects {
 		if s == p.governing {
@@ -432,7 +425,10 @@ func (p *planner) place() error {
 			return err
 		}
 		slug := s.slug()
-		if names[key(s)] > 1 {
+		// Preserve the link established by init even if another directory
+		// later declares an independent system with the same filename.
+		projectRoot := s.kind() == "System" && s.navigationParent.source == nil && path.Dir(s.source.path) == "specs"
+		if names[key(s)] > 1 && !projectRoot {
 			sum := sha256.Sum256([]byte(s.source.path + "#" + s.name.anchor))
 			slug += fmt.Sprintf("-%x", sum[:5])
 		}
@@ -450,7 +446,9 @@ func (p *planner) place() error {
 			s.dir = path.Join(dir, slug)
 			s.file = path.Join(s.dir, slug+reportSuffix(s.kind()))
 		} else if s.isOverview() {
-			s.placeOverview(base)
+			// Only the directory is disambiguated. Keep the source stem.
+			s.dir = base
+			s.file = path.Join(base, s.slug()+reportSuffix(s.kind()))
 		} else {
 			s.file = base + reportSuffix(s.kind())
 		}

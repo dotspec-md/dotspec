@@ -46,16 +46,9 @@ An existing target is preserved according to the
 
 1. The contributor selects a project directory, specification type, and local name.
 2. Dotspec creates the draft and reports its path with a direct command for the [authoring guidance](../requirements/offline-authoring-guidance.requirement.spec.md).
-3. The contributor opens the document and replaces prompts with known behavior.
+3. The contributor opens the document, replaces prompts with known behavior and adds any further detail the decision needs.
 
 ## Extensions
-
-### More detailed use-case prompts
-
-#### Handling
-
-At step 1, the contributor selects the expanded use-case template. Dotspec creates
-additional context prompts in the same document format, then continues at step 3.
 
 ### Quality attribute
 
@@ -85,4 +78,4 @@ be edited without invoking `new`.
 
 The [`init`](../../docs/reference/cli.md#dotspec-init) and [`new`](../../docs/reference/cli.md#dotspec-new) commands and the linked requirement define command behavior.
 
-[Use-case template selection, non-overwrite and inspection](../../internal/integration/testdata/use-cases.txtar).
+[Use-case drafting, non-overwrite and inspection](../../internal/integration/testdata/use-cases.txtar).

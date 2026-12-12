@@ -10,7 +10,7 @@ Specify what software must do and why, alongside its code
 dotspec [flags]
 ```
 
-Specify what software must do and why, alongside its code: author Markdown specifications, check them and the artifacts that carry their intent, and build one generated specification a reader can navigate.
+Write Markdown specifications alongside your code, check their sources and build a linked specification for review.
 
 Kinds: run dotspec new --help. Handbook: run dotspec docs.
 
@@ -18,7 +18,7 @@ Exit codes: 0 success (advice is nonfatal), 1 specification findings, 2 invalid 
 
 ```sh
 dotspec init "Booking desk"
-dotspec new requirement fast-save
+dotspec new requirement avoid-double-booking
 dotspec build
 dotspec check
 ```
@@ -33,13 +33,13 @@ dotspec check
 ## Choose a command
 
 - [dotspec build](/cli/build) — Build the generated specification
-- [dotspec check](/cli/check) — Check specifications and reference documents in a project subtree
-- [dotspec completion](/cli/completion) — Generate a shell completion script
+- [dotspec check](/cli/check) — Check a project, directory or specification file
+- [dotspec completion](/cli/completion) — Generate the autocompletion script for the specified shell
 - [dotspec docs](/cli/docs) — Browse the offline authoring handbook
 - [dotspec help](/cli/help) — Help about any command
 - [dotspec init](/cli/init) — Start a specification project
 - [dotspec list](/cli/list) — List the specifications of one kind
-- [dotspec new](/cli/new) — Create a specification draft of one kind
+- [dotspec new](/cli/new) — Create a specification draft
 - [dotspec snapshot](/cli/snapshot) — Export and validate specification snapshots
-- [dotspec sources](/cli/sources) — List specifications, verification procedures, reference documents, system context, and referenced files
+- [dotspec sources](/cli/sources) — Find source files and the references that reach them
 - [dotspec upgrade](/cli/upgrade) — Update the standalone CLI or show how to update this installation

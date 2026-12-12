@@ -1,7 +1,7 @@
-<!-- dotspec:specification -->
 ## System specification
 
-For behavior changes and reviews, use the [system specification](<specification/booking-desk.system.spec-report.md>) to find the relevant requirement. Follow its links to the governing source and any verification procedures.
+Start with the [system specification](<specification/systems/booking-desk/booking-desk.system.spec-report.md>) when planning, implementing or reviewing behavior changes. Follow its links to governing sources and verification procedures.
 
-Record new or revised behavior in the source that defines it. After editing specification sources, run `dotspec build` then `dotspec check` from the directory containing `dotspec.yaml`. Use `dotspec docs` for authoring guidance.
-<!-- /dotspec:specification -->
+The specification may cover only part of the project. Preserve existing authoritative sources and record each decision in the source that owns it.
+
+After editing specification sources, run `dotspec build` and `dotspec check` from the project root. Keep generated reports with their sources. Use `dotspec docs` for authoring guidance.

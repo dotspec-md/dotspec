@@ -16,13 +16,17 @@ The project name identifies the selection in workspace checks. The system title 
 
 ## Choose what to publish
 
-By default, `dotspec build` writes a linked specification and updates [agent instructions](agent-instructions.md). To check only the sources, use this manifest.
+Keep the default for a shared project. A build publishes the decisions together and a whole-project check detects stale reports. If a project deliberately distributes only sources, disable publication in its manifest.
 
 ```yaml
 name: booking-desk
 build:
   enabled: false
 ```
+
+Disabling publication prevents builds and skips freshness checks. It leaves existing reports in place. To resume, remove the `build` section, then run `dotspec build` and `dotspec check`.
+
+By default, dotspec discovers conventional specification files. Add [`specification_patterns`](catalog-a-specification.md) only to include additional native files in catalog checks. Remove the patterns to return to conventional discovery.
 
 From the project root, run `dotspec check`. Read the project name and generated specification status in the summary. If you expected another project, look for a nearer manifest.
 

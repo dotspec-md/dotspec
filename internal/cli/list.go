@@ -19,30 +19,29 @@ type listResult struct {
 }
 
 func newListCommand() *cobra.Command {
-	root := kindGroup("list", "List the specifications of one kind",
-		"List the specification files of one kind in the enclosing project, grouped by the system each belongs to. list system prints systems by directory, and list component prints components by their Part of links.")
-	for _, k := range kinds() {
-		short := k.listShort
-		if short == "" {
-			short = "List " + k.Plural + " by system"
-		}
-		cmd := &cobra.Command{Use: k.Layout.Kind, Short: short, Long: short + ". " + k.Description + ".\n\nLearn more: dotspec docs " + k.Layout.Kind,
-			Example: "dotspec list " + k.Layout.Kind, Args: operands(0, 0),
-			RunE: func(cmd *cobra.Command, _ []string) error {
-				dir, err := project.Enclosing.Directory("")
-				if err != nil {
-					return err
-				}
-				entries, err := k.Members(dir)
-				if err != nil {
-					return err
-				}
-				return writeList(cmd.OutOrStdout(), jsonOutput(cmd), k, entries)
-			}}
-		addJSON(cmd)
-		root.AddCommand(cmd)
+	return kindGroup("list", "List the specifications of one kind",
+		"List files of one kind in the enclosing project. Systems form a directory tree and components follow Part of links. Other kinds are grouped by system when applicable.", listKindCommand)
+}
+
+func listKindCommand(k kind) *cobra.Command {
+	short := k.listShort
+	if short == "" {
+		short = "List " + k.Plural + " by system"
 	}
-	return root
+	cmd := &cobra.Command{Use: k.Layout.Kind, Short: short, Long: short + "\n\nLearn more: dotspec docs " + k.Layout.Kind,
+		Example: "dotspec list " + k.Layout.Kind, Args: operands(0, 0),
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			dir, err := project.Enclosing.Directory("")
+			if err != nil {
+				return err
+			}
+			entries, err := k.Members(dir)
+			if err != nil {
+				return err
+			}
+			return writeList(cmd.OutOrStdout(), jsonOutput(cmd), k, entries)
+		}}
+	return cmd
 }
 
 func writeList(out io.Writer, asJSON bool, k kind, entries []speckinds.Entry) error {

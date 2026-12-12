@@ -4,7 +4,7 @@ Choose an observation that can distinguish a correct result from a plausible def
 
 ## Start with the state that matters
 
-For [Prevent a second reservation](../../../examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md), write down the first guest’s confirmation number before making the second request. Otherwise you can count the reservations afterward and still miss that the guest changed.
+For [Prevent a second reservation](../../../examples/booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md), write down the first guest’s confirmation number before making the second request. Otherwise you can count the reservations afterward and still miss that the guest changed.
 
 | Second response | Reservations remaining | Verdict |
 | --- | --- | --- |

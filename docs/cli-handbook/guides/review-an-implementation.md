@@ -4,7 +4,7 @@ Take one requirement through the code and a run of the product. Identify what wo
 
 ## Can the owner safely close the app?
 
-[Preserve tasks across restart](../../../examples/todo/specs/requirements/restart.requirement.spec.md) applies after the service acknowledges a change. [Acknowledge after commit](../../../examples/todo/specification/components/task-application/requirements/acknowledge-after-commit.requirement.spec-report.md) puts the ordering decision in Task application.
+[Preserve tasks across restart](../../../examples/todo/specs/requirements/restart.requirement.spec.md) applies after the service acknowledges a change. [Acknowledge after commit](../../../examples/todo/specification/systems/personal-task-list/components/task-application/requirements/acknowledge-after-commit.requirement.spec-report.md) puts the ordering decision in Task application.
 
 1. Locate the response that tells the owner the save succeeded. Follow the write through its commit and failure paths. Could the response get ahead of the save?
 2. Inspect the procedure. Does it stop the service after acknowledgement, reopen the same database and compare identities? Counting tasks would miss a replacement.

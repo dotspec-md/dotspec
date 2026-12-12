@@ -5,14 +5,21 @@ mode: "center"
 ---
 
 import FeatureExample from "/snippets/feature-example.mdx";
-import InstallAgent from "/snippets/install-agent.mdx";
 
 <div className="ds-home">
   <div className="ds-agent">
 
-## Install with your agent
+## Set up dotspec with your agent
 
-    <InstallAgent />
+<Visibility for="humans">
+Paste this prompt into a coding agent with terminal access in your repository.
+
+<Prompt description="Follow https://dotspec.md/setup.md to set up dotspec in this repository.">Follow `https://dotspec.md/setup.md` to set up dotspec in this repository.</Prompt>
+</Visibility>
+
+<Visibility for="agents">
+Use the [setup guide](https://dotspec.md/setup.md) when asked to set up dotspec in a repository.
+</Visibility>
   </div>
   <div className="ds-actions">
     <a href="/get-started/install#manual-installation">Manual installation <span aria-hidden="true">→</span></a>
@@ -48,6 +55,6 @@ The To-do app lets you search for a task even if you forget which list it’s in
 ## Get started
 
 <div className="ds-actions">
-  <a href="/get-started/first-requirement">Try the Booking desk example <span aria-hidden="true">→</span></a>
+  <a href="/get-started/first-requirement">Build your first specification <span aria-hidden="true">→</span></a>
   <a href="/get-started/install">Install the CLI <span aria-hidden="true">→</span></a>
 </div>

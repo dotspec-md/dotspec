@@ -95,7 +95,6 @@ func planPublication(project *specfile.Project) (*specdoc.Plan, check.Report) {
 		}
 		return nil, report.WithFindings(*diagnostic.Error("spec.structure", err.Error(), diagnostic.Location{Path: root}))
 	}
-	plan.InstructionFiles = project.Build.AgentInstructionFiles
 	return plan, report
 }
 

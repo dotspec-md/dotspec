@@ -5,10 +5,11 @@ stdout 'Kinds: run dotspec new --help\. Handbook: run dotspec docs\.'
 exec dotspec help
 stdout 'Handbook: run dotspec docs'
 exec dotspec list --help
-stdout '(?s)Context\n  system .*  domain .*  job .*  rule .*Functionality\n  feature .*  use-case .*Requirements\n  requirement .*  quality-attribute .*  quality-model .*Design\n  concept .*  component '
+stdout '(?s)Context\n.*  system .*Functionality\n.*  feature .*Requirements\n.*  requirement .*Design\n.*  concept '
 exec dotspec new --help
-stdout '(?s)Context\n  system .*Functionality\n  feature .*Requirements\n  requirement .*Design\n  concept '
-stdout 'job +Define jobs to be done \(JTBDs\)\n +dotspec docs job'
+stdout '(?s)Context\n.*  system .*Functionality\n.*  feature .*Requirements\n.*  requirement .*Design\n.*  concept '
+stdout 'job +Define jobs to be done \(JTBDs\)'
+stdout 'dotspec docs <kind>'
 exec dotspec new job --help
 stdout 'Learn more: dotspec docs job'
 exec dotspec docs
@@ -40,8 +41,8 @@ stdout 'What is dotspec'
 stdout 'Build your first specification'
 exec dotspec docs explanations/overview#start-with-a-decision
 stdout '^## Start with a decision'
-stdout 'dotspec docs examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md'
-exec dotspec docs examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md
+stdout 'dotspec docs examples/booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md'
+exec dotspec docs examples/booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md
 stdout 'exactly the original reservation'
 exec dotspec docs verification
 stdout 'dotspec docs guides/record-verification-results'
@@ -50,7 +51,10 @@ stdout 'dotspec docs docs/reference/verification-results.md'
 exec dotspec docs docs/reference/verification-results.md
 stdout 'product_revision'
 exec dotspec docs guides/build-your-first-specification
-stdout 'dotspec init --example booking-desk'
+stdout 'dotspec init "Booking desk"'
+stdout 'dotspec new requirement avoid-double-booking'
+stdout 'dotspec build'
+stdout 'dotspec check'
 ! stdout 'InstallAlpha'
 exec dotspec docs spec.stale
 stdout 'Generated specification is stale'
@@ -122,8 +126,8 @@ stdout '^## Job$'
 ! stdout '^## Performer'
 exec dotspec docs 'specifications/jobs-to-be-done#connect-a-need-to-product-behavior'
 stdout '`dotspec check` from your project root'
-stdout '`dotspec docs examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits`'
-exec dotspec docs 'examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits'
+stdout '`dotspec docs examples/todo/specification/systems/personal-task-list/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits`'
+exec dotspec docs 'examples/todo/specification/systems/personal-task-list/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits'
 stdout '^### Less time deciding what still fits$'
 stdout '\*\*Supported by\*\*'
 cp ../manifest dotspec.yaml
@@ -135,7 +139,7 @@ stdout 'local-errands.job.spec.md'
 env HOME=$WORK/home
 env XDG_CACHE_HOME=$WORK/home/cache
 exec dotspec build
-exists specification/jobs/local-errands.job.spec-report.md
+exists specification/systems/new-system/jobs/local-errands.job.spec-report.md
 cd ..
 
 -- manifest --

@@ -23,17 +23,17 @@ stdout 'eligibility.csv'
 stdout 'External locator recorded'
 stdout 'Its native fragment was not inspected'
 ! stdout 'reference.unresolved'
-exec cat specification/features/waiting.feature.spec-report.md
+exec cat specification/systems/project/features/waiting.feature.spec-report.md
 stdout 'Follow-up timing.*acceptance/follow-up.feature'
 stdout 'Check timing.*acceptance/run.py#L1'
 stdout 'Matching observation · pass'
 stdout 'No matching result for revision abc'
 stdout 'Other recorded observation · fail'
-exec cat specification/project.system.spec-report.md
+exec cat specification/systems/project/project.system.spec-report.md
 stdout '## Requirements'
 stdout 'Follow-up timing.*waiting.feature.sources.md#follow-up-timing'
 stdout 'Review'
-exec cat specification/specifications.md
+exec cat specification/systems/project/specifications.md
 stdout 'Follow-up timing'
 status 0 dotspec sources acceptance/follow-up.feature
 stdout 'Defines requirements: Follow-up timing · specs/features/waiting.feature.spec.md'

@@ -24,29 +24,25 @@ func optionalPath(args []string) string {
 // addChdir gives the root the global -C, --chdir. Every relative path,
 // positional or flag, then resolves against that directory.
 func addChdir(root *cobra.Command) {
-	stringFlag(root.PersistentFlags(), "chdir", "C", "<dir>", "", "run as if dotspec was started in <dir>")
+	dir := root.PersistentFlags().StringP("chdir", "C", "", "run as if dotspec was started in `<dir>`")
 	_ = root.MarkPersistentFlagDirname("chdir")
 	root.PersistentPreRunE = func(cmd *cobra.Command, _ []string) error {
-		if err := requiredFlags(cmd); err != nil {
-			return err
-		}
-		dir := flagValue(cmd, "chdir")
 		if !cmd.Flags().Changed("chdir") {
 			return nil
 		}
-		if dir == "" {
+		if *dir == "" {
 			return usageError(cmd, "--chdir requires a directory")
 		}
-		info, err := os.Stat(dir)
+		info, err := os.Stat(*dir)
 		switch {
 		case errors.Is(err, fs.ErrNotExist):
-			return fmt.Errorf("--chdir %s: directory does not exist", dir)
+			return fmt.Errorf("--chdir %s: directory does not exist", *dir)
 		case err != nil:
-			return fmt.Errorf("--chdir %s: %w", dir, err)
+			return fmt.Errorf("--chdir %s: %w", *dir, err)
 		case !info.IsDir():
-			return fmt.Errorf("--chdir %s: not a directory", dir)
+			return fmt.Errorf("--chdir %s: not a directory", *dir)
 		}
-		return os.Chdir(dir)
+		return os.Chdir(*dir)
 	}
 }
 
@@ -91,8 +87,5 @@ func checkWorkspace(cmd *cobra.Command, asJSON bool) error {
 			return err
 		}
 	}
-	if code != 0 {
-		return &exitError{code: code}
-	}
-	return nil
+	return reportStatus(code)
 }

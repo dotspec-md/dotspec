@@ -82,7 +82,7 @@ Or run the command for your platform.
 
 %s`, "`"+tag+"`", strings.TrimSpace(body))
 			fallthrough
-		case "get-started/write-a-requirement", "guides/resolve-errors":
+		case "guides/resolve-errors":
 			body, err = guideSections(doc, body)
 			if err != nil {
 				return nil, fmt.Errorf("publish %s: %w", doc.file, err)
@@ -247,8 +247,7 @@ func commandRoute(cmd *cobra.Command) string {
 // These handbook pages have a dedicated place in the website navigation.
 var handbookWebPages = map[string]struct{ route, label, description string }{
 	"explanations/overview":                 {"get-started/overview", "Overview", "Write requirements with your code and follow them through implementation and review."},
-	"guides/build-your-first-specification": {"get-started/first-requirement", "", "Generate a specification and revise a booking requirement."},
-	"guides/write-a-booking-requirement":    {"get-started/write-a-requirement", "", "Create a system, write a requirement and check the generated specification."},
+	"guides/build-your-first-specification": {"get-started/first-requirement", "", "Write a booking requirement, build the specification and see how a change affects both guests."},
 	"guides/repair-a-stale-specification":   {"troubleshooting/spec-stale", "Repair outdated reports", "Rebuild a report after changing a specification and confirm CI will see the same result."},
 	"guides/check-what-survives-a-restart":  {"examples/restart", "", "Follow two everyday errands from a durability requirement to the test that checks it."},
 }

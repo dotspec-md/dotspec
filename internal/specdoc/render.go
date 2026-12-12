@@ -127,13 +127,20 @@ func (p *planner) render() *Plan {
 	p.indexEntryReferences()
 	p.indexCatalogFragments()
 	p.plan.EntryPoint = p.governing.file
-	if p.governing.file == projectIndex {
-		entry := p.newPage(projectIndex, Document{}, p.governing.name.title)
-		entry.titleMarkdown = inlineText(p.governing.name.title)
+	if p.governing.source == nil {
+		entry := p.newPage(p.governing.file, Document{}, "Specification index for "+p.governing.name.title)
+		entry.titleMarkdown = inlineText(entry.page.Title)
 		for _, title := range slices.Sorted(maps.Keys(p.governing.indexes)) {
 			idx := p.governing.indexes[title]
+			if idx.overview != nil {
+				continue
+			}
 			p.renderIndex(p.governing, title, idx)
 			entry.text(entry.link(title, idx.file))
+		}
+		if systems := p.governing.indexes["Systems"]; systems != nil {
+			entry.heading("Systems")
+			renderIndexMembers(entry, "Systems", systems.members)
 		}
 		entry.finish()
 	}

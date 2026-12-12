@@ -18,22 +18,15 @@ import (
 
 // Changes lists generated paths relative to the selected project.
 type Changes struct {
-	Advice  []diagnostic.Diagnostic
 	Written []string
 	Removed []string
 }
 
-type instructionEdit struct {
-	original []byte // nil when the file did not exist at preflight
-	message  string
-}
-
 type inventory struct {
-	instructions map[string]instructionEdit
-	candidate    map[string][]byte
-	files        map[string][]byte
-	changes      Changes
-	collisions   []diagnostic.Diagnostic
+	candidate  map[string][]byte
+	files      map[string][]byte
+	changes    Changes
+	collisions []diagnostic.Diagnostic
 }
 
 func projectDirectory(dir string) (string, error) {
@@ -46,7 +39,7 @@ func projectDirectory(dir string) (string, error) {
 
 func outputPath(root, rel string) (string, error) {
 	local, err := filepath.Localize(rel)
-	if err != nil || !filepath.IsLocal(local) || (rel != "SPEC.md" && (!strings.HasPrefix(rel, "specification/") || !strings.HasSuffix(rel, ".md"))) {
+	if err != nil || !filepath.IsLocal(local) || !strings.HasPrefix(rel, "specification/") || !strings.HasSuffix(rel, ".md") {
 		return "", fmt.Errorf("invalid generated spec path %q", rel)
 	}
 	// Inspect every ancestor before touching its descendants. Paths outside the
@@ -89,7 +82,7 @@ func nestedBoundary(dir string) (bool, error) {
 }
 
 func inspectFiles(root string, plan *Plan) (*inventory, error) {
-	result := &inventory{files: map[string][]byte{}, instructions: map[string]instructionEdit{}, candidate: map[string][]byte{}}
+	result := &inventory{files: map[string][]byte{}, candidate: map[string][]byte{}}
 	for _, rel := range slices.Sorted(maps.Keys(plan.Pages)) {
 		result.candidate[rel] = []byte(plan.Pages[rel].Markdown)
 		path, err := outputPath(root, rel)
@@ -156,22 +149,6 @@ func inspectFiles(root string, plan *Plan) (*inventory, error) {
 	if err != nil {
 		return nil, err
 	}
-	legacy := filepath.Join(root, "SPEC.md")
-	if info, err := os.Lstat(legacy); err == nil && info.Mode().IsRegular() {
-		data, err := os.ReadFile(legacy)
-		if err != nil {
-			return nil, err
-		}
-		header, _ := splitHeader(data)
-		if header.GeneratedBy == "dotspec" {
-			result.changes.Removed = append(result.changes.Removed, "SPEC.md")
-		}
-	} else if err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return nil, err
-	}
-	if err := result.planInstructions(root, plan); err != nil {
-		return nil, err
-	}
 	for _, rel := range slices.Sorted(maps.Keys(plan.Pages)) {
 		actual := bytes.ReplaceAll(result.files[rel], []byte("\r\n"), []byte("\n"))
 		if !bytes.Equal(actual, result.candidate[rel]) {
@@ -192,14 +169,11 @@ func Check(root string, plan *Plan) ([]diagnostic.Diagnostic, error) {
 	if err != nil {
 		return nil, err
 	}
-	ds := slices.Concat(i.collisions, i.changes.Advice)
+	ds := i.collisions
 	for _, rel := range i.changes.Written {
 		message := "generated page is stale"
 		if _, ok := i.files[rel]; !ok {
 			message = "generated page is missing"
-		}
-		if edit, ok := i.instructions[rel]; ok {
-			message = edit.message
 		}
 		ds = append(ds, *diagnostic.Error("spec.stale", message+"; run dotspec build in this project", diagnostic.Location{Path: filepath.Join(root, filepath.FromSlash(rel))}))
 	}
@@ -238,11 +212,7 @@ func Write(root string, plan *Plan) (Changes, error) {
 	if len(i.collisions) > 0 {
 		return Changes{}, &i.collisions[0]
 	}
-	pages := map[string][]byte{}
-	for rel := range plan.Pages {
-		pages[rel] = i.candidate[rel]
-	}
-	ds, err := validateRendered(root, plan, pages)
+	ds, err := validateRendered(root, plan, i.candidate)
 	if err != nil {
 		return Changes{}, err
 	}
@@ -311,35 +281,19 @@ func installPages(root string, i *inventory) (err error) {
 		}
 	}()
 	for _, rel := range slices.Concat(changes.Written, changes.Removed) {
-		edit, partial := i.instructions[rel]
-		var dest string
-		if partial {
-			var canonical string
-			canonical, err = instructionPath(root, rel)
-			if err == nil && canonical != rel {
-				err = fmt.Errorf("%s: instruction destination changed during build", rel)
-			}
-			dest = filepath.Join(root, filepath.FromSlash(rel))
-		} else {
-			dest, err = outputPath(root, rel)
-		}
+		dest, err := outputPath(root, rel)
 		if err != nil {
 			return err
 		}
-		if info, err := os.Lstat(dest); err == nil {
+		if _, err := os.Lstat(dest); err == nil {
 			// Recheck ownership immediately before moving an existing file.
 			data, err := os.ReadFile(dest)
 			if err != nil {
 				return err
 			}
 			h, _ := splitHeader(data)
-			if partial && (edit.original == nil || !bytes.Equal(edit.original, data)) || !partial && h.GeneratedBy != "dotspec" {
+			if h.GeneratedBy != "dotspec" {
 				return diagnostic.Error("spec.collision", "generated destination changed during build", diagnostic.Location{Path: dest})
-			}
-			if partial {
-				if err := os.Chmod(stageName("new", rel), info.Mode().Perm()); err != nil {
-					return err
-				}
 			}
 			backup := stageName("old", rel)
 			if err := os.MkdirAll(filepath.Dir(backup), 0755); err != nil {
@@ -350,9 +304,6 @@ func installPages(root string, i *inventory) (err error) {
 			}
 			edits = append(edits, applied{dest: dest, backup: backup})
 		} else if errors.Is(err, fs.ErrNotExist) {
-			if partial && edit.original != nil {
-				return fmt.Errorf("%s disappeared during build", dest)
-			}
 			edits = append(edits, applied{dest: dest})
 		} else {
 			return err

@@ -80,4 +80,4 @@ Reduce the chance that someone starts work believing the team settled a question
 
 ## Evidence
 
-The [booking desk exercise](../../docs/cli-handbook/guides/write-a-booking-requirement.md) illustrates the job. The steps and outcomes are hypotheses. Ask a contributor about the last request two people interpreted differently. When did they notice, and what helped them reach agreement?
+The [booking desk exercise](../../docs/cli-handbook/guides/build-your-first-specification.md) illustrates the job. The steps and outcomes are hypotheses. Ask a contributor about the last request two people interpreted differently. When did they notice, and what helped them reach agreement?

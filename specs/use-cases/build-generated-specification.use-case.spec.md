@@ -18,7 +18,7 @@ matches the authored sources.
 ## System boundary
 
 The dotspec CLI reading every specification in a project declared with
-`dotspec.yaml` and writing its generated reports beneath `specification/` and updating the selected agent instruction files.
+`dotspec.yaml` and writing its generated reports beneath `specification/`.
 
 ## Primary actor
 
@@ -58,7 +58,7 @@ describes, and a whole-project check confirms that it is current.
 1. The contributor requests a build of the whole project.
 2. Dotspec inspects every specification in the project, as a
    [check](check-specifications.use-case.spec.md) would.
-3. Dotspec writes the reports and updates the agent instruction links, removes
+3. Dotspec writes the reports, removes
    obsolete generated pages, and reports what changed.
 4. The contributor reads the result from the entry point named in the output and checks the published account against the intended change.
 

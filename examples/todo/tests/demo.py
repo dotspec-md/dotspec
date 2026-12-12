@@ -78,7 +78,7 @@ def try_policy(project, binary, dotspec, interactive):
             result = subprocess.run([dotspec, command], cwd=project, text=True, stdout=subprocess.PIPE)
             if result.returncode:
                 raise RuntimeError(result.stdout)
-        report = project / "specification/rules/what-needs-attention-today.rule.spec-report.md"
+        report = project / "specification/systems/personal-task-list/rules/what-needs-attention-today.rule.spec-report.md"
         body = report.read_text(encoding="utf-8")
         assert f"Matching observation · {outcome}" in body
         if stage == "after":

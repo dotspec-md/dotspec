@@ -3,7 +3,6 @@ package qualitymodel
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/dotspec-md/dotspec/internal/diagnostic"
 	"github.com/dotspec-md/dotspec/internal/specfile"
@@ -51,7 +50,6 @@ type QualityModel struct {
 	Sources           string                      `json:"sources"`
 	QualityAttributes []system.Attribute          `json:"quality_attributes"`
 
-	Markdown string              `json:"markdown"`
 	Path     string              `json:"path"`
 	Builtin  bool                `json:"builtin"`
 	Location diagnostic.Location `json:"location"`
@@ -68,12 +66,16 @@ func readFrom(files *specfile.SourceSet, path string) (*QualityModel, error) {
 	if err != nil {
 		return nil, err
 	}
+	spec.setSource(slug, path)
+	return spec, nil
+}
+
+func (spec *QualityModel) setSource(slug, path string) {
 	spec.Slug, spec.Path = slug, path
 	spec.Location.Path = path
 	for i := range spec.QualityAttributes {
 		spec.QualityAttributes[i].Location.Path = path
 	}
-	return spec, nil
 }
 
 // Parse accepts unfinished content, but rejects ambiguous document structure
@@ -89,7 +91,7 @@ func ParseMarkdown(input *specfile.Markdown) (*QualityModel, error) {
 	if err != nil {
 		return nil, err
 	}
-	spec := &QualityModel{ID: meta.ID, Name: doc.Name, Markdown: strings.TrimSpace(string(doc.Source)), Location: doc.NameLocation, Data: append([]byte(nil), data...)}
+	spec := &QualityModel{ID: meta.ID, Name: doc.Name, Location: doc.NameLocation, Data: append([]byte(nil), data...)}
 	var ids specfile.Identifiers
 	if err := ids.Register(spec.ID, "quality-model", input.MetadataLocation("id")); err != nil {
 		return nil, err

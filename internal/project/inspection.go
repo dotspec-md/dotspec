@@ -1,6 +1,7 @@
 package project
 
 import (
+	"encoding/json/jsontext"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -92,23 +93,27 @@ func Inventory(operand string) (check.SourceReport, error) {
 	return check.Sources(dir, speckinds.All()...), nil
 }
 
-// Export exports the project at path and rejects a snapshot that
-// violates the model's invariants, so commands never emit a malformed model.
-func Export(operand string) (model.ExportResult, error) {
+// Export returns the validated interchange representation, so the CLI need
+// only format the JSON. Source findings can accompany a valid snapshot.
+func Export(operand string) (jsontext.Value, int, error) {
 	path, err := Enclosing.Directory(operand)
 	if err != nil {
-		return model.ExportResult{}, err
+		return nil, 0, err
 	}
 	result, err := model.Export(path, speckinds.All()...)
 	if err != nil {
-		return result, err
+		return nil, 0, err
 	}
-	findings, err := model.Validate(result.Snapshot)
+	data, err := result.Snapshot.MarshalJSON()
 	if err != nil {
-		return result, fmt.Errorf("validate exported model: %w", err)
+		return nil, 0, err
+	}
+	findings, err := model.ValidateJSON(data)
+	if err != nil {
+		return nil, 0, fmt.Errorf("validate exported model: %w", err)
 	}
 	if len(findings) > 0 {
-		return result, fmt.Errorf("exported model violates %d invariants; first: %s at %s: %s", len(findings), findings[0].Code, findings[0].Path, findings[0].Message)
+		return nil, 0, fmt.Errorf("exported model violates %d invariants; first: %s at %s: %s", len(findings), findings[0].Code, findings[0].Path, findings[0].Message)
 	}
-	return result, nil
+	return data, result.ExitCode, nil
 }

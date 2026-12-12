@@ -20,13 +20,7 @@ func conformanceExport(t *testing.T, path string) ExportResult {
 	if err != nil {
 		t.Fatal(err)
 	}
-	findings, err := Validate(result.Snapshot)
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, finding := range findings {
-		t.Errorf("graph %s %s: %s", finding.Code, finding.Path, finding.Message)
-	}
+	requireValid(t, result.Snapshot)
 	return result
 }
 

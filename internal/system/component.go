@@ -132,12 +132,8 @@ func Components(path string) ([]ComponentMember, error) {
 	return members, nil
 }
 
-// SubjectChain returns the component declarations from the local owner to its
+// subjectChain returns the component declarations from the local owner to its
 // enclosing system. Directory discovery selects only the first declaration.
-func SubjectChain(owner string) ([]string, error) {
-	return subjectChain(&specfile.SourceSet{}, owner)
-}
-
 func subjectChain(files *specfile.SourceSet, owner string) ([]string, error) {
 	root, err := specfile.ContextRoot(owner)
 	if err != nil {

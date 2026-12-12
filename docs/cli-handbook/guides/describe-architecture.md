@@ -13,4 +13,4 @@ Use a [subsystem](../specifications/systems.md) when a part needs its own system
 
 ## Read the result as a maintainer
 
-Open [Architecture](../../../examples/todo/specification/personal-task-list.system.spec-report.md#architecture). If a calendar file has a bad record, which component reads it? If Today suggests the same task twice, which component decides placement? Follow the Appointment reader and Daily planner links and check that each answer is clear. [Describe a contract](specify-interfaces.md) when the answer depends on an exchange.
+Open [Architecture](../../../examples/todo/specification/systems/personal-task-list/personal-task-list.system.spec-report.md#architecture). If a calendar file has a bad record, which component reads it? If Today suggests the same task twice, which component decides placement? Follow the Appointment reader and Daily planner links and check that each answer is clear. [Describe a contract](specify-interfaces.md) when the answer depends on an exchange.

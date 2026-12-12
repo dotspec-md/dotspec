@@ -60,7 +60,7 @@ func TestProductChangesAndVerificationObservations(t *testing.T) {
 		return productOf(t, filepath.Join(path...), "tool")
 	}
 	run("build")
-	if text := read("specification/tool.system.spec-report.md"); !strings.Contains(text, "## Quality Attributes") || !strings.Contains(text, "Preserve an acknowledged change.") {
+	if text := read("specification/systems/tool/tool.system.spec-report.md"); !strings.Contains(text, "## Quality Attributes") || !strings.Contains(text, "Preserve an acknowledged change.") {
 		t.Fatal(text)
 	}
 	const body = "---\ntype: requirement-spec\nquality_attributes: [continuity]\nverification:\n  - source: ../../tests/restart.sh\n    name: Restart script\n  - source: ../../protocol.md#restart\n    name: Manual restart protocol\n---\n# Recover\n\n## Statement\nRestore acknowledged work.\n\n## Criterion\nThe saved value survives restart.\n\n## Evidence\n[Citation](../../protocol.md#restart).\n"
@@ -78,11 +78,11 @@ func TestProductChangesAndVerificationObservations(t *testing.T) {
 		t.Fatal(adopted.Adoptions)
 	}
 	run("build")
-	const report = "specification/requirements/recover.requirement.spec-report.md"
+	const report = "specification/systems/tool/requirements/recover.requirement.spec-report.md"
 	if text := read(report); !strings.Contains(text, "Manual restart protocol") || strings.Contains(text, "No matching result") || !strings.Contains(text, "After acknowledged writes.") {
 		t.Fatal(text)
 	}
-	if !strings.Contains(read("specification/quality/continuity/continuity.quality-attribute.spec-report.md"), "recover.requirement.spec-report.md") {
+	if !strings.Contains(read("specification/systems/tool/quality/continuity/continuity.quality-attribute.spec-report.md"), "recover.requirement.spec-report.md") {
 		t.Fatal("classified requirement missing from attribute")
 	}
 	ctx := verification.Context{ProductRevision: "r2", Conditions: "local storage", SpecificationRevision: "v2"}
@@ -136,6 +136,10 @@ func TestReferenceOnlyCatalog(t *testing.T) {
 	if view := productOf(t, ".", ""); view.System != "" || len(view.Members) != 0 || len(view.ReferenceCatalog) != 1 {
 		t.Fatal(view)
 	}
+	index, err := os.ReadFile("specification/vocabulary.project.spec-index.md")
+	if err != nil || !strings.Contains(string(index), "[Quality models](<quality-models.md>)") {
+		t.Fatal(err, string(index))
+	}
 	page, err := os.ReadFile(filepath.Join(root, "specification", "quality-models.md"))
 	if err != nil || !strings.Contains(string(page), "team.quality-model-report.md") {
 		t.Fatal(err, string(page))
@@ -153,7 +157,7 @@ func TestProductWithStructuralParentInAnotherProject(t *testing.T) {
 	if v := productOf(t, ".", ""); !v.Complete || len(v.Members) != 1 || v.Members[0].Name != "Tool" {
 		t.Fatal(v)
 	}
-	report, err := os.ReadFile("specification/tool.system.spec-report.md")
+	report, err := os.ReadFile("specification/systems/tool/tool.system.spec-report.md")
 	if err != nil || !strings.Contains(string(report), "### Part of") || !strings.Contains(string(report), "demo.system.spec.md") {
 		t.Fatal(err, string(report))
 	}

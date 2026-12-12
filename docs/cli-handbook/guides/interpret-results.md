@@ -4,7 +4,7 @@ First identify the product revision and conditions under review. Then check each
 
 ## Read the observations
 
-Suppose you’re reviewing the [restart requirement](../../../examples/todo/specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification) for a local database on build 42.
+Suppose you’re reviewing the [restart requirement](../../../examples/todo/specification/systems/personal-task-list/requirements/preserve-tasks-across-restart.requirement.spec-report.md#verification) for a local database on build 42.
 
 | What you find | What you can conclude |
 | --- | --- |

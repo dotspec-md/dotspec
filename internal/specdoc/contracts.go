@@ -237,9 +237,14 @@ func addSourceContracts(p *planner) error {
 			}
 		}
 	}
-	if p.governing.file == projectIndex {
+	if p.governing.source == nil {
+		entry := p.plan.Pages[p.governing.file]
 		for title, idx := range p.governing.indexes {
-			requireRoute(p.plan.Pages[projectIndex], relative(projectIndex, idx.file), title)
+			if idx.overview != nil {
+				requireDirectory(entry, p.governing.file, idx.overview.anchor, title, idx.members, true)
+				continue
+			}
+			requireRoute(entry, relative(p.governing.file, idx.file), title)
 			requireDirectory(p.plan.Pages[idx.file], idx.file, specfile.NameSlug(title), title, idx.members, true)
 		}
 	}

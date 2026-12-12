@@ -10,7 +10,7 @@ Specify what software must do and why, alongside its code
 dotspec [flags]
 ```
 
-Specify what software must do and why, alongside its code: author Markdown specifications, check them and the artifacts that carry their intent, and build one generated specification a reader can navigate.
+Write Markdown specifications alongside your code, check their sources and build a linked specification for review.
 
 Kinds: run dotspec new --help. Handbook: run dotspec docs.
 
@@ -18,7 +18,7 @@ Exit codes: 0 success (advice is nonfatal), 1 specification findings, 2 invalid 
 
 ```sh
 dotspec init "Booking desk"
-dotspec new requirement fast-save
+dotspec new requirement avoid-double-booking
 dotspec build
 dotspec check
 ```
@@ -37,7 +37,7 @@ Build the generated specification
 dotspec build [flags]
 ```
 
-Generate the enclosing project's report under specification/ and print its entry point. By default, update the specification link in the project's agent instructions. Set build.agent_instruction_files to [] in dotspec.yaml to opt out. Source errors prevent all writes. Exits 1 when error findings are reported.
+Generate the enclosing project's report under specification/ and print its entry point. Source errors prevent all writes. Exits 1 when error findings are reported.
 
 Learn more: dotspec docs docs/reference/inspection.md#check-the-generated-requirements-specification
 
@@ -51,7 +51,7 @@ dotspec build
 
 ## dotspec check
 
-Check specifications and reference documents in a project subtree
+Check a project, directory or specification file
 
 ```sh
 dotspec check [<path>] [flags]
@@ -76,13 +76,14 @@ dotspec check internal --json
 
 ## dotspec completion
 
-Generate a shell completion script
+Generate the autocompletion script for the specified shell
 
 ```sh
 dotspec completion [flags]
 ```
 
-Generate a completion script, then load it using your shell's completion setup.
+Generate the autocompletion script for dotspec for the specified shell.
+See each sub-command's help for details on how to use the generated script.
 
 | Flag | Default | Description |
 | --- | --- | --- |
@@ -90,71 +91,132 @@ Generate a completion script, then load it using your shell's completion setup.
 
 ## dotspec completion bash
 
-Generate the bash completion script
-
-```sh
-dotspec completion bash [flags]
-```
+Generate the autocompletion script for bash
 
 ```sh
 dotspec completion bash
 ```
 
+This script depends on the 'bash-completion' package.
+If it is not installed already, you can install it via your OS's package manager.
+
+To load completions in your current shell session:
+
+```bash
+source <(dotspec completion bash)
+```
+
+To load completions for every new session, execute once:
+
+#### Linux:
+
+```bash
+dotspec completion bash > /etc/bash_completion.d/dotspec
+```
+
+#### macOS:
+
+```bash
+dotspec completion bash > $(brew --prefix)/etc/bash_completion.d/dotspec
+```
+
+You will need to start a new shell for this setup to take effect.
+
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for bash |
-| `--no-descriptions` | `false` | omit completion descriptions |
+| `--no-descriptions` | `false` | disable completion descriptions |
 
 ## dotspec completion fish
 
-Generate the fish completion script
+Generate the autocompletion script for fish
 
 ```sh
 dotspec completion fish [flags]
 ```
 
-```sh
-dotspec completion fish
+To load completions in your current shell session:
+
+```fish
+dotspec completion fish | source
 ```
+
+To load completions for every new session, execute once:
+
+```fish
+dotspec completion fish > ~/.config/fish/completions/dotspec.fish
+```
+
+You will need to start a new shell for this setup to take effect.
 
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for fish |
-| `--no-descriptions` | `false` | omit completion descriptions |
+| `--no-descriptions` | `false` | disable completion descriptions |
 
 ## dotspec completion powershell
 
-Generate the powershell completion script
+Generate the autocompletion script for powershell
 
 ```sh
 dotspec completion powershell [flags]
 ```
 
-```sh
-dotspec completion powershell
+To load completions in your current shell session:
+
+```powershell
+dotspec completion powershell | Out-String | Invoke-Expression
 ```
+
+To load completions for every new session, add the output of the above command
+to your powershell profile.
 
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for powershell |
-| `--no-descriptions` | `false` | omit completion descriptions |
+| `--no-descriptions` | `false` | disable completion descriptions |
 
 ## dotspec completion zsh
 
-Generate the zsh completion script
+Generate the autocompletion script for zsh
 
 ```sh
 dotspec completion zsh [flags]
 ```
 
-```sh
-dotspec completion zsh
+If shell completion is not already enabled in your environment you will need
+to enable it.  You can execute the following once:
+
+```zsh
+echo "autoload -U compinit; compinit" >> ~/.zshrc
 ```
+
+To load completions in your current shell session:
+
+```zsh
+source <(dotspec completion zsh)
+```
+
+To load completions for every new session, execute once:
+
+#### Linux:
+
+```zsh
+dotspec completion zsh > "${fpath[1]}/_dotspec"
+```
+
+#### macOS:
+
+```zsh
+dotspec completion zsh > $(brew --prefix)/share/zsh/site-functions/_dotspec
+```
+
+You will need to start a new shell for this setup to take effect.
 
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for zsh |
-| `--no-descriptions` | `false` | omit completion descriptions |
+| `--no-descriptions` | `false` | disable completion descriptions |
 
 ## dotspec docs
 
@@ -186,7 +248,8 @@ Help about any command
 dotspec help [command] [flags]
 ```
 
-Show the help for any command, such as dotspec help check.
+Help provides help for any command in the application.
+Simply type dotspec help [path to command] for full details.
 
 | Flag | Default | Description |
 | --- | --- | --- |
@@ -200,21 +263,22 @@ Start a specification project
 dotspec init <system-name> [flags]
 ```
 
-Start a specification project in the working directory. Init writes dotspec.yaml, which declares the project, and the root system specification, whose heading is `<system-name>` and whose filename is derived from it. The project name defaults to the system name's slug. Init refuses to overwrite either file and exits 2 instead. When the directory lies inside another project, init says so: that project's discovery now stops at the new manifest.
+Write dotspec.yaml and a root system draft in the working directory. The system name sets the heading and determines the filename and default project name. If either target exists, dotspec exits 2 and writes nothing. A new project inside another project stops the parent from scanning this directory.
 
-Learn more: dotspec docs system
+By default, create or append guidance in AGENTS.md so future contributors can find the specification. Review and edit it freely. Later builds leave it alone.
+
+Learn more: dotspec docs adoption
 
 ```sh
-dotspec init Bookings
-dotspec init --example booking-desk
+dotspec init "Booking desk"
 ```
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--example` | `false` | build the named worked example in a new subdirectory (booking-desk) |
 | `-h, --help` | `false` | help for init |
 | `--json` | `false` | emit the result as JSON |
-| `--name <project>` | `` | project name written to dotspec.yaml; defaults to the system name's slug |
+| `--name <project>` | `` | write `<project>` to dotspec.yaml instead of the system name's slug |
+| `--no-agent-instructions` | `false` | skip AGENTS.md when the project has its own guidance policy |
 
 ## dotspec list
 
@@ -224,7 +288,9 @@ List the specifications of one kind
 dotspec list <kind> [flags]
 ```
 
-List the specification files of one kind in the enclosing project, grouped by the system each belongs to. list system prints systems by directory, and list component prints components by their Part of links.
+List files of one kind in the enclosing project. Systems form a directory tree and components follow Part of links. Other kinds are grouped by system when applicable.
+
+Run dotspec docs `<kind>` for authoring guidance.
 
 ### Context
 
@@ -261,8 +327,6 @@ List components by Part of
 dotspec list component [flags]
 ```
 
-List components by Part of. Describe a part of a system and its responsibilities.
-
 Learn more: dotspec docs component
 
 ```sh
@@ -282,8 +346,6 @@ List concepts by system
 dotspec list concept [flags]
 ```
 
-List concepts by system. Describe purposeful product behavior through state and actions.
-
 Learn more: dotspec docs concept
 
 ```sh
@@ -297,13 +359,11 @@ dotspec list concept
 
 ## dotspec list domain
 
-List domains by system
+List project domains
 
 ```sh
 dotspec list domain [flags]
 ```
-
-List domains by system. Define an area of business activity.
 
 Learn more: dotspec docs domain
 
@@ -324,8 +384,6 @@ List features by system
 dotspec list feature [flags]
 ```
 
-List features by system. Describe what a feature enables and why it matters.
-
 Learn more: dotspec docs feature
 
 ```sh
@@ -344,8 +402,6 @@ List jobs by system
 ```sh
 dotspec list job [flags]
 ```
-
-List jobs by system. Define jobs to be done (JTBDs).
 
 Learn more: dotspec docs job
 
@@ -366,8 +422,6 @@ List quality attributes by system
 dotspec list quality-attribute [flags]
 ```
 
-List quality attributes by system. Adopt a quality attribute for a system, blank or from a quality model.
-
 Learn more: dotspec docs quality-attribute
 
 ```sh
@@ -386,8 +440,6 @@ List quality models by system
 ```sh
 dotspec list quality-model [flags]
 ```
-
-List quality models by system. Define reusable quality attributes for systems to adopt.
 
 Learn more: dotspec docs quality-model
 
@@ -408,8 +460,6 @@ List requirements by system
 dotspec list requirement [flags]
 ```
 
-List requirements by system. Specify required results, rules, properties, and restrictions.
-
 Learn more: dotspec docs requirement
 
 ```sh
@@ -428,8 +478,6 @@ List rules by system
 ```sh
 dotspec list rule [flags]
 ```
-
-List rules by system. State what governs a decision independently of its enforcement.
 
 Learn more: dotspec docs rule
 
@@ -450,8 +498,6 @@ List systems by directory
 dotspec list system [flags]
 ```
 
-List systems by directory. Describe a system's purpose, scope, and context.
-
 Learn more: dotspec docs system
 
 ```sh
@@ -471,8 +517,6 @@ List use cases by system
 dotspec list use-case [flags]
 ```
 
-List use cases by system. Describe actor goals and interactions with a system.
-
 Learn more: dotspec docs use-case
 
 ```sh
@@ -486,13 +530,15 @@ dotspec list use-case
 
 ## dotspec new
 
-Create a specification draft of one kind
+Create a specification draft
 
 ```sh
 dotspec new <kind> [flags]
 ```
 
-Create a specification draft of one kind below the working directory and report its path with the authoring guide to read next. New never overwrites: when the target already exists, it changes nothing and exits 2.
+Create a draft under the working directory. Quality attributes belong to the nearest enclosing system. If the target already exists, dotspec exits 2 and leaves it unchanged.
+
+Run dotspec docs `<kind>` for authoring guidance.
 
 ### Context
 
@@ -523,13 +569,13 @@ Create a specification draft of one kind below the working directory and report 
 
 ## dotspec new component
 
-Create a component specification
+Describe a part of a system and its responsibilities
 
 ```sh
 dotspec new component <name> [flags]
 ```
 
-Describe a part of a system and its responsibilities. The `<name>` becomes the heading, and the filename is derived from it. --part-of names the parent system or component, relative to the working directory; Part of is never inferred from the file's location.
+Use --part-of to specify the parent system or component explicitly. The heading and filename come from `<name>.`
 
 Learn more: dotspec docs component
 
@@ -541,17 +587,17 @@ dotspec new component Intake -C internal --part-of ../specs/new-system.system.sp
 | --- | --- | --- |
 | `-h, --help` | `false` | help for component |
 | `--json` | `false` | emit the result as JSON |
-| `--part-of <path>` | `` | parent system or component source file, relative to the working directory |
+| `--part-of <path>` | `` | required parent system or component source `<path>` relative to the working directory |
 
 ## dotspec new concept
 
-Create a concept specification
+Describe purposeful product behavior through state and actions
 
 ```sh
 dotspec new concept <slug> [flags]
 ```
 
-Describe purposeful product behavior through state and actions. Writes `specs/concepts/<slug>.concept.spec.md` below the working directory.
+Writes `specs/concepts/<slug>.concept.spec.md` below the working directory.
 
 Learn more: dotspec docs concept
 
@@ -566,13 +612,13 @@ dotspec new concept job-map
 
 ## dotspec new domain
 
-Create a domain specification
+Define an area of business activity
 
 ```sh
 dotspec new domain <slug> [flags]
 ```
 
-Define an area of business activity. Writes `specs/domains/<slug>.domain.spec.md` below the working directory.
+Writes `specs/domains/<slug>.domain.spec.md` below the working directory.
 
 Learn more: dotspec docs domain
 
@@ -587,13 +633,13 @@ dotspec new domain daily-planning
 
 ## dotspec new feature
 
-Create a feature specification
+Describe what a feature enables and why it matters
 
 ```sh
 dotspec new feature <slug> [flags]
 ```
 
-Describe what a feature enables and why it matters. Writes `specs/features/<slug>.feature.spec.md` below the working directory.
+Writes `specs/features/<slug>.feature.spec.md` below the working directory.
 
 Learn more: dotspec docs feature
 
@@ -608,13 +654,13 @@ dotspec new feature task-search
 
 ## dotspec new job
 
-Create a job specification
+Define jobs to be done (JTBDs)
 
 ```sh
 dotspec new job <slug> [flags]
 ```
 
-Define jobs to be done (JTBDs). Writes `specs/jobs/<slug>.job.spec.md` below the working directory.
+Writes `specs/jobs/<slug>.job.spec.md` below the working directory.
 
 Learn more: dotspec docs job
 
@@ -629,13 +675,13 @@ dotspec new job develop-requirements
 
 ## dotspec new quality-attribute
 
-Create a quality-attribute specification
+Adopt a quality attribute for a system, blank or from a quality model
 
 ```sh
 dotspec new quality-attribute <id>... [flags]
 ```
 
-Adopt a quality attribute for a system, blank or from a quality model. Each `<id>` becomes the attribute's ID and slug in the nearest enclosing system. Without --from, each attribute starts with a blank definition in `specs/quality/<id>/.` With --from, the definition is copied from the model's term and cited, and the term's missing parents are adopted too; parents the system already declares are reused. --dry-run previews the decisions and new file contents without writing.
+Create a definition in `specs/quality/<id>/` for each ID in the nearest enclosing system. Without --from, start with a blank definition. With --from, copy and cite the selected terms, add missing parents and reuse existing ones. Preview the decisions and file contents with --dry-run.
 
 Learn more: dotspec docs quality-attribute
 
@@ -646,42 +692,40 @@ dotspec new quality-attribute recoverability --from iso-25010-2023 --dry-run
 | Flag | Default | Description |
 | --- | --- | --- |
 | `--dry-run` | `false` | preview the decisions and new file contents without writing |
-| `--from <model>` | `` | copy from a bundled model, local model slug, or model source path |
+| `--from <model>` | `` | copy from a bundled or local `<model>` by slug or a local model by path |
 | `-h, --help` | `false` | help for quality-attribute |
 | `--json` | `false` | emit the result as JSON |
 
 ## dotspec new quality-model
 
-Create a quality-model specification
+Define reusable quality attributes for systems to adopt
 
 ```sh
 dotspec new quality-model <slug> [flags]
 ```
 
-Define reusable quality attributes for systems to adopt. With --from, the new model starts as a copy of a bundled model.
+Writes `specs/quality-models/<slug>.quality-model.md` below the working directory.
 
 Learn more: dotspec docs quality-model
 
 ```sh
 dotspec new quality-model organization-quality
-dotspec new quality-model team-quality --from iso-25010-2023
 ```
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--from <model>` | `` | start from a copy of this bundled model |
 | `-h, --help` | `false` | help for quality-model |
 | `--json` | `false` | emit the result as JSON |
 
 ## dotspec new requirement
 
-Create a requirement specification
+Specify required results, rules, properties, and restrictions
 
 ```sh
 dotspec new requirement <slug> [flags]
 ```
 
-Specify required results, rules, properties, and restrictions. Writes `specs/requirements/<slug>.requirement.spec.md` below the working directory.
+Writes `specs/requirements/<slug>.requirement.spec.md` below the working directory.
 
 Learn more: dotspec docs requirement
 
@@ -691,19 +735,18 @@ dotspec new requirement reject-existing-target
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--attribute <id>` | `` | classify the requirement by this quality attribute of its governing system |
 | `-h, --help` | `false` | help for requirement |
 | `--json` | `false` | emit the result as JSON |
 
 ## dotspec new rule
 
-Create a rule specification
+State what governs a decision independently of its enforcement
 
 ```sh
 dotspec new rule <slug> [flags]
 ```
 
-State what governs a decision independently of its enforcement. Writes `specs/rules/<slug>.rule.spec.md` below the working directory.
+Writes `specs/rules/<slug>.rule.spec.md` below the working directory.
 
 Learn more: dotspec docs rule
 
@@ -718,13 +761,13 @@ dotspec new rule purchase-approval
 
 ## dotspec new system
 
-Create a system specification
+Describe a system's purpose, scope, and context
 
 ```sh
 dotspec new system <name> [flags]
 ```
 
-Describe a system's purpose, scope, and context. The `<name>` becomes the heading, and the filename is derived from it. --part-of names the parent system, relative to the working directory; a project's root system comes from dotspec init.
+Create a subsystem under the system named by --part-of. The heading and filename come from `<name>.` Use dotspec init for the root system.
 
 Learn more: dotspec docs system
 
@@ -736,30 +779,28 @@ dotspec new system Billing -C internal --part-of ../specs/new-system.system.spec
 | --- | --- | --- |
 | `-h, --help` | `false` | help for system |
 | `--json` | `false` | emit the result as JSON |
-| `--part-of <path>` | `` | parent system source file, relative to the working directory |
+| `--part-of <path>` | `` | required parent system source `<path>` relative to the working directory |
 
 ## dotspec new use-case
 
-Create a use-case specification
+Describe actor goals and interactions with a system
 
 ```sh
 dotspec new use-case <slug> [flags]
 ```
 
-Describe actor goals and interactions with a system. Writes `specs/use-cases/<slug>.use-case.spec.md` below the working directory.
+Writes `specs/use-cases/<slug>.use-case.spec.md` below the working directory.
 
 Learn more: dotspec docs use-case
 
 ```sh
 dotspec new use-case check-specifications
-dotspec new use-case review-change --template expanded
 ```
 
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for use-case |
 | `--json` | `false` | emit the result as JSON |
-| `--template brief\|expanded` | `brief` | writing prompts: brief or expanded (same document format) |
 
 ## dotspec snapshot
 
@@ -771,7 +812,7 @@ dotspec snapshot [flags]
 
 Export a project's source text, named domain fields, located relationships and inspection findings as one versioned JSON snapshot, print the snapshot's JSON Schema, or validate a saved snapshot.
 
-Learn more: dotspec docs specs/use-cases/export-specification-model.use-case.spec.md
+Learn more: dotspec docs guides/export-snapshots
 
 | Flag | Default | Description |
 | --- | --- | --- |
@@ -782,12 +823,12 @@ Learn more: dotspec docs specs/use-cases/export-specification-model.use-case.spe
 Export a source-backed specification snapshot as JSON
 
 ```sh
-dotspec snapshot export [<path>] [flags]
+dotspec snapshot export [<dir>] [flags]
 ```
 
-Export selected specifications, reusable quality models, enclosing systems, and direct reference context as JSON. Retain readable Markdown and source locations, including diagnostics for invalid documents. With no `<path>`, export covers the enclosing project; a directory selects that subtree. Filesystem discovery and authoring findings follow check; external references are not fetched. Exits 1 when error findings are reported.
+Export selected specifications, reusable quality models, enclosing systems, and direct reference context as JSON. Retain readable Markdown and source locations, including diagnostics for invalid documents. Omit `<dir>` for the enclosing project or pass a directory to select a subtree. Discovery and authoring findings follow check. External references are never fetched. Exits 1 when error findings are reported.
 
-Learn more: dotspec docs specs/use-cases/export-specification-model.use-case.spec.md
+Learn more: dotspec docs guides/export-snapshots
 
 ```sh
 dotspec snapshot export
@@ -826,7 +867,7 @@ Validate a saved snapshot file, or - to read the snapshot from standard input. S
 
 A valid snapshot conforms to its declared model and mapping profile, and its source ranges and relationships are consistent; authoring errors it records faithfully do not make it invalid. Exits 1 when the snapshot is invalid.
 
-Learn more: dotspec docs specs/use-cases/export-specification-model.use-case.spec.md
+Learn more: dotspec docs guides/export-snapshots
 
 | Flag | Default | Description |
 | --- | --- | --- |
@@ -835,7 +876,7 @@ Learn more: dotspec docs specs/use-cases/export-specification-model.use-case.spe
 
 ## dotspec sources
 
-List specifications, verification procedures, reference documents, system context, and referenced files
+Find source files and the references that reach them
 
 ```sh
 dotspec sources [<path>] [flags]

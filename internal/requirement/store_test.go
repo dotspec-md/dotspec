@@ -48,11 +48,11 @@ func TestInventoryClassifiesAgainstLocalModel(t *testing.T) {
 	put(t, filepath.Join(dir, "specs/quality/reliability/reliability.quality-attribute.spec.md"), "---\ntype: quality-attribute-spec\nid: reliability\n---\n# Reliability\n\n## Definition\n\nConsistent operation.\n")
 	put(t, filepath.Join(dir, "specs/quality/reliability/preservation/preservation.quality-attribute.spec.md"), "---\ntype: quality-attribute-spec\nid: source-preservation\nsubattribute_of: [reliability]\n---\n# Preservation\n\n## Definition\n\nUnchanged sources.\n")
 
-	path, err := InitWithAttribute(dir, "work", "")
+	path, err := Init(dir, "work")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := InitWithAttribute(dir, "work", ""); err == nil {
+	if _, err := Init(dir, "work"); err == nil {
 		t.Fatal("overwrote target")
 	}
 	put(t, path, example)

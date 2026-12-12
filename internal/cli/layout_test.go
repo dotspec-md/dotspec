@@ -71,11 +71,12 @@ func TestMoveRequirementAcrossSourceLayouts(t *testing.T) {
 		writeFixture(t, stage.file, fmt.Sprintf(requirement, stage.up))
 		previous = stage.file
 		run("check", stage.file)
+		data := []byte(run("snapshot", "export"))
 		var snapshot model.Snapshot
-		if err := json.Unmarshal([]byte(run("snapshot", "export")), &snapshot); err != nil {
+		if err := json.Unmarshal(data, &snapshot); err != nil {
 			t.Fatal(err)
 		}
-		if findings, err := model.Validate(&snapshot); err != nil || len(findings) > 0 {
+		if findings, err := model.ValidateJSON(data); err != nil || len(findings) > 0 {
 			t.Fatal(findings, err)
 		}
 		records := map[string]model.Record{}
@@ -115,7 +116,7 @@ func TestMoveRequirementAcrossSourceLayouts(t *testing.T) {
 			t.Fatalf("unexpected ownership, targets or attributes in %v", req)
 		}
 		run("build")
-		report := filepath.Join("specification", stage.report, "requirements/save.requirement.spec-report.md")
+		report := filepath.Join("specification/systems/product", stage.report, "requirements/save.requirement.spec-report.md")
 		content, err := os.ReadFile(report)
 		if err != nil || !strings.Contains(string(content), "Persist each accepted edit.") {
 			t.Fatal(report, err)

@@ -33,13 +33,6 @@ status 2 dotspec new requirement work
 ! stdout .
 stderr 'refusing to overwrite'
 cmp specs/requirements/work.requirement.spec.md ../rule.md
-status 2 dotspec new requirement other --attribute ''
-! stdout .
-status 2 dotspec new requirement other --attribute unknown
-stderr 'unknown quality attribute "unknown"'
-! exists specs/requirements/other.requirement.spec.md
-status 0 dotspec new requirement other --attribute preservation
-grep 'quality_attributes: \["preservation"\]' specs/requirements/other.requirement.spec.md
 status 0 dotspec -C specs/requirements check work.requirement.spec.md
 status 2 dotspec check specs/requirements/missing.requirement.spec.md --json
 stdout '"complete": false'

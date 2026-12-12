@@ -4,19 +4,29 @@ title: "dotspec completion fish"
 
 {/* Generated from Cobra command tree by mise run generate. */}
 
-Generate the fish completion script
+Generate the autocompletion script for fish
 
 ```sh
 dotspec completion fish [flags]
 ```
 
-```sh
-dotspec completion fish
+To load completions in your current shell session:
+
+```fish
+dotspec completion fish | source
 ```
+
+To load completions for every new session, execute once:
+
+```fish
+dotspec completion fish > ~/.config/fish/completions/dotspec.fish
+```
+
+You will need to start a new shell for this setup to take effect.
 
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for fish |
-| `--no-descriptions` | `false` | omit completion descriptions |
+| `--no-descriptions` | `false` | disable completion descriptions |
 
 See [global flags](/cli/overview) for options available to every command.

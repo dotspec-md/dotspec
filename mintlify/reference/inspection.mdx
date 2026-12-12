@@ -231,19 +231,18 @@ To check coverage, compare the source files your project expects with `files[].p
 
 To save a snapshot for other tools and validate it, see [Export and validate a snapshot](</reference/specification-model#export-and-validate-a-snapshot>). Offline, run `dotspec snapshot schema` to print the snapshot format; the [mapping reference](<https://github.com/dotspec-md/dotspec/blob/main/model/markdown-mapping.md>) explains how authored Markdown becomes its fields.
 
-A command that returns a result lists `--json` in its help. Without the flag the result is text. `docs`, `help`,
-`completion` and `man` have no result to encode, and `build` writes the generated
+A command that returns a result lists `--json` in its help. Without the flag the result is text. `docs`, `help` and
+`completion` have no result to encode, and `build` writes the generated
 specification instead; none of them accepts `--json`. The snapshot artifacts, `snapshot export`
 and `snapshot schema`, always write JSON. The snapshot is the integration contract for tools
 that consume the whole specification; `--json` on other commands is a per-command
-convenience for scripts. Redirecting output does not change its format. JSON and redirected output contain no ANSI
-styling. `NO_COLOR` disables terminal styling, including help and errors.
+convenience for scripts. Redirecting output does not change its format. Help, diagnostics and command results use plain text or JSON without ANSI styling.
 
 Every command result begins with `"schema_version": 1`. The snapshot is the exception: `snapshot export` carries the `model_version` and `representation_version` of the [specification model](</reference/specification-model>) instead. Check results use the report documented above.
 
 | Command | Result fields |
 | --- | --- |
-| `init` | `project` name, absolute `manifest` and `system` paths, and the nullable `enclosing_project` (`name` and `root`) whose scans now skip the new project |
+| `init` | `project` name, absolute `manifest` and `system` paths, and the nullable `enclosing_project` (`name` and `root`) whose scans now skip the new project. `agent_instructions` is `added` for a new section, `review` when the team should check guidance manually or `skipped` with `--no-agent-instructions`. |
 | `new <kind>` | `path` of the created specification |
 | `new quality-attribute` | the `target` system, each `entries` decision (`id`, `role` of `requested` or `ancestor`, `decision` of `create` or `reuse`, `path` and, for a new file, its `content`), the `added` IDs and `dry_run` |
 | `list <kind>` | `entries`, each with its `kind`, `slug`, `name`, absolute `path` and nullable `system` (`name` and `path`): a specification's associated system, a component's governing system or a system's enclosing system. A component entry also carries the `part_of` path of its parent |

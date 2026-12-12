@@ -17,7 +17,6 @@ type metadata struct {
 	ID                string `yaml:"id"`
 }
 
-// Template starts a readable sketch; expanded prompts are optional elaboration.
 const Template = `---
 type: use-case-spec
 ---
@@ -42,73 +41,11 @@ Identify the level: summary (kite), user task (sea), or subfunction (fish).
 
 ## Main success scenario
 
-Describe the typical successful interaction in a short paragraph or a few steps.
-Keep internal implementation and interface details in their own sources.
-
-## Extensions
-
-### An alternative path
-
-#### Condition
-
-Describe when this alternative arises.
-
-#### Handling
-
-Describe the response and where the interaction continues or ends.
-
-`
-
-const ExpandedTemplate = `---
-type: use-case-spec
----
-
-# New use case
-
-## Goal
-
-Describe what the primary actor wants to accomplish through this interaction.
-
-## System boundary
-
-Name the system whose behavior this use case describes.
-
-## Primary actor
-
-Describe the role pursuing the goal.
-
-## Goal level
-
-Identify the level: summary, user task, or subfunction.
-
-## Trigger
-
-Describe the action or time event that starts the interaction.
-
-## Preconditions
-
-Describe the state expected to be true before the interaction, or state that none is assumed.
-
-## Supporting actors
-
-Name external collaborators and the services or notifications exchanged with them.
-
-## Stakeholder interests
-
-Identify interests that affect the promised behavior, including those of nonparticipants.
-
-## Minimal guarantees
-
-State or link to what remains protected even when the actor's goal is not achieved.
+Describe what the actor does and how the system responds.
 
 ## Success guarantees
 
-State or link to what holds when the actor's goal is achieved.
-
-## Main success scenario
-
-1. Describe the actor's action.
-2. Describe the system's response and how the actor reaches the goal.
+What must hold after success? How can the actor tell?
 
 ## Extensions
 
@@ -121,14 +58,11 @@ Describe when this alternative arises.
 #### Handling
 
 Describe the response and where the interaction continues or ends.
+What must remain true even if the actor cannot reach the goal?
 
 ## Sequence
 
-State whether the scenario's order is representative or required; link to the governing rule for required order.
-
-## Supports
-
-Link to the jobs, steps, desired outcomes, or higher-level use cases this use case supports.
+Is the order representative or required? Link any rule that requires it.
 `
 
 // UseCase retains section bodies as Markdown for the authoring commands. Model

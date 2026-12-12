@@ -67,17 +67,18 @@ class CLI:
         # Discover using the built binary so a stale generated reference cannot hide a command.
         def walk(command):
             help_text = run([self.binary, *command.split(), "--help"])
-            # Root help lists its commands under group titles; groups list theirs as available commands.
-            sections = re.findall(r"^(?:Available Commands|Author|Inspect|Publish|Install|Help):\n((?:  .+\n)+)", help_text, re.M)
             yield command
-            for section in sections:
-                for child in re.findall(r"^  (\S+)", section, re.M):
-                    yield from walk((command + " " + child).strip())
+            if " [command]\n" not in help_text:
+                return
+            # Cobra lists subcommands under group headings. Ignore usage, examples and flags.
+            children = re.findall(r"^  (?!dotspec )([a-z][a-z0-9-]*) +\S", help_text, re.M)
+            assert children, f"cannot read commands from {command!r} help"
+            for child in children:
+                yield from walk((command + " " + child).strip())
         return set(walk(""))
 
 
 def project_copy(tmp, name):
-    # Copy only reference sources. A developer's local database stays in place.
     return shutil.copytree(TODO, tmp / name, ignore=shutil.ignore_patterns("*.sqlite*", "__pycache__"))
 
 
@@ -179,7 +180,7 @@ def check_project(cli, project, tmp):
                                       for name in ("task", "task-list", "day-plan", "follow-up", "deadline")}
     assert one("QualityModel", slug="personal-data")["quality_attributes"]
     for report, marker in REPORTS:
-        page = project / "specification" / report
+        page = project / "specification/systems/personal-task-list" / report
         assert marker in page.read_text(encoding="utf-8"), f"missing {marker} in {report}"
 
 
@@ -209,11 +210,12 @@ def follow(page, name):
 def spec_journey(cli, tmp):
     project = project_copy(tmp, "reader")
     entry = project / "AGENTS.md"
-    entry.unlink()
+    original = entry.read_bytes()
     shutil.rmtree(project / "specification")
     cli("build", cwd=project)
+    assert entry.read_bytes() == original
     root = follow(entry, "system specification")
-    assert root == project / "specification/personal-task-list.system.spec-report.md"
+    assert root == project / "specification/systems/personal-task-list/personal-task-list.system.spec-report.md"
     assert len(markdown_links(entry)) == 1
     assert not list(project.rglob("SPEC.md"))
     assert all(target != entry for page in (project / "specification").rglob("*.md")
@@ -253,7 +255,7 @@ def spec_journey(cli, tmp):
     ]:
         section = overview.split(f"\n## {category}\n", 1)[1].split("\n## ", 1)[0]
         ordinary, linked = section.split("\n### Linked\n")
-        assert title not in ordinary and f"- [{title}](<../specs/{filename}>)" in linked.splitlines()
+        assert title not in ordinary and f"- [{title}](<../../../specs/{filename}>)" in linked.splitlines()
         assert all(line.startswith("- [") for line in linked.strip().splitlines())
         governing_source = project / ("specs/requirements/restart.requirement.spec.md" if category == "Use cases" else "specs/personal-task-list.system.spec.md")
         assert follow(governing_source, label) == follow(root, title) == project / "specs" / filename
@@ -406,7 +408,7 @@ def spec_journey(cli, tmp):
         anchor = re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
         assert (source.resolve(), anchor) in claims, source
     component = follow(root, "Task application")
-    assert component == project / "specification/components/task-application/task-application.component.spec-report.md"
+    assert component == project / "specification/systems/personal-task-list/components/task-application/task-application.component.spec-report.md"
     component_requirements = follow(component, "Requirements")
     acknowledgement = follow(component_requirements, "Acknowledge after commit")
     assert follow(acknowledgement, "Requirements") == component_requirements
@@ -439,8 +441,8 @@ def spec_journey(cli, tmp):
     for page in (root, promise):
         assert any(target == qualities and not fragment
                    for _, target, fragment, _ in markdown_links(page))
-    assert qualities == project / "specification/quality/durability/durability.quality-attribute.spec-report.md"
-    assert promise == project / "specification/requirements/preserve-tasks-across-restart.requirement.spec-report.md"
+    assert qualities == project / "specification/systems/personal-task-list/quality/durability/durability.quality-attribute.spec-report.md"
+    assert promise == project / "specification/systems/personal-task-list/requirements/preserve-tasks-across-restart.requirement.spec-report.md"
     for attribute, title in (("Accessibility", "Identify and change a task by keyboard"),
                              ("Usability", "Recognize today’s commitments"),
                              ("User error protection", "Review the current task after a stale action"),
@@ -455,7 +457,7 @@ def spec_journey(cli, tmp):
     assert follow(qualities, "Preserve tasks across restart") == promise
     definitions = follow(qualities, "Source definition")
     assert follow(follow(root, "Quality models"), "Personal data quality") == definitions
-    assert definitions == project / "specification/quality-models/personal-data-quality.quality-model-report.md"
+    assert definitions == project / "specification/systems/personal-task-list/quality-models/personal-data-quality.quality-model-report.md"
     assert claims[project / "specs/quality-models/personal-data.quality-model.md", "personal-data-quality"] == definitions
     assert any(label == "The list cannot record the decision" and target == use_case and fragment == "the-list-cannot-record-the-decision"
                for label, target, fragment, _ in markdown_links(use_case))
@@ -586,8 +588,12 @@ def inspect(cli):
         for destination in entry["pages"]:
             page = destination["page"]
             address = page.removeprefix("docs/cli-handbook/").replace(".md", "", 1) if page.startswith("docs/cli-handbook/") else page
-            assert f"dotspec docs {address}\n" in menu, address
-            assert cli("docs", address), address
+            content = cli("docs", address)
+            assert content, address
+            if len(entry["pages"]) == 1 and address.startswith("guides/"):
+                assert menu == content, address
+            else:
+                assert f"dotspec docs {address}\n" in menu, address
             for rule, anchor in destination.get("rules", {}).items():
                 target = address.split("#")[0] + "#" + anchor if anchor else address
                 assert cli("docs", rule) == cli("docs", target), rule
@@ -625,8 +631,18 @@ def author(cli, tmp):
         cli("new " + kind, "sample", "-C", draft, cwd=project)
         filename = "sample.quality-model.md" if kind == "quality-model" else f"sample.{kind}.spec.md"
         assert list((draft / "specs").rglob(filename))
-    cli("new use-case", "long-form", "--template", "expanded", "-C", draft, cwd=project)
-    assert "## Stakeholder interests" in (draft / "specs/use-cases/long-form.use-case.spec.md").read_text(encoding="utf-8")
+    # Extend the ordinary drafts with context and a project-specific vocabulary.
+    scenario = draft / "specs/use-cases/sample.use-case.spec.md"
+    with scenario.open("a", encoding="utf-8") as file:
+        file.write("\n## Supporting actors\n\nThe calendar provides appointment times.\n"
+                   "\n## Stakeholder interests\n\nThe owner needs to see conflicts before committing.\n")
+    model = draft / "specs/quality-models/sample.quality-model.md"
+    with model.open("a", encoding="utf-8") as file:
+        file.write("\n### Timeliness\n\n**ID:** timeliness\n\nHow soon a change is visible.\n"
+                   "\n### Calendar freshness\n\n**ID:** calendar-freshness\n"
+                   "**Sub-attribute of:** timeliness\n\nHow soon schedule changes reach the plan.\n")
+    for path in (scenario, model):
+        cli("check", path, cwd=project)
     target = draft / "specs/new-system.system.spec.md"
     (draft / "release-plan.md").write_text(
         "# Release plan\n\nThe release lead reviews the durability checks before rollout.\n", encoding="utf-8")
@@ -651,15 +667,18 @@ def author(cli, tmp):
     child.parent.mkdir()
     child.write_text("---\ntype: quality-attribute-spec\nsubattribute_of: [durability]\n---\n"
                      "# Acknowledgement\n\n## Definition\nKeep the last accepted edit.\n", encoding="utf-8")
-    cli("new requirement", "commit-data", "--attribute", "durability", "-C", draft, cwd=project)
-    assert (draft / "specs/requirements/commit-data.requirement.spec.md").is_file()
-    cli("new requirement", "data-loss-tolerance", "--attribute", "durability", cwd=draft)
-    quality_requirement = draft / "specs/requirements/data-loss-tolerance.requirement.spec.md"
-    assert 'quality_attributes: ["durability"]' in quality_requirement.read_text(encoding="utf-8")
-    cli("new requirement", "save-draft", "--attribute", "durability", "-C", component, cwd=project)
-    assert (component / "specs/requirements/save-draft.requirement.spec.md").is_file()
-    focused = json.loads(cli("check", "specs/requirements/commit-data.requirement.spec.md", "-C", draft, "--json", cwd=project))
-    assert focused["complete"] and focused["summary"]["errors"] == 0
+    # Classifications live in Markdown and resolve in the requirement's governing system.
+    for owner in (draft, component):
+        cli("new requirement", "save-draft", "-C", owner, cwd=project)
+        requirement = owner / "specs/requirements/save-draft.requirement.spec.md"
+        source = requirement.read_text(encoding="utf-8")
+        assert "quality_attributes:" not in source
+        requirement.write_text(source.replace("type: requirement-spec\n",
+                                              "type: requirement-spec\nquality_attributes: [durability]\n"),
+                               encoding="utf-8")
+        focused = json.loads(cli("check", requirement, "--json", cwd=project))
+        assert focused["complete"] and focused["summary"]["errors"] == 0
+        assert not any(d["rule"] == "requirement.undefined-attribute" for d in focused["diagnostics"])
     # A named attribute the system already declares is never adopted again.
     cli("new quality-attribute", *args, cwd=project, status=2)
     assert "### Recoverability" in cli("docs", "quality-models/iso-25010-2023", cwd=project)
@@ -667,8 +686,6 @@ def author(cli, tmp):
                              "-C", draft, "--json", cwd=project))
     assert adopted["added"] == ["reliability", "recoverability"]
     assert target.read_bytes() == before
-    cli("new quality-model", "team", "--from", "iso-25010-2023", "-C", draft, cwd=project)
-    assert "Recoverability" in (draft / "specs/quality-models/team.quality-model.md").read_text(encoding="utf-8")
     with (project / REQUIREMENT).open("a", encoding="utf-8") as file:
         file.write("\n[Missing verification file](missing.py)\n")
     # A concept cannot be what a requirement supports, so the export records a
@@ -831,8 +848,8 @@ def main():
         public = cli.public_commands()
         groups = {"new", "list", "snapshot", "completion"}
         for group in groups | {""}:
-            # Root help groups its commands by title.
-            assert ("Author:" if not group else "Available Commands:") in cli("help", *group.split())
+            assert " [command]\n" in cli("help", *group.split())
+        assert cli.exercised <= public, f"commands missing from help: {sorted(cli.exercised - public)}"
         missing = public - cli.exercised - groups - tooling.keys() - {""}
         assert not missing, f"public commands need coverage: {sorted(missing)}"
         inventory = [sys.executable, "-I", Path(__file__).with_name("inventory.py"), binary, tmp / "author.json"]

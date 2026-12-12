@@ -14,64 +14,54 @@ import (
 type kind struct {
 	speckinds.Definition
 	operand, about, listShort string
-	examples                  []string
-	flags                     func(*cobra.Command)
+	example, parent           string
 	tree                      func([]speckinds.Entry) string
 }
 
-func kinds() []kind {
-	var kinds []kind
-	for _, def := range speckinds.Definitions() {
-		k := kind{Definition: def, operand: "<slug>", examples: []string{def.Layout.SlugExample}}
-		switch def.Layout.Kind {
-		case "system":
-			k.operand = "<name>"
-			k.about = "The <name> becomes the heading, and the filename is derived from it. --part-of names the parent system, relative to the working directory; a project's root system comes from dotspec init."
-			k.examples = []string{"Billing -C internal --part-of ../specs/new-system.system.spec.md"}
-			k.flags = partOfFlag("parent system source file, relative to the working directory")
-			k.tree = systemTree
-			k.listShort = "List systems by directory"
-		case "component":
-			k.operand = "<name>"
-			k.about = "The <name> becomes the heading, and the filename is derived from it. --part-of names the parent system or component, relative to the working directory; Part of is never inferred from the file's location."
-			k.examples = []string{"Intake -C internal --part-of ../specs/new-system.system.spec.md"}
-			k.flags = partOfFlag("parent system or component source file, relative to the working directory")
-			k.tree = componentTree
-			k.listShort = "List components by Part of"
-		case "use-case":
-			k.examples = []string{def.Layout.SlugExample, "review-change --template expanded"}
-			k.flags = func(cmd *cobra.Command) {
-				stringFlag(cmd.Flags(), "template", "", "brief|expanded", "brief", "writing prompts: brief or expanded (same document format)")
-			}
-		case "requirement":
-			k.flags = func(cmd *cobra.Command) {
-				stringFlag(cmd.Flags(), "attribute", "", "<id>", "", "classify the requirement by this quality attribute of its governing system")
-			}
-		case "quality-attribute":
-			k.operand = "<id>..."
-			k.about = "Each <id> becomes the attribute's ID and slug in the nearest enclosing system. Without --from, each attribute starts with a blank definition in specs/quality/<id>/. With --from, the definition is copied from the model's term and cited, and the term's missing parents are adopted too; parents the system already declares are reused. --dry-run previews the decisions and new file contents without writing."
-			k.examples = []string{"recoverability --from iso-25010-2023 --dry-run"}
-			k.flags = func(cmd *cobra.Command) {
-				stringFlag(cmd.Flags(), "from", "", "<model>", "", "copy from a bundled model, local model slug, or model source path")
-				cmd.Flags().Bool("dry-run", false, "preview the decisions and new file contents without writing")
-			}
-		case "quality-model":
-			k.about = "With --from, the new model starts as a copy of a bundled model."
-			k.examples = []string{def.Layout.SlugExample, "team-quality --from iso-25010-2023"}
-			k.flags = func(cmd *cobra.Command) {
-				stringFlag(cmd.Flags(), "from", "", "<model>", "", "start from a copy of this bundled model")
-			}
-		}
-		kinds = append(kinds, k)
+func commandKind(def speckinds.Definition) kind {
+	k := kind{Definition: def, operand: "<slug>", example: def.Layout.SlugExample}
+	switch def.Layout.Kind {
+	case "system":
+		k.operand = "<name>"
+		k.about = "Create a subsystem under the system named by --part-of. The heading and filename come from <name>. Use dotspec init for the root system."
+		k.example = "Billing -C internal --part-of ../specs/new-system.system.spec.md"
+		k.parent = "system"
+		k.tree = systemTree
+		k.listShort = "List systems by directory"
+	case "component":
+		k.operand = "<name>"
+		k.about = "Use --part-of to specify the parent system or component explicitly. The heading and filename come from <name>."
+		k.example = "Intake -C internal --part-of ../specs/new-system.system.spec.md"
+		k.parent = "system or component"
+		k.tree = componentTree
+		k.listShort = "List components by Part of"
+	case "domain":
+		k.listShort = "List project domains"
+	case "quality-attribute":
+		k.operand = "<id>..."
+		k.about = "Create a definition in specs/quality/<id>/ for each ID in the nearest enclosing system. Without --from, start with a blank definition. With --from, copy and cite the selected terms, add missing parents and reuse existing ones. Preview the decisions and file contents with --dry-run."
+		k.example = "recoverability --from iso-25010-2023 --dry-run"
 	}
-	return kinds
+	return k
 }
 
-func partOfFlag(usage string) func(*cobra.Command) {
-	return func(cmd *cobra.Command) {
-		stringFlag(cmd.Flags(), "part-of", "", "<path>", "", usage)
-		_ = cmd.MarkFlagRequired("part-of")
+// Both verbs expose the same kinds and groups in help and the generated reference.
+func kindGroup(verb, short, long string, command func(kind) *cobra.Command) *cobra.Command {
+	root := &cobra.Command{
+		Use: verb + " <kind>", Short: short, Long: long + "\n\nRun dotspec docs <kind> for authoring guidance.",
+		Args: subcommands,
+		RunE: func(cmd *cobra.Command, _ []string) error { return usageError(cmd, "missing <kind>") },
 	}
+	for _, group := range speckinds.AuthoringGroups() {
+		root.AddGroup(&cobra.Group{ID: group.Title, Title: group.Title})
+		for _, def := range group.Definitions {
+			cmd := command(commandKind(def))
+			cmd.GroupID = group.Title
+			addJSON(cmd)
+			root.AddCommand(cmd)
+		}
+	}
+	return root
 }
 
 // systemTree nests each system under its enclosing system's directory.

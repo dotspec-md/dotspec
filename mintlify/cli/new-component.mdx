@@ -4,13 +4,13 @@ title: "dotspec new component"
 
 {/* Generated from Cobra command tree by mise run generate. */}
 
-Create a component specification
+Describe a part of a system and its responsibilities
 
 ```sh
 dotspec new component <name> [flags]
 ```
 
-Describe a part of a system and its responsibilities. The `<name>` becomes the heading, and the filename is derived from it. --part-of names the parent system or component, relative to the working directory; Part of is never inferred from the file's location.
+Use --part-of to specify the parent system or component explicitly. The heading and filename come from `<name>.`
 
 Learn more: dotspec docs component
 
@@ -22,6 +22,6 @@ dotspec new component Intake -C internal --part-of ../specs/new-system.system.sp
 | --- | --- | --- |
 | `-h, --help` | `false` | help for component |
 | `--json` | `false` | emit the result as JSON |
-| `--part-of <path>` | `` | parent system or component source file, relative to the working directory |
+| `--part-of <path>` | `` | required parent system or component source `<path>` relative to the working directory |
 
 See [global flags](/cli/overview) for options available to every command.

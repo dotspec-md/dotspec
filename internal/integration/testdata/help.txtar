@@ -36,13 +36,9 @@ stderr '^dotspec: new requirement: missing <slug>; see dotspec new requirement -
 status 2 dotspec new
 ! stdout .
 stderr '^dotspec: new: missing <kind>; see dotspec new --help$'
-stderr '^  requirement +Specify required results, rules, properties, and restrictions$'
-stderr '^ +dotspec docs requirement$'
 # Examples are indented beneath their heading in plain help.
 exec dotspec check --help
 stdout '^Examples:\n  dotspec check$'
-# The release build writes the manual page with this hidden command.
-exec dotspec man
-stdout '\.TH'
-stdout 'DOTSPEC'
-! stderr .
+status 2 dotspec completion bas
+! stdout .
+stderr 'did you mean "bash"'

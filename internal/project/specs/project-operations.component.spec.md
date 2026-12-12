@@ -13,7 +13,7 @@ Selects the project, coordinates checks and exports, and publishes an edition fr
 
 ## Responsibilities
 
-Use the [project boundary](../../../specs/concepts/specification-project.concept.spec.md) to distinguish a file, a subtree and a whole project. Inspect each project in a workspace independently. Keep a previous publication in place if source errors block a new one. A check compares the edition without installing it.
+Start a project with a named root system and [one-time guidance for future contributors](../../../specs/requirements/agent-instructions.requirement.spec.md). Use the [project boundary](../../../specs/concepts/specification-project.concept.spec.md) to distinguish a file, a subtree and a whole project. Inspect each project in a workspace independently. Keep a previous publication in place if source errors block a new one. A check compares the edition without installing it.
 
 ## Domain responsibilities
 

@@ -12,6 +12,8 @@ def check(root):
     pages.update(path.relative_to(root).as_posix() for path in (root / "docs/reference").rglob("*.md"))
     examples = {path.relative_to(root).as_posix() for path in (root / "examples/todo").rglob("*.spec.md")}
     examples.update(path.relative_to(root).as_posix() for path in (root / "examples/todo").rglob("*.quality-model.md"))
+    examples.add("examples/booking-desk/dotspec.yaml")
+    examples.update(path.relative_to(root).as_posix() for path in (root / "examples/booking-desk").glob("spec*/**/*.md"))
     dist = root / "dist"
     archives = sorted([*dist.glob("dotspec_*.tar.gz"), *dist.glob("dotspec_*.zip")])
     version = json.loads((dist / "metadata.json").read_text())["version"]
@@ -20,15 +22,20 @@ def check(root):
                 for arch in ("amd64", "arm64")}
     if {archive.name for archive in archives} != expected:
         raise ValueError(f"Expected six platform archives for {version} in {dist}")
+    manual = "man/man1/dotspec.1"
     for archive in archives:
         if archive.suffix == ".zip":
             with zipfile.ZipFile(archive) as bundle:
                 names = set(bundle.namelist())
+                page = bundle.read(manual)
         else:
             with tarfile.open(archive) as bundle:
                 names = set(bundle.getnames())
+                page = bundle.extractfile(manual).read()
+        if b'.TH "DOTSPEC" "1"' not in page or b".SH SYNOPSIS" not in page:
+            raise ValueError(f"{archive.name}: invalid manual page")
         exe = "dotspec.exe" if archive.suffix == ".zip" else "dotspec"
-        missing = (pages | examples | {exe, "LICENSE", "README.md", "man/man1/dotspec.1"}) - names
+        missing = (pages | examples | {exe, "LICENSE", "README.md"}) - names
         extra = {name for name in names if name.startswith("docs/")} - pages
         extra.update(names & {"CONTRIBUTING.md", "model/README.md", "examples/todo/COVERAGE.md"})
         extra.update(name for name in names if Path(name).name == "AGENTS.md")

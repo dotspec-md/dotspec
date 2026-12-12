@@ -11,7 +11,7 @@ import InstallAlpha from "/snippets/install-alpha.mdx";
 
 <InstallAgent />
 
-The [agent instructions](/install) reuse a working installation or install the alpha for your user account. Your project files stay unchanged.
+The [setup instructions](/setup) reuse a working installation or install the alpha for your user account. Your project files stay unchanged.
 
 ## Manual installation
 
@@ -37,11 +37,19 @@ The [shell](https://github.com/dotspec-md/dotspec/blob/v0.1.0-alpha.5/install/in
 dotspec --version
 ```
 
-Once you see a version number, [create the example project](/get-started/first-requirement#create-the-example).
+Once you see a version number, [create your first specification](/get-started/first-requirement#create-the-system).
 
 ## Upgrade dotspec
 
-Check the running copy before updating it.
+<Visibility for="humans">
+<Prompt description="Follow https://dotspec.md/setup.md to upgrade and verify the dotspec CLI.">Follow `https://dotspec.md/setup.md` to upgrade and verify the dotspec CLI.</Prompt>
+</Visibility>
+
+<Visibility for="agents">
+Use the [setup guide](https://dotspec.md/setup.md) when asked to upgrade dotspec.
+</Visibility>
+
+To upgrade manually, check the running copy before updating it.
 
 ```sh
 dotspec upgrade --dry-run

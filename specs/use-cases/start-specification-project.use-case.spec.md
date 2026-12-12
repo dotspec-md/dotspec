@@ -16,8 +16,8 @@ that later checks and builds know which specifications belong together.
 
 ## System boundary
 
-The dotspec CLI and the two files it writes in the working directory: the
-project manifest, `dotspec.yaml`, and the root system specification.
+The dotspec CLI, the project manifest, the root system specification and
+the [project’s agent instructions](../requirements/agent-instructions.requirement.spec.md).
 
 ## Primary actor
 
@@ -52,9 +52,10 @@ read the guidance for describing the system.
 
 1. The contributor names the system and, optionally, the project, and requests
    a new project in the working directory.
-2. Dotspec writes the manifest and the root system specification, then reports
-   both paths with a direct command for the
-   [authoring guidance](../requirements/offline-authoring-guidance.requirement.spec.md).
+2. Dotspec creates the manifest and root system specification. It adds guidance
+   for future contributors once, unless the contributor skips it or the file needs
+   review. It reports the outcome, both paths, the build and check commands and
+   how to open the [adoption guide](../../docs/cli-handbook/guides/adoption.md).
    Without a chosen project name, the project takes the slug of the system name.
 3. The contributor describes the system, then
    [creates other specification drafts](create-specification.use-case.spec.md)
@@ -74,9 +75,9 @@ contributor edits the existing files instead.
 
 #### Handling
 
-At step 2, the chosen or derived project name is not a valid project name.
-Dotspec writes nothing and reports the name. The contributor chooses another
-name and repeats step 1.
+At step 2, the supplied or derived project name is invalid. This includes an
+explicitly empty name. Dotspec reports the problem and writes nothing. The
+contributor chooses another name and repeats step 1.
 
 ### Directory inside another project
 

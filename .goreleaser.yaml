@@ -3,7 +3,7 @@ project_name: dotspec
 before:
   hooks:
     - python3 scripts/package-knowledge/package.py --version {{ .Version }} --output .release/dotspec-knowledge.zip
-    - sh -c "mkdir -p .release && go run . man > .release/dotspec.1"
+    - sh -c "mkdir -p .release && go run ./scripts/generate-man > .release/dotspec.1"
 builds:
   - id: dotspec
     main: .
@@ -35,6 +35,11 @@ archives:
       - docs/cli-handbook/topics.json
       - docs/reference/*.md
       - docs/reference/**/*.md
+      - examples/booking-desk/dotspec.yaml
+      - examples/booking-desk/specs/*.spec.md
+      - examples/booking-desk/specs/**/*.spec.md
+      - examples/booking-desk/specification/*.md
+      - examples/booking-desk/specification/**/*.md
       - examples/todo/README.md
       - examples/todo/dotspec.yaml
       - examples/todo/specs/*.spec.md

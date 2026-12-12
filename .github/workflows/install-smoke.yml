@@ -18,7 +18,7 @@ jobs:
       TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@v6
-      - name: Install and open the booking desk specification
+      - name: Install and exercise the Booking desk quickstart
         if: runner.os != 'Windows'
         shell: bash
         run: |
@@ -26,7 +26,7 @@ jobs:
           curl -fsSL https://dotspec.md/install.sh | sh
           dotspec --version | grep -F "dotspec ${TAG#v} ("
           python3 scripts/check-release/quickstart.py --agent-guide
-      - name: Install and open the booking desk specification
+      - name: Install and exercise the Booking desk quickstart
         if: runner.os == 'Windows'
         shell: powershell
         run: |

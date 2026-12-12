@@ -42,11 +42,10 @@ func TestSnapshotExportValidationAndSourcePreservation(t *testing.T) {
 	if code != 0 || errOut != "" || !strings.Contains(validation, `"valid": true`) {
 		t.Fatalf("faithful source-error snapshot rejected: %d %s %s", code, validation, errOut)
 	}
-	cmd := NewRoot()
+	var stdout, stderr bytes.Buffer
+	cmd := NewRoot(&stdout)
 	cmd.SetArgs([]string{"snapshot", "validate", "-", "--json"})
 	cmd.SetIn(strings.NewReader(output))
-	var stdout, stderr bytes.Buffer
-	cmd.SetOut(&stdout)
 	cmd.SetErr(&stderr)
 	if err := cmd.Execute(); err != nil || !strings.Contains(stdout.String(), `"valid": true`) {
 		t.Fatalf("stdin validation: %v %s %s", err, &stdout, &stderr)

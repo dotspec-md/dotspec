@@ -29,7 +29,7 @@ I have library books to return, a parcel to mail and a dentist appointment at tw
 [Help me make a realistic plan for today](../personal-task-list.system.spec.md#help-me-make-a-realistic-plan-for-today).
 ```
 
-[View complete source](../../../examples/todo/specs/jobs/plan-my-day.job.spec.md) · [View generated report](../../../examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md)
+[View complete source](../../../examples/todo/specs/jobs/plan-my-day.job.spec.md) · [View generated report](../../../examples/todo/specification/systems/personal-task-list/jobs/decide-what-i-can-get-done-today.job.spec-report.md)
 
 ## Choose a useful perspective
 
@@ -112,7 +112,7 @@ Reduce the time it takes to decide what to keep and what to leave for later when
 
 ### Connect a need to product behavior
 
-State the required product behavior and link its **Supports** section to the outcome it serves. Run `dotspec build` and `dotspec check` from your project root. Follow **Supported by** in the job report to the requirement. [Worked outcome and its supporting specifications](../../../examples/todo/specification/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits)
+State the required product behavior and link its **Supports** section to the outcome it serves. Run `dotspec build` and `dotspec check` from your project root. Follow **Supported by** in the job report to the requirement. [Worked outcome and its supporting specifications](../../../examples/todo/specification/systems/personal-task-list/jobs/decide-what-i-can-get-done-today.job.spec-report.md#less-time-deciding-what-still-fits)
 
 ## Format reference
 

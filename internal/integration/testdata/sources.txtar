@@ -43,6 +43,10 @@ stdout '^Listed 4 source files in \. \(scan complete\)\.$'
 
 # Missing references are findings; an unavailable scope is an incomplete scan.
 rm native.tla
+status 1 dotspec sources
+stdout 'error \[reference.unresolved\]'
+stdout 'Guide: dotspec docs reference.unresolved'
+! stderr .
 status 1 dotspec sources --json
 stdout 'reference.unresolved'
 stdout '"complete": true'

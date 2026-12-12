@@ -15,7 +15,7 @@ import (
 )
 
 func newCheckCommand() *cobra.Command {
-	cmd := &cobra.Command{Use: "check [<path>]", Short: "Check specifications and reference documents in a project subtree",
+	cmd := &cobra.Command{Use: "check [<path>]", Short: "Check a project, directory or specification file",
 		Long:    "Check authored specifications and the reference documents they cite, using the same discovery rules as list. With no <path>, check covers the enclosing project; a directory narrows it to that subtree, and a specification file checks that file and the context it requests. A whole-project check in a project declared with dotspec.yaml also checks that the generated specification is current, unless build.enabled is false. With --all, check covers every project discovered in the workspace separately and exits with the highest project exit code.\n\nA passing check means no checked file has an error finding from dotspec's automated checks. " + findingsExit + "\n\nLearn more: dotspec docs docs/reference/inspection.md#check-specifications",
 		Example: "dotspec check\ndotspec check internal --json", Args: operands(0, 1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -31,7 +31,6 @@ func newCheckCommand() *cobra.Command {
 				return err
 			}
 			return emitCheckReport(cmd.OutOrStdout(), report, asJSON)
-
 		},
 	}
 	cmd.Flags().Bool("all", false, "check every discovered project separately")
@@ -41,12 +40,9 @@ func newCheckCommand() *cobra.Command {
 
 func emitCheckReport(out io.Writer, report check.Report, asJSON bool) error {
 	if err := writeCheckReport(out, report, asJSON); err != nil {
-		return &exitError{code: 2, err: err}
+		return err
 	}
-	if code := report.ExitCode(); code != 0 {
-		return &exitError{code: code}
-	}
-	return nil
+	return reportStatus(report.ExitCode())
 }
 
 func writeCheckReport(out io.Writer, report check.Report, asJSON bool) error {
@@ -54,34 +50,13 @@ func writeCheckReport(out io.Writer, report check.Report, asJSON bool) error {
 		return writeJSON(out, report)
 	}
 	var text strings.Builder
-	for _, d := range report.Diagnostics {
-		fmt.Fprintf(&text, "%s\n  %s [%s]", diagnosticPath(d.Location), d.Severity, d.Rule)
-		if d.Location.Element != "" {
-			fmt.Fprintf(&text, " %s", d.Location.Element)
-		}
-		fmt.Fprintf(&text, "\n%s\n", indent(d.Message))
-		if guide.HasRule(d.Rule) {
-			fmt.Fprintf(&text, "  Guide: dotspec docs %s\n", d.Rule)
-		}
-		for _, related := range d.Related {
-			fmt.Fprintf(&text, "  Related: %s", diagnosticPath(related))
-			if related.Element != "" {
-				fmt.Fprintf(&text, " (%s)", related.Element)
-			}
-			text.WriteByte('\n')
-		}
-		text.WriteByte('\n')
-	}
+	writeDiagnostics(&text, report.Diagnostics)
 	if report.Complete && report.Summary.FilesDiscovered == 0 && report.Summary.Errors == 0 {
 		text.WriteString("No supported source files found.\n")
 	}
-	completeness := "scan complete"
-	if !report.Complete {
-		completeness = "scan incomplete"
-	}
 	context := report.ExistingContextFiles()
 	fmt.Fprintf(&text, "Checked %s in %s (%s): %s, %s; %s.\n",
-		count(report.Summary.FilesChecked, "file", "files"), scopeName(report.Scope), completeness,
+		count(report.Summary.FilesChecked, "file", "files"), scopeName(report.Scope), scanStatus(report.Complete),
 		count(report.Summary.Errors, "error", "errors"), count(report.Summary.Advice, "advisory", "advisories"),
 		count(len(context), "context file", "context files"))
 	if state := generatedSpecState(report); state != "" {
@@ -95,6 +70,34 @@ func writeCheckReport(out io.Writer, report check.Report, asJSON bool) error {
 	}
 	_, err := io.WriteString(out, text.String())
 	return err
+}
+
+func scanStatus(complete bool) string {
+	if complete {
+		return "scan complete"
+	}
+	return "scan incomplete"
+}
+
+func writeDiagnostics(text *strings.Builder, findings []diagnostic.Diagnostic) {
+	for _, d := range findings {
+		fmt.Fprintf(text, "%s\n  %s [%s]", diagnosticPath(d.Location), d.Severity, d.Rule)
+		if d.Location.Element != "" {
+			fmt.Fprintf(text, " %s", d.Location.Element)
+		}
+		fmt.Fprintf(text, "\n%s\n", indent(d.Message))
+		if guide.HasRule(d.Rule) {
+			fmt.Fprintf(text, "  Guide: dotspec docs %s\n", d.Rule)
+		}
+		for _, related := range d.Related {
+			fmt.Fprintf(text, "  Related: %s", diagnosticPath(related))
+			if related.Element != "" {
+				fmt.Fprintf(text, " (%s)", related.Element)
+			}
+			text.WriteByte('\n')
+		}
+		text.WriteByte('\n')
+	}
 }
 
 // scopeName names a report's scope for text output: the project when the

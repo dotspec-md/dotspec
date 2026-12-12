@@ -7,12 +7,12 @@ title: "dotspec snapshot export"
 Export a source-backed specification snapshot as JSON
 
 ```sh
-dotspec snapshot export [<path>] [flags]
+dotspec snapshot export [<dir>] [flags]
 ```
 
-Export selected specifications, reusable quality models, enclosing systems, and direct reference context as JSON. Retain readable Markdown and source locations, including diagnostics for invalid documents. With no `<path>`, export covers the enclosing project; a directory selects that subtree. Filesystem discovery and authoring findings follow check; external references are not fetched. Exits 1 when error findings are reported.
+Export selected specifications, reusable quality models, enclosing systems, and direct reference context as JSON. Retain readable Markdown and source locations, including diagnostics for invalid documents. Omit `<dir>` for the enclosing project or pass a directory to select a subtree. Discovery and authoring findings follow check. External references are never fetched. Exits 1 when error findings are reported.
 
-Learn more: dotspec docs specs/use-cases/export-specification-model.use-case.spec.md
+Learn more: dotspec docs guides/export-snapshots
 
 ```sh
 dotspec snapshot export

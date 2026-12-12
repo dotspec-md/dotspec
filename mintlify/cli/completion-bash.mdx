@@ -4,19 +4,40 @@ title: "dotspec completion bash"
 
 {/* Generated from Cobra command tree by mise run generate. */}
 
-Generate the bash completion script
-
-```sh
-dotspec completion bash [flags]
-```
+Generate the autocompletion script for bash
 
 ```sh
 dotspec completion bash
 ```
 
+This script depends on the 'bash-completion' package.
+If it is not installed already, you can install it via your OS's package manager.
+
+To load completions in your current shell session:
+
+```bash
+source <(dotspec completion bash)
+```
+
+To load completions for every new session, execute once:
+
+#### Linux:
+
+```bash
+dotspec completion bash > /etc/bash_completion.d/dotspec
+```
+
+#### macOS:
+
+```bash
+dotspec completion bash > $(brew --prefix)/etc/bash_completion.d/dotspec
+```
+
+You will need to start a new shell for this setup to take effect.
+
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for bash |
-| `--no-descriptions` | `false` | omit completion descriptions |
+| `--no-descriptions` | `false` | disable completion descriptions |
 
 See [global flags](/cli/overview) for options available to every command.

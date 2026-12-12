@@ -14,7 +14,7 @@ import (
 func newBuildCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use: "build", Short: "Build the generated specification",
-		Long:    "Generate the enclosing project's report under specification/ and print its entry point. By default, update the specification link in the project's agent instructions. Set build.agent_instruction_files to [] in dotspec.yaml to opt out. Source errors prevent all writes. " + findingsExit + "\n\nLearn more: dotspec docs docs/reference/inspection.md#check-the-generated-requirements-specification",
+		Long:    "Generate the enclosing project's report under specification/ and print its entry point. Source errors prevent all writes. " + findingsExit + "\n\nLearn more: dotspec docs docs/reference/inspection.md#check-the-generated-requirements-specification",
 		Example: "dotspec build", Args: operands(0, 0),
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			result, err := project.Publish(".")
@@ -27,15 +27,12 @@ func newBuildCommand() *cobra.Command {
 				// does not repeat the generated specification's state.
 				report.GeneratedSpec = ""
 				if _, err := fmt.Fprintf(cmd.OutOrStdout(), "Specification not written: %s.\n\n", count(report.Summary.Errors, "source error", "source errors")); err != nil {
-					return &exitError{code: 2, err: err}
+					return err
 				}
 				return emitCheckReport(cmd.OutOrStdout(), report, false)
 			}
 			changes := result.Changes
 			var out strings.Builder
-			for _, note := range changes.Advice {
-				fmt.Fprintln(&out, note.Error())
-			}
 			for _, path := range changes.Written {
 				fmt.Fprintf(&out, "Wrote %s\n", path)
 			}

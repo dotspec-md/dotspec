@@ -10,6 +10,7 @@ import (
 // schemaVersion versions every command result except the snapshot, which
 // carries its own model and representation versions.
 const schemaVersion = 1
+const jsonIndent = "  "
 
 // addJSON gives a command that returns a result a local --json switch.
 func addJSON(cmd *cobra.Command) {
@@ -23,6 +24,6 @@ func jsonOutput(cmd *cobra.Command) bool {
 
 func writeJSON(out io.Writer, value any) error {
 	encoder := json.NewEncoder(out)
-	encoder.SetIndent("", "  ")
+	encoder.SetIndent("", jsonIndent)
 	return encoder.Encode(value)
 }

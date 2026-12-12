@@ -3,14 +3,15 @@ package model
 import (
 	"bytes"
 	"encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
+	"errors"
 	"fmt"
-	"io"
 	"slices"
 	"sort"
 	"strconv"
 	"strings"
 	"sync"
-	"unicode/utf8"
 
 	modelschema "github.com/dotspec-md/dotspec/model"
 	"github.com/santhosh-tekuri/jsonschema/v6"
@@ -118,14 +119,6 @@ func ValidateJSON(data []byte) ([]Finding, error) {
 		return a.Message < b.Message
 	})
 	return v.findings, nil
-}
-
-func Validate(snapshot *Snapshot) ([]Finding, error) {
-	data, err := json.Marshal(snapshot)
-	if err != nil {
-		return nil, err
-	}
-	return ValidateJSON(data)
 }
 
 type locatedRecord struct {
@@ -261,125 +254,21 @@ func (v *graphValidator) containingRecord(path string) (locatedRecord, bool) {
 	return result, found
 }
 
-// decodeSnapshotJSON rejects transports that encoding/json would otherwise
-// normalize by replacing invalid UTF-8 or silently overwriting duplicate keys.
+// The strict decoder rejects duplicate names and invalid Unicode. Keep the
+// original number text so schema validation never sees rounded byte offsets.
 func decodeSnapshotJSON(data []byte) (any, error) {
-	if !utf8.Valid(data) {
-		return nil, fmt.Errorf("snapshot JSON is not valid UTF-8")
-	}
-	if err := checkJSONSurrogates(data); err != nil {
-		return nil, err
-	}
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.UseNumber()
-	var read func(string, int) (any, error)
-	read = func(path string, depth int) (any, error) {
-		if depth > 1000 {
-			return nil, fmt.Errorf("snapshot JSON nesting exceeds the supported model depth at %s", path)
+	read := jsonv2.UnmarshalFromFunc(func(dec *jsontext.Decoder, dest *any) error {
+		if dec.StackDepth() > 1000 {
+			return errors.New("snapshot JSON nesting exceeds the supported model depth")
 		}
-		token, err := decoder.Token()
-		if err != nil {
-			return nil, fmt.Errorf("invalid snapshot JSON at %s: %w", path, err)
+		if dec.PeekKind() != jsontext.KindNumber {
+			return errors.ErrUnsupported // Use the default decoder for all other values.
 		}
-		delimiter, isContainer := token.(json.Delim)
-		if !isContainer {
-			return token, nil
-		}
-		switch delimiter {
-		case '{':
-			object := map[string]any{}
-			for decoder.More() {
-				keyToken, err := decoder.Token()
-				if err != nil {
-					return nil, err
-				}
-				key, ok := keyToken.(string)
-				if !ok {
-					return nil, fmt.Errorf("expected object key at %s", path)
-				}
-				if _, exists := object[key]; exists {
-					return nil, fmt.Errorf("duplicate JSON key at %s/%s", path, escapePointer(key))
-				}
-				value, err := read(path+"/"+escapePointer(key), depth+1)
-				if err != nil {
-					return nil, err
-				}
-				object[key] = value
-			}
-			close, err := decoder.Token()
-			if err != nil || close != json.Delim('}') {
-				return nil, fmt.Errorf("invalid JSON object ending at %s", path)
-			}
-			return object, nil
-		case '[':
-			array := []any{}
-			for decoder.More() {
-				value, err := read(path+"/"+strconv.Itoa(len(array)), depth+1)
-				if err != nil {
-					return nil, err
-				}
-				array = append(array, value)
-			}
-			close, err := decoder.Token()
-			if err != nil || close != json.Delim(']') {
-				return nil, fmt.Errorf("invalid JSON array ending at %s", path)
-			}
-			return array, nil
-		default:
-			return nil, fmt.Errorf("unexpected JSON delimiter at %s", path)
-		}
-	}
-	value, err := read("", 0)
-	if err != nil {
-		return nil, err
-	}
-	if _, err := decoder.Token(); err != io.EOF {
-		return nil, fmt.Errorf("snapshot JSON must contain exactly one complete value")
-	}
-	return value, nil
-}
-
-// JSON's Unicode escape syntax must not rely on the decoder's replacement of
-// unpaired UTF-16 surrogates; that would silently change an authored value.
-func checkJSONSurrogates(data []byte) error {
-	quoted := false
-	for i := 0; i < len(data); i++ {
-		if data[i] == '"' {
-			quoted = !quoted
-			continue
-		}
-		if !quoted || data[i] != '\\' {
-			continue
-		}
-		if i+1 >= len(data) {
-			break
-		}
-		if data[i+1] != 'u' {
-			i++
-			continue
-		}
-		if i+6 > len(data) {
-			break
-		}
-		code, err := strconv.ParseUint(string(data[i+2:i+6]), 16, 16)
-		if err != nil {
-			return fmt.Errorf("invalid JSON Unicode escape at byte %d", i)
-		}
-		if code >= 0xdc00 && code <= 0xdfff {
-			return fmt.Errorf("unpaired JSON Unicode surrogate at byte %d", i)
-		}
-		if code >= 0xd800 && code <= 0xdbff {
-			if i+12 > len(data) || data[i+6] != '\\' || data[i+7] != 'u' {
-				return fmt.Errorf("unpaired JSON Unicode surrogate at byte %d", i)
-			}
-			low, err := strconv.ParseUint(string(data[i+8:i+12]), 16, 16)
-			if err != nil || low < 0xdc00 || low > 0xdfff {
-				return fmt.Errorf("unpaired JSON Unicode surrogate at byte %d", i)
-			}
-			i += 11
-		} else {
-			i += 5
-		}
-	}
-	return nil
+		raw, err := dec.ReadValue()
+		*dest = json.Number(raw)
+		return err
+	})
+	var value any
+	err := jsonv2.Unmarshal(data, &value, jsonv2.WithUnmarshalers(read))
+	return value, err
 }

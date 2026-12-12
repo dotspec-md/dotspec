@@ -59,7 +59,7 @@ func TestInitializationAndAssociation(t *testing.T) {
 		t.Fatal(err)
 	}
 	git(t, dir, "init", "-q")
-	path, err := InitTemplate(dir, "check-specifications", "brief")
+	path, err := Init(dir, "check-specifications")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -74,7 +74,7 @@ func TestInitializationAndAssociation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := InitTemplate(dir, "check-specifications", "brief"); err == nil || !strings.Contains(err.Error(), "refusing to overwrite") {
+	if _, err := Init(dir, "check-specifications"); err == nil || !strings.Contains(err.Error(), "refusing to overwrite") {
 		t.Fatalf("overwrite: %v", err)
 	}
 	if content, err := os.ReadFile(path); err != nil || string(content) != string(before) {
@@ -100,7 +100,7 @@ func TestInitializationAndAssociation(t *testing.T) {
 func TestValidationBeforeCreatingFiles(t *testing.T) {
 	dir := t.TempDir()
 	slug := "work.use-case.spec.md"
-	if _, err := InitTemplate(dir, slug, "brief"); err == nil {
+	if _, err := Init(dir, slug); err == nil {
 		t.Errorf("init accepted %q", slug)
 	}
 	if entries, err := os.ReadDir(dir); err != nil || len(entries) != 0 {

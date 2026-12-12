@@ -53,11 +53,5 @@ func TestMappedCorpusGraphIntegrity(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	findings, err := Validate(snapshot)
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, finding := range findings {
-		t.Errorf("%s %s: %s", finding.Code, finding.Path, finding.Message)
-	}
+	requireValid(t, snapshot)
 }

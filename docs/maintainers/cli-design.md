@@ -4,7 +4,16 @@ A contributor running a check in a terminal and a build saving its JSON report b
 
 ## Commands and input
 
-For a new or changed command, start with the result its caller needs and the specification that governs the operation. Decide which arguments identify its subject and what the caller can learn from an empty result or a failure. Declare the arguments, flags, short description and a worked invocation in the Cobra definition under `internal/cli`. Supply the files that invocation needs in the [command example test](../../internal/cli/contracts_test.go). In usage lines, write `<name>` for a required operand, `[name]` or `[<name>]` for an optional one and `...` for repetition, all in lowercase. Write flag help as a lowercase phrase with no closing period. Add a flag that takes a value with `stringFlag`, which names the value in help, as in `--part-of <path>` or `--template brief|expanded`, instead of pflag's generic `string`; read it with `flagValue`. The same test file checks all three conventions. Validate a command group's arguments with `subcommands` and a leaf's with `operands` in `internal/cli/usage.go`: a misspelled subcommand then suggests the nearest one and exits `2`, even when `--help` follows it, and a missing operand or required flag is named by its placeholder, as in `new requirement: missing <slug>` or `new component: missing --part-of <path>`. Write examples without indentation; the tree indents them for plain help.
+Start with the result the caller needs and the specification that governs the operation.
+Consider what the caller learns from an empty result or a failure. Declare the
+arguments, flags, short description and a worked invocation in Cobra under
+`internal/cli`. Supply the files that invocation needs in the
+[command example test](../../internal/cli/contracts_test.go).
+
+- Write `<name>` for a required operand, `[<name>]` for an optional one and `...` for repetition. Use lowercase.
+- Write flag help as a lowercase phrase with no closing period. In a string flag's help, enclose the placeholder in backticks. Both Cobra and the reference generator use pflag's `UnquoteUsage` to display it.
+- Validate a group's arguments with `subcommands` and a leaf's with `operands` in [usage.go](../../internal/cli/usage.go). A misspelled subcommand should suggest the nearest match and exit `2`, including when followed by `--help`. A missing operand should name the placeholder from the usage line.
+- Write examples without indentation. The command tree indents them for help.
 
 Write a Long description in one shape: what the command does in domain terms; for `check`, `sources` and snapshot validation, one sentence on what the result establishes; and a closing `Learn more: dotspec docs <address>` line whose address opens a handbook topic or page. State the exit-code policy only in root help. On a leaf that can exit `1`, say so in one sentence.
 
@@ -15,18 +24,18 @@ from the [kind registry](../../internal/speckinds/speckinds.go). Each entry supp
 the inspection type and its layout, frontmatter fields, description, plural,
 draft writer and listing policy. The handbook generator reads this registry
 and the starting pages in [topics.json](../cli-handbook/topics.json).
-[Command setup](../../internal/cli/kinds.go) supplies operands, examples, flags
-and tree presentation for kinds that need them. Short descriptions such as
-"Create a requirement specification" come from those definitions. The help for
-`new` and `list` and the error for a missing kind list every kind with its
-description and `dotspec docs <kind>` route. A kind-specific flag, such as `--part-of`, `--template`, `--attribute` or
-`--from`, lives on that kind's subcommand, never on a generic verb. Named subjects
-(`system`, `component`) take a `<name>` that becomes the heading, collection kinds
-take a `<slug>`, and quality attributes take catalog `<id>...`; Part of is always
-an explicit, required `--part-of`. Every list returns one envelope: `schema_version`
-first, then `entries` with `kind`, `slug`, `name`, absolute `path` and nullable
-`system`. `check`, `sources` and `snapshot export` act on files rather than kinds,
-so they take a path.
+[Command setup](../../internal/cli/kinds.go) groups the kinds for both verbs.
+The group help lists each kind once and explains how to open its handbook topic.
+A missing kind points to that help.
+
+System and component drafts require a `<name>` for the heading and a
+`--part-of <path>` for the parent. Quality attributes take one or more IDs.
+Only that command offers `--from` to adopt model definitions and `--dry-run` to
+preview changes. Other drafts take a `<slug>`.
+
+Every `list <kind> --json` result starts with `schema_version`, followed by `entries`
+with `kind`, `slug`, `name`, absolute `path` and nullable `system`.
+
 Root help groups the commands as Author (`init`, `new`), Inspect (`check`, `list`,
 `sources`), Publish (`build`, `snapshot`), Install (`upgrade`) and Help (`docs`, `help`, `completion`).
 A command ships only when a use case, requirement or concept in `specs/` governs it.
@@ -39,15 +48,15 @@ Each leaf operation validates its arguments before filesystem access. The global
 `-C, --chdir <dir>` is the only location flag: it runs dotspec as if started in
 `<dir>`, and every relative path, positional or flag, resolves against the
 effective working directory. Reads default to the enclosing project; `check`,
-`sources` and `snapshot export` narrow it with one optional `[<path>]` operand,
-never a flag. `--all` means only "every discovered project" and exists only on
+`sources` and `snapshot export` accept one directory to narrow it.
+`check` also accepts a specification file and `sources` accepts a file for reverse lookup. `--all` means only "every discovered project" and exists only on
 `check`. Choose [working or enclosing scope](../../internal/project/scope.go)
 explicitly. The command handles the global directory change. Project operations
 choose the scan and determine whether to compare the generated specification.
 Flags may precede or follow positional arguments. `--` ends flag parsing.
 Commands must work without interactive prompts.
 
-`--json` is the only output switch. Give each command that returns a result a local `--json` flag with `addJSON`; never make it persistent, and leave it off `docs`, `help`, `completion` and `man`, which have no result to encode, and off `build`, which writes files. The [contract test](../../internal/cli/contracts_test.go) enforces both. For a command that already returns an artifact, such as `snapshot export`, write that artifact directly so a caller can redirect it to a file.
+`--json` is the only output switch. Give each command that returns a result a local `--json` flag with `addJSON`; never make it persistent, and leave it off `docs`, `help` and `completion`, which have no result to encode, and off `build`, which writes files. The [contract test](../../internal/cli/contracts_test.go) enforces both. For a command that already returns an artifact, such as `snapshot export`, write that artifact directly so a caller can redirect it to a file.
 
 ## Output and errors
 
@@ -77,9 +86,9 @@ Commands must work without interactive prompts.
   `sources` names each project once, above the files it contains, and prints a
   named source or procedure with its declared purpose rather than as a bare
   reference.
-- Fang styles terminal help; Lip Gloss styles errors without probing stdout.
-  Pipes and `NO_COLOR` use plain Cobra help.
-  Neither styling nor terminal detection may change specification data or status.
+- Use Cobra's plain help and shell completions. Attach the output writer before
+  initializing completion commands because Cobra captures it during setup.
+  Keep severity and diagnostic IDs readable in plain text.
 - A write command reports what it created. `init` and `new` must not overwrite an
   existing manifest, specification or adopted quality attribute, or follow symlinked
   metadata directories.

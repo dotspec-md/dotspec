@@ -128,6 +128,10 @@ func Read(query string) (string, error) {
 	}
 	if name := handbook.names[strings.ToLower(query)]; name != "" {
 		t := handbook.topics[name]
+		// A topic with one guide can take the reader straight to the task.
+		if len(t.Pages) == 1 && t.Pages[0].Form() == "How-to" {
+			return Read(t.Pages[0].ID())
+		}
 		var out strings.Builder
 		fmt.Fprintf(&out, "# %s\n\n%s\n\n", t.Title, t.Description)
 		for _, d := range t.Pages {

@@ -39,14 +39,14 @@ func TestGeneratedSpecificationWorkspaceAndScopes(t *testing.T) {
 		t.Fatal(code, errOut)
 	}
 	readReport(1, "checked", "-C", "apps/demo", "check")
-	if code, out, errOut := invoke("-C", "apps/demo/internal", "build"); code != 0 || !strings.Contains(out, "specification/demo.system.spec-report.md") || errOut != "" {
+	if code, out, errOut := invoke("-C", "apps/demo/internal", "build"); code != 0 || !strings.Contains(out, "specification/systems/demo/demo.system.spec-report.md") || errOut != "" {
 		t.Fatal(code, out, errOut)
 	}
 	if code, out, errOut := invoke("-C", "apps/demo", "build"); code != 0 || !strings.Contains(out, "0 written, 0 removed") || errOut != "" {
 		t.Fatal(code, out, errOut)
 	}
 	readReport(0, "checked", "-C", "apps/demo", "check")
-	if err := os.Remove(filepath.Join(demo, "specification/demo.system.spec-report.md")); err != nil {
+	if err := os.Remove(filepath.Join(demo, "specification/systems/demo/demo.system.spec-report.md")); err != nil {
 		t.Fatal(err)
 	}
 	code, out, errOut := invoke("check", "--all", "--json")
@@ -66,31 +66,79 @@ func TestGeneratedSpecificationWorkspaceAndScopes(t *testing.T) {
 	if code != 1 || errOut != "" || !strings.HasPrefix(out, "Specification not written: 1 source error.\n\n") || strings.Contains(out, "Generated specification:") {
 		t.Fatalf("blocked build: %d %q %q", code, out, errOut)
 	}
-	if _, err := os.Stat(filepath.Join(demo, "specification/demo.system.spec-report.md")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(demo, "specification/systems/demo/demo.system.spec-report.md")); !os.IsNotExist(err) {
 		t.Fatal("blocked build wrote system report", err)
 	}
 }
 
 func TestGeneratedSpecificationMultipleRoots(t *testing.T) {
 	root := projectFixture(t)
+	const first = "specification/systems/tool/tool.system.spec-report.md"
+	const index = "specification/tool.project.spec-index.md"
+	if code, out, errs := invoke("build"); code != 0 || !strings.Contains(out, "Built "+first) {
+		t.Fatal(out, errs)
+	}
+	if _, err := os.Stat(index); !os.IsNotExist(err) {
+		t.Fatal("single system should be its own entry point", err)
+	}
 	writeFixture(t, filepath.Join(root, "other/specs/other.system.spec.md"), "---\ntype: system-spec\n---\n# Other\n\n## Purpose\nOther work.\n\n## Scope\nOther only.\n")
-	if code, out, errs := invoke("build"); code != 0 || !strings.Contains(out, "Built specification/README.md") {
+	if code, out, errs := invoke("build"); code != 0 || !strings.Contains(out, "Built "+index) {
 		t.Fatal(out, errs)
 	}
 	if code, out, errs := invoke("check"); code != 0 {
 		t.Fatal(out, errs)
 	}
+	entry, err := os.ReadFile(index)
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, name := range []string{"tool", "other"} {
+		link := "systems/" + name + "/" + name + ".system.spec-report.md"
+		if strings.Count(string(entry), "(<"+link+">)") != 1 {
+			t.Fatalf("expected one link to %s in %s", link, entry)
+		}
+		report, err := os.ReadFile("specification/" + link)
+		if err != nil || !strings.Contains(string(report), "(<../../tool.project.spec-index.md#systems>)") {
+			t.Fatal(err, string(report))
+		}
 		if view := productOf(t, root, name); len(view.Members) != 1 || !strings.HasSuffix(view.Members[0].Source, name+".system.spec.md") {
 			t.Fatal(view)
 		}
 	}
+	if err := os.Remove("other/specs/other.system.spec.md"); err != nil {
+		t.Fatal(err)
+	}
+	if code, out, errs := invoke("build"); code != 0 || !strings.Contains(out, "Built "+first) {
+		t.Fatal(out, errs)
+	}
+	if _, err := os.Stat(index); !os.IsNotExist(err) {
+		t.Fatal("obsolete project index", err)
+	}
+}
 
+func TestSystemReportNamesStayDistinct(t *testing.T) {
+	projectFixture(t)
+	// The project name must not claim the Systems heading's anchor.
+	writeFixture(t, "dotspec.yaml", "name: systems\n")
+	writeFixture(t, "other/specs/tool.system.spec.md", "---\ntype: system-spec\n---\n# Tool\n\n## Purpose\nOther work.\n\n## Scope\nOther only.\n")
+	for _, args := range [][]string{{"build"}, {"check"}} {
+		if code, out, errs := invoke(args...); code != 0 {
+			t.Fatal(args, out, errs)
+		}
+	}
+	files, err := filepath.Glob("specification/systems/*/tool.system.spec-report.md")
+	if err != nil || len(files) != 2 {
+		t.Fatal(files, err)
+	}
+	report, err := os.ReadFile("specification/systems/tool/tool.system.spec-report.md")
+	if err != nil || !strings.Contains(string(report), "Tool work.") {
+		t.Fatal(err, string(report))
+	}
 }
 
 func TestGeneratedSpecScopedSystemsAndComponents(t *testing.T) {
 	root := projectFixture(t)
-	writeFixture(t, filepath.Join(root, "README.md"), "# Tool\n\n[Read the spec](specification/tool.system.spec-report.md).\n")
+	writeFixture(t, filepath.Join(root, "README.md"), "# Tool\n\n[Read the spec](specification/systems/tool/tool.system.spec-report.md).\n")
 	writeFixture(t, filepath.Join(root, "specs/tool.system.spec.md"), "---\ntype: system-spec\n---\n# Tool\n\n## Purpose\nProcess work.\n\n## Scope\nQueued work.\n\n## Evidence\n[Introduction](../README.md).\n")
 	writeFixture(t, filepath.Join(root, "worker/specs/worker.system.spec.md"), "---\ntype: system-spec\n---\n# Worker\n\n## Description\nA **local** job executor.\n\n## Overview\nEach worker claims one job at a time.\n\n### Recovery\nAn interrupted job returns to the queue.\n\n## Purpose\nClaim jobs.\n\n## Scope\nExecutors.\n\n## Part of\n[Tool](../../specs/tool.system.spec.md).\n")
 	const grandchild = "worker/queues/specs"
@@ -221,7 +269,7 @@ The [Demo system](../../../../apps/demo/specs/demo.system.spec.md) supplies exam
 	if code, out, errOut := invoke("check"); code != 0 {
 		t.Fatal(code, out, errOut)
 	}
-	section := "specification/systems/worker/systems/queue/"
+	section := "specification/systems/tool/systems/worker/systems/queue/"
 	reader := func(path string, contains ...string) {
 		t.Helper()
 		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(path)))
@@ -234,14 +282,13 @@ The [Demo system](../../../../apps/demo/specs/demo.system.spec.md) supplies exam
 			}
 		}
 	}
-	reader("AGENTS.md", "[system specification](<specification/tool.system.spec-report.md>)")
-	reader("specification/tool.system.spec-report.md", "### Subsystems", `[["Worker"]]`, "[Open questions](<open-questions.md>)", "- [Worker](<systems/worker/worker.system.spec-report.md>) — A local job executor.")
-	reader("specification/systems/worker/worker.system.spec-report.md", "[Purpose](<#purpose>) · [Overview](<#overview>)", "## Purpose\n\nClaim jobs.\n\n## Overview\n\nEach worker claims one job at a time.\n\n### Recovery", "[Tool](<../../tool.system.spec-report.md>)", "- [Queue](<systems/queue/queue.system.spec-report.md>)")
+	reader("specification/systems/tool/tool.system.spec-report.md", "### Subsystems", `[["Worker"]]`, "[Open questions](<open-questions.md>)", "- [Worker](<systems/worker/worker.system.spec-report.md>) — A local job executor.")
+	reader("specification/systems/tool/systems/worker/worker.system.spec-report.md", "[Purpose](<#purpose>) · [Overview](<#overview>)", "## Purpose\n\nClaim jobs.\n\n## Overview\n\nEach worker claims one job at a time.\n\n### Recovery", "[Tool](<../../tool.system.spec-report.md>)", "- [Queue](<systems/queue/queue.system.spec-report.md>)")
 	reader(section+"queue.system.spec-report.md", "### Interfaces", "- [Clock]", "### System structure", "### System context", "### Interactions", "owner ---|interacts with|", "schedules retries.", "[Worker](<../../worker.system.spec-report.md>)", "[Requirements](<#requirements>)", "### Components\n\n- [Intake](<components/intake/intake.component.spec-report.md>)")
 	reader(section+"queue.system.spec-report.md", "- [Retain jobs](<requirements/retain-jobs.requirement.spec-report.md>) — Each submitted job must remain in the queue until accepted.")
 	reader(section+"queue.system.spec-report.md", "- [Availability](<quality/availability/availability.quality-attribute.spec-report.md>) — Accept work while either A &#124; B is available.")
 	reader(section+"quality/availability/availability.quality-attribute.spec-report.md", "# Availability", "### Limit", "Maintenance windows are excluded.", "[Retain jobs](<../../requirements/retain-jobs.requirement.spec-report.md>)")
-	reader("specification/open-questions.md",
+	reader("specification/systems/tool/open-questions.md",
 		"[Which outages count?](<systems/worker/systems/queue/quality/availability/availability.quality-attribute.spec-report.md#open-questions>) — Availability",
 		"[How is uptime measured?](<systems/worker/systems/queue/quality/availability/availability.quality-attribute.spec-report.md#open-questions>) — Availability")
 	intake := section + "components/intake/"
@@ -252,7 +299,7 @@ The [Demo system](../../../../apps/demo/specs/demo.system.spec.md) supplies exam
 	reader(section+journal+"features/audit.feature.spec-report.md", "[Features](<../journal.component.spec-report.md#features>)")
 	reader(intake+"intake.component.spec-report.md", "## Purpose\n\nAccept work for the queue.\n\n## Overview\n\nEach submission is journaled before Intake acknowledges it.\n\n## Responsibilities")
 	reader(intake+"intake.component.spec-report.md", "[Audit](<components/journal/features/audit.feature.spec-report.md>)")
-	for _, path := range []string{section + "queue.system.spec-report.md", "specification/systems/worker/worker.system.spec-report.md"} {
+	for _, path := range []string{section + "queue.system.spec-report.md", "specification/systems/tool/systems/worker/worker.system.spec-report.md"} {
 		data, err := os.ReadFile(filepath.Join(root, path))
 		if err != nil {
 			t.Fatal(err)
@@ -280,7 +327,7 @@ The [Demo system](../../../../apps/demo/specs/demo.system.spec.md) supplies exam
 		{section + "queue.system.spec-report.md", []string{"components/intake/components/journal/requirements/check-submission.requirement.spec-report.md", "components/intake/requirements/check-submission.requirement.spec-report.md", "requirements/retain-jobs.requirement.spec-report.md"}},
 		{intake + "requirements.md", []string{"components/journal/requirements/check-submission.requirement.spec-report.md", "requirements/check-submission.requirement.spec-report.md", "../../requirements/retain-jobs.requirement.spec-report.md"}},
 		{intake + "components/journal/requirements.md", []string{"requirements/check-submission.requirement.spec-report.md", "../../../../requirements/retain-jobs.requirement.spec-report.md"}},
-		{"specification/systems/worker/worker.system.spec-report.md", nil},
+		{"specification/systems/tool/systems/worker/worker.system.spec-report.md", nil},
 	} {
 		data, err := os.ReadFile(filepath.Join(root, scope.file))
 		if err != nil {
@@ -319,8 +366,8 @@ func TestGeneratedOpenQuestionsLifecycle(t *testing.T) {
 	writeFixture(t, "dotspec.yaml", "name: notes\n")
 	const system = "---\ntype: system-spec\n---\n# Notes\n\n## Purpose\nKeep notes.\n\n## Scope\nOne notebook.\n"
 	const source = "specs/notes.system.spec.md"
-	const index = "specification/open-questions.md"
-	const overview = "specification/notes.system.spec-report.md"
+	const index = "specification/systems/notes/open-questions.md"
+	const overview = "specification/systems/notes/notes.system.spec-report.md"
 	build := func() {
 		t.Helper()
 		for _, args := range [][]string{{"build"}, {"check"}} {
@@ -367,7 +414,7 @@ func TestOverviewListsEverySpecificationWithOrWithoutPreview(t *testing.T) {
 		if code, out, errOut := invoke("build"); code != 0 {
 			t.Fatal(code, out, errOut)
 		}
-		data, err := os.ReadFile("specification/notes.system.spec-report.md")
+		data, err := os.ReadFile("specification/systems/notes/notes.system.spec-report.md")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -394,10 +441,10 @@ func TestSystemFeatureIndexTracksOverviewCoverage(t *testing.T) {
 		if code, out, msg := invoke("build"); code != 0 {
 			t.Fatal(code, out, msg)
 		}
-		if _, err := os.Stat("specification/features.md"); !os.IsNotExist(err) {
+		if _, err := os.Stat("specification/systems/notes/features.md"); !os.IsNotExist(err) {
 			t.Fatalf("unexpected separate feature index: %v", err)
 		}
-		report, err := os.ReadFile("specification/notes.system.spec-report.md")
+		report, err := os.ReadFile("specification/systems/notes/notes.system.spec-report.md")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -409,7 +456,7 @@ func TestSystemFeatureIndexTracksOverviewCoverage(t *testing.T) {
 			t.Fatalf("missing %s in %s", line, report)
 		}
 		dest := "../notes.system.spec-report.md#features"
-		member, err := os.ReadFile("specification/features/draft.feature.spec-report.md")
+		member, err := os.ReadFile("specification/systems/notes/features/draft.feature.spec-report.md")
 		if err != nil || !strings.Contains(string(member), "[Features](<"+dest+">)") {
 			t.Fatalf("expected feature breadcrumb to %s: %s, %v", dest, member, err)
 		}
@@ -442,7 +489,7 @@ Individual authors.
 		if code, out, errOut := invoke("build"); code != 0 {
 			t.Fatal(code, out, errOut)
 		}
-		data, err := os.ReadFile("specification/notes.system.spec-report.md")
+		data, err := os.ReadFile("specification/systems/notes/notes.system.spec-report.md")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -491,11 +538,11 @@ An example:
 	if !strings.Contains(page, "[Quality Attributes](<#quality-attributes>)") || strings.Contains(page, "(<quality-attributes.md>)") || strings.Count(page, "## Quality Attributes\n") != 1 {
 		t.Fatalf("unexpected system reading order:\n%s", page)
 	}
-	if !strings.Contains(page, "## Project references\n\nThe [release plan](<../plan.md>) names the reviewer.") || strings.Index(page, "## Project references") < strings.Index(page, "## Quality Attributes") {
+	if !strings.Contains(page, "## Project references\n\nThe [release plan](<../../../plan.md>) names the reviewer.") || strings.Index(page, "## Project references") < strings.Index(page, "## Quality Attributes") {
 		t.Fatal(page)
 	}
 	durability := "- [Durability](<quality/reliability/durability/durability.quality-attribute.spec-report.md>) — The ID: below is permanent."
-	if _, err := os.Stat("specification/quality-attributes.md"); !os.IsNotExist(err) {
+	if _, err := os.Stat("specification/systems/notes/quality-attributes.md"); !os.IsNotExist(err) {
 		t.Fatalf("unexpected quality attribute index: %v", err)
 	}
 	wantOverview := strings.Join([]string{
@@ -509,7 +556,7 @@ An example:
 	if strings.TrimSpace(hierarchy) != wantOverview {
 		t.Fatalf("system hierarchy:\n%s\nwant:\n%s", hierarchy, wantOverview)
 	}
-	attributesPage, err := os.ReadFile("specification/quality/reliability/durability/durability.quality-attribute.spec-report.md")
+	attributesPage, err := os.ReadFile("specification/systems/notes/quality/reliability/durability/durability.quality-attribute.spec-report.md")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -530,7 +577,7 @@ func TestSystemContextSectionsStandAlone(t *testing.T) {
 	writeFixture(t, "dotspec.yaml", "name: notes\n")
 	const system = "---\ntype: system-spec\n---\n# Notes\n\n## Purpose\nKeep drafts.\n"
 	const source = "specs/notes.system.spec.md"
-	const report = "specification/notes.system.spec-report.md"
+	const report = "specification/systems/notes/notes.system.spec-report.md"
 	const promise = "specs/requirements/read.requirement.spec.md"
 	writeFixture(t, promise, "---\ntype: requirement-spec\n---\n# Read notes\n\n## Statement\nSee [winter](../notes.system.spec.md#winter).\n")
 	writeFixture(t, source, system+`
@@ -575,7 +622,7 @@ func TestSystemContextSectionsStandAlone(t *testing.T) {
 	if !strings.Contains(page, "[Environment](<#environment>)") || !strings.Contains(page, "## Environment\n\n### Winter\n\n- Readers wear gloves.") {
 		t.Fatal(page)
 	}
-	data, err := os.ReadFile("specification/requirements/read-notes.requirement.spec-report.md")
+	data, err := os.ReadFile("specification/systems/notes/requirements/read-notes.requirement.spec-report.md")
 	if err != nil || !strings.Contains(string(data), "[winter](<../notes.system.spec-report.md#winter>)") {
 		t.Fatalf("nested section citation: %s, %v", data, err)
 	}
@@ -595,7 +642,7 @@ func TestSystemContextSectionsStandAlone(t *testing.T) {
 		strings.Count(page, "[Scope](<#scope>)") != 1 || strings.Contains(page, "[Out of scope](<#") {
 		t.Fatal(page)
 	}
-	data, err = os.ReadFile("specification/requirements/read-notes.requirement.spec-report.md")
+	data, err = os.ReadFile("specification/systems/notes/requirements/read-notes.requirement.spec-report.md")
 	if err != nil || !strings.Contains(string(data), "[exclusions](<../notes.system.spec-report.md#out-of-scope>)") {
 		t.Fatalf("exclusions citation: %s, %v", data, err)
 	}
@@ -664,7 +711,7 @@ A separate archive retains old drafts.
 	}
 	read := func(file string) string {
 		t.Helper()
-		data, err := os.ReadFile("specification/" + file)
+		data, err := os.ReadFile("specification/systems/notes/" + file)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -695,7 +742,7 @@ A separate archive retains old drafts.
 		t.Fatal(code, out, errOut)
 	}
 	for _, file := range []string{"constraints.md", "components/store/constraints.md", "assumptions.md"} {
-		if _, err := os.Stat("specification/" + file); !os.IsNotExist(err) {
+		if _, err := os.Stat("specification/systems/notes/" + file); !os.IsNotExist(err) {
 			t.Fatalf("%s still present: %v", file, err)
 		}
 	}
@@ -744,7 +791,7 @@ See [the boundary detail](#open-questions).
 			t.Fatal(code, out, errOut)
 		}
 	}
-	page, err := os.ReadFile("specification/scope.system.spec-report.md")
+	page, err := os.ReadFile("specification/systems/scope/scope.system.spec-report.md")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -754,7 +801,7 @@ See [the boundary detail](#open-questions).
 		}
 	}
 	for subject, section := range map[string]string{"clock": "interfaces-1", "draft-form": "interfaces-1"} {
-		data, err := os.ReadFile("specification/interfaces/" + subject + ".interface.spec-report.md")
+		data, err := os.ReadFile("specification/systems/scope/interfaces/" + subject + ".interface.spec-report.md")
 		if err != nil || !strings.Contains(string(data), "[Interfaces](<../scope.system.spec-report.md#overview."+section+">)") {
 			t.Fatalf("missing interface breadcrumb to %s: %s, %v", section, data, err)
 		}
@@ -877,7 +924,7 @@ type: component-spec
 	}
 	read := func(file string) string {
 		t.Helper()
-		data, err := os.ReadFile("specification/" + file)
+		data, err := os.ReadFile("specification/systems/tool/" + file)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -885,7 +932,7 @@ type: component-spec
 	}
 	report := read("tool.system.spec-report.md")
 	// Each use is nested under its definition. A use without one stands alone, marked as such.
-	const concepts = `- [Notebook](<../apps/demo/specs/concepts/notebook.concept.spec.md>) — Preserve published work. *Uses:*
+	const concepts = `- [Notebook](<../../../apps/demo/specs/concepts/notebook.concept.spec.md>) — Preserve published work. *Uses:*
   - [Published notebook](<concept-uses/published-notebook.concept-use.spec-report.md>)
 - [Notebook](<concepts/notebook.concept.spec-report.md>) — Gather drafts. *Uses:*
   - [Draft notebook](<concept-uses/draft-notebook.concept-use.spec-report.md>) — Keeps drafts for version 2.1. Published notes move to the archive.
@@ -916,14 +963,14 @@ type: component-spec
 		t.Fatal(component)
 	}
 	for _, file := range []string{"concepts.md", "concept-uses.md", "components/editor/concept-uses.md"} {
-		if _, err := os.Stat("specification/" + file); !os.IsNotExist(err) {
+		if _, err := os.Stat("specification/systems/tool/" + file); !os.IsNotExist(err) {
 			t.Fatalf("unexpected index %s: %v", file, err)
 		}
 	}
 	const draft = "- [Draft notebook](<concept-uses/draft-notebook.concept-use.spec-report.md>)"
 	moved := strings.Replace(report, draft, "", 1)
 	moved = strings.Replace(moved, "Preserve published work.", "Preserve published work.\n\n"+draft, 1)
-	writeFixture(t, "specification/tool.system.spec-report.md", moved)
+	writeFixture(t, "specification/systems/tool/tool.system.spec-report.md", moved)
 	if code, out, msg := invoke("check"); code != 1 || !strings.Contains(out, "spec.membership") {
 		t.Fatalf("expected a finding for the misplaced use: %d %s %s", code, out, msg)
 	}
@@ -939,7 +986,7 @@ func TestFeatureOverviewFollowsPurpose(t *testing.T) {
 			t.Fatal(args, out, msg)
 		}
 	}
-	report, err := os.ReadFile("specification/features/editing.feature.spec-report.md")
+	report, err := os.ReadFile("specification/systems/notes/features/editing.feature.spec-report.md")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -983,7 +1030,7 @@ func TestReportPreviewsAsCollectionsGrow(t *testing.T) {
 	writeFixture(t, featureFile, feature)
 	read := func(file string) string {
 		t.Helper()
-		b, err := os.ReadFile("specification/" + file)
+		b, err := os.ReadFile("specification/systems/notes/" + file)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -1107,7 +1154,7 @@ func TestReportPreviewsAsCollectionsGrow(t *testing.T) {
 	}
 	writeFixture(t, localFile, string(local)+"[Retention](../../"+rulePath+").\n")
 	after = build()
-	if detail := read("requirements/local.requirement.spec-report.md"); strings.Contains(section(after, "Requirements"), "Refines") || !strings.Contains(detail, "[Keep notes](<keep-notes.requirement.spec-report.md>)") || !strings.Contains(detail, "[Retention](<../../"+rulePath+">)") {
+	if detail := read("requirements/local.requirement.spec-report.md"); strings.Contains(section(after, "Requirements"), "Refines") || !strings.Contains(detail, "[Keep notes](<keep-notes.requirement.spec-report.md>)") || !strings.Contains(detail, "[Retention](<../../../../"+rulePath+">)") {
 		t.Fatalf("missing refinement parents:\n%s", section(after, "Requirements"))
 	}
 }

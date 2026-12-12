@@ -166,7 +166,7 @@ func TestExampleHeadingsAreNotCaptured(t *testing.T) {
 }
 
 func FuzzParse(f *testing.F) {
-	for _, source := range []string{draft, example, Template, ExpandedTemplate, draft + "## Goal\n\n## Goal\n", draft + "[bad](#missing)\n"} {
+	for _, source := range []string{draft, example, Template, draft + "## Goal\n\n## Goal\n", draft + "[bad](#missing)\n"} {
 		f.Add([]byte(source))
 	}
 	f.Fuzz(func(t *testing.T, data []byte) {
@@ -207,11 +207,6 @@ func TestProgressiveExtensionsAndGuarantees(t *testing.T) {
 	for _, d := range Check(spec) {
 		if d.Rule == "use-case.extensions" {
 			t.Fatal("condition-only branch should be accepted")
-		}
-	}
-	for _, template := range []string{Template, ExpandedTemplate} {
-		if _, err := Parse([]byte(template)); err != nil {
-			t.Fatal(err)
 		}
 	}
 }

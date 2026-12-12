@@ -13,7 +13,7 @@ Builds linked Markdown reports and checks the published pages against the expect
 
 ## Responsibilities
 
-Plan the [generated specification](../../../specs/concepts/generated-specification.concept.spec.md), [preserve qualifications](../../../specs/requirements/preserve-meaning.requirement.spec.md) and lead readers back to the source. Place evidence beside its procedure. Compare or write the resulting pages and managed instruction blocks according to the requested operation.
+Plan the [generated specification](../../../specs/concepts/generated-specification.concept.spec.md), [preserve qualifications](../../../specs/requirements/preserve-meaning.requirement.spec.md) and lead readers back to the source. Place evidence beside its procedure. Compare or write the resulting pages according to the requested operation.
 
 ## Domain responsibilities
 

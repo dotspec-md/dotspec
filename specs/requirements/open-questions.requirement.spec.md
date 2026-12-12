@@ -22,7 +22,7 @@ Direct readers from the root system’s section map to the project’s open ques
 
 ## Criterion
 
-Add a question to a requirement. The authored question and subject appear in `specification/open-questions.md`. Follow the link to the full passage. Resolve the last question and rebuild. The index and the navigation link disappear together.
+Add a question to a requirement. The authored question and subject appear in `specification/systems/<name>/open-questions.md`. Follow the link to the full passage. Resolve the last question and rebuild. The index and the navigation link disappear together.
 
 ## Rationale
 

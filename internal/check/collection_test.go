@@ -19,7 +19,7 @@ var collectionKinds = []struct {
 	advice                       int
 }{
 	{kind: "concept", dir: "concepts", section: "Purpose", template: concept.Template, typ: concept.CheckType, advice: 3},
-	{kind: "use-case", dir: "use-cases", section: "Goal", template: usecase.ExpandedTemplate, typ: usecase.CheckType, advice: 4},
+	{kind: "use-case", dir: "use-cases", section: "Goal", template: usecase.Template, typ: usecase.CheckType, advice: 4},
 }
 
 func TestCollectionProjectAndFocusedReports(t *testing.T) {

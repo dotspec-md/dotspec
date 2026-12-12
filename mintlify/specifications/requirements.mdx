@@ -38,7 +38,7 @@ Given a confirmed reservation for Room 12 on 5 June, request Room 12 for the sam
 Both guests need to know whether they have a room before they travel.
 ```
 
-[View complete source](<https://github.com/dotspec-md/dotspec/blob/main/examples/booking-desk/specs/requirements/avoid-double-booking.requirement.spec.md>) · [View generated report](<https://github.com/dotspec-md/dotspec/blob/main/examples/booking-desk/specification/requirements/prevent-a-second-reservation.requirement.spec-report.md>)
+[View complete source](<https://github.com/dotspec-md/dotspec/blob/main/examples/booking-desk/specs/requirements/avoid-double-booking.requirement.spec.md>) · [View generated report](<https://github.com/dotspec-md/dotspec/blob/main/examples/booking-desk/specification/systems/booking-desk/requirements/prevent-a-second-reservation.requirement.spec-report.md>)
 
 ## How precise should the criterion be?
 
@@ -72,7 +72,7 @@ Try one result that meets the statement and one that violates it. A task returni
 
 ### Check the classification and the criterion
 
-If a system quality attribute helps readers find this requirement, put its ID in `quality_attributes`. From the project root, run `dotspec check`. Resolve an unknown attribute against the governing system. Link a verification procedure in frontmatter and describe the observations it makes under **Evidence**. When several requirements serve the same goal, [review them together](</guides/review-a-set-of-requirements>).
+If a system quality attribute helps readers find this requirement, add its ID to the frontmatter, for example `quality_attributes: [durability]`. From the directory where you created the draft, run `dotspec check specs/requirements/preserve-entries.requirement.spec.md`. If dotspec reports an unknown attribute, check its spelling or [define it in the governing system](</specifications/system-quality-attributes#define-a-quality-attribute>). Link a verification procedure in frontmatter and describe the observations it makes under **Evidence**. When several requirements serve the same goal, [review them together](</guides/review-a-set-of-requirements>).
 
 ## Format reference
 

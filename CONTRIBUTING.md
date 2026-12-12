@@ -60,7 +60,7 @@ Use the [documentation map](docs/README.md) to find other topics. The [handbook 
 
 ## Architecture
 
-Start with the [system report](specification/dotspec.system.spec-report.md#architecture). It names seven components. The [domain assessments](specification/dotspec.system.spec-report.md#domains) explain why dotspec invests in each area. A domain describes work, a component takes responsibility for some of it, and a Go package groups related code. A package can support more than one component.
+Start with the [system report](specification/systems/dotspec/dotspec.system.spec-report.md#architecture). It names seven components. The [domain assessments](specification/systems/dotspec/dotspec.system.spec-report.md#domains) explain why dotspec invests in each area. A domain describes work, a component takes responsibility for some of it, and a Go package groups related code. A package can support more than one component.
 
 | Component | Where to change it | What it hands to the next step |
 | --- | --- | --- |

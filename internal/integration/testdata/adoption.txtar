@@ -1,0 +1,73 @@
+# Start in an existing project. Keep its policy, tests, instructions and build.
+env HOME=$WORK/home
+env XDG_CACHE_HOME=$WORK/home/cache
+mkdir project
+cd project
+exec git init -q
+cp ../policy.md policy.md
+cp ../test.py test.py
+cp ../Makefile Makefile
+cp ../instructions AGENTS.md
+cp ../ignore .gitignore
+exec dotspec docs adoption
+stdout '^# Adopt dotspec in an existing project'
+stdout 'dotspec init'
+exec dotspec init Reservations
+cmp dotspec.yaml ../manifest
+grep 'Keep the hotel policy authoritative' AGENTS.md
+grep 'specification/systems/reservations/reservations.system.spec-report.md' AGENTS.md
+cp ../system specs/reservations.system.spec.md
+exec dotspec build
+exec dotspec check
+grep 'Room policy' specification/systems/reservations/reservations.system.spec-report.md
+exec dotspec sources policy.md
+stdout 'Room policy'
+exec dotspec sources test.py
+stdout 'Decline a second request'
+cp ../personal CLAUDE.md
+exec dotspec check
+exec dotspec build
+stdout '0 written, 0 removed'
+cmp CLAUDE.md ../personal
+cmp policy.md ../policy.md
+cmp test.py ../test.py
+cmp Makefile ../Makefile
+
+-- manifest --
+name: reservations
+-- instructions --
+Keep the hotel policy authoritative.
+-- ignore --
+CLAUDE.md
+-- personal --
+My local preferences.
+-- policy.md --
+# Rooms
+
+Decline a request if the room is already confirmed for the requested night.
+-- test.py --
+def test_refusal():
+    assert request_confirmed_room().declined
+-- Makefile --
+test:
+	python -m pytest
+-- system --
+---
+type: system-spec
+specifications:
+  - name: Room policy
+    defines: requirements
+    source: ../policy.md#rooms
+    verification:
+      - name: Decline a second request
+        source: ../test.py#test_refusal
+---
+# Reservations
+
+## Purpose
+
+Give guests a reliable answer about room availability.
+
+## Scope
+
+The hotel desk checks each request against the room policy.

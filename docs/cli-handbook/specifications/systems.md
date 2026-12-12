@@ -26,7 +26,7 @@ Guests need to know whether a room will be waiting for them.
 The front desk confirms or declines requests for a room and night. The hotel takes payment at check-in.
 ```
 
-[View complete source](../../../examples/booking-desk/specs/booking-desk.system.spec.md) · [View generated report](../../../examples/booking-desk/specification/booking-desk.system.spec-report.md)
+[View complete source](../../../examples/booking-desk/specs/booking-desk.system.spec.md) · [View generated report](../../../examples/booking-desk/specification/systems/booking-desk/booking-desk.system.spec-report.md)
 
 ## What falls inside the boundary?
 

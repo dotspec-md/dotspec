@@ -23,8 +23,7 @@ Project initialization with `dotspec init`, and creation with `dotspec new <kind
 
 ## Statement
 
-When the target path already exists, initialization must terminate with an
-unsuccessful exit status.
+If the project manifest, root system source or requested new specification already exists, the command must leave it intact and exit unsuccessfully. An existing [agent instruction file](agent-instructions.requirement.spec.md) may receive guidance after successful project creation.
 
 ## Criterion
 

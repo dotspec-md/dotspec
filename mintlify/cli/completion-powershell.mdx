@@ -4,19 +4,24 @@ title: "dotspec completion powershell"
 
 {/* Generated from Cobra command tree by mise run generate. */}
 
-Generate the powershell completion script
+Generate the autocompletion script for powershell
 
 ```sh
 dotspec completion powershell [flags]
 ```
 
-```sh
-dotspec completion powershell
+To load completions in your current shell session:
+
+```powershell
+dotspec completion powershell | Out-String | Invoke-Expression
 ```
+
+To load completions for every new session, add the output of the above command
+to your powershell profile.
 
 | Flag | Default | Description |
 | --- | --- | --- |
 | `-h, --help` | `false` | help for powershell |
-| `--no-descriptions` | `false` | omit completion descriptions |
+| `--no-descriptions` | `false` | disable completion descriptions |
 
 See [global flags](/cli/overview) for options available to every command.

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -20,6 +21,7 @@ import (
 	"github.com/dotspec-md/dotspec/internal/qualitymodel"
 	"github.com/dotspec-md/dotspec/internal/requirement"
 	"github.com/dotspec-md/dotspec/internal/rule"
+	"github.com/dotspec-md/dotspec/internal/speckinds"
 	"github.com/dotspec-md/dotspec/internal/system"
 	"github.com/dotspec-md/dotspec/internal/usecase"
 )
@@ -58,7 +60,7 @@ func prepareExample(t *testing.T, command string) {
 	writeFixture(t, "specs/rules/purchase-approval.rule.spec.md", rule.Template)
 	writeFixture(t, "specs/requirements/diagnostic-severity.requirement.spec.md", requirement.Template)
 	writeFixture(t, "specs/requirements/reject-existing-target.requirement.spec.md", requirement.Template)
-	if _, err := qualitymodel.Init(".", "organization-quality", "iso-25010-2023"); err != nil {
+	if _, err := qualitymodel.Init(".", "organization-quality"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -98,7 +100,7 @@ func TestDeclaredCommandExamples(t *testing.T) {
 			visit(child)
 		}
 	}
-	visit(NewRoot())
+	visit(NewRoot(io.Discard))
 }
 
 func TestStructuredReadContracts(t *testing.T) {
@@ -113,7 +115,7 @@ func TestStructuredReadContracts(t *testing.T) {
 		}
 		assertResultContract(t, args, out)
 	}
-	for _, k := range kinds() {
+	for _, k := range speckinds.Definitions() {
 		args := []string{"list", k.Layout.Kind}
 		code, out, errOut := invoke(append(args, "--json")...)
 		if code != 0 || errOut != "" {
@@ -188,7 +190,7 @@ func assertResultContract(t *testing.T, args []string, out string) {
 // --json is the only output switch. It is local to each command that returns a
 // result, so help and documentation commands never accept a flag that does nothing.
 func TestJSONFlagPlacement(t *testing.T) {
-	noResult := map[string]bool{"dotspec docs": true, "dotspec help": true, "dotspec completion": true, "dotspec man": true,
+	noResult := map[string]bool{"dotspec docs": true, "dotspec help": true, "dotspec completion": true,
 		"dotspec snapshot export": true, "dotspec snapshot schema": true, "dotspec build": true}
 	var visit func(*cobra.Command)
 	visit = func(cmd *cobra.Command) {
@@ -211,7 +213,7 @@ func TestJSONFlagPlacement(t *testing.T) {
 			visit(child)
 		}
 	}
-	visit(NewRoot())
+	visit(NewRoot(io.Discard))
 }
 
 type failedOutput struct{}
@@ -221,13 +223,13 @@ func (failedOutput) Write([]byte) (int, error) { return 0, errors.New("output un
 func TestOutputFailuresAcrossCommands(t *testing.T) {
 	prepareExample(t, "output")
 	commands := [][]string{
-		{"--help"}, {"--version"}, {"completion", "bash"}, {"man"}, {"sources"}, {"sources", "--json"},
+		{"--help"}, {"--version"}, {"completion", "bash"}, {"sources"}, {"sources", "--json"},
 		{"new", "quality-attribute", "recoverability", "--from", "iso-25010-2023", "--dry-run"},
 		{"check", "specs/jobs/develop-requirements.job.spec.md", "--json"},
 		{"snapshot", "export"}, {"snapshot", "schema"},
 		{"check"}, {"check", "--json"},
 	}
-	for _, k := range kinds() {
+	for _, k := range speckinds.Definitions() {
 		commands = append(commands, []string{"list", k.Layout.Kind}, []string{"list", k.Layout.Kind, "--json"})
 	}
 	for _, args := range commands {
@@ -291,9 +293,9 @@ func TestHelpConventions(t *testing.T) {
 			if !unicode.IsLower(first) || strings.HasSuffix(f.Usage, ".") {
 				t.Errorf("%s --%s: help %q must start lowercase and have no closing period", cmd.CommandPath(), f.Name, f.Usage)
 			}
-			// A value flag names its value, as in --part-of <path> or --template brief|expanded.
-			if value := f.Value.Type(); value != "bool" && !flagValueName.MatchString(value) {
-				t.Errorf("%s --%s: value shows as %q; add it with stringFlag and a <name> or a|b placeholder", cmd.CommandPath(), f.Name, value)
+			// A value flag names its value, as in --part-of <path>.
+			if value, _ := pflag.UnquoteUsage(f); value != "" && !flagValueName.MatchString(value) {
+				t.Errorf("%s --%s: value shows as %q; mark a <name> in the flag usage with backticks", cmd.CommandPath(), f.Name, value)
 			}
 		}
 		cmd.Flags().VisitAll(check)
@@ -302,7 +304,7 @@ func TestHelpConventions(t *testing.T) {
 			visit(child)
 		}
 	}
-	visit(NewRoot())
+	visit(NewRoot(io.Discard))
 }
 
 func TestOperandConventions(t *testing.T) {
@@ -323,7 +325,7 @@ func TestOperandConventions(t *testing.T) {
 
 var operandName = regexp.MustCompile(`^[a-z][a-z0-9-]*$`)
 
-var flagValueName = regexp.MustCompile(`^(<[a-z][a-z0-9-]*>|[a-z][a-z0-9-]*(\|[a-z][a-z0-9-]*)+)$`)
+var flagValueName = regexp.MustCompile(`^<[a-z][a-z0-9-]*>$`)
 
 func checkOperands(operands string) error {
 	if strings.ContainsFunc(operands, unicode.IsUpper) {

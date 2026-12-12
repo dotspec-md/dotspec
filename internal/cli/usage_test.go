@@ -1,12 +1,15 @@
 package cli
 
 import (
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/spf13/cobra"
+
+	"github.com/dotspec-md/dotspec/internal/speckinds"
 )
 
 func TestUsageErrorsSuggestAndNameOperands(t *testing.T) {
@@ -19,8 +22,10 @@ func TestUsageErrorsSuggestAndNameOperands(t *testing.T) {
 		{[]string{"lst", "requirement"}, `dotspec: unknown command "lst" for "dotspec"; did you mean "list"?` + "\n"},
 		{[]string{"help", "chek"}, `dotspec: unknown command "chek" for "dotspec"; did you mean "check"?` + "\n"},
 		{[]string{"bogus"}, `dotspec: unknown command "bogus" for "dotspec"; see dotspec --help` + "\n"},
+		{[]string{"init", "Billing", "--name="}, "dotspec: init: --name requires a project name; see dotspec init --help\n"},
 		{[]string{"new", "requirement"}, "dotspec: new requirement: missing <slug>; see dotspec new requirement --help\n"},
 		{[]string{"new", "system", "Billing"}, "dotspec: new system: missing --part-of <path>; see dotspec new system --help\n"},
+		{[]string{"new", "component", "Billing", "--part-of="}, "dotspec: new component: missing --part-of <path>; see dotspec new component --help\n"},
 		{[]string{"requirment", "--help"}, `dotspec: unknown command "requirment" for "dotspec"; see dotspec --help` + "\n"},
 		{[]string{"new", "requirment", "--help"}, `dotspec: unknown command "requirment" for "dotspec new"; did you mean "requirement"?` + "\n"},
 		{[]string{"-C", ".", "snapshot", "exprt", "-h"}, `dotspec: unknown command "exprt" for "dotspec snapshot"; did you mean "export"?` + "\n"},
@@ -36,20 +41,19 @@ func TestUsageErrorsSuggestAndNameOperands(t *testing.T) {
 	}
 }
 
-// Every command group rejects a misspelled subcommand rather than printing
-// its help with status 0.
-// new or list without a kind names each kind with its domain description and
-// its handbook route, as their help does.
-func TestMissingKindListsKinds(t *testing.T) {
-	t.Chdir(t.TempDir())
+func TestKindHelp(t *testing.T) {
 	for _, verb := range []string{"new", "list"} {
 		code, out, errOut := invoke(verb)
-		if code != 2 || out != "" || !strings.HasPrefix(errOut, "dotspec: "+verb+": missing <kind>; see dotspec "+verb+" --help\n\nKinds:\n") {
+		if code != 2 || out != "" || errOut != "dotspec: "+verb+": missing <kind>; see dotspec "+verb+" --help\n" {
 			t.Fatalf("%s: %d %q %q", verb, code, out, errOut)
 		}
-		for _, k := range kinds() {
-			if !strings.Contains(errOut, "  "+k.Layout.Kind+" ") || !strings.Contains(errOut, k.Description+"\n") || !strings.Contains(errOut, "dotspec docs "+k.Layout.Kind+"\n") {
-				t.Errorf("%s: kind %s is not listed with its description and route: %q", verb, k.Layout.Kind, errOut)
+		code, out, errOut = invoke(verb, "--help")
+		if code != 0 || errOut != "" || !strings.Contains(out, "dotspec docs <kind>") {
+			t.Fatalf("%s --help: %d %q %q", verb, code, out, errOut)
+		}
+		for _, k := range speckinds.Definitions() {
+			if strings.Count(out, "\n  "+k.Layout.Kind+" ") != 1 {
+				t.Errorf("%s: expected one entry for %s in %q", verb, k.Layout.Kind, out)
 			}
 		}
 	}
@@ -67,7 +71,7 @@ func TestEveryGroupRejectsUnknownSubcommands(t *testing.T) {
 			visit(child)
 		}
 	}
-	visit(NewRoot())
+	visit(NewRoot(io.Discard))
 }
 
 func TestFilesystemErrorsOmitSystemCallsAndAbsolutePaths(t *testing.T) {

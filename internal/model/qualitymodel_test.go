@@ -66,10 +66,7 @@ func TestQualityModelOwnershipMappingAndResolution(t *testing.T) {
 	t.Run("scalar reference rejected by schema", func(t *testing.T) {
 		broken := cloneSnapshot(t, s)
 		snapshotRecord(t, broken, ids[1])["subattribute_of"] = ids[0]
-		report, err := Validate(broken)
-		if err != nil {
-			t.Fatal(err)
-		}
+		report := snapshotFindings(t, broken)
 		if len(report) == 0 {
 			t.Fatal("scalar accepted for reference array")
 		}

@@ -1,0 +1,56 @@
+---
+title: "Set up dotspec with a coding agent"
+description: "Install or upgrade the dotspec CLI, or start a minimal specification in an existing repository."
+hidden: true
+---
+
+import InstallAlpha from "/snippets/install-alpha.mdx";
+
+Follow the user's request in the environment where they will run dotspec.
+
+- To **install the CLI**, find or install a working copy, verify it and stop. Leave the repository untouched.
+- To **upgrade the CLI**, find the running copy, follow the upgrade steps and verify it. Leave project files alone. If no installation exists, report that and stop.
+- To **set up dotspec in a repository**, find or install a working copy, then initialize a minimal project. Upgrade only on request.
+
+If the request doesn't say whether to change project files, clarify that before initializing.
+
+## Find the CLI
+
+Locate `dotspec` with `command -v dotspec` in a shell or `Get-Command dotspec` in PowerShell. If it is missing from PATH, check the standalone location.
+
+- On macOS, Linux and WSL, look for `~/.dotspec/bin/dotspec`.
+- On Windows, look for `%LOCALAPPDATA%\dotspec\bin\dotspec.exe`.
+
+Run the executable with `--version`. Reuse a working copy. If the binary is broken or installations conflict, report the paths and resolve which copy to use before replacing anything.
+
+## Install if missing
+
+Check the operating system and CPU architecture. The standalone installers support x64 and Arm64. On other platforms, stop and report what you found.
+
+Run only the block for this environment. Use a POSIX shell on macOS, Linux or WSL and PowerShell on native Windows. Run as the current user without elevation. The installer verifies the archive checksum and updates the user's shell profile or Windows user PATH.
+
+<InstallAlpha />
+
+If installation or checksum verification fails, stop and report the error.
+
+## Upgrade on request
+
+Preview the running installation with `dotspec upgrade --dry-run --json`.
+
+- For a standalone copy with an available update, run `dotspec upgrade`. Keep a current or newer copy.
+- For a package-managed copy, follow the preview's guidance for the original package manager. If upgrading would change project dependencies, report the required change and wait for that scope to be requested.
+- If this version predates the upgrade command, use its original installation method. For an unknown installation or a mismatched receipt, confirm how it was installed before attempting a repair.
+
+Stop on verification or upgrade failure and report the diagnostic, including any recovery path.
+
+## Verify the CLI
+
+Check the resolved executable path again and run `dotspec --version` by name. If needed, prepend the standalone directory to this session's PATH and retry. Report the path, version, action taken and any PATH changes. For installation or upgrade alone, finish here.
+
+## Initialize a project on request
+
+1. Inspect the repository's guidance, existing requirements, contracts, tests and any `dotspec.yaml` files. Run `dotspec docs adoption` or read the [adoption guide](/guides/adoption). Prefer one project at the repository root. If that scope already has a project, run `dotspec check` there, report its status and stop. Clarify an ambiguous boundary before creating a nested project.
+2. Choose the system's established name. Run `dotspec init "<system name>"` in the chosen directory, substituting that name. Keep the defaults even when a build system or team instructions already exist. Leave the specification link in `AGENTS.md` unless project policy requires another arrangement. Preserve the team's own guidance. If initialization finds an existing source, inspect it and resolve any uncertainty about ownership with the user before proceeding.
+3. Describe the system's purpose and scope in the new system draft using what the repository establishes. Where an existing contract or requirement defines a decision, link to that source and preserve its authority. Leave migrations, wrappers, CI changes and extra configuration for a demonstrated need.
+4. Run `dotspec build` then `dotspec check` from the directory containing `dotspec.yaml`. Open the report named by the build. Confirm future contributors can reach it from their instructions. If a link needs manual attention, explain what remains.
+5. Review the changes and report the system boundary, changed files, report path, check result and reasons for any departures from the defaults. Leave committing to the user unless requested.

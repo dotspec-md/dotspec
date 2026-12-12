@@ -160,7 +160,7 @@ func Blank(target string, opts Options) (Result, error) {
 		if slices.ContainsFunc(result.Entries, func(e Entry) bool { return e.ID == id }) {
 			return result, fmt.Errorf("quality attribute %s is named more than once", id)
 		}
-		name := strings.ToUpper(id[:1]) + strings.ReplaceAll(id[1:], "-", " ")
+		name := specfile.SlugTitle(id)
 		file := specfile.AttributePath(filepath.Join(t.owner, specfile.Folder, "quality", id))
 		body := fmt.Sprintf("---\ntype: quality-attribute-spec\n---\n\n# %s\n\n## Definition\n\nDefine what %s means for this system.\n", name, strings.ToLower(name))
 		parsed, err := system.ParseQualityAttribute(file, []byte(body))

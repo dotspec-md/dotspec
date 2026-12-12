@@ -110,7 +110,7 @@ func TestPublishedSpecificationGroups(t *testing.T) {
 	}
 	want := []string{"Context", "Functionality", "Requirements", "Design"}
 	for path, expected := range map[string][]string{
-		"Guides/Get started":                {"get-started/overview", "get-started/install", "get-started/first-requirement", "get-started/write-a-requirement"},
+		"Guides/Get started":                {"get-started/overview", "get-started/install", "get-started/first-requirement", "guides/adoption"},
 		"Specification types":               {"Overview", "Context", "Functionality", "Requirements", "Design", "Other sources"},
 		"Specification types/Overview":      {"guides/choose-a-specification-type"},
 		"Specification types/Context":       {"specifications/systems", "specifications/domains", "specifications/jobs-to-be-done", "specifications/rules"},
@@ -142,21 +142,16 @@ func TestPublishedSpecificationGroups(t *testing.T) {
 
 func TestGuideComponents(t *testing.T) {
 	t.Chdir("../..")
-	for route, ids := range map[string][]string{
-		"get-started/first-requirement":   {"install-the-cli", "create-the-example", "change-the-requirement"},
-		"get-started/write-a-requirement": {"create-the-system", "add-a-requirement", "read-what-you-built", "fix-a-stale-report"},
-	} {
-		data, err := os.ReadFile("mintlify/" + route + ".mdx")
-		if err != nil {
-			t.Fatal(err)
-		}
-		var got []string
-		for _, match := range regexp.MustCompile(`<Step [^>]*id="([^"]+)"`).FindAllSubmatch(data, -1) {
-			got = append(got, string(match[1]))
-		}
-		if !slices.Equal(got, ids) {
-			t.Errorf("%s step anchors = %v, want %v", route, got, ids)
-		}
+	quickstart, err := os.ReadFile("mintlify/get-started/first-requirement.mdx")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var anchors []string
+	for _, match := range regexp.MustCompile(`<Step [^>]*id="([^"]+)"`).FindAllStringSubmatch(string(quickstart), -1) {
+		anchors = append(anchors, match[1])
+	}
+	if !slices.Equal(anchors, []string{"install-the-cli", "create-the-system", "add-a-requirement", "build-and-check", "change-the-requirement", "fix-a-stale-report"}) {
+		t.Errorf("unexpected quickstart step anchors %v", anchors)
 	}
 	issues, err := os.ReadFile("mintlify/guides/resolve-errors.mdx")
 	if err != nil {
@@ -230,7 +225,7 @@ func TestWorkedExamples(t *testing.T) {
 	feature := read(t, "examples/todo/specs/features/find.feature.spec.md")
 	if !strings.Contains(read(t, "mintlify/index.mdx"), "<FeatureExample />") ||
 		!strings.Contains(home, feature) || !strings.Contains(home, `<Tab title="Generated report">`) ||
-		!strings.Contains(home, githubSource+"examples/todo/specification/use-cases/") {
+		!strings.Contains(home, githubSource+"examples/todo/specification/systems/personal-task-list/use-cases/") {
 		t.Error("homepage must pair the complete feature with its linked report")
 	}
 }

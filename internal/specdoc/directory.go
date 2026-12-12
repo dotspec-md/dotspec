@@ -27,6 +27,10 @@ func (s *subject) index(title string) *collectionIndex {
 	}
 	if s.indexes[title] == nil {
 		s.indexes[title] = &collectionIndex{file: path.Join(s.dir, specfile.NameSlug(title)+".md")}
+		if s.source == nil && title == "Systems" {
+			// Readers can choose a root directly from the project index.
+			s.indexes[title].overview = &overviewSection{anchor: "systems"}
+		}
 	}
 	return s.indexes[title]
 }

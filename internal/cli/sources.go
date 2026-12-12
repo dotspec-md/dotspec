@@ -14,7 +14,7 @@ import (
 )
 
 func newSourcesCommand() *cobra.Command {
-	cmd := &cobra.Command{Use: "sources [<path>]", Short: "List specifications, verification procedures, reference documents, system context, and referenced files",
+	cmd := &cobra.Command{Use: "sources [<path>]", Short: "Find source files and the references that reach them",
 		Long:    "List the files check reads: specifications, reference documents, enclosing system context and directly referenced files, each with the references that reach it. A named specification source shows what it defines. A verification procedure identifies the specification it assesses. With no <path>, sources covers the enclosing project; a directory narrows it to that subtree. A file selects its incoming references from the project inventory.\n\nA listed reference means its target exists and can be addressed, not that the target is authoritative. " + findingsExit + "\n\nLearn more: dotspec docs docs/reference/inspection.md#discover-specification-sources",
 		Example: "dotspec sources\ndotspec sources internal --json\ndotspec sources tests/acceptance.py", Args: operands(0, 1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -23,12 +23,9 @@ func newSourcesCommand() *cobra.Command {
 				return err
 			}
 			if err := writeSources(cmd.OutOrStdout(), r, jsonOutput(cmd)); err != nil {
-				return &exitError{code: 2, err: err}
+				return err
 			}
-			if code := r.ExitCode(); code != 0 {
-				return &exitError{code: code}
-			}
-			return nil
+			return reportStatus(r.ExitCode())
 		}}
 	addJSON(cmd)
 	return cmd
@@ -88,18 +85,8 @@ func writeSources(out io.Writer, r check.SourceReport, asJSON bool) error {
 	if r.Complete && len(r.Files) == 0 {
 		text.WriteString("No source files found.\n\n")
 	}
-	for _, d := range r.Diagnostics {
-		fmt.Fprintf(&text, "%s\n  %s [%s] %s\n", diagnosticPath(d.Location), d.Severity, d.Rule, d.Message)
-		for _, related := range d.Related {
-			fmt.Fprintf(&text, "  Related: %s\n", diagnosticPath(related))
-		}
-		text.WriteByte('\n')
-	}
-	completeness := "scan complete"
-	if !r.Complete {
-		completeness = "scan incomplete"
-	}
-	fmt.Fprintf(&text, "Listed %s in %s (%s).\n", count(len(r.Files), "source file", "source files"), scopeName(r.Scope), completeness)
+	writeDiagnostics(&text, r.Diagnostics)
+	fmt.Fprintf(&text, "Listed %s in %s (%s).\n", count(len(r.Files), "source file", "source files"), scopeName(r.Scope), scanStatus(r.Complete))
 	_, err := io.WriteString(out, text.String())
 	return err
 }

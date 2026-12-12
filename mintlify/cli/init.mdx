@@ -11,20 +11,21 @@ Start a specification project
 dotspec init <system-name> [flags]
 ```
 
-Start a specification project in the working directory. Init writes dotspec.yaml, which declares the project, and the root system specification, whose heading is `<system-name>` and whose filename is derived from it. The project name defaults to the system name's slug. Init refuses to overwrite either file and exits 2 instead. When the directory lies inside another project, init says so: that project's discovery now stops at the new manifest.
+Write dotspec.yaml and a root system draft in the working directory. The system name sets the heading and determines the filename and default project name. If either target exists, dotspec exits 2 and writes nothing. A new project inside another project stops the parent from scanning this directory.
 
-Learn more: dotspec docs system
+By default, create or append guidance in AGENTS.md so future contributors can find the specification. Review and edit it freely. Later builds leave it alone.
+
+Learn more: dotspec docs adoption
 
 ```sh
-dotspec init Bookings
-dotspec init --example booking-desk
+dotspec init "Booking desk"
 ```
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--example` | `false` | build the named worked example in a new subdirectory (booking-desk) |
 | `-h, --help` | `false` | help for init |
 | `--json` | `false` | emit the result as JSON |
-| `--name <project>` | `` | project name written to dotspec.yaml; defaults to the system name's slug |
+| `--name <project>` | `` | write `<project>` to dotspec.yaml instead of the system name's slug |
+| `--no-agent-instructions` | `false` | skip AGENTS.md when the project has its own guidance policy |
 
 See [global flags](/cli/overview) for options available to every command.

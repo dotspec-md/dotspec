@@ -6,7 +6,7 @@ verification:
     source: ../../internal/cli/kinds_test.go#TestKindTableContracts
   - name: Create a feature and find its guide
     source: ../../internal/integration/testdata/workflow.txtar
-  - name: Choose a use case template
+  - name: Draft and elaborate a use case
     source: ../../internal/integration/testdata/use-cases.txtar
 ---
 
@@ -22,11 +22,11 @@ A contributor selects a supported kind and a fresh target in an appropriate proj
 
 ## Statement
 
-Create a Markdown draft for that kind and report its path and installed authoring guide. Make the prompts specific enough to distinguish the decisions the author needs to record.
+Provide one Markdown starting point per kind and report its path and installed authoring guide. Prompt the author for the decisions that belong in the draft. Explain optional elaboration in the guide.
 
 ## Criterion
 
-Create a feature for task search. The draft identifies its type and title and separates Description, Purpose, Groups and Supports. The guide opens at feature authoring. For a use case, requesting the detailed draft adds context prompts without changing the format accepted by the checker.
+Create a feature for task search. The draft identifies its type and title and separates Description, Purpose, Groups and Supports. The guide opens at feature authoring. A use-case draft prompts for the successful interaction, what the actor can count on afterward, alternative paths and the significance of their order. The guide shows how to add preconditions and protections that apply even on failure.
 
 ## Rationale
 

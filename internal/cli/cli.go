@@ -2,7 +2,6 @@
 package cli
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -10,9 +9,6 @@ import (
 	"runtime/debug"
 	"strings"
 
-	"charm.land/lipgloss/v2"
-	"github.com/charmbracelet/fang"
-	"github.com/charmbracelet/x/term"
 	"github.com/spf13/cobra"
 
 	"github.com/dotspec-md/dotspec/internal/diagnostic"
@@ -28,82 +24,67 @@ const (
 	findingsExit = "Exits 1 when error findings are reported."
 )
 
-type exitError struct {
-	code int
-	err  error
-}
+// A report already written to stdout carries its own findings.
+type reportedStatus int
 
-func (e *exitError) Error() string {
-	if e.err != nil {
-		return e.err.Error()
+func (s reportedStatus) Error() string { return fmt.Sprintf("report exit status %d", s) }
+
+func reportStatus(code int) error {
+	if code == 0 {
+		return nil
 	}
-	return "specification findings"
+	return reportedStatus(code)
 }
-func (e *exitError) Unwrap() error { return e.err }
 
 // Run owns process output and status; handlers never exit the process.
 func Run(args []string, stdout, stderr io.Writer) int {
-	ctx := context.Background()
 	out, errOut := &checkedWriter{Writer: stdout}, &checkedWriter{Writer: stderr}
-	root := NewRoot()
+	root := NewRoot(out)
 	root.SetArgs(args)
-	root.SetOut(out)
 	root.SetErr(errOut)
-	// Fang is used only to render requested help. Its error path probes the
-	// process stdout for colors, which would contaminate a terminal JSON report.
-	if terminal(stdout) {
-		root.SetHelpFunc(func(cmd *cobra.Command, _ []string) {
-			help := NewRoot()
-			help.SetOut(out)
-			help.SetErr(errOut)
-			help.SetArgs(append(strings.Fields(cmd.CommandPath())[1:], "--help"))
-			if err := fang.Execute(ctx, help, fang.WithoutManpage(), fang.WithVersion(help.Version),
-				fang.WithErrorHandler(func(_ io.Writer, _ fang.Styles, _ error) {})); err != nil && out.err == nil {
-				out.err = err
+	// Cobra handles --help before validating arguments, even for a typo
+	// like "new requirment --help". Validate the already parsed group here.
+	help := root.HelpFunc()
+	var helpErr error
+	root.SetHelpFunc(func(cmd *cobra.Command, args []string) {
+		if cmd.HasSubCommands() {
+			if helpErr = subcommands(cmd, cmd.Flags().Args()); helpErr != nil {
+				return
 			}
-		})
-	}
+		}
+		help(cmd, args)
+	})
 	// -C changes the process working directory for this invocation only.
 	if cwd, err := os.Getwd(); err == nil {
 		defer func() { _ = os.Chdir(cwd) }()
 	}
-	err := misspelledHelp(args)
-	if err == nil {
-		err = root.ExecuteContext(ctx)
+	err := root.Execute()
+	if helpErr != nil {
+		err = helpErr
 	}
 	if out.err != nil {
-		err = &exitError{code: 2, err: out.err}
+		err = out.err
 	}
-	code := status(err)
+	code := 0
 	if err != nil {
-		var coded *exitError
-		if !errors.As(err, &coded) || coded.err != nil {
-			message := errorMessage(err)
-			if terminal(stderr) {
-				message = lipgloss.NewStyle().Foreground(lipgloss.ANSIColor(1)).Render(message)
-			}
-			_, _ = fmt.Fprintf(errOut, "dotspec: %s\n", message)
+		var reported reportedStatus
+		var finding *diagnostic.Diagnostic
+		switch {
+		case errors.As(err, &reported):
+			code = int(reported)
+		case errors.As(err, &finding):
+			code = 1
+		default:
+			code = 2
+		}
+		if reported == 0 {
+			_, _ = fmt.Fprintf(errOut, "dotspec: %s\n", errorMessage(err))
 		}
 	}
 	if errOut.err != nil {
 		return 2
 	}
 	return code
-}
-
-func status(err error) int {
-	if err == nil {
-		return 0
-	}
-	var coded *exitError
-	if errors.As(err, &coded) {
-		return coded.code
-	}
-	var finding *diagnostic.Diagnostic
-	if errors.As(err, &finding) {
-		return 1
-	}
-	return 2
 }
 
 // checkedWriter catches output failures even in upstream help/completion paths
@@ -122,14 +103,6 @@ func (w *checkedWriter) Write(p []byte) (int, error) {
 		w.err = err
 	}
 	return n, err
-}
-
-func terminal(w io.Writer) bool {
-	if _, disabled := os.LookupEnv("NO_COLOR"); disabled {
-		return false
-	}
-	f, ok := w.(interface{ Fd() uintptr })
-	return ok && term.IsTerminal(f.Fd())
 }
 
 // build is the identity Go records in the binary. A release commit set
@@ -195,11 +168,11 @@ func citationRevision() string {
 }
 
 // NewRoot is side-effect free: documentation and execution share this tree.
-func NewRoot() *cobra.Command {
+func NewRoot(out io.Writer) *cobra.Command {
 	root := &cobra.Command{Use: "dotspec", Short: "Specify what software must do and why, alongside its code",
-		Long: "Specify what software must do and why, alongside its code: author Markdown specifications, check them and the artifacts that carry their intent, and build one generated specification a reader can navigate.\n\n" +
+		Long: "Write Markdown specifications alongside your code, check their sources and build a linked specification for review.\n\n" +
 			"Kinds: run dotspec new --help. Handbook: run dotspec docs.\n\n" + exitPolicy,
-		Example: "dotspec init \"Booking desk\"\ndotspec new requirement fast-save\ndotspec build\ndotspec check",
+		Example: "dotspec init \"Booking desk\"\ndotspec new requirement avoid-double-booking\ndotspec build\ndotspec check",
 		Version: buildVersion(), SilenceUsage: true, SilenceErrors: true,
 		Args: subcommands, RunE: func(cmd *cobra.Command, _ []string) error { return cmd.Help() },
 	}
@@ -216,7 +189,7 @@ func NewRoot() *cobra.Command {
 		{"Inspect:", []*cobra.Command{newCheckCommand(), newListCommand(), newSourcesCommand()}},
 		{"Publish:", []*cobra.Command{newBuildCommand(), newSnapshotCommand()}},
 		{"Install:", []*cobra.Command{newUpgradeCommand()}},
-		{"Help:", []*cobra.Command{newDocsCommand(), newCompletionCommand()}},
+		{"Help:", []*cobra.Command{newDocsCommand()}},
 	} {
 		root.AddGroup(&cobra.Group{ID: g.id, Title: g.id})
 		for _, cmd := range g.commands {
@@ -224,19 +197,30 @@ func NewRoot() *cobra.Command {
 			root.AddCommand(cmd)
 		}
 	}
-	root.AddCommand(newManCommand())
+	// Cobra captures the completion writer when constructing these commands.
+	root.SetOut(out)
 	root.InitDefaultHelpFlag()
 	root.InitDefaultVersionFlag()
-	help := newHelpCommand()
-	help.GroupID = "Help:"
-	root.SetHelpCommand(help)
+	root.SetHelpCommandGroupID("Help:")
 	root.InitDefaultHelpCmd()
+	root.SetCompletionCommandGroupID("Help:")
+	root.InitDefaultCompletionCmd()
+	for _, cmd := range root.Commands() {
+		switch cmd.Name() {
+		case "help":
+			cmd.Args = helpTopic
+		case "completion":
+			// A non-runnable group would silently show help for an unknown shell.
+			cmd.Args = subcommands
+			cmd.RunE = func(cmd *cobra.Command, _ []string) error { return cmd.Help() }
+		}
+	}
 	indentExamples(root)
 	return root
 }
 
 // indentExamples sets examples off from their heading in plain help, as
-// Cobra's own commands do. Fang and the generated reference trim the indent.
+// Cobra's own commands do. The generated reference trims the indent.
 func indentExamples(cmd *cobra.Command) {
 	if cmd.Example != "" {
 		cmd.Example = indent(cmd.Example)
@@ -244,11 +228,6 @@ func indentExamples(cmd *cobra.Command) {
 	for _, child := range cmd.Commands() {
 		indentExamples(child)
 	}
-}
-
-func group(use, short string) *cobra.Command {
-	return &cobra.Command{Use: use, Short: short, Args: subcommands,
-		RunE: func(cmd *cobra.Command, _ []string) error { return cmd.Help() }}
 }
 
 func indent(value string) string {

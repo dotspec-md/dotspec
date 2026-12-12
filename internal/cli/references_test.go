@@ -7,6 +7,7 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"io"
 	"io/fs"
 	"net/url"
 	"os"
@@ -113,7 +114,7 @@ func TestCommandReferenceFragmentsResolve(t *testing.T) {
 			visit(child)
 		}
 	}
-	visit(NewRoot())
+	visit(NewRoot(io.Discard))
 	pages := append(invocationPages(t), markdownFiles(t, "docs/maintainers/plans", func(string) bool { return true })...)
 	checked := 0
 	for _, page := range pages {
@@ -418,7 +419,7 @@ func resolveInvocation(text string) error {
 }
 
 func resolveCommand(args []string) error {
-	cmd, rest, err := NewRoot().Find(args)
+	cmd, rest, err := NewRoot(io.Discard).Find(args)
 	if err != nil {
 		return err
 	}
@@ -453,7 +454,7 @@ func resolveCommand(args []string) error {
 // stand, as in "dotspec new <kind> --help", be any subcommand that accepts
 // the rest of the invocation.
 func resolveArgs(args []string) error {
-	cmd, rest, err := NewRoot().Find(args)
+	cmd, rest, err := NewRoot(io.Discard).Find(args)
 	if err != nil {
 		return err
 	}

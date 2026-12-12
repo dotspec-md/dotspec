@@ -5,6 +5,7 @@ import (
 	"github.com/dotspec-md/dotspec/internal/cli"
 	"github.com/dotspec-md/dotspec/internal/guide"
 	"github.com/spf13/cobra"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -60,7 +61,7 @@ func TestGeneratedArtifactsAndReadOnlyDriftCheck(t *testing.T) {
 	if err := run(true); err != nil {
 		t.Fatalf("fresh generation drifted: %v", err)
 	}
-	root := cli.NewRoot()
+	root := cli.NewRoot(io.Discard)
 	extra := &cobra.Command{Use: "temporary-command"}
 	root.AddCommand(extra)
 	assertRoute := func(name string, want bool) {

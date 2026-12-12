@@ -21,7 +21,7 @@ def follow(page, label, heading=None):
 def review():
     """Follow the text links without consulting a diagram or searching the repository."""
     desk = ROOT / "examples/booking-desk"
-    requirement, _ = follow(desk / "specification/booking-desk.system.spec-report.md", "Prevent a second reservation")
+    requirement, _ = follow(desk / "specification/systems/booking-desk/booking-desk.system.spec-report.md", "Prevent a second reservation")
     contents = requirement.read_text(encoding="utf-8")
     for phrase in ("confirmation before the second request", "receives a decline", "contains exactly the original reservation"):
         if phrase not in contents:
@@ -29,7 +29,7 @@ def review():
     source, heading = follow(requirement, "View source")
     if source != desk / "specs/requirements/avoid-double-booking.requirement.spec.md" or heading != "prevent-a-second-reservation":
         raise ValueError("The reader cannot reach the editable reservation rule.")
-    system = ROOT / "specification/dotspec.system.spec-report.md"
+    system = ROOT / "specification/systems/dotspec/dotspec.system.spec-report.md"
     # A system makes the strategic assessment. Each independent domain
     # identifies the component responsible for the work in this project.
     strategy = system.read_text(encoding="utf-8").split("## Domains\n", 1)[1].split("\n## ", 1)[0]

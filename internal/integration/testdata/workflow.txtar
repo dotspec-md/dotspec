@@ -5,7 +5,7 @@ mkdir project
 cd project
 exec git init -q
 exec dotspec init 'New system'
-cmp stdout ../created.txt
+stdout 'Created specs/new-system.system.spec.md'
 ! stderr .
 cp ../new-system.system.spec.md specs/new-system.system.spec.md
 exec dotspec build
@@ -51,11 +51,6 @@ exec dotspec docs feature
 stdout 'Task search \(Example\)'
 status 2 dotspec unknown
 ! stdout .
--- created.txt --
-Created dotspec.yaml for project new-system
-Created specs/new-system.system.spec.md
-Edit Description, Purpose, and Scope. Keep the filename in sync if you rename the system.
-Authoring guide: dotspec docs specifications/systems#describe-a-system
 -- new-system.system.spec.md --
 ---
 type: system-spec

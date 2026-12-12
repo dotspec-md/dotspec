@@ -168,8 +168,10 @@ jobs:
           export PATH="$HOME/.dotspec/bin:$PATH"
           sh install.sh
           dotspec --version | grep -F "${TAG#v} (${RELEASE_SHA:0:7})"
-          dotspec init --example booking-desk
-          dotspec -C booking-desk check
+          dotspec init "Booking desk"
+          dotspec new requirement avoid-double-booking
+          dotspec build
+          dotspec check
       - name: Install the archive on Windows
         if: runner.os == 'Windows'
         shell: powershell
@@ -178,9 +180,13 @@ jobs:
           $env:DOTSPEC_RELEASE_DIR = (Get-Location).Path
           & ./install.ps1
           if ((dotspec --version) -ne "dotspec $($env:TAG.Substring(1)) ($($env:RELEASE_SHA.Substring(0,7)))") { throw 'Unexpected build' }
-          dotspec init --example booking-desk
+          dotspec init "Booking desk"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          dotspec -C booking-desk check
+          dotspec new requirement avoid-double-booking
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotspec build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotspec check
       - name: Install and exercise the native CLI
         shell: bash
         run: |

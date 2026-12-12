@@ -129,12 +129,22 @@ Compare the bytes before and after inspection.
 	return result.Snapshot
 }
 
-func requireValid(t *testing.T, s *Snapshot) {
+func snapshotFindings(t *testing.T, s *Snapshot) []Finding {
 	t.Helper()
-	findings, err := Validate(s)
+	data, err := s.MarshalJSON()
 	if err != nil {
 		t.Fatal(err)
 	}
+	findings, err := ValidateJSON(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return findings
+}
+
+func requireValid(t *testing.T, s *Snapshot) {
+	t.Helper()
+	findings := snapshotFindings(t, s)
 	for _, f := range findings {
 		t.Errorf("%s %s: %s", f.Code, f.Path, f.Message)
 	}
@@ -144,10 +154,7 @@ func requireValid(t *testing.T, s *Snapshot) {
 }
 func requireFinding(t *testing.T, s *Snapshot, code string) {
 	t.Helper()
-	findings, err := Validate(s)
-	if err != nil {
-		t.Fatal(err)
-	}
+	findings := snapshotFindings(t, s)
 	for _, f := range findings {
 		if f.Code == code {
 			return
@@ -262,6 +269,23 @@ func TestValidationRejectsAmbiguousJSONTransport(t *testing.T) {
 	}
 }
 
+func TestSnapshotTransportPreservesNumbersAndLimitsDepth(t *testing.T) {
+	const n = "9007199254740993"
+	value, err := decodeSnapshotJSON([]byte(`{"offset":` + n + `}`))
+	if err != nil || Object(value)["offset"] != json.Number(n) {
+		t.Fatalf("inexact offset: %v %v", value, err)
+	}
+	nested := func(depth int) []byte {
+		return []byte(strings.Repeat("[", depth) + "0" + strings.Repeat("]", depth))
+	}
+	if _, err := decodeSnapshotJSON(nested(1000)); err != nil {
+		t.Fatalf("rejected supported depth: %v", err)
+	}
+	if _, err := decodeSnapshotJSON(nested(1001)); err == nil {
+		t.Fatal("accepted excessive nesting")
+	}
+}
+
 func TestValidationAcceptsEquivalentIntegerJSONNotation(t *testing.T) {
 	snapshot := validationSnapshot(t)
 	data, err := json.Marshal(snapshot)
@@ -295,10 +319,7 @@ func TestValidationShapeFailureUsesConcreteRecordAndSource(t *testing.T) {
 			snapshot := cloneSnapshot(t, original)
 			record := elementKind(t, snapshot, "UseCase")
 			test.mutate(record)
-			findings, err := Validate(snapshot)
-			if err != nil {
-				t.Fatal(err)
-			}
+			findings := snapshotFindings(t, snapshot)
 			if len(findings) != 1 {
 				t.Fatalf("expected one targeted shape failure, got %+v", findings)
 			}

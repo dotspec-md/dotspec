@@ -5,7 +5,7 @@ sidebarTitle: "check"
 
 {/* Generated from Cobra command tree by mise run generate. */}
 
-Check specifications and reference documents in a project subtree
+Check a project, directory or specification file
 
 ```sh
 dotspec check [<path>] [flags]
@@ -38,15 +38,15 @@ dotspec check
 ```
 
 ```text nocopy
-specification/booking-desk.system.spec-report.md
+specification/systems/booking-desk/booking-desk.system.spec-report.md
   error [spec.content] Booking desk
   missing, altered, or out-of-order authored content: "The desk takes reservations for one hotel."
 
-specification/booking-desk.system.spec-report.md
+specification/systems/booking-desk/booking-desk.system.spec-report.md
   error [spec.content] Booking desk
   source content missing or altered in section "scope"
 
-specification/booking-desk.system.spec-report.md
+specification/systems/booking-desk/booking-desk.system.spec-report.md
   error [spec.stale]
   generated page is stale; run dotspec build in this project
   Guide: dotspec docs spec.stale
@@ -63,8 +63,8 @@ dotspec build
 ```
 
 ```text nocopy
-Wrote specification/booking-desk.system.spec-report.md
-Built specification/booking-desk.system.spec-report.md (1 written, 0 removed).
+Wrote specification/systems/booking-desk/booking-desk.system.spec-report.md
+Built specification/systems/booking-desk/booking-desk.system.spec-report.md (1 written, 0 removed).
 ```
 
 ```sh
