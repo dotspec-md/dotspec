@@ -49,7 +49,7 @@ dotspec upgrade --dry-run
 
 For a standalone installation, run `dotspec upgrade` to install the release offered by the public installers. It verifies the signed checksums and the new executable. Your project, shell profile and PATH stay unchanged.
 
-If the preview identifies a package manager, follow its instructions. If your CLI has no upgrade command yet, repeat the original installation once. For agents, [preview the upgrade as JSON](/cli/upgrade) with `dotspec upgrade --dry-run --json`.
+If the preview identifies a package manager, follow its instructions. If the installation receipt is missing or mismatched, confirm the path belongs to your standalone installation before running the standalone installer again. If your CLI has no upgrade command yet, repeat the original installation once. For agents, [preview the upgrade as JSON](/cli/upgrade) with `dotspec upgrade --dry-run --json`.
 
 ## More options
 

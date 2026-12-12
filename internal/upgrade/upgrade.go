@@ -46,7 +46,7 @@ func Run(ctx context.Context, current, method string, preview bool) (Result, err
 	r := Result{Current: current, Executable: exe, Method: method, Status: "external"}
 	switch method {
 	case "homebrew":
-		r.Guidance = "Homebrew manages this installation. Run brew upgrade dotspec."
+		r.Guidance = "Homebrew manages this installation.\n  brew upgrade dotspec"
 	case "npm":
 		tag := "latest"
 		if pre := semver.Prerelease("v" + current); pre != "" {
@@ -55,22 +55,25 @@ func Run(ctx context.Context, current, method string, preview bool) (Result, err
 				tag = "next"
 			}
 		}
-		r.Guidance = fmt.Sprintf("For a global npm install, run npm install --global dotspec@%s. For a project dependency, use its package manager. For npx, rerun npx dotspec@%s.", tag, tag)
+		r.Guidance = fmt.Sprintf("npm manages this copy. Update project dependencies with the project package manager.\nFor a global installation, run npm install --global dotspec@%s\nFor one-time use, run npx dotspec@%s", tag, tag)
 	case "go":
-		r.Guidance = "Reinstall with go install github.com/dotspec-md/dotspec@<tag> using the release tag from " + installGuide
+		r.Guidance = "Choose a release tag from " + installGuide + ". Replace TAG with that version.\n  go install github.com/dotspec-md/dotspec@TAG"
 	case "development":
 		r.Guidance = "This is a development build. Rebuild it from source."
 	default:
 		r.Method = "manual"
-		r.Guidance = "This copy has no matching standalone receipt. Use the original installation method or download a verified archive from " + installGuide
+		r.Guidance = "Use your original installation method or download a verified archive from " + installGuide
 		if release("v"+current) && !strings.Contains(current, "-SNAPSHOT-") {
 			if info, ok := standalone(exe); ok {
 				return r.upgrade(ctx, info, preview)
+			} else if info != nil {
+				r.Method = "unknown"
+				r.Guidance = "The standalone installation receipt is missing or does not match this executable. To repair a standalone installation, rerun the installer from " + installGuide
 			}
 		}
 	}
 	if !preview {
-		return r, fmt.Errorf("%s\n%s", exe, r.Guidance)
+		return r, fmt.Errorf("cannot self-upgrade %s\n%s", exe, r.Guidance)
 	}
 	return r, nil
 }
@@ -115,6 +118,8 @@ func (r Result) upgrade(ctx context.Context, info os.FileInfo, preview bool) (Re
 
 const receipt = ".dotspec.sha256"
 
+// Return file identity for the expected standalone path even if its receipt
+// no longer matches. Only a verified receipt allows replacement.
 func standalone(exe string) (os.FileInfo, bool) {
 	home, err := os.UserHomeDir()
 	if err != nil {
@@ -150,11 +155,11 @@ func standalone(exe string) (os.FileInfo, bool) {
 	}
 	path := filepath.Join(dir, receipt)
 	if file, err := os.Lstat(path); err != nil || !file.Mode().IsRegular() || file.Size() > 128 {
-		return nil, false
+		return info, false
 	}
 	want, err := os.ReadFile(path)
 	if err != nil {
-		return nil, false
+		return info, false
 	}
 	got, err := digest(exe)
 	return info, err == nil && strings.EqualFold(strings.TrimSpace(string(want)), got)

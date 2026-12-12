@@ -153,6 +153,25 @@ Examples of diagnostics include the following.
 There is one check command rather than a separate lint command. It is read-only:
 it does not move files, rewrite prose, assign IDs, or apply fixes.
 
+## Preview an upgrade
+
+Run `dotspec upgrade --dry-run --json` from any directory. The result includes
+`schema_version`, the resolved `executable`, the installation `method` and the
+version running when the command began (`current`). Use `status` to decide
+what to do next.
+
+| Status | Meaning |
+| --- | --- |
+| `available` | The standalone copy can move to `target`. Review `release_notes` before running `dotspec upgrade`. |
+| `current` | The installation matches the public release. |
+| `ahead` | The installation is newer than the public release. |
+| `external` | No replacement is authorized. Follow `guidance` for this installation. The target is null. |
+| `upgraded` | The command installed and verified `target`. Only an actual upgrade returns this status. |
+
+A preview exits 0 even when an update is available. A refused replacement or
+a failed operation exits 2 and writes an error to standard error. Keep CI
+installations pinned to a specific release.
+
 ## Discover specification sources
 
 Run from anywhere in your project. For a narrower inventory, substitute a directory containing your specifications for `internal/integration`.

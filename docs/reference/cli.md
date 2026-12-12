@@ -866,7 +866,9 @@ Update the standalone CLI or show how to update this installation
 dotspec upgrade [flags]
 ```
 
-Update the running standalone CLI and its embedded handbook to the release offered by the public installers. Preview the change with --dry-run. For other installations, follow the instructions for the original installation method. Project files and PATH stay unchanged.
+Update the standalone CLI and embedded handbook to the release offered by the public installers. The upgrade verifies the signed checksums and keeps your project and PATH unchanged.
+
+Use --dry-run to check the running copy without downloading a binary. For package-managed installations, the preview shows how to update through the original package manager.
 
 Learn more: dotspec docs operations
 

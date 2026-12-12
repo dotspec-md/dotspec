@@ -31,9 +31,14 @@ func download(ctx context.Context, url string, limit int64) ([]byte, error) {
 	if runtime.GOOS == "windows" {
 		name = "curl.exe"
 	}
+	// Allow a slow archive transfer to finish while bounding stalled requests.
+	timeout := "30"
+	if limit > 1<<20 {
+		timeout = "600"
+	}
 	cmd := exec.CommandContext(ctx, name, "--disable", "--proto", "=https", "--proto-redir", "=https",
 		"--fail", "--silent", "--show-error", "--location", "--max-redirs", "8",
-		"--connect-timeout", "10", "--max-time", "120", url)
+		"--connect-timeout", "10", "--speed-limit", "100", "--speed-time", "30", "--max-time", timeout, url)
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	out, err := cmd.StdoutPipe()
@@ -41,6 +46,9 @@ func download(ctx context.Context, url string, limit int64) ([]byte, error) {
 		return nil, err
 	}
 	if err = cmd.Start(); err != nil {
+		if errors.Is(err, exec.ErrNotFound) {
+			return nil, fmt.Errorf("upgrade requires %s. Install it or add it to PATH and retry", name)
+		}
 		return nil, fmt.Errorf("cannot run %s to check for upgrades: %w", name, err)
 	}
 	data, readErr := io.ReadAll(io.LimitReader(out, limit+1))
@@ -53,7 +61,14 @@ func download(ctx context.Context, url string, limit int64) ([]byte, error) {
 		return nil, fmt.Errorf("download too large: %s", url)
 	}
 	if err != nil {
-		return nil, fmt.Errorf("cannot download %s: %w (%s)", url, err, strings.TrimSpace(stderr.String()))
+		reason := strings.TrimSpace(stderr.String())
+		if detail, ok := strings.CutPrefix(reason, "curl: ("); ok {
+			_, reason, _ = strings.Cut(detail, ") ")
+		}
+		if reason == "" {
+			reason = err.Error()
+		}
+		return nil, fmt.Errorf("could not download %s: %s. Check your connection and retry", url, reason)
 	}
 	return data, nil
 }

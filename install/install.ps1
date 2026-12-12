@@ -1,7 +1,7 @@
 # Run in Windows PowerShell or PowerShell 7.
 & {
     $ErrorActionPreference = 'Stop'
-    $tag = 'v0.1.0-alpha.4'
+    $tag = 'v0.1.0-alpha.5'
     $cpu = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
     $arch = switch ($cpu) {
         'AMD64' { 'amd64' }

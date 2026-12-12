@@ -17,7 +17,7 @@ func newUpgradeCommand() *cobra.Command {
 	var preview bool
 	cmd := &cobra.Command{
 		Use: "upgrade", Short: "Update the standalone CLI or show how to update this installation",
-		Long: "Update the running standalone CLI and its embedded handbook to the release offered by the public installers. Preview the change with --dry-run. For other installations, follow the instructions for the original installation method. Project files and PATH stay unchanged.\n\nLearn more: dotspec docs operations",
+		Long: "Update the standalone CLI and embedded handbook to the release offered by the public installers. The upgrade verifies the signed checksums and keeps your project and PATH unchanged.\n\nUse --dry-run to check the running copy without downloading a binary. For package-managed installations, the preview shows how to update through the original package manager.\n\nLearn more: dotspec docs operations",
 		Args: operands(0, 0), Example: "dotspec upgrade --dry-run",
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			v, method := version, distribution
@@ -43,7 +43,7 @@ func newUpgradeCommand() *cobra.Command {
 			var out strings.Builder
 			switch r.Status {
 			case "external":
-				fmt.Fprintf(&out, "dotspec %s\n%s\n", r.Current, r.Guidance)
+				fmt.Fprintf(&out, "dotspec %s\n", r.Current)
 			case "current":
 				fmt.Fprintf(&out, "Already running the current release (%s).\n", r.Current)
 			case "ahead":
@@ -54,6 +54,9 @@ func newUpgradeCommand() *cobra.Command {
 				fmt.Fprintf(&out, "Upgraded dotspec from %s to %s.\n", r.Current, *r.Target)
 			}
 			fmt.Fprintln(&out, "Executable:", r.Executable)
+			if r.Guidance != "" {
+				fmt.Fprintln(&out, r.Guidance)
+			}
 			if r.ReleaseNotes != "" {
 				fmt.Fprintln(&out, "Release notes:", r.ReleaseNotes)
 			}
