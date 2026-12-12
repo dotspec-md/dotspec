@@ -46,6 +46,15 @@ class QuickstartTest(unittest.TestCase):
             with self.subTest(missing=missing), self.assertRaises(ValueError):
                 quickstart.check_agent_guide(rendered.replace(missing, ""))
 
+    def test_pinned_installers_match_the_published_release(self):
+        site = quickstart.ROOT / "mintlify"
+        install = (site / "get-started/install.mdx").read_text(encoding="utf-8")
+        tag = quickstart.release_tag(self.page)
+        self.assertIn(f"`{tag[1:]}`", install)
+        base = f"https://raw.githubusercontent.com/dotspec-md/dotspec/{tag}/install"
+        self.assertIn(f"curl -fsSL {base}/install.sh | sh", install)
+        self.assertIn(f"irm {base}/install.ps1 | iex", install)
+
     def test_published_exercise(self):
         self.assertTrue(quickstart.release_tag(self.page).startswith("v"))
         with TemporaryDirectory() as temporary:

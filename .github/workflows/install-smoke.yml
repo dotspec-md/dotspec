@@ -31,6 +31,15 @@ jobs:
         shell: powershell
         run: |
           irm https://dotspec.md/install.ps1 | iex
-          if (!(dotspec --version).StartsWith("dotspec $($env:TAG.Substring(1)) (")) { throw 'Unexpected version' }
+          $actual = dotspec --version
+          if (!$actual.StartsWith("dotspec $($env:TAG.Substring(1)) (")) { throw "Expected $env:TAG from install.ps1, got $actual" }
           python scripts/check-release/quickstart.py --agent-guide
           exit $LASTEXITCODE
+      - name: Show the public installer redirect after a failed check
+        if: failure()
+        shell: bash
+        run: |
+          file=install.sh
+          if [[ "$RUNNER_OS" == Windows ]]; then file=install.ps1; fi
+          curl -fsS -D - -o /dev/null "https://dotspec.md/$file" |
+            grep -Ei '^(HTTP/|location:|age:|cf-cache-status:|x-served-version:)'

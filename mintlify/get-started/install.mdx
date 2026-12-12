@@ -37,7 +37,11 @@ The [shell](https://github.com/dotspec-md/dotspec/blob/v0.1.0-alpha.7/install/in
 dotspec --version
 ```
 
-Once you see a version number, [create your first specification](/get-started/first-requirement#create-the-system).
+Check that the version is `0.1.0-alpha.7`. If the shell or PowerShell installer downloaded an older release, use **Install a specific release** under [More options](#more-options).
+
+If the installer printed the expected version but your terminal shows a different one, check which copy runs with `command -v dotspec` or `Get-Command dotspec` in PowerShell.
+
+Once you’ve verified the running copy, [create your first specification](/get-started/first-requirement#create-the-system).
 
 ## Upgrade dotspec
 
@@ -114,9 +118,24 @@ export PATH="$HOME/.local/bin:$PATH"
 Add the export to your shell startup file if that directory is missing in new terminals. On Windows, move `dotspec.exe` to a directory you own, open **Edit environment variables for your account**, select **Path → Edit → New**, add that directory, and open a new terminal. The separate `dotspec-knowledge.zip` contains the optional AXM handbook bundle.
 
 </Accordion>
-<Accordion title="Pin a version in CI">
+<Accordion title="Install a specific release">
 
-Use an archive and its checksums from the same release. With Node.js, you can run the exact npm package for `v0.1.0-alpha.7`.
+These commands fetch the installer directly from the `v0.1.0-alpha.7` tag. Use the command for your platform, then run `dotspec --version`.
+
+<CodeGroup>
+
+```sh macOS/Linux wrap
+export PATH="$HOME/.dotspec/bin:$PATH"
+curl -fsSL https://raw.githubusercontent.com/dotspec-md/dotspec/v0.1.0-alpha.7/install/install.sh | sh
+```
+
+```powershell PowerShell wrap
+irm https://raw.githubusercontent.com/dotspec-md/dotspec/v0.1.0-alpha.7/install/install.ps1 | iex
+```
+
+</CodeGroup>
+
+To pin a version in CI, use an archive and its checksums from the same release. With Node.js, you can run the exact npm package for `v0.1.0-alpha.7`.
 
 ```sh wrap
 npx --yes --package=https://github.com/dotspec-md/dotspec/releases/download/v0.1.0-alpha.7/dotspec-0.1.0-alpha.7.tgz dotspec --version
