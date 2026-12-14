@@ -1,2 +1,8 @@
 #!/bin/sh
+set -eu
+# Fixture repositories must use their own index, even from a linked worktree.
+git_vars=$(git rev-parse --local-env-vars)
+for name in $git_vars; do
+  unset "$name"
+done
 exec mise run pre-push
