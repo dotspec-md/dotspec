@@ -9,8 +9,8 @@ description: >-
   using installed extensions.
 license: FSL-1.1-MIT; https://github.com/agentxm/axm/blob/main/LICENSE
 metadata:
-  axm.sh/cli-version: "0.53.1"
-  axm.sh/cli-version-range: ">=0.53.0 <0.54.0"
+  axm.sh/cli-version: "0.55.0"
+  axm.sh/cli-version-range: ">=0.55.0 <0.56.0"
 ---
 
 # AXM
@@ -50,10 +50,13 @@ replacement's fully qualified identity. Confirm both fields on the old entry.
 Follow the reported editing authority. Edit authored source or supported
 configuration; use the supported authoring transition for acquired content.
 Preserve projections, accepted resolutions, unknown content, and local drift.
+If a package is partial or edited, follow the CLI recovery guidance. Moving
+the package aside requires authority over every selection that shares it.
 Keep literal secrets out of commands, authored files, and reports; use symbolic
 secret references.
 
 Validate direct edits and exercise the requested behavior. Use relevant scoped
-checks for claims the operation's evidence leaves unverified. Configuration,
+checks for claims the operation's evidence leaves unverified. An unchanged
+update leaves package integrity and agent health unverified. Configuration,
 projection, and publication acknowledgments do not prove runtime behavior.
 Report the actual outcome and remaining uncertainty.
