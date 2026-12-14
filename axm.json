@@ -17,10 +17,13 @@
     },
     "improve-whatever": "agentxm:@craigsmitham/skills/improve-whatever",
     "refine-guidance": "workspace",
-    "mintlify": "github:mintlify/docs//agent-context/context/skills/mintlify@main"
+    "mintlify": "github:mintlify/docs//agent-context/context/skills/mintlify@main",
+    "align": "agentxm:@craigsmitham/skills/align@0.1.1",
+    "generalize": "agentxm:@craigsmitham/skills/generalize@0.1.2",
+    "reconcile": "agentxm:@craigsmitham/skills/reconcile@0.1.1",
+    "experiment": "agentxm:@craigsmitham/skills/experiment@0.0.2"
   },
   "packs": {
-    "codebase-renewal": "agentxm:@craigsmitham/packs/codebase-renewal",
     "docs": "agentxm:@craigsmitham/packs/docs",
     "software-maintenance": "agentxm:@craigsmitham/packs/software-maintenance"
   },
